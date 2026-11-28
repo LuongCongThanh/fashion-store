@@ -5,8 +5,8 @@
 #   scripts/sync.sh be-demo cms      only these
 #
 # For each repository it creates the branch chore/shared-sync from origin/dev,
-# installs the skills in shared/skills.txt, copies shared/agents/workspace.md to
-# docs/agents/workspace.md and commits. It does not push: open the PR yourself so it
+# installs the skills in shared/skills.txt, copies every file in shared/agents/
+# (workspace.md, docs-structure.md) to docs/agents/ and commits. It does not push: open the PR yourself so it
 # follows that repository's own PR template and checks.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -49,7 +49,7 @@ for repo in "${repos[@]}"; do
   fi
 
   mkdir -p "$dir/docs/agents"
-  cp "$ROOT/shared/agents/workspace.md" "$dir/docs/agents/workspace.md"
+  cp "$ROOT"/shared/agents/*.md "$dir/docs/agents/"
 
   git -C "$dir" add -A
   if git -C "$dir" diff --cached --quiet; then

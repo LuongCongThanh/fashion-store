@@ -29,3 +29,13 @@ _Avoid_: API version, openapi tag
 **Breaking Change**:
 A change to the API Contract that can make an existing CMS or Storefront build fail or misbehave.
 _Avoid_: major change
+
+## Planning
+
+**Ticket**:
+One numbered unit of work. Its status is `todo`, `done` or `wontfix`, and its spec is the source of truth for that status.
+_Avoid_: task (when meaning the whole folder), card
+
+**Initiative**:
+A larger body of work that is broken into several Tickets or issues, led by one map of the whole.
+_Avoid_: wayfinding, plans, epic
