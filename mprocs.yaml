@@ -12,7 +12,7 @@ procs:
     cwd: be-demo
     shell: mise exec -- npm run start:dev
     env:
-      # Origin used for CORS and for links in emails; matches NEXT_PUBLIC_APP_URL of the Storefront.
+      # Origin used for CORS and for links in emails; matches NEXT_PUBLIC_SITE_URL of the Storefront.
       FRONTEND_URL: http://127.0.0.1:3000
       SMTP_HOST: localhost
       SMTP_PORT: '1025'
