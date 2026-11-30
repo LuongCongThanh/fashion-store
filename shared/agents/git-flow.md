@@ -14,8 +14,8 @@ docs/*    ─┘                       │
                                hotfix/*
 ```
 
-- **`main`**: production, luôn ổn định. Chỉ nhận PR từ `dev` (release) hoặc `hotfix/*`. Là default branch trên GitHub.
-- **`dev`**: nhánh tích hợp, tồn tại lâu dài. Chỉ nhận PR.
+- **`main`**: production, luôn ổn định. Chỉ nhận PR từ `dev` (release) hoặc `hotfix/*`. Trở thành default branch trên GitHub sau lần release đầu tiên.
+- **`dev`**: nhánh tích hợp, tồn tại lâu dài. Chỉ nhận PR. Là default branch trên GitHub cho tới lần release đầu tiên, vì GitHub chạy workflow hẹn giờ và `workflow_dispatch` từ default branch.
 - **`feature/*`, `fix/*`, `chore/*`, `docs/*`**: tạo từ `dev`, merge về `dev`.
 - **`hotfix/*`**: tạo từ `main` cho lỗi production khẩn cấp; merge vào `main` rồi đồng bộ về `dev` (merge `main` vào `dev` hoặc cherry-pick). Chỉ dùng khi đã có production thật; lỗi thường dùng `fix/*`.
 - Không commit hay push thẳng vào `main`, `dev`, `master`.
@@ -125,5 +125,6 @@ Cả ba repo, cho `main` và `dev`:
 - Check bắt buộc: các job CI của repo, `pr-title / conventional-title` và `pr-body / template-sections`.
 - Không bắt buộc review (một người phát triển); không bật linear history, vì release dùng merge commit.
 - Repo cho phép squash và merge commit, tắt rebase merge, bật tự xoá branch sau merge.
+- Default branch là `dev` cho tới lần release đầu tiên; sau release đó đổi sang `main`.
 
 Repo workspace `fashion-store` theo mục 2, 4, 5 và tiêu đề PR ở mục 6, nhưng chỉ có `main`: không có `dev`, không release, không có hook npm. Workflow `Workspace` của nó chạy mỗi ngày trên `dev` của cả ba repo: `scripts/sync.sh --check` (bản chép phải giống hệt `shared/`), `audit.mjs --strict` (mọi Ticket mở thuộc một Phase), test policy và kiểm link.
