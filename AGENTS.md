@@ -11,8 +11,8 @@ This is the coordination repository for three separate application repositories.
 | Storefront | `fe-ecommerce-nike-style/` | Next.js | pnpm | 3000 |
 
 - This repository never contains application code. The three folders are ignored here. One exception: the full-stack E2E suite in `e2e/` (ADR 0003), which only drives the running applications over HTTP and the browser. Commit application changes inside the application's own repository.
-- Each application repository has its own `AGENTS.md` / `CLAUDE.md`, commit rules and PR template. **Once you work inside an application folder, its rules win over this file.**
-- Every application PR targets `dev` and merges with a squash.
+- Each application repository has its own `AGENTS.md` / `CLAUDE.md`. Git flow, commit rules and PR template are the same everywhere (ADR 0005). **Once you work inside an application folder, its rules win over this file.**
+- Every application PR targets `dev` and merges with a squash; releases go `dev → main` with a merge commit. The full flow is [shared/agents/git-flow.md](shared/agents/git-flow.md).
 - The Backend rejects commit messages that name AI tools or carry AI attribution lines. Write "every agent" instead of a tool name.
 
 ## Running locally
@@ -34,7 +34,7 @@ This is the coordination repository for three separate application repositories.
 
 ## Shared files
 
-- `shared/skills.txt` lists the skills every repository gets. Every file in `shared/agents/` (`workspace.md`, `docs-structure.md`) is copied to `docs/agents/` in each repository.
+- `shared/skills.txt` lists the skills every repository gets. Every file in `shared/agents/` (`workspace.md`, `docs-structure.md`, `git-flow.md`) is copied to `docs/agents/` in each repository.
 - `shared/agents/docs-structure.md` is the folder layout every repository's `docs/` follows (ADR 0004).
 - To change them, edit this repository, then run `scripts/sync.sh`. It commits on `chore/shared-sync` in each repository without pushing. Then open one PR per repository using that repository's template.
-- Commitlint configs and PR templates differ on purpose between the repositories and are **not** synced.
+- `shared/git/` holds the one Git flow's tooling (hooks, commitlint config, `git-policy.mjs`, PR template, PR title and body workflows); `scripts/sync.sh` copies it into each repository (ADR 0005). The flow itself is `shared/agents/git-flow.md`. Do not edit the copies in an application.
