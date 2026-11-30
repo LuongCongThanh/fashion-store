@@ -47,6 +47,7 @@ The CMS restructure ([cms#06][cms-06]) runs module by module inside the Phase th
 | P1-CAT-CMS-UI08 | Catalog | CMS | UI hardening: roll the List archetype out | [cms#01/08][cms-01-08] | yes |
 | P1-CAT-CMS-UI10 | Catalog | CMS | UI hardening: Product editor reference | [cms#01/10][cms-01-10] | yes |
 | P1-CAT-CMS-UI11 | Catalog | CMS | UI hardening: Category tree and size × colour matrix | [cms#01/11][cms-01-11] | yes |
+| P1-FND-CMS-NODE | Foundation | CMS | Upgrade the CMS to Node 24 like the Backend and Storefront | NEW | yes |
 
 ## Backend checklist
 
