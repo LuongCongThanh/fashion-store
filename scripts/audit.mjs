@@ -21,7 +21,10 @@ const REPOS = {
   Backend: 'be-demo',
   CMS: 'cms',
   Storefront: 'fe-ecommerce-nike-style',
+  Workspace: '.',
 };
+// How a `Cross-repo blocked by:` line names a Ticket in each repository.
+const PREFIX = { 'be-demo': 'be-demo', storefront: 'fe-ecommerce-nike-style', cms: 'cms', workspace: '.' };
 const REPO_ORDER = ['Backend', 'CMS', 'Storefront', 'Workspace'];
 
 // ---------- arguments ----------
@@ -103,7 +106,9 @@ function readTicket(file) {
     const line = text.match(/^\**Blocked by:?\**:?[ \t]*(.*)$/im)?.[1];
     if (line) blockers = splitList(line);
   }
-  return { file, title, rawStatus: String(status).trim(), status: normaliseStatus(status), blockers };
+  // Blockers the repository's own field cannot name: another repository, another CMS feature, a Contract Version.
+  const cross = splitList(text.match(/^\**Cross-repo blocked by:?\**:?[ \t]*(.*)$/im)?.[1] ?? '');
+  return { file, title, rawStatus: String(status).trim(), status: normaliseStatus(status), blockers, cross };
 }
 
 // A link breaks when a Ticket moves between todo/, done/ and wontfix/. Find it in its new folder.
@@ -133,6 +138,68 @@ function resolveBlocker(ticketFile, name) {
     if (existsSync(spec)) return spec;
   }
   return null;
+}
+
+// Resolves one cross-repository blocker: be-demo#30, storefront#51, cms#06/08, workspace#01 or openapi-v0.7.1.
+// Returns true when it is done, false when it is open, null when it cannot be found.
+function crossDone(name) {
+  if (/^openapi-v\d+\.\d+\.\d+$/.test(name)) return tags().includes(name);
+  const m = name.match(/^([\w-]+)#(\d+)(?:\/(\d+))?$/);
+  const dir = m && PREFIX[m[1]];
+  if (!dir) return null;
+  const tasks = join(ROOT, dir, 'docs/plan/tasks');
+  for (const folder of ['todo', 'done', 'wontfix']) {
+    const base = join(tasks, folder);
+    if (!existsSync(base)) continue;
+    const ticket = readdirSync(base).find((f) => f.startsWith(`${m[2].padStart(2, '0')}-`));
+    if (!ticket) continue;
+    let file = join(base, ticket, 'spec.md');
+    if (m[3]) {
+      const issues = join(base, ticket, 'issues');
+      const issue = existsSync(issues) && readdirSync(issues).find((f) => f.startsWith(`${m[3].padStart(2, '0')}-`));
+      if (!issue) return null;
+      file = join(issues, issue);
+    }
+    return existsSync(file) ? ticketOf(file).status === 'done' : null;
+  }
+  return null;
+}
+
+let tagCache;
+function tags() {
+  if (!tagCache) {
+    try {
+      tagCache = execFileSync('git', ['-C', join(ROOT, 'be-demo'), 'tag', '-l', 'openapi-v*', '--sort=-v:refname'], {
+        encoding: 'utf8',
+      })
+        .split('\n')
+        .map((t) => t.trim())
+        .filter(Boolean);
+    } catch {
+      tagCache = [];
+      warnings.push('Không đọc được tag Contract Version của Backend.');
+    }
+  }
+  return tagCache;
+}
+
+// True when the contract on the Backend's dev branch is the one the latest tag published.
+function contractPublished() {
+  const show = (ref) => {
+    try {
+      return execFileSync('git', ['-C', join(ROOT, 'be-demo'), 'show', `${ref}:docs/openapi/openapi.json`], {
+        encoding: 'utf8',
+        maxBuffer: 64 * 1024 * 1024,
+        stdio: ['ignore', 'pipe', 'ignore'],
+      });
+    } catch {
+      return null;
+    }
+  };
+  const latest = tags()[0];
+  const dev = show('origin/dev') ?? show('dev');
+  if (!latest || dev === null) return null;
+  return show(latest) === dev;
 }
 
 // ---------- reading Journeys ----------
@@ -218,6 +285,14 @@ for (const phase of phases) {
       item.ref = 'NEW';
       continue;
     }
+    if (cell === 'CONTRACT') {
+      item.kind = 'contract';
+      item.ref = `contract ${tags()[0] ?? '?'}`;
+      const published = contractPublished();
+      item.status = published ? 'done' : 'todo';
+      item.rawStatus = published === null ? 'không đọc được' : published ? 'đã phát hành' : 'dev có thay đổi chưa phát hành';
+      continue;
+    }
     if (/^J\d+$/.test(cell)) {
       item.kind = 'journey';
       item.ref = cell;
@@ -264,6 +339,11 @@ for (const phase of phases) {
         continue;
       }
       if (ticketOf(bf).status !== 'done') item.openBlockers.push(name);
+    }
+    for (const name of t.cross) {
+      const done = crossDone(name);
+      if (done === null) item.openBlockers.push(`${name} (?)`);
+      else if (!done) item.openBlockers.push(name);
     }
     if (item.status === 'todo' && item.openBlockers.length) item.status = 'blocked';
   }
@@ -321,16 +401,9 @@ for (const [repo, dir] of Object.entries(REPOS)) {
 
 // Contract Versions.
 function contract() {
-  let latest = null;
-  try {
-    latest = execFileSync('git', ['-C', join(ROOT, 'be-demo'), 'tag', '-l', 'openapi-v*', '--sort=-v:refname'], {
-      encoding: 'utf8',
-    })
-      .split('\n')[0]
-      .trim();
-  } catch {
-    warnings.push('Không đọc được tag Contract Version của Backend.');
-  }
+  const latest = tags()[0] ?? null;
+  if (contractPublished() === false)
+    warnings.push(`\`openapi.json\` trên nhánh dev của Backend khác bản đã tag ${latest}: có thay đổi contract chưa phát hành.`);
   const pin = (file) => {
     const path = join(ROOT, file);
     return existsSync(path) ? (readFileSync(path, 'utf8').match(/openapi-v\d+\.\d+\.\d+/)?.[0] ?? null) : null;

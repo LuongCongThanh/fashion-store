@@ -61,7 +61,7 @@ flowchart LR
 - [ ] CMS and Storefront have API/call-site mappings for their next Phase.
 - [ ] Launch scope and unresolved gates are tracked with evidence required.
 - [ ] No consumer implementation assumes an unpublished OpenAPI contract.
-- [ ] Every Phase 1 and Phase 2 Work Item has a Ticket (no `NEW` left in those Phases).
+- [x] Every Phase 1 and Phase 2 Work Item has a Ticket (no `NEW` left in those Phases).
 
 [cms-05-07]: ../../../cms/docs/plan/tasks/todo/05-three-repo-restructure/issues/07-tier1-contract-needs.md
 [cms-01-07]: ../../../cms/docs/plan/tasks/todo/01-ui-ux-hardening/issues/07-product-list-reference.md

@@ -30,10 +30,12 @@ Three layers, each with one owner:
 | Layer | Lives in | Owns |
 |---|---|---|
 | Phase | `phases/phase-N.md` | Goal, checklists and the exit gate |
-| Work Item | The **Work breakdown** table of each Phase | One module × one repository, pointing at one Ticket, a journey (`J0`–`J9`) or `NEW` |
+| Work Item | The **Work breakdown** table of each Phase | One module × one repository, pointing at one Ticket, a journey (`J0`–`J9`), `CONTRACT` or `NEW` |
 | Ticket | The owning repository's `docs/plan/` | Requirement, acceptance criteria and status |
 
 - The Work breakdown is the only place that says which Ticket belongs to which Phase. Ticket files are not edited for it.
+- `CONTRACT` marks a Work Item that is done when the contract on the Backend's `dev` branch equals the latest published Contract Version.
+- A Ticket names a blocker its own `blocked-by` field cannot hold (another repository, another CMS feature, a Contract Version) on a `Cross-repo blocked by:` line, for example `Cross-repo blocked by: be-demo#30, cms#06/11, openapi-v0.7.1`. The audit reads it in every repository; a repository's own runner ignores it.
 - `NEW` marks a Work Item with no Ticket yet. Planning is rolling: Phases 1–2 have Tickets now; each later Phase gets its Tickets before it starts, and that is an exit item of the Phase before it.
 - A CMS module is restructured (its cms#06 slice) in the same Phase that integrates it, so no screen is moved twice.
 - Run `node scripts/audit.mjs` from the workspace root to write today's audit report as `status-YYYY-MM-DD.md`. It reads Ticket status from the three repositories (YAML `status:` or a `Status:` line), journey status from [critical journeys](../testing/critical-journeys.md) and the pinned Contract Versions, then reports progress by Phase, repository and module, blocked Work Items, missing Tickets, open Tickets no Phase lists, and stale links. `--stdout` prints it instead.

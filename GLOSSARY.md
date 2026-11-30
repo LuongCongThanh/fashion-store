@@ -50,6 +50,10 @@ _Avoid_: milestone, sprint, stage
 One row of a Phase's Work breakdown: one module in one repository, pointing at the Ticket that delivers it, a full-stack journey, or `NEW` while no Ticket exists yet.
 _Avoid_: task, subtask (when meaning the row)
 
+**Cross-repo blocker**:
+A Ticket, issue or Contract Version in another repository (or another CMS feature) that must be done before a Ticket can start. It is written on the Ticket's `Cross-repo blocked by:` line, never in its own `blocked-by`.
+_Avoid_: external dependency, upstream
+
 **Audit report**:
 The dated `status-YYYY-MM-DD.md` that `scripts/audit.mjs` generates from the Work breakdowns and the Tickets of the three repositories. Never edited by hand.
 _Avoid_: status report, progress update
