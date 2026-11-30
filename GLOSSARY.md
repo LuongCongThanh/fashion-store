@@ -50,6 +50,10 @@ _Avoid_: milestone, sprint, stage
 One row of a Phase's Work breakdown: one module in one repository, pointing at the Ticket that delivers it, a full-stack journey, or `NEW` while no Ticket exists yet.
 _Avoid_: task, subtask (when meaning the row)
 
+**Carry-over Ticket**:
+A Ticket that was already open, or a debt that was already recorded, before the release plan was agreed on 2026-11-30. It belongs to a Phase like any other Work Item and is finished before new plans start.
+_Avoid_: legacy task, old backlog
+
 **Cross-repo blocker**:
 A Ticket, issue or Contract Version in another repository (or another CMS feature) that must be done before a Ticket can start. It is written on the Ticket's `Cross-repo blocked by:` line, never in its own `blocked-by`.
 _Avoid_: external dependency, upstream

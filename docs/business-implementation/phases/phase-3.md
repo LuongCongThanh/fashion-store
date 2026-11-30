@@ -25,21 +25,21 @@ The arrows follow each Ticket's `blocked-by`; be-demo#33 also needs be-demo#52 f
 
 Rolling plan: rows marked `NEW` get a Ticket in the owning repo before Phase 3 starts (a Phase 2 exit item).
 
-| ID | Module | Repo | Work | Ticket |
-|---|---|---|---|---|
-| P3-PAY-BE | Payment | Backend | VNPay/MoMo attempts, retries, authenticated IPN, reconciliation | [be-demo#29][be-29] |
-| P3-CNL-BE | Orders | Backend | Buyer cancellation by COD/online state, restore stock/Voucher | [be-demo#31][be-31] |
-| P3-SHP-BE | Shipping | Backend | Idempotent GHN shipment, webhook/polling, fallback fee | [be-demo#32][be-32] |
-| P3-ORD-BE | Orders | Backend | Staff handover, shipment flags, completion after 7 days | [be-demo#33][be-33] |
-| P3-DEP-BE | Deploy | Backend | Minimal AWS staging (API, PostgreSQL, Redis, mail) for E2E and later load tests | NEW |
-| P3-PAY-CMS | Payment | CMS | Payment/COD details and reconciliation state | NEW |
-| P3-SHP-CMS | Shipping | CMS | Handover, shipment/tracking and exception flags | NEW |
-| P3-PAY-SF | Payment | Storefront | VNPay/MoMo create/return UX; read payment state from Backend | NEW |
-| P3-SHP-SF | Shipping | Storefront | Shipping fee, tracking and order status | NEW |
-| P3-CNL-SF | Orders | Storefront | Buyer cancellation through Backend `allowedActions[]` | NEW |
-| P3-ORD-SF-04 | Orders | Storefront | Order status badge by locale | [storefront#04][sf-04] |
-| P3-E2E-J6 | E2E | Workspace | J6: VNPay fails → retry with MoMo → duplicate IPN | J6 |
-| P3-E2E-J8 | E2E | Workspace | J8: Staff handover → GHN stub → delivered | J8 |
+| ID | Module | Repo | Work | Ticket | Carry-over |
+|---|---|---|---|---|---|
+| P3-PAY-BE | Payment | Backend | VNPay/MoMo attempts, retries, authenticated IPN, reconciliation | [be-demo#29][be-29] | yes |
+| P3-CNL-BE | Orders | Backend | Buyer cancellation by COD/online state, restore stock/Voucher | [be-demo#31][be-31] | yes |
+| P3-SHP-BE | Shipping | Backend | Idempotent GHN shipment, webhook/polling, fallback fee | [be-demo#32][be-32] | yes |
+| P3-ORD-BE | Orders | Backend | Staff handover, shipment flags, completion after 7 days | [be-demo#33][be-33] | yes |
+| P3-DEP-BE | Deploy | Backend | Minimal AWS staging (API, PostgreSQL, Redis, mail) for E2E and later load tests | NEW |  |
+| P3-PAY-CMS | Payment | CMS | Payment/COD details and reconciliation state | NEW |  |
+| P3-SHP-CMS | Shipping | CMS | Handover, shipment/tracking and exception flags | NEW |  |
+| P3-PAY-SF | Payment | Storefront | VNPay/MoMo create/return UX; read payment state from Backend | NEW |  |
+| P3-SHP-SF | Shipping | Storefront | Shipping fee, tracking and order status | NEW |  |
+| P3-CNL-SF | Orders | Storefront | Buyer cancellation through Backend `allowedActions[]` | NEW |  |
+| P3-ORD-SF-04 | Orders | Storefront | Order status badge by locale | [storefront#04][sf-04] | yes |
+| P3-E2E-J6 | E2E | Workspace | J6: VNPay fails → retry with MoMo → duplicate IPN | J6 |  |
+| P3-E2E-J8 | E2E | Workspace | J8: Staff handover → GHN stub → delivered | J8 |  |
 
 ## Backend checklist
 

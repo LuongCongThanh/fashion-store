@@ -34,13 +34,13 @@ flowchart TB
 | 4 | After-sales, notifications, compliance | be-demo#34–36 and reporting | Customer/settings/report/return/audit operations | Return/refund status, data requests, legal content | J9 passes; P1 complete; P2 complete or approved exception |
 | 5 | Production readiness | AWS production/observability/backup | Production CMS | Production Storefront/browser E2E | J0–J9 on staging; all Release Gates evidenced; authorize go-live |
 
-## Working ahead of a gate
+## Order of work
 
-A Phase gate stops two things: consumer cutover to an API, and declaring the Phase complete. It does not stop a repository from starting the next Phase's Tickets early when their `blocked-by` are done. For example, be-demo#29 is in progress while Phase 2 is still open. The audit shows such work under its own Phase.
+A Phase gate stops consumer cutover to an API and declaring the Phase complete. Within each repository, work follows the Phase order: a Ticket of a later Phase starts only when nothing in an earlier Phase is startable in that repository (see [tracking progress](README.md#tracking-progress)). be-demo#29 was already in progress when this rule was agreed on 2026-12-01 and continues.
 
 ## Demo track
 
-[be-demo#11](../../be-demo/docs/plan/tasks/todo/11-deploy-render-free/spec.md) deploys the Backend to Render + Neon for demos. It sits outside the Phases: it is not a Release Gate, does not block or satisfy any Phase exit, and is not evidence of production readiness.
+Dropped on 2026-12-01: [be-demo#11](../../be-demo/docs/plan/tasks/wontfix/11-deploy-render-free/spec.md) (Render + Neon) moved to `wontfix`, because the AWS staging environment of [Phase 3](phases/phase-3.md) serves demos as well as E2E and load tests.
 
 ## Detailed phase checklists
 

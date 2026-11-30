@@ -27,6 +27,11 @@
 | The unpublished contract becomes Work Item P1-CON-BE; the audit warns whenever `dev` differs from the latest tag | 2026-12-01 | [Phase 1](phases/phase-1.md) |
 | Workspace work (the `e2e/` suite) gets Tickets in a narrow workspace `docs/plan/` | 2026-12-01 | [workspace plan](../plan/README.md) |
 | Cross-repository blockers go on a `Cross-repo blocked by:` line, not in `blocked-by` | 2026-12-01 | [README](README.md#tracking-progress) |
+| No open Ticket stays outside the plan; finish open Carry-over before starting new plans | 2026-12-01 | [README](README.md#tracking-progress) |
+| CMS UI hardening issues run in the Phase of their screen: 01, 02, 13 and 08, 10, 11 in Phase 1; 09 in Phase 2; 12 in Phase 4; 14, 15 in Phase 5 | 2026-12-01 | [Phase 1](phases/phase-1.md) |
+| be-demo#11 (Render + Neon demo) dropped: AWS staging covers it | 2026-12-01 | [Roadmap](release-roadmap.md#demo-track) |
+| Backend debt recorded after the architecture migration gets Tickets: be-demo#54–56 in Phase 1, #57 in Phase 2 | 2026-12-01 | [Phase 1](phases/phase-1.md), [Phase 2](phases/phase-2.md) |
+| The Storefront agent-system pilot (step 8) needs no Work Item: `pnpm agent-run` already delivered Storefront Tickets 34–48 | 2026-12-01 | — |
 
 ## Go-live checklist
 
