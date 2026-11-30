@@ -23,7 +23,7 @@ The CMS restructure ([cms#06][cms-06]) runs module by module inside the Phase th
 | ID | Module | Repo | Work | Ticket |
 |---|---|---|---|---|
 | P1-INV-BE | Inventory | Backend | Record stock movements when an order takes stock | [be-demo#51][be-51] |
-| P1-CAT-BE | Catalog | Backend | Accept the public Catalog API against the catalog workflow (`draft`/`active`/`archived`, hidden Category) | NEW |
+| P1-CON-BE | Contract | Backend | Publish the Contract Version that carries cart, checkout, inventory and Customer profile (`dev` has had them unpublished since 2026-11-23) | CONTRACT |
 | P1-FND-CMS-01 | Foundation | CMS | Restructure: inventory and baseline | [cms#06/01][cms-06-01] |
 | P1-FND-CMS-02 | Foundation | CMS | Restructure: naming and boundaries | [cms#06/02][cms-06-02] |
 | P1-FND-CMS-03 | Foundation | CMS | Restructure: Backend HTTP foundation | [cms#06/03][cms-06-03] |
@@ -32,15 +32,16 @@ The CMS restructure ([cms#06][cms-06]) runs module by module inside the Phase th
 | P1-FND-CMS-06 | Foundation | CMS | Restructure: typed endpoint proof | [cms#06/06][cms-06-06] |
 | P1-CAT-CMS-07 | Catalog | CMS | Restructure: Products pilot | [cms#06/07][cms-06-07] |
 | P1-CAT-CMS-08 | Catalog | CMS | Restructure: Categories and options | [cms#06/08][cms-06-08] |
-| P1-CAT-CMS-ACC | Catalog | CMS | Accept the CMS catalog workflow on the real API, every call-site typed | NEW |
+| P1-CAT-CMS-ACC | Catalog | CMS | Accept the CMS catalog workflow on the real API, every call-site typed | [cms#07/01][cms-07-01] |
 | P1-CAT-CMS-HO | Catalog | CMS | Category handoff acceptance across the three repositories | [category-e2e/06][cat-06] |
-| P1-CAT-SF | Catalog | Storefront | Accept the SSR catalog routes (storefront#45–48) against the catalog workflow | NEW |
-| P1-E2E-WS | E2E | Workspace | Build the `e2e/` suite: runner, start-up script, seed, signed provider stubs ([ADR 0003][adr-3]) | NEW |
+| P1-CAT-SF | Catalog | Storefront | Accept the SSR catalog routes (storefront#45–48) against the catalog workflow | [storefront#49][sf-49] |
+| P1-E2E-WS | E2E | Workspace | Build the `e2e/` suite: runner, start-up script, seed, signed provider stubs ([ADR 0003][adr-3]) | [workspace#01][ws-01] |
 | P1-E2E-J0 | E2E | Workspace | J0: browse catalog → PDP → pick colour and size | J0 |
 
 ## Backend checklist
 
-- [ ] Verify Category/Product lifecycle APIs support `draft`, `active`, `archived` and public visibility rules (be-demo#03–05, #19–24).
+- [x] Verify Category/Product lifecycle APIs support `draft`, `active`, `archived` and public visibility rules (be-demo#03–05, #19–24). Evidence: `be-demo/test/storefront/catalog/products.e2e-spec.ts` and `categories.e2e-spec.ts`.
+- [ ] Publish the missing Contract Version (`openapi-v0.7.1`): the automatic tagging workflow was added after the last contract change and never ran.
 - [ ] Complete [be-demo#51][be-51] stock movement on order, using the [be-demo#46][be-46] report as context.
 - [ ] Verify Cart/Quote/COD (be-demo#26, #28) with inventory, idempotency and race-condition tests.
 
@@ -68,6 +69,9 @@ The CMS restructure ([cms#06][cms-06]) runs module by module inside the Phase th
 - [ ] J0 passes in the `e2e/` suite.
 - [ ] Payment and GHN remain planned for Phase 3; they are not Phase 1 exit requirements.
 
+[cms-07-01]: ../../../cms/docs/plan/tasks/todo/07-mvp-api-integration/issues/01-catalog-acceptance.md
+[sf-49]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/49-catalog-real-api-acceptance/spec.md
+[ws-01]: ../../plan/tasks/todo/01-full-stack-e2e-suite/spec.md
 [adr-3]: ../../adr/0003-full-stack-e2e-in-workspace.md
 [be-51]: ../../../be-demo/docs/plan/tasks/todo/51-order-stock-movements/spec.md
 [be-46]: ../../../be-demo/docs/plan/tasks/done/46-migrate-checkout/spec.md

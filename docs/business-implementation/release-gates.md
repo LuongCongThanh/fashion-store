@@ -23,6 +23,10 @@
 | The full-stack E2E suite and AWS staging are Work Items (Phase 1 and Phase 3), not Phase 5 work | 2026-12-01 | [Phase 1](phases/phase-1.md), [Phase 3](phases/phase-3.md) |
 | CMS restructure (cms#06) runs module by module inside the Phase that integrates the module | 2026-12-01 | [README](README.md#tracking-progress) |
 | Progress is tracked by Work breakdown tables plus the generated audit report | 2026-12-01 | [README](README.md#tracking-progress) |
+| Backend catalog acceptance needs no Ticket: the Storefront catalog e2e tests already prove visibility rules | 2026-12-01 | [Phase 1](phases/phase-1.md#backend-checklist) |
+| The unpublished contract becomes Work Item P1-CON-BE; the audit warns whenever `dev` differs from the latest tag | 2026-12-01 | [Phase 1](phases/phase-1.md) |
+| Workspace work (the `e2e/` suite) gets Tickets in a narrow workspace `docs/plan/` | 2026-12-01 | [workspace plan](../plan/README.md) |
+| Cross-repository blockers go on a `Cross-repo blocked by:` line, not in `blocked-by` | 2026-12-01 | [README](README.md#tracking-progress) |
 
 ## Go-live checklist
 
