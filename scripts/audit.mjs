@@ -4,6 +4,7 @@
 //   node scripts/audit.mjs            write docs/business-implementation/status-<today>.md
 //   node scripts/audit.mjs --stdout   print the report instead of writing it
 //   node scripts/audit.mjs --date 2026-12-01 --force
+//   node scripts/audit.mjs --stdout --strict   exit 1 when an open Ticket sits outside the plan (CI)
 //
 // The Phase files own which Work Item belongs to which Phase. Each Ticket's own file owns its status.
 // This script only reads; it never edits a Ticket.
@@ -551,6 +552,7 @@ for (const m of warnings) w(`- ${m}`);
 if (!warnings.length) w('Không có.');
 
 const report = `${out.join('\n')}\n`;
+const strictFailure = flag('--strict') && unplacedCount > 0;
 if (flag('--stdout')) {
   process.stdout.write(report);
 } else {
@@ -561,4 +563,8 @@ if (flag('--stdout')) {
   }
   writeFileSync(target, report);
   console.log(`Đã ghi ${relative(ROOT, target)}: ${total.done}/${total.total} Work Item xong (${total.pct}%).`);
+}
+if (strictFailure) {
+  console.error(`${unplacedCount} open Ticket(s) sit outside the plan; see "Ticket mở nằm ngoài kế hoạch".`);
+  process.exit(1);
 }

@@ -11,4 +11,5 @@ The Backend, CMS and Storefront stay in their own repositories with their own CI
 ## Consequences
 
 - Shared files are copied into each repository by `scripts/sync.sh` and land through that repository's normal PR, so a repository never depends on this one at build time.
-- Rules that differ on purpose (commitlint scopes, PR body templates, the Backend's AI-attribution check) stay in each repository and are not synced.
+- ~~Rules that differ on purpose (commitlint scopes, PR body templates, the Backend's AI-attribution check) stay in each repository and are not synced.~~ Superseded by ADR 0005 (2026-12-01): one Git flow, its files synced from `shared/git/`.
+- Re-examined 2026-12-01: a monorepo was reconsidered after the architecture migration ended and the Git flow was unified; the user kept the polyrepo. Cross-repository checks run instead in this repository's `Workspace` workflow.

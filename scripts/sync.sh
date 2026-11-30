@@ -3,6 +3,7 @@
 #
 #   scripts/sync.sh                  all three repositories
 #   scripts/sync.sh be-demo cms      only these
+#   scripts/sync.sh --check          exit 1 if a repository's copy differs from shared/ (CI)
 #
 # For each repository it creates the branch chore/shared-sync from origin/dev,
 # installs the skills in shared/skills.txt, copies every file in shared/agents/
@@ -17,6 +18,54 @@ MESSAGE='chore(config): sync shared workspace guidance and skills'
 
 repos=("$@")
 [[ ${#repos[@]} -gt 0 ]] || repos=(be-demo cms fe-ecommerce-nike-style)
+
+# Shared file -> path inside an application repository. --check compares exactly these.
+SHARED_FILES=(
+  "shared/agents/workspace.md:docs/agents/workspace.md"
+  "shared/agents/docs-structure.md:docs/agents/docs-structure.md"
+  "shared/agents/git-flow.md:docs/agents/git-flow.md"
+  "shared/git/git-policy.mjs:scripts/git-policy.mjs"
+  "shared/git/git-policy.test.mjs:scripts/git-policy.test.mjs"
+  "shared/git/check-pr-body.sh:scripts/check-pr-body.sh"
+  "shared/git/commitlint.config.mjs:commitlint.config.mjs"
+  "shared/git/husky/pre-commit:.husky/pre-commit"
+  "shared/git/husky/commit-msg:.husky/commit-msg"
+  "shared/git/husky/pre-push:.husky/pre-push"
+  "shared/git/github/pull_request_template.md:.github/pull_request_template.md"
+  "shared/git/github/workflows/pr-title.yml:.github/workflows/pr-title.yml"
+  "shared/git/github/workflows/pr-body.yml:.github/workflows/pr-body.yml"
+)
+
+copy_shared_files() {
+  local dir=$1 pair marker='# Synced from the fashion-store workspace by scripts/sync.sh: keep byte-identical.'
+  for pair in "${SHARED_FILES[@]}"; do
+    mkdir -p "$(dirname "$dir/${pair#*:}")"
+    cp "$ROOT/${pair%%:*}" "$dir/${pair#*:}"
+  done
+  # The repository's Prettier would reformat the copies on commit and make them drift.
+  touch "$dir/.prettierignore"
+  if ! grep -qxF "$marker" "$dir/.prettierignore"; then
+    { echo; echo "$marker"; for pair in "${SHARED_FILES[@]}"; do echo "${pair#*:}"; done; } >>"$dir/.prettierignore"
+  fi
+}
+
+# scripts/sync.sh --check [repo...]: exit 1 when a repository's copy differs from shared/.
+if [[ "${1:-}" == --check ]]; then
+  shift
+  check_repos=("$@")
+  [[ ${#check_repos[@]} -gt 0 ]] || check_repos=(be-demo cms fe-ecommerce-nike-style)
+  drift=0
+  for repo in "${check_repos[@]}"; do
+    for pair in "${SHARED_FILES[@]}"; do
+      if ! cmp -s "$ROOT/${pair%%:*}" "$ROOT/$repo/${pair#*:}"; then
+        echo "drift: $repo/${pair#*:} differs from ${pair%%:*}"
+        drift=1
+      fi
+    done
+  done
+  [[ $drift == 0 ]] && echo "All shared files are in sync."
+  exit $drift
+fi
 
 mapfile -t skills < <(grep -Ev '^\s*(#|$)' "$ROOT/shared/skills.txt")
 
@@ -54,17 +103,9 @@ for repo in "${repos[@]}"; do
     done
   fi
 
-  mkdir -p "$dir/docs/agents"
-  cp "$ROOT"/shared/agents/*.md "$dir/docs/agents/"
 
   # One Git flow for every repository (workspace ADR 0005).
-  git_src="$ROOT/shared/git"
-  mkdir -p "$dir/scripts" "$dir/.husky" "$dir/.github/workflows"
-  cp "$git_src/git-policy.mjs" "$git_src/git-policy.test.mjs" "$git_src/check-pr-body.sh" "$dir/scripts/"
-  cp "$git_src/commitlint.config.mjs" "$dir/"
-  cp "$git_src"/husky/* "$dir/.husky/"
-  cp "$git_src/github/pull_request_template.md" "$dir/.github/"
-  cp "$git_src"/github/workflows/*.yml "$dir/.github/workflows/"
+  copy_shared_files "$dir"
   # The shared pre-commit hook runs this script, so the sync commit itself passes the hooks.
   (cd "$dir" && node -e "
     const fs = require('fs');

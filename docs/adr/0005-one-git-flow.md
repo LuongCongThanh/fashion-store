@@ -14,3 +14,4 @@ We took the Backend's flow as the one flow and moved the CMS and Storefront onto
 - The Storefront runner names branches `feature/`, `chore/` or `docs/` from a Ticket's `kind` instead of `feat/` and `refactor/`.
 - Frontend checks the old CMS and Storefront templates carried (locale, theme, permissions) become one line of the shared template's Verification section.
 - A change to the flow is made in this repository and synced, never in one application alone.
+- The PR title and body checks run as reusable workflows from this repository, so each application only holds a three-line caller; `scripts/sync.sh --check` in the daily `Workspace` workflow fails when a copy drifts, and the copies are listed in each repository's `.prettierignore` so formatting never changes them.
