@@ -1,0 +1,72 @@
+# Phase 5 — Production readiness and go-live
+
+**Goal:** deploy and verify the agreed MVP on production infrastructure, then close every technical and business Release Gate.
+
+```mermaid
+flowchart LR
+    BE["Backend: AWS production, deploy, backup"]
+    CMS["CMS: deploy, permissions, smoke tests"]
+    SF["Storefront: deploy, browser E2E"]
+    E2E["Full journey + correctness/load"]
+    OPS["Legal / Accounting / Operations gates"]
+    G{"All P1/P2 and Release Gates pass?"}
+    LIVE(["PRODUCTION GO-LIVE"])
+    BE --> CMS --> E2E
+    BE --> SF --> E2E
+    E2E --> G
+    OPS --> G
+    G -- "No: resolve blocker" --> BE
+    G -- "Yes" --> LIVE
+```
+
+The Render + Neon demo deploy (be-demo#11) is not evidence for this Phase; see the [demo track](../release-roadmap.md#demo-track). AWS staging already exists from Phase 3; this Phase promotes the same setup to production.
+
+## Work breakdown
+
+Rolling plan: rows marked `NEW` get a Ticket in the owning repo before Phase 5 starts (a Phase 4 exit item).
+
+| ID | Module | Repo | Work | Ticket |
+|---|---|---|---|---|
+| P5-DEP-BE | Deploy | Backend | AWS production: topology, secrets, migrations/rollback, workers, health, alerts | NEW |
+| P5-OPS-BE | Deploy | Backend | Backup/restore drill and incident/recovery runbooks | NEW |
+| P5-DEP-CMS | Deploy | CMS | Production build, environment, API origin, smoke tests | NEW |
+| P5-DEP-SF | Deploy | Storefront | Production domain, HTTPS, cookies, locale, SEO, browser journeys | NEW |
+| P5-E2E-LOAD | E2E | Workspace | Load and correctness run on staging against the approved thresholds | NEW |
+
+## Backend checklist
+
+- [ ] Confirm AWS topology, environment/secrets and network/storage/mail configuration.
+- [ ] Verify DB migration, rollback, API/workers/jobs, health checks, metrics/logging/alerts.
+- [ ] Exercise backup/restore and incident/recovery runbooks.
+- [ ] Deploy repeatedly to staging and production without secrets in source.
+
+## CMS checklist
+
+- [ ] Configure production build, deployment, environment and Backend API origin.
+- [ ] Verify login/session/refresh and Staff/Admin permissions.
+- [ ] Smoke-test order, inventory, payment, returns, audit and compliance.
+- [ ] Verify API errors are visible and recoverable; no critical production workflow remains mocked.
+
+## Storefront checklist
+
+- [ ] Configure production domain, HTTPS, API origin, cookies and locale.
+- [ ] Run browser journeys for catalog, Guest/Customer cart, checkout, payment and order access.
+- [ ] Verify SEO, legal policies, loading/empty/error states and responsive behavior.
+- [ ] Ensure critical journeys use real APIs, not MSW.
+
+## End-to-end and Operations checklist
+
+- [ ] J0–J9 all pass on staging.
+- [ ] Verify oversell, duplicate order/payment/refund, provider recovery and retry behavior.
+- [ ] Agree launch scale and measurable load/correctness thresholds; do not treat draft NFRs as SLAs.
+- [ ] Close Legal/Accounting/Business gates: erasure/incident/data transfer, invoice/VAT, return policy, retention, website notification, GHN and support ownership.
+- [ ] Confirm each gate has an owner and evidence.
+
+## Production go-live checklist
+
+- [ ] P1 complete; P2 complete or approved exception recorded.
+- [ ] Contract Versions align across Backend, CMS and Storefront.
+- [ ] Production-like E2E, smoke, load/correctness checks pass.
+- [ ] AWS deploy/rollback, backup/restore, monitoring and runbooks are ready.
+- [ ] Business, Legal, Accounting and Operations gates have evidence.
+- [ ] Go-live is explicitly approved by the release owner.

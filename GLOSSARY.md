@@ -39,3 +39,21 @@ _Avoid_: task (when meaning the whole folder), card
 **Initiative**:
 A larger body of work that is broken into several Tickets or issues, led by one map of the whole.
 _Avoid_: wayfinding, plans, epic
+
+## Release
+
+**Phase**:
+One stage of the plan to release the MVP to production, ending in a completion gate that needs evidence across the applications it touches.
+_Avoid_: milestone, sprint, stage
+
+**Work Item**:
+One row of a Phase's Work breakdown: one module in one repository, pointing at the Ticket that delivers it, a full-stack journey, or `NEW` while no Ticket exists yet.
+_Avoid_: task, subtask (when meaning the row)
+
+**Audit report**:
+The dated `status-YYYY-MM-DD.md` that `scripts/audit.mjs` generates from the Work breakdowns and the Tickets of the three repositories. Never edited by hand.
+_Avoid_: status report, progress update
+
+**Release Gate**:
+A condition that must have an owner and evidence before production go-live, whether technical, legal, accounting or operational.
+_Avoid_: blocker (when meaning a gate), checklist item

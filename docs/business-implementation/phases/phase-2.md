@@ -1,0 +1,87 @@
+# Phase 2 — Catalog to COD across repositories
+
+**Goal:** complete real-API commerce from CMS catalog authoring through a Storefront COD order to Staff confirming it in the CMS.
+
+```mermaid
+flowchart LR
+    BE["Backend: be-demo#30 + #53 → publish Contract Version"]
+    CAT["Catalog workflow on published contract"]
+    BUY["Storefront: Variant → Cart → Quote → COD → lookup"]
+    OPS["CMS: Accounts / Voucher / Orders / Inventory"]
+    E2E["J1–J5, J7"]
+    G{"Catalog → COD passes?"}
+    BE --> CAT --> BUY --> OPS --> E2E --> G
+    G -- "No: fix owning repo" --> CAT
+```
+
+**Scope boundary:** a COD order in this Phase ends at ĐANG ĐÓNG GÓI. Handover to GHN, shipment flags and completion stay in [be-demo#33][be-33] in Phase 3, because that Ticket is blocked by be-demo#32 and #52. Admin Settings move to Phase 4 with their Backend API ([be-demo#36][be-36]).
+
+## Work breakdown
+
+| ID | Module | Repo | Work | Ticket |
+|---|---|---|---|---|
+| P2-ORD-BE-30 | Orders | Backend | Guest order lookup, Customer order history/detail and ownership | [be-demo#30][be-30] |
+| P2-ORD-BE-53 | Orders | Backend | Staff COD orders: list/detail, `allowedActions[]`, confirm to ĐANG ĐÓNG GÓI, cancel with reason, audit | [be-demo#53][be-53] |
+| P2-IDN-CMS-09 | Identity | CMS | Restructure: accounts and roles | [cms#06/09][cms-06-09] |
+| P2-IDN-CMS | Identity | CMS | Verify login, session refresh and Staff/Admin permissions on the real API | NEW |
+| P2-VCH-CMS-10 | Voucher | CMS | Restructure: Vouchers | [cms#06/10][cms-06-10] |
+| P2-ORD-CMS-11 | Orders | CMS | Restructure: Orders | [cms#06/11][cms-06-11] |
+| P2-ORD-CMS | Orders | CMS | Orders list/detail/history on be-demo#53; render `allowedActions[]`; confirm and cancel COD with reason | NEW |
+| P2-INV-CMS-12 | Inventory | CMS | Restructure: Inventory | [cms#06/12][cms-06-12] |
+| P2-INV-CMS | Inventory | CMS | Inventory list/filter, available quantity, adjustments and history on the real API | NEW |
+| P2-IDN-SF | Identity | Storefront | Cut auth/session over from MSW to the real API (Customer, refresh, logout) | NEW |
+| P2-CRT-SF | Cart | Storefront | Server cart, Guest cookie, login merge, Add to Cart by Backend availability | NEW |
+| P2-CHK-SF | Checkout | Storefront | Quote, Voucher, consent/invoice data and idempotent COD placement | NEW |
+| P2-ORD-SF | Orders | Storefront | Customer order history/detail and Guest lookup | NEW |
+| P2-E2E-J1 | E2E | Workspace | J1: Guest cart → quote → COD (double submit) | J1 |
+| P2-E2E-J2 | E2E | Workspace | J2: price or stock changes between quote and order | J2 |
+| P2-E2E-J3 | E2E | Workspace | J3: order with a percentage Voucher | J3 |
+| P2-E2E-J4 | E2E | Workspace | J4: Guest cart merges on login | J4 |
+| P2-E2E-J5 | E2E | Workspace | J5: Staff confirms and packs; Staff cancels another with reason | J5 |
+| P2-E2E-J7 | E2E | Workspace | J7: Buyer B opens A's order; Staff calls an Admin action | J7 |
+
+## Backend checklist
+
+- [ ] Deliver [be-demo#30][be-30]: Guest order lookup, Customer order history/detail and ownership.
+- [ ] Deliver [be-demo#53][be-53]: order list/detail with filters and RBAC, `allowedActions[]`, Staff confirm to ĐANG ĐÓNG GÓI, Staff cancel with mandatory reason, audit of before/after values.
+- [ ] Merge and publish the COD Contract Version following the [contract rule](../release-gates.md#cross-repository-contract-rule).
+- [ ] Fix any contract compatibility issue discovered by CMS/Storefront.
+
+## CMS checklist
+
+- [ ] Rerun the CMS items of the [catalog workflow checklist](../catalog-flow.md#acceptance-checklist) on the published contract, including archive/unarchive.
+- [ ] Restructure each module (cms#06 issues 09–12) before integrating it.
+- [ ] Connect Inventory list/filter, available quantity, adjustments and history; show permission/validation errors.
+- [ ] Connect Orders list/detail/history; render `allowedActions[]`; perform permitted COD actions with reason.
+- [ ] Verify permissions, audit, contract typing and errors with real API calls.
+
+## Storefront checklist
+
+- [ ] Rerun the Storefront items of the [catalog workflow checklist](../catalog-flow.md#acceptance-checklist) on the published contract.
+- [ ] Connect Variant selection to server cart and use Backend availability; refresh/respond to changed price or stock.
+- [ ] Connect Guest/Customer cart read/write, cookie, login merge, limits and multi-device behavior.
+- [ ] Connect quote/Voucher/consent/invoice data and COD placement with idempotency.
+- [ ] Connect Customer order history/detail and Guest lookup; verify ownership and expiry.
+- [ ] Do not enable Buyer cancellation until be-demo#31 is released in Phase 3.
+
+## Cross-repository E2E checklist
+
+The journeys are defined in [critical journeys](../../testing/critical-journeys.md). J1's order-email check starts only once be-demo#35 ships in Phase 4; until then J1 passes on the order, stock and idempotency checks.
+
+- [ ] J1–J5 and J7 pass in the `e2e/` suite on real APIs, not MSW.
+- [ ] Record failures against the owning repo and rerun after fix.
+
+## Phase exit checklist
+
+- [ ] Contract Version is published and consumers pin compatible versions.
+- [ ] J1–J5 and J7 pass across all three repos, ending at ĐANG ĐÓNG GÓI.
+- [ ] Cart merge, pricing, stock, idempotency, permissions and Guest ownership tests pass.
+
+[be-30]: ../../../be-demo/docs/plan/tasks/todo/30-buyer-order-access/spec.md
+[be-33]: ../../../be-demo/docs/plan/tasks/todo/33-staff-order-operations/spec.md
+[be-36]: ../../../be-demo/docs/plan/tasks/todo/36-compliance-operations-reporting/spec.md
+[be-53]: ../../../be-demo/docs/plan/tasks/todo/53-staff-cod-order-operations/spec.md
+[cms-06-09]: ../../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/09-accounts-roles.md
+[cms-06-10]: ../../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/10-vouchers.md
+[cms-06-11]: ../../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/11-orders.md
+[cms-06-12]: ../../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/12-inventory.md
