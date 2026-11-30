@@ -1,0 +1,31 @@
+# PR body rule for the Backend, CMS and Storefront (ADR 0005), called as a reusable workflow.
+# It checks the body against the shared template with the one copy of git-policy.mjs in this repository.
+name: PR body
+
+on:
+  workflow_call:
+
+permissions:
+  pull-requests: read
+
+jobs:
+  template-sections:
+    # Dependabot does not fill the PR template; its title is still checked by pr-title.yml.
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: LuongCongThanh/fashion-store
+          ref: main
+          path: .fashion-store
+          sparse-checkout: shared/git
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check body follows .github/pull_request_template.md
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          printf '%s' "$BODY" > "$RUNNER_TEMP/pr-body.md"
+          node .fashion-store/shared/git/git-policy.mjs pr "$RUNNER_TEMP/pr-body.md"

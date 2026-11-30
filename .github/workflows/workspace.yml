@@ -1,0 +1,49 @@
+# Checks that span the three application repositories, from their `dev` branches side by side.
+name: Workspace
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 2 * * *' # 09:00 Vietnam time, after the applications' nightly jobs
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cross-repo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: LuongCongThanh/be-demo
+          ref: dev
+          path: be-demo
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: LuongCongThanh/fashion-store-cms
+          ref: dev
+          path: cms
+      - uses: actions/checkout@v4
+        with:
+          repository: LuongCongThanh/fe-ecommerce-nike-style
+          ref: dev
+          path: fe-ecommerce-nike-style
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Shared files are in sync in every repository
+        run: bash scripts/sync.sh --check
+      - name: Every open Ticket belongs to a Phase
+        run: node scripts/audit.mjs --stdout --strict > "$RUNNER_TEMP/audit.md"
+      - name: Policy tests
+        run: node --test shared/git/git-policy.test.mjs
+      - name: Relative links resolve
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --no-progress 'docs/**/*.md' '*.md'
+          fail: true

@@ -1,9 +1,11 @@
-# Copied from shared/git/github/workflows/pr-title.yml: this repository follows the PR title rule only (ADR 0005).
+# PR title rule for every repository (ADR 0005). This repository runs it on its own PRs;
+# the Backend, CMS and Storefront call it as a reusable workflow (shared/git/github/workflows/pr-title.yml).
 name: PR title
 
 on:
   pull_request:
     types: [opened, edited, synchronize, reopened]
+  workflow_call:
 
 permissions:
   pull-requests: read
@@ -30,3 +32,15 @@ jobs:
             revert
             security
             architecture
+      - uses: actions/checkout@v4
+        with:
+          repository: LuongCongThanh/fashion-store
+          ref: main
+          path: .fashion-store
+          sparse-checkout: shared/git
+      - name: No AI tool names or attribution in the title
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          printf '%s' "$TITLE" > "$RUNNER_TEMP/pr-title.txt"
+          node .fashion-store/shared/git/git-policy.mjs commit "$RUNNER_TEMP/pr-title.txt"

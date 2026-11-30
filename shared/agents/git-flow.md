@@ -81,9 +81,10 @@ Commit, tiêu đề PR và PR body không được nhắc tên công cụ AI, mo
 ## 6. Pull Request
 
 - Feature, fix, chore, docs nhắm vào `dev`; release và hotfix nhắm vào `main`.
-- Tiêu đề PR theo Conventional Commits (`pr-title.yml`), vì squash dùng nó làm commit message.
+- Tiêu đề PR theo Conventional Commits và không chứa tên công cụ AI (`pr-title.yml`), vì squash dùng nó làm commit message.
 - Body theo `.github/pull_request_template.md` (`pr-body.yml`): đủ các mục `# Pull Request`, `## 1. Type` (tick đúng một ô), `## 2. Summary`, `## 3. Input / Output` (`### Input`, `### Output`), `## 4. Changes`, `## 5. Verification` (có dòng `- [x] Code review: <kết quả>`). Kiểm ở máy: `BODY="$(cat body.md)" bash scripts/check-pr-body.sh`.
 - Merge khi không còn conflict, review không còn yêu cầu sửa và mọi check bắt buộc xanh.
+- `pr-title.yml` và `pr-body.yml` trong mỗi repo chỉ gọi reusable workflow cùng tên ở repo workspace (`LuongCongThanh/fashion-store`), nên luật kiểm PR chỉ có một bản.
 
 ## 7. Merge
 
@@ -121,8 +122,8 @@ Push chỉ có tag (ví dụ `git push origin vX.Y.Z`) bỏ qua kiểm tra tên 
 Cả ba repo, cho `main` và `dev`:
 
 - Bắt buộc Pull Request; chặn force push và xoá branch.
-- Check bắt buộc: các job CI của repo, `conventional-title` và `template-sections`.
+- Check bắt buộc: các job CI của repo, `pr-title / conventional-title` và `pr-body / template-sections`.
 - Không bắt buộc review (một người phát triển); không bật linear history, vì release dùng merge commit.
 - Repo cho phép squash và merge commit, tắt rebase merge, bật tự xoá branch sau merge.
 
-Repo workspace `fashion-store` theo mục 2, 4, 5 và tiêu đề PR ở mục 6, nhưng chỉ có `main`: không có `dev`, không release, không có hook npm.
+Repo workspace `fashion-store` theo mục 2, 4, 5 và tiêu đề PR ở mục 6, nhưng chỉ có `main`: không có `dev`, không release, không có hook npm. Workflow `Workspace` của nó chạy mỗi ngày trên `dev` của cả ba repo: `scripts/sync.sh --check` (bản chép phải giống hệt `shared/`), `audit.mjs --strict` (mọi Ticket mở thuộc một Phase), test policy và kiểm link.
