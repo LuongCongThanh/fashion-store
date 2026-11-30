@@ -36,6 +36,7 @@
 | PR title and body checks run as reusable workflows from this repository; the daily `Workspace` workflow checks sync drift, the plan and links | 2026-12-01 | [ADR 0005](../adr/0005-one-git-flow.md) |
 | First release (`dev → main`, tag `v0.1.0`) of the three applications is deferred; release PRs be-demo#167, fashion-store-cms#99, fe-ecommerce-nike-style#163 were closed unmerged | 2026-12-01 | — |
 | CMS moves to Node 24 (Carry-over in Phase 1) | 2026-12-01 | [Phase 1](phases/phase-1.md) |
+| Default branch of the three applications is `dev` until their first release, so scheduled and manual workflows run; switch to `main` at that release | 2026-12-01 | `shared/agents/git-flow.md` |
 
 ## Go-live checklist
 
