@@ -19,19 +19,21 @@ flowchart LR
     G -- "Yes" --> LIVE
 ```
 
-The Render + Neon demo deploy (be-demo#11) is not evidence for this Phase; see the [demo track](../release-roadmap.md#demo-track). AWS staging already exists from Phase 3; this Phase promotes the same setup to production.
+AWS staging already exists from Phase 3; this Phase promotes the same setup to production.
 
 ## Work breakdown
 
 Rolling plan: rows marked `NEW` get a Ticket in the owning repo before Phase 5 starts (a Phase 4 exit item).
 
-| ID | Module | Repo | Work | Ticket |
-|---|---|---|---|---|
-| P5-DEP-BE | Deploy | Backend | AWS production: topology, secrets, migrations/rollback, workers, health, alerts | NEW |
-| P5-OPS-BE | Deploy | Backend | Backup/restore drill and incident/recovery runbooks | NEW |
-| P5-DEP-CMS | Deploy | CMS | Production build, environment, API origin, smoke tests | NEW |
-| P5-DEP-SF | Deploy | Storefront | Production domain, HTTPS, cookies, locale, SEO, browser journeys | NEW |
-| P5-E2E-LOAD | E2E | Workspace | Load and correctness run on staging against the approved thresholds | NEW |
+| ID | Module | Repo | Work | Ticket | Carry-over |
+|---|---|---|---|---|---|
+| P5-DEP-BE | Deploy | Backend | AWS production: topology, secrets, migrations/rollback, workers, health, alerts | NEW |  |
+| P5-OPS-BE | Deploy | Backend | Backup/restore drill and incident/recovery runbooks | NEW |  |
+| P5-DEP-CMS | Deploy | CMS | Production build, environment, API origin, smoke tests | NEW |  |
+| P5-DEP-SF | Deploy | Storefront | Production domain, HTTPS, cookies, locale, SEO, browser journeys | NEW |  |
+| P5-E2E-LOAD | E2E | Workspace | Load and correctness run on staging against the approved thresholds | NEW |  |
+| P5-UI-CMS-UI14 | UI | CMS | UI hardening: motion policy | [cms#01/14][cms-01-14] | yes |
+| P5-UI-CMS-UI15 | UI | CMS | UI hardening: command palette | [cms#01/15][cms-01-15] | yes |
 
 ## Backend checklist
 
@@ -70,3 +72,5 @@ Rolling plan: rows marked `NEW` get a Ticket in the owning repo before Phase 5 s
 - [ ] AWS deploy/rollback, backup/restore, monitoring and runbooks are ready.
 - [ ] Business, Legal, Accounting and Operations gates have evidence.
 - [ ] Go-live is explicitly approved by the release owner.
+[cms-01-14]: ../../../cms/docs/plan/tasks/todo/01-ui-ux-hardening/issues/14-motion-policy.md
+[cms-01-15]: ../../../cms/docs/plan/tasks/todo/01-ui-ux-hardening/issues/15-command-palette.md

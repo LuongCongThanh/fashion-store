@@ -17,14 +17,14 @@ flowchart LR
 
 ## Work breakdown
 
-| ID | Module | Repo | Work | Ticket |
-|---|---|---|---|---|
-| P0-RET-BE | Returns | Backend | Design the after-delivery rules that be-demo#33 and #34 depend on | [be-demo#52][be-52] |
-| P0-ORD-CMS | Orders | CMS | List what the CMS needs from the Tier 1 API contract | [cms#05/07][cms-05-07] |
-| P0-CAT-CMS-04 | Catalog | CMS | Decide the Category visibility and product filter contract | [category-e2e/04][cat-04] |
-| P0-CAT-CMS-05 | Catalog | CMS | Decide Category management and ordering | [category-e2e/05][cat-05] |
-| P0-CAT-CMS-07 | Catalog | CMS | Decide the Category auto-translation lifecycle | [category-e2e/07][cat-07] |
-| P0-CAT-CMS-UI | Catalog | CMS | Approve the Product list reference design | [cms#01/07][cms-01-07] |
+| ID | Module | Repo | Work | Ticket | Carry-over |
+|---|---|---|---|---|---|
+| P0-RET-BE | Returns | Backend | Design the after-delivery rules that be-demo#33 and #34 depend on | [be-demo#52][be-52] | yes |
+| P0-ORD-CMS | Orders | CMS | List what the CMS needs from the Tier 1 API contract | [cms#05/07][cms-05-07] | yes |
+| P0-CAT-CMS-04 | Catalog | CMS | Decide the Category visibility and product filter contract | [category-e2e/04][cat-04] | yes |
+| P0-CAT-CMS-05 | Catalog | CMS | Decide Category management and ordering | [category-e2e/05][cat-05] | yes |
+| P0-CAT-CMS-07 | Catalog | CMS | Decide the Category auto-translation lifecycle | [category-e2e/07][cat-07] | yes |
+| P0-CAT-CMS-UI | Catalog | CMS | Approve the Product list reference design | [cms#01/07][cms-01-07] | yes |
 
 ## Backend checklist
 

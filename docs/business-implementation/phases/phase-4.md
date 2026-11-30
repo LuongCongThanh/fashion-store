@@ -24,24 +24,25 @@ flowchart LR
 
 Rolling plan: rows marked `NEW` get a Ticket in the owning repo before Phase 4 starts (a Phase 3 exit item).
 
-| ID | Module | Repo | Work | Ticket |
-|---|---|---|---|---|
-| P4-RET-BE | Returns | Backend | Staff returns by line/quantity, restock choice, manual idempotent refund | [be-demo#34][be-34] |
-| P4-NTF-BE | Notifications | Backend | Transactional email through the outbox | [be-demo#35][be-35] |
-| P4-CMP-BE | Compliance | Backend | Consent, erasure, PII access audit, operating settings, reporting/export | [be-demo#36][be-36] |
-| P4-MVP-BE | Release | Backend | Backend MVP parent Ticket: closes when #26–#37 and #53 are done | [be-demo#25][be-25] |
-| P4-CUS-CMS-13 | Customers | CMS | Restructure: Customers | [cms#06/13][cms-06-13] |
-| P4-SET-CMS-14 | Settings | CMS | Restructure: Settings and dashboard | [cms#06/14][cms-06-14] |
-| P4-FND-CMS-15 | Foundation | CMS | Restructure: final reconcile | [cms#06/15][cms-06-15] |
-| P4-CUS-CMS | Customers | CMS | Customer list/detail and stock count on the real API | NEW |
-| P4-SET-CMS | Settings | CMS | Admin operating settings on be-demo#36 | NEW |
-| P4-RET-CMS | Returns | CMS | Staff return by line and manual refund | NEW |
-| P4-CMP-CMS | Compliance | CMS | Read-only audit/access logs and compliance requests | NEW |
-| P4-RPT-CMS | Reporting | CMS | Revenue report and export (US-1003, P2) | NEW |
-| P4-RET-SF-06 | Returns | Storefront | Return/refund status, realigned to the Backend per-line model | [storefront#06][sf-06] |
-| P4-CMP-SF | Compliance | Storefront | Consent and data requests for Guest/Customer | NEW |
-| P4-CNT-SF | Content | Storefront | Approved company, privacy, return, shipping, payment and complaint pages | NEW |
-| P4-E2E-J9 | E2E | Workspace | J9: delivered → return → partial accept → refund | J9 |
+| ID | Module | Repo | Work | Ticket | Carry-over |
+|---|---|---|---|---|---|
+| P4-RET-BE | Returns | Backend | Staff returns by line/quantity, restock choice, manual idempotent refund | [be-demo#34][be-34] | yes |
+| P4-NTF-BE | Notifications | Backend | Transactional email through the outbox | [be-demo#35][be-35] | yes |
+| P4-CMP-BE | Compliance | Backend | Consent, erasure, PII access audit, operating settings, reporting/export | [be-demo#36][be-36] | yes |
+| P4-MVP-BE | Release | Backend | Backend MVP parent Ticket: closes when #26–#37 and #53 are done | [be-demo#25][be-25] | yes |
+| P4-CUS-CMS-13 | Customers | CMS | Restructure: Customers | [cms#06/13][cms-06-13] | yes |
+| P4-SET-CMS-14 | Settings | CMS | Restructure: Settings and dashboard | [cms#06/14][cms-06-14] | yes |
+| P4-FND-CMS-15 | Foundation | CMS | Restructure: final reconcile | [cms#06/15][cms-06-15] | yes |
+| P4-CUS-CMS | Customers | CMS | Customer list/detail and stock count on the real API | NEW |  |
+| P4-SET-CMS | Settings | CMS | Admin operating settings on be-demo#36 | NEW |  |
+| P4-RET-CMS | Returns | CMS | Staff return by line and manual refund | NEW |  |
+| P4-CMP-CMS | Compliance | CMS | Read-only audit/access logs and compliance requests | NEW |  |
+| P4-RPT-CMS | Reporting | CMS | Revenue report and export (US-1003, P2) | NEW |  |
+| P4-RET-SF-06 | Returns | Storefront | Return/refund status, realigned to the Backend per-line model | [storefront#06][sf-06] | yes |
+| P4-CMP-SF | Compliance | Storefront | Consent and data requests for Guest/Customer | NEW |  |
+| P4-CNT-SF | Content | Storefront | Approved company, privacy, return, shipping, payment and complaint pages | NEW |  |
+| P4-E2E-J9 | E2E | Workspace | J9: delivered → return → partial accept → refund | J9 |  |
+| P4-SET-CMS-UI12 | Settings | CMS | UI hardening: dashboard reference | [cms#01/12][cms-01-12] | yes |
 
 ## Backend checklist
 
@@ -90,3 +91,4 @@ Rolling plan: rows marked `NEW` get a Ticket in the owning repo before Phase 4 s
 [cms-06-14]: ../../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/14-settings-dashboard.md
 [cms-06-15]: ../../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/15-final-reconcile.md
 [sf-06]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/06-order-return-lifecycle/spec.md
+[cms-01-12]: ../../../cms/docs/plan/tasks/todo/01-ui-ux-hardening/issues/12-dashboard-reference.md

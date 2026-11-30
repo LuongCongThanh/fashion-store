@@ -238,8 +238,8 @@ function readPhase(file) {
   for (const line of section('Work breakdown').split('\n')) {
     const cells = line.split('|').map((c) => c.trim());
     if (cells.length < 7 || !/^P\d+-/.test(cells[1])) continue;
-    const [, id, module, repo, work, ticket] = cells;
-    items.push({ id, module, repo, work, ticketCell: ticket, phaseFile: file, refs });
+    const [, id, module, repo, work, ticket, carry] = cells;
+    items.push({ id, module, repo, work, ticketCell: ticket, carryOver: carry === 'yes', phaseFile: file, refs });
   }
 
   const exit = section('Phase exit checklist') || section('Production go-live checklist');
@@ -349,21 +349,6 @@ for (const phase of phases) {
   }
 }
 
-// Tickets declared outside every Phase (demo track, internal work) count as placed.
-const OUT_OF_PHASE = join(PLAN_DIR, 'out-of-phase.md');
-if (existsSync(OUT_OF_PHASE)) {
-  const text = readFileSync(OUT_OF_PHASE, 'utf8');
-  const targets = [
-    ...[...text.matchAll(/\]\(([^)#]+\.md)\)/g)].map((m) => m[1]),
-    ...[...text.matchAll(/^\[[^\]]+\]:\s*(\S+\.md)/gm)].map((m) => m[1]),
-  ];
-  for (const t of targets) {
-    const found = locate(resolve(PLAN_DIR, t));
-    if (found) referenced.add(found.file);
-    else warnings.push(`out-of-phase.md: link ${t} không trỏ tới file nào.`);
-  }
-}
-
 // Open Tickets in the repositories that no Phase lists.
 function openTicketFiles(repoDir) {
   const files = [];
@@ -430,6 +415,7 @@ const tally = (items) => {
   }
   return { ...t, total, pct: total ? Math.round((t.done / total) * 100) : 0 };
 };
+const openCarry = (items) => items.filter((i) => i.carryOver && !['done', 'dropped'].includes(i.status)).length;
 const bar = (pct) => '█'.repeat(Math.round(pct / 10)) + '░'.repeat(10 - Math.round(pct / 10));
 const rel = (file) => relative(PLAN_DIR, file);
 const all = phases.flatMap((p) => p.items);
@@ -449,12 +435,12 @@ w();
 
 w('## Theo Phase');
 w();
-w('| Phase | Tiến độ | Done | Doing | Todo | Blocked | Chưa có Ticket | Exit gate |');
-w('|---|---|---|---|---|---|---|---|');
+w('| Phase | Tiến độ | Done | Doing | Todo | Blocked | Chưa có Ticket | Carry-over còn mở | Exit gate |');
+w('|---|---|---|---|---|---|---|---|---|');
 for (const p of phases) {
   const t = tally(p.items);
   w(
-    `| [${p.number}](${rel(join(PHASE_DIR, `phase-${p.number}.md`))}) ${p.name.replace(/^Phase \d+ — /, '')} | \`${bar(t.pct)}\` ${t.pct}% | ${t.done} | ${t.doing} | ${t.todo} | ${t.blocked} | ${t.missing} | ${p.gate.checked}/${p.gate.total} |`,
+    `| [${p.number}](${rel(join(PHASE_DIR, `phase-${p.number}.md`))}) ${p.name.replace(/^Phase \d+ — /, '')} | \`${bar(t.pct)}\` ${t.pct}% | ${t.done} | ${t.doing} | ${t.todo} | ${t.blocked} | ${t.missing} | ${openCarry(p.items)} | ${p.gate.checked}/${p.gate.total} |`,
   );
 }
 w();
@@ -505,13 +491,13 @@ for (const p of phases) {
   w();
   w(`### ${p.name}`);
   w();
-  w('| ID | Module | Repo | Việc | Ticket | Trạng thái | Chặn bởi |');
-  w('|---|---|---|---|---|---|---|');
+  w('| ID | Module | Repo | Việc | Ticket | Carry-over | Trạng thái | Chặn bởi |');
+  w('|---|---|---|---|---|---|---|---|');
   for (const i of p.items) {
     const ticket = i.file ? `[${i.ref}](${rel(i.file)})` : i.ref;
     const raw = i.rawStatus && !['done', 'todo'].includes(i.rawStatus) ? ` (${i.rawStatus})` : '';
     const blockers = i.openBlockers?.length ? i.openBlockers.join(', ') : '';
-    w(`| ${i.id} | ${i.module} | ${i.repo} | ${i.work} | ${ticket} | ${ICON[i.status]}${raw} | ${blockers} |`);
+    w(`| ${i.id} | ${i.module} | ${i.repo} | ${i.work} | ${ticket} | ${i.carryOver ? '↩' : ''} | ${ICON[i.status]}${raw} | ${blockers} |`);
   }
 }
 w();
@@ -534,13 +520,30 @@ w();
 for (const i of blocked) w(`- ${i.id} ${i.ref}: chờ ${i.openBlockers.join(', ')}`);
 if (!blocked.length) w('Không có.');
 w();
-w('### Ticket mở chưa thuộc Phase nào');
+const unplacedCount = Object.values(unplaced).reduce((n, f) => n + f.length, 0);
+w(`### ❌ Ticket mở nằm ngoài kế hoạch (${unplacedCount})`);
 w();
-w('Hoặc thêm vào Work breakdown của một Phase, hoặc xác nhận là ngoài MVP.');
+w('Mọi Ticket mở phải thuộc một Phase. Thêm nó vào Work breakdown (Carry-over = yes nếu có từ trước), hoặc chuyển sang `wontfix` trong repo của nó kèm lý do.');
 w();
 for (const [repo, files] of Object.entries(unplaced)) {
   w(`- **${repo}** (${files.length}): ${files.length ? files.map((f) => `\`${relative(join(ROOT, REPOS[repo]), f)}\``).join(', ') : 'không có'}`);
 }
+w();
+// Finish what is open first: a repository starts a later Phase only when nothing startable is left in earlier ones.
+const ahead = [];
+for (const i of all.filter((x) => x.status === 'doing' && x.kind === 'ticket')) {
+  const phase = Number(i.id.match(/^P(\d+)/)[1]);
+  const startable = all.filter(
+    (x) => x.repo === i.repo && x.kind === 'ticket' && x.status === 'todo' && Number(x.id.match(/^P(\d+)/)[1]) < phase,
+  );
+  if (startable.length) ahead.push(`- ${i.id} ${i.ref} (Phase ${phase}) đang làm trong khi ${i.repo} còn ${startable.length} việc làm được ở Phase trước: ${startable.map((x) => x.id).join(', ')}`);
+}
+w(`### Làm vượt Phase (${ahead.length})`);
+w();
+w('Chỉ việc đã bắt đầu trước quy tắc 2026-12-01 (be-demo#29) được giữ; việc mới phải đợi các Phase trước của cùng repo hết việc làm được.');
+w();
+for (const line of ahead) w(line);
+if (!ahead.length) w('Không có.');
 w();
 w(`### Cảnh báo (${warnings.length})`);
 w();
