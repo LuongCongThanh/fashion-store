@@ -32,6 +32,10 @@
 | be-demo#11 (Render + Neon demo) dropped: AWS staging covers it | 2026-12-01 | [Roadmap](release-roadmap.md#demo-track) |
 | Backend debt recorded after the architecture migration gets Tickets: be-demo#54–56 in Phase 1, #57 in Phase 2 | 2026-12-01 | [Phase 1](phases/phase-1.md), [Phase 2](phases/phase-2.md) |
 | The Storefront agent-system pilot (step 8) needs no Work Item: `pnpm agent-run` already delivered Storefront Tickets 34–48 | 2026-12-01 | — |
+| Keep the polyrepo (ADR 0001 re-examined): a monorepo was considered and declined | 2026-12-01 | [ADR 0001](../adr/0001-polyrepo-with-coordination-repo.md) |
+| PR title and body checks run as reusable workflows from this repository; the daily `Workspace` workflow checks sync drift, the plan and links | 2026-12-01 | [ADR 0005](../adr/0005-one-git-flow.md) |
+| First release (`dev → main`, tag `v0.1.0`) of the three applications is deferred; release PRs be-demo#167, fashion-store-cms#99, fe-ecommerce-nike-style#163 were closed unmerged | 2026-12-01 | — |
+| CMS moves to Node 24 (Carry-over in Phase 1) | 2026-12-01 | [Phase 1](phases/phase-1.md) |
 
 ## Go-live checklist
 
