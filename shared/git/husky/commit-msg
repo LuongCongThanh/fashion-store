@@ -1,0 +1,2 @@
+# Synced from the fashion-store workspace (shared/git/husky/). Edit it there, not here.
+npx --no -- commitlint --edit "$1"
