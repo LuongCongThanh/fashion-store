@@ -34,20 +34,64 @@ flowchart TB
 
 Feature F23 (wishlist) has no Phase yet ([decisions](decisions.md#open)).
 
-## Next Tickets per repository
+## Execution plan
 
-Updated 2026-12-01. Each repository finishes its Phase 0 first ([order of work](rules/tracking.md#order-of-work)).
+Updated 2026-12-02. The order in which work runs across the four repositories. Each repository keeps its own order, with links to every Ticket, in its `docs/plan/README.md` ("Thứ tự thực hiện"); this section shows the waves and the points where one repository waits for another. Status lives only in each Ticket and in the [audit](rules/tracking.md#audit).
 
-- **Backend:**
-  - be-demo#58 (e2e as a required CI check) first.
-  - Then #59–64 (e2e gaps), with #57 and #66 in parallel. #54 (security) may run any time.
-  - Then #51 → #30 → #53. #29 continues.
-- **CMS:**
-  - cms#08/01 (pin the latest Contract Version) and 06/04d now.
-  - Then 05a → 05b → 05c → 05d → 06 → 07 → 08, and 09 → 10.
-  - 08/02 after 06. 08/03, UI01 and UI02 in any gap.
-  - Then cms#07/01.
-- **Storefront:**
-  - storefront#54 → #55, and #33 any time.
-  - Then #49 → #50 → #51 → #52.
-- **Workspace:** workspace#01, so J0 runs nightly.
+Rules behind the order: [order of work](rules/tracking.md#order-of-work). Decisions Phase 0 still needs: the [Phase 0 decisions map](../plan/initiatives/phase-0-decisions/map.md).
+
+### Phase 0, in waves
+
+A wave starts when the Tickets it waits on are merged, not when the whole previous wave is done. Tickets inside one wave run in parallel (at most five agent worktrees at once).
+
+```mermaid
+flowchart LR
+    subgraph W1["Wave 1 · now"]
+        BE1["Backend: #58 e2e CI gate · #66 X-Cart-Session · #52 after-delivery design · #67 Windows · #68 contract guard"]
+        CMS1["CMS: 08/01 pin · 04d · 05a · 08/02–08/05 · UI01 · UI02"]
+        SF1["Storefront: #54 API client · #33 · #56"]
+        WS1["Workspace: 01 e2e suite · 02 audit tests · 03–06 tooling"]
+        D1["Decisions: Tier 1 gaps · users owner · Release Gates"]
+    end
+    subgraph W2["Wave 2"]
+        BE2["Backend: #59–#64 e2e gaps · #57 users owner"]
+        CMS2["CMS: 05b → 05c → 05d"]
+        SF2["Storefront: #55 mock boundary"]
+    end
+    subgraph W3["Wave 3"]
+        CMS3["CMS: 06 typed → 07 Products pilot → 08 · 09 · 10"]
+        D3["Decision: Product list reference (after 07)"]
+    end
+    BE1 -- "#58" --> BE2
+    D1 -- "users owner" --> BE2
+    CMS1 -- "05a" --> CMS2
+    SF1 -- "#54" --> SF2
+    CMS1 -- "08/01" --> CMS3
+    CMS2 -- "05d" --> CMS3
+    CMS3 -- "07" --> D3
+```
+
+| Wave | Backend | CMS | Storefront | Workspace and decisions |
+|---|---|---|---|---|
+| 1 · now | be-demo#58 e2e as a required check; #66 `X-Cart-Session` in the contract; #52 after-delivery design; #67 `agents:check` on Windows; #68 contract guard (`todo`) | cms#08/01 pin the latest Contract Version; 06/04d; 06/05a; 08/02 no-contract call-sites; 08/03 Node 24; 08/04 test timeouts; 08/05 local UI check; 01/01, 01/02 UI hardening | storefront#54 `/api/v1` client; #33 remove `/admin` guard; #56 Windows tooling tests | workspace#01 e2e suite; #02 audit tests first (every number depends on it); #03–#06 tooling. Decisions: Tier 1 gaps, `users` owner, Release Gate owners |
+| 2 | #59–#64 e2e gaps, after #58, in parallel; #57 after the `users` owner decision | 05b → 05c → 05d, one after another | #55 MSW boundary and Playwright on a real Backend, after #54 | workspace#01 keeps going until J0 runs nightly |
+| 3 | — | 06 typed endpoints (needs 05d and 08/01) → 07 Products pilot → 08, 09, 10 in parallel | — | Product list reference approved on the restructured code (cms#01/07) |
+
+Cross-repository waits in Phase 0:
+
+- be-demo#66 merged → CI publishes the next patch Contract Version → storefront#51 (Phase 2) can start. A consumer that already pinned pins again when its next Ticket starts.
+- Tier 1 gaps decision → may add Backend Tickets for Phase 2–3 before Phase 0 closes.
+- Phase 0 closes when every repository's Work Items, the four foundation checklists and the decisions are done ([exit checklist](phases/phase-0.md#phase-exit-checklist)).
+
+### Phase 1 and 2, in order
+
+Tickets exist; waves are drawn when Phase 0 of the repository closes.
+
+- **Backend:** Phase 1: #51 stock movements, #54 Google login lock, #55 Variant lock order. Phase 2: #30 Buyer order access, #53 Staff COD orders (after #51), #65 inventory list and history (after #51 and #58).
+- **CMS:** Phase 1: cms#07/01 catalog acceptance (after 06/08), category-e2e/06 handoff, UI hardening 01/08, 01/10, 01/11, 01/13. Phase 2: 06/11 Orders and 06/12 Inventory restructure (after 06/07), 07/02 login and permissions (after 06/09), 07/03 Orders (after 06/11 and be-demo#53), 07/04 Inventory (after 06/12), 07/05 Vouchers (after 06/10), 01/09 Order detail.
+- **Storefront:** Phase 1: #49 catalog acceptance. Phase 2: #50 auth → #51 server cart (needs be-demo#66) → #52 COD checkout → #53 order history (needs be-demo#30).
+- **Workspace:** Phase 1: J0. Phase 2: J1–J5, J7 once the Storefront and CMS run on the real API.
+
+### Phase 3 to 5
+
+Planned at Phase level only (table above). Their `NEW` rows get Tickets before the Phase starts, as the exit item of the Phase before it.
