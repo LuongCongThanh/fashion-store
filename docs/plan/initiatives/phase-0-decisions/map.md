@@ -16,6 +16,9 @@ Mọi quyết định mà Foundation và exit gate của [Phase 0](../../../busi
 
 ## Decisions so far
 
+- [Nhu cầu Tier 1 của CMS đối chiếu `openapi-v0.8.0`](issues/02-tier1-needs-vs-v0-8-0.md): 26/32 thiếu, 6 một phần; phần lớn đã có Ticket Backend (53, 65, 36), còn một nhóm không Ticket nào phủ.
+- [Ai đang đọc ghi bảng `users` trong Backend](issues/04-users-table-access.md): chỉ `identity`, ba feature với ba Port riêng cùng ghi một số cột; ngoài `identity` chỉ có khóa ngoại.
+
 ## Not yet specified
 
 - **Duyệt Product list reference** ([cms#01/07](../../../../cms/docs/plan/tasks/todo/01-ui-ux-hardening/issues/07-product-list-reference.md)): duyệt trên code sau Products pilot (cms#06/07), không trên nhánh `feat/product-list-reference` ngày 2026-11-09. Thành ticket prototype khi cms#06/07 merge; khi đó mới rõ phải duyệt lại toàn bộ hay chỉ phần lệch.
