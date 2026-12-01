@@ -1,6 +1,6 @@
 ---
-status: ready-for-agent
-pr:
+status: done
+pr: #32
 blocked-by: []
 ---
 
@@ -24,5 +24,5 @@ Link tài liệu workspace chỉ được kiểm bằng lychee trên CI (`worksp
 
 ## Tiêu chí hoàn tất
 
-- [ ] Script báo đúng một link gãy và một anchor gãy cài thử; trên cây hiện tại báo 0.
-- [ ] Test xanh; CI chạy script.
+- [x] Script báo đúng một link gãy và một anchor gãy cài thử; trên cây hiện tại báo 0.
+- [x] Test xanh; CI chạy script.

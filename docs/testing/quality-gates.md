@@ -18,7 +18,8 @@ E2E full-stack bắt đầu ở nightly. Khi bộ này đã ổn định, ngư�
 | Repo | Job | Lệnh chính | Bắt buộc | Workflow |
 |---|---|---|---|---|
 | Workspace | `conventional-title` | Kiểm tiêu đề PR | Có | `.github/workflows/pr-title.yml` |
-| Workspace | `cross-repo` | `scripts/sync.sh --check`, `node scripts/audit.mjs --strict`, test `git-policy`, lychee | Không: chờ nó xanh rồi mới merge | `.github/workflows/workspace.yml` |
+| Workspace | `cross-repo` | `scripts/sync.sh --check`, `node scripts/audit.mjs --strict`, test `git-policy`, `node scripts/check-docs.mjs` (link và anchor) | Không: chờ nó xanh rồi mới merge | `.github/workflows/workspace.yml` |
+| Workspace | `script-tests` (ubuntu, windows) | `node --test "scripts/*.test.mjs"` | Không: chờ nó xanh rồi mới merge | `.github/workflows/workspace.yml` |
 | Backend | `agent-config` | `npm run agents:test`, `agents:check`, `git-policy:test` | Có | `be-demo/.github/workflows/ci.yml` |
 | Backend | `commit-message-policy` | commitlint và git-policy trên các commit của PR | Có | `be-demo/.github/workflows/ci.yml` |
 | Backend | `lint` | `npm run lint`, `lint:boundaries:check` | Có | `be-demo/.github/workflows/ci.yml` |
