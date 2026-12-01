@@ -43,7 +43,7 @@ Updated 2026-12-01. Each repository finishes its Phase 0 first ([order of work](
   - Then #59–64 (e2e gaps), with #57 and #66 in parallel. #54 (security) may run any time.
   - Then #51 → #30 → #53. #29 continues.
 - **CMS:**
-  - cms#08/01 (pin v0.7.1) and 06/04d now.
+  - cms#08/01 (pin the latest Contract Version) and 06/04d now.
   - Then 05a → 05b → 05c → 05d → 06 → 07 → 08, and 09 → 10.
   - 08/02 after 06. 08/03, UI01 and UI02 in any gap.
   - Then cms#07/01.

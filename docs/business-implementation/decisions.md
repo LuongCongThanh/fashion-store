@@ -52,6 +52,7 @@ Living. Open decisions first, then the log of decisions taken. A decision taken 
 | 2026-12-01 | The guest cart keeps the `X-Cart-Session` header; the Backend declares it in the contract (be-demo#66) | yes |
 | 2026-12-01 | Wishlist is not hidden; its API is integrated later (F23) | yes |
 | 2026-12-01 | Dependabot never opens major-version updates (every ecosystem, `dependency-name: '*'`); a major version is planned work with its own Ticket. Security updates stay on and move only to the smallest patched version | yes |
+| 2026-12-01 | Consumers pin the latest Contract Version when their Ticket starts (`openapi-v0.8.0` today, straight from `v0.7.0`); plans name no fixed number. A dependency update that changes `openapi.json` fails CI (be-demo#68) ([decision](../plan/initiatives/phase-0-decisions/issues/01-consumer-contract-pin.md)) | yes |
 
 [be-52]: ../../be-demo/docs/plan/tasks/todo/52-after-delivery-rules-design/spec.md
 [be-53]: ../../be-demo/docs/plan/tasks/todo/53-staff-cod-order-operations/spec.md

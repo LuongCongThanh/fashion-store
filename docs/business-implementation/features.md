@@ -6,7 +6,7 @@ Columns per application: ✅ meets its part of Feature Done · 🟡 exists but m
 
 Shared facts behind the cells (2026-12-01):
 
-- The latest Contract Version is `openapi-v0.7.1`; CMS and Storefront still pin `openapi-v0.7.0`.
+- The latest Contract Version is `openapi-v0.8.0` (no operation added over `openapi-v0.7.1`); CMS and Storefront still pin `openapi-v0.7.0`.
 - **CMS:** `httpClient.ts` sets `HasPaths = false`, so no CMS call is checked against the contract. Every test runs on `axios-mock-adapter` or Playwright stubs. No CMS Feature can be ✅ until cms#06/06 is done.
 - **Storefront:** only the catalog calls the real Backend. Everything else is MSW on old paths (`/api/orders/`, `/api/auth/*/`). Its e2e runs on a fixture harness, not the Backend.
 - **Full stack:** no journey runs yet, because `e2e/` does not exist (workspace#01).

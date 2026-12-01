@@ -8,7 +8,7 @@ Living. Each foundation and the [Features](features.md) it unblocks. What counts
 |---|---|---|---|
 | **CMS typed boundary** | P0-FND-CMS-05, P0-FND-CMS-06 | every CMS Feature: F01, F02, F03, F05, F07, F10, F12, F19–F21 | Turns on `HasPaths`; until then no CMS call meets Feature Done condition 2 |
 | CMS module restructure | cms#06/07–10 in Phase 0; 11–15 before their module is integrated | the Feature of that module | A module is restructured once its API is published, so no screen moves twice |
-| **Contract pin bump to v0.7.1** | P0-CON-CMS, P0-FND-SF-API | F01 (images, translations), F06, F08, F09, F10 | The endpoints those Features call exist only in v0.7.1 |
+| **Contract pin bump to the latest Contract Version** | P0-CON-CMS, P0-FND-SF-API | F01 (images, translations), F06, F08, F09, F10 | The endpoints those Features call exist from v0.7.1 on |
 | **Full-stack E2E suite** | P0-E2E-WS | every Feature with a journey | Feature Done condition 3 has nowhere to run |
 | **Storefront off MSW** | P0-FND-SF-API, P0-FND-SF-MOCK; then the Features P2-IDN-SF → P2-CRT-SF → P2-CHK-SF → P2-ORD-SF | F06, F08, F09, F11 | Old paths and the MSW session must go from the shipped code path |
 | **Backend e2e for published endpoints** | P0-CI-BE, P0-TST-BE-CART, -PRC, -INV, -IDN, -CHK, -IMG | F02, F03, F05, F06, F07, F08 | Covers what is published but tested only by unit tests, or not tested at all: cart, Sale Price, Voucher CRUD, inventory adjust/count over HTTP, Google login, `/me`, addresses, roles, image presign. Also covers the old Phase 1 item "verify Cart/Quote/COD" |

@@ -9,7 +9,7 @@ flowchart LR
         B3["users owner (57)"]
     end
     subgraph CMS["CMS"]
-        C1["pin v0.7.1"] --> C6
+        C1["pin latest contract"] --> C6
         C4["04d"] --> C5["05a–05d"] --> C6["06 typed"] --> C7["07 Products pilot"] --> C8["08 Categories"]
         C7 --> C9["09 Accounts"] --> C10["10 Vouchers"]
         C6 --> CN["no-contract call-sites"]
@@ -40,7 +40,8 @@ What counts as a foundation, and the two exceptions to "foundation first" (be-de
 | P0-TST-BE-IDN | Foundation | Backend | e2e: Google login, `/me`, addresses, roles and role assignment | [be-demo#62][be-62] |  |
 | P0-TST-BE-CHK | Foundation | Backend | e2e: checkout concurrency (last unit, concurrent double submit, changed price/stock) | [be-demo#63][be-63] |  |
 | P0-TST-BE-IMG | Foundation | Backend | e2e: Product image presign → attach → primary → delete | [be-demo#64][be-64] |  |
-| P0-CON-BE-CART | Contract | Backend | Declare the `X-Cart-Session` header in the API Contract (patch → `openapi-v0.7.2`) | [be-demo#66][be-66] |  |
+| P0-CON-BE-CART | Contract | Backend | Declare the `X-Cart-Session` header in the API Contract (next patch, released by CI) | [be-demo#66][be-66] |  |
+| P0-CON-BE-GUARD | Contract | Backend | CI fails when a dependency update changes `openapi.json`, so a Contract Version changes only on purpose | [be-demo#68][be-68] |  |
 | P0-IDN-BE-57 | Foundation | Backend | Decide and enforce the owner of the `users` table | [be-demo#57][be-57] | yes |
 | P0-RET-BE | Returns | Backend | Design the after-delivery rules that be-demo#33 and #34 depend on | [be-demo#52][be-52] | yes |
 | P0-FND-CMS-01 | Foundation | CMS | Restructure: inventory and baseline | [cms#06/01][cms-06-01] | yes |
@@ -53,7 +54,7 @@ What counts as a foundation, and the two exceptions to "foundation first" (be-de
 | P0-FND-CMS-05C | Foundation | CMS | Restructure: auth module and its public entry, every consumer moved | [cms#06/05c][cms-06-05c] | yes |
 | P0-FND-CMS-05D | Foundation | CMS | Restructure: layouts and router | [cms#06/05d][cms-06-05d] | yes |
 | P0-FND-CMS-06 | Foundation | CMS | Typed endpoint proof; every auth/session call typed | [cms#06/06][cms-06-06] | yes |
-| P0-CON-CMS | Contract | CMS | Pin `openapi-v0.7.1`, run `gen:api`, fix what breaks | [cms#08/01][cms-08-01] |  |
+| P0-CON-CMS | Contract | CMS | Pin the latest Contract Version, run `gen:api`, fix what breaks | [cms#08/01][cms-08-01] |  |
 | P0-CAT-CMS-PILOT | Catalog | CMS | Restructure: Products pilot | [cms#06/07][cms-06-07] | yes |
 | P0-CAT-CMS-OPT | Catalog | CMS | Restructure: Categories and options | [cms#06/08][cms-06-08] | yes |
 | P0-IDN-CMS-09 | Identity | CMS | Restructure: accounts and roles (API already in v0.7.1) | [cms#06/09][cms-06-09] | yes |
@@ -67,7 +68,7 @@ What counts as a foundation, and the two exceptions to "foundation first" (be-de
 | P0-CAT-CMS-DEC05 | Catalog | CMS | Decide Category management and ordering (resolved 2026-11-19) | [category-e2e/05][cat-05] | yes |
 | P0-CAT-CMS-DEC07 | Catalog | CMS | Decide the Category auto-translation lifecycle (resolved 2026-11-19) | [category-e2e/07][cat-07] | yes |
 | P0-CAT-CMS-UI | Catalog | CMS | Approve the Product list reference design | [cms#01/07][cms-01-07] | yes |
-| P0-FND-SF-API | Foundation | Storefront | Pin `openapi-v0.7.1`; one `/api/v1` client: auth header, one refresh on 401, cookie, per-request SSR session | [storefront#54][sf-54] |  |
+| P0-FND-SF-API | Foundation | Storefront | Pin the latest Contract Version; one `/api/v1` client: auth header, one refresh on 401, cookie, per-request SSR session | [storefront#54][sf-54] |  |
 | P0-FND-SF-MOCK | Foundation | Storefront | No MSW in a production build; Playwright project on a real Backend | [storefront#55][sf-55] |  |
 | P0-FND-SF-33 | Foundation | Storefront | Remove the `/admin` guard from the proxy | [storefront#33][sf-33] | yes |
 | P0-E2E-WS | E2E | Workspace | Build the `e2e/` suite: runner, start-up script, reset, seed, artifacts, nightly ([ADR 0003][adr-3]) | [workspace#01][ws-01] |  |
@@ -95,13 +96,13 @@ What counts as a foundation, and the two exceptions to "foundation first" (be-de
 - [ ] cms#06/04d–10 merged (09 and 10 joined Phase 0 on 2026-12-01: their API is published).
 - [ ] `HasPaths = true`: a wrong path, body or response fails `typecheck`.
 - [ ] Every call-site to a published endpoint is typed; every other call-site is `blocked-no-contract` and hidden.
-- [ ] Pinned `openapi-v0.7.1`; `gen:api` leaves no diff.
+- [ ] Pinned the latest Contract Version; `gen:api` leaves no diff.
 - [ ] Node 24 locally and in CI.
 - [ ] The API contract checklist matches today's source paths.
 
 ### Storefront
 
-- [ ] Pinned `openapi-v0.7.1`; the CI drift check passes.
+- [ ] Pinned the latest Contract Version; the CI drift check passes.
 - [ ] Every Backend call goes through the one `/api/v1` client; refresh, cookie and SSR session isolation have tests.
 - [ ] An automated check proves a production build contains no MSW.
 - [ ] A Playwright project runs against a local Backend.
@@ -141,7 +142,7 @@ Phase 0 closes when these open [decisions](../decisions.md#open) are made:
 [cms-06-05b]: ../../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/05b-session.md
 [cms-06-05c]: ../../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/05c-auth-module.md
 [cms-06-05d]: ../../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/05d-layouts-router.md
-[cms-08-01]: ../../../cms/docs/plan/tasks/todo/08-phase-0-foundation/issues/01-contract-pin-v0-7-1.md
+[cms-08-01]: ../../../cms/docs/plan/tasks/todo/08-phase-0-foundation/issues/01-contract-pin-latest.md
 [cms-08-02]: ../../../cms/docs/plan/tasks/todo/08-phase-0-foundation/issues/02-no-contract-call-sites.md
 [cms-08-03]: ../../../cms/docs/plan/tasks/todo/08-phase-0-foundation/issues/03-node-24.md
 [cms-06-06]: ../../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/06-typed-endpoint-proof.md
@@ -168,6 +169,7 @@ Phase 0 closes when these open [decisions](../decisions.md#open) are made:
 [cms-06-10]: ../../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/10-vouchers.md
 [be-66]: ../../../be-demo/docs/plan/tasks/todo/66-cart-session-header-contract/spec.md
 [be-67]: ../../../be-demo/docs/plan/tasks/todo/67-agents-check-windows/spec.md
+[be-68]: ../../../be-demo/docs/plan/tasks/todo/68-contract-change-from-dependency/spec.md
 [cms-08-04]: ../../../cms/docs/plan/tasks/todo/08-phase-0-foundation/issues/04-test-timeouts.md
 [cms-08-05]: ../../../cms/docs/plan/tasks/todo/08-phase-0-foundation/issues/05-local-ui-check-guide.md
 [sf-56]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/56-windows-tooling-tests/spec.md

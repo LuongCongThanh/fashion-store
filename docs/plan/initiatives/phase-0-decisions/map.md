@@ -18,6 +18,7 @@ Mọi quyết định mà Foundation và exit gate của [Phase 0](../../../busi
 
 - [Nhu cầu Tier 1 của CMS đối chiếu `openapi-v0.8.0`](issues/02-tier1-needs-vs-v0-8-0.md): 26/32 thiếu, 6 một phần; phần lớn đã có Ticket Backend (53, 65, 36), còn một nhóm không Ticket nào phủ.
 - [Ai đang đọc ghi bảng `users` trong Backend](issues/04-users-table-access.md): chỉ `identity`, ba feature với ba Port riêng cùng ghi một số cột; ngoài `identity` chỉ có khóa ngoại.
+- [Consumer pin Contract Version nào ở Phase 0](issues/01-consumer-contract-pin.md): pin thẳng bản mới nhất (`v0.8.0`), không ghi cứng số; thêm be-demo#68 chặn contract đổi do nâng dependency.
 
 ## Not yet specified
 
