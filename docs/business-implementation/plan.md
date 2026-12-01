@@ -2,12 +2,12 @@
 
 > Sinh bởi `node scripts/audit.mjs` ngày 2026-12-02: không sửa tay. Sửa bảng Work breakdown trong `phases/` (cột Feature) hoặc `features.md`, rồi chạy lại. Trạng thái lấy từ file Ticket của từng repo tại lúc sinh. Thứ tự và các đợt: [Execution plan](roadmap.md#execution-plan).
 
-**Toàn MVP:** 12/118 việc xong (10%) · 1 đang làm · 40 bị chặn · 19 chưa có Ticket.
+**Toàn MVP:** 13/118 việc xong (11%) · 2 đang làm · 40 bị chặn · 19 chưa có Ticket.
 
 | Phase | Tiến độ | Xong | Đang làm | Todo | Bị chặn | Chưa có Ticket | Carry-over còn mở | Exit gate |
 |---|---|---|---|---|---|---|---|---|
-| [0](#phase-0) Foundation and decisions | `██░░░░░░░░` 24% | 12 | 0 | 23 | 14 | 0 | 18 | 0/4 |
-| [1](#phase-1) Catalog Features | `░░░░░░░░░░` 0% | 0 | 0 | 8 | 3 | 0 | 8 | 0/6 |
+| [0](#phase-0) Foundation and decisions | `███░░░░░░░` 27% | 13 | 0 | 22 | 14 | 0 | 18 | 0/4 |
+| [1](#phase-1) Catalog Features | `░░░░░░░░░░` 0% | 0 | 1 | 7 | 3 | 0 | 8 | 0/6 |
 | [2](#phase-2) Catalog to COD across repositories | `░░░░░░░░░░` 0% | 0 | 0 | 9 | 11 | 0 | 4 | 0/5 |
 | [3](#phase-3) Online payment and GHN | `░░░░░░░░░░` 0% | 0 | 1 | 3 | 3 | 6 | 5 | 0/7 |
 | [4](#phase-4) After-sales, notifications and compliance | `░░░░░░░░░░` 0% | 0 | 0 | 2 | 8 | 8 | 9 | 0/6 |
@@ -18,13 +18,13 @@
 | Backend | 1/13 | 0/3 | 0/3 | 0/5 | 0/5 | 0/2 | 1/31 (3%) |
 | CMS | 7/26 | 0/6 | 0/7 | 0/2 | 0/9 | 0/3 | 7/53 (13%) |
 | Storefront | 0/4 | 0/1 | 0/4 | 0/4 | 0/3 | 0/1 | 0/17 (0%) |
-| Workspace | 4/6 | 0/1 | 0/6 | 0/2 | 0/1 | 0/1 | 4/17 (24%) |
+| Workspace | 5/6 | 0/1 | 0/6 | 0/2 | 0/1 | 0/1 | 5/17 (29%) |
 
 **Contract Version:** mới nhất `openapi-v0.8.0`; CMS pin `openapi-v0.7.0` ⚠️, Storefront pin `openapi-v0.7.0` ⚠️.
 
 ## Phase 0
 
-[Phase 0 — Foundation and decisions](phases/phase-0.md): 12/49 xong · 0 đang làm · 14 bị chặn · 0 chưa có Ticket · exit gate 0/4.
+[Phase 0 — Foundation and decisions](phases/phase-0.md): 13/49 xong · 0 đang làm · 14 bị chặn · 0 chưa có Ticket · exit gate 0/4.
 
 ### Contract
 
@@ -113,11 +113,11 @@
 
 | Repo | Làm gì | Ticket | Trạng thái |
 |---|---|---|---|
-| Workspace | Build the `e2e/` suite: runner, start-up script, reset, seed, artifacts, nightly ([ADR 0003][adr-3]) | [workspace#01](../plan/tasks/todo/01-full-stack-e2e-suite/spec.md) | ⚪ todo (ready-for-agent) |
+| Workspace | Build the `e2e/` suite: runner, start-up script, reset, seed, artifacts, nightly ([ADR 0003][adr-3]) | [workspace#01](../plan/tasks/done/01-full-stack-e2e-suite/spec.md) | ✅ done |
 
 ## Phase 1
 
-[Phase 1 — Catalog Features](phases/phase-1.md): 0/11 xong · 0 đang làm · 3 bị chặn · 0 chưa có Ticket · exit gate 0/6.
+[Phase 1 — Catalog Features](phases/phase-1.md): 0/11 xong · 1 đang làm · 3 bị chặn · 0 chưa có Ticket · exit gate 0/6.
 
 ### F01 Staff manages the Category tree, images and translations
 
@@ -149,7 +149,7 @@
 | Repo | Phase | Làm gì | Ticket | Trạng thái |
 |---|---|---|---|---|
 | Storefront | 1 | Accept the SSR catalog routes (storefront#45–48) against the catalog workflow | [storefront#49](../../fe-ecommerce-nike-style/docs/plan/tasks/todo/49-catalog-real-api-acceptance/spec.md) | ⚪ todo |
-| Workspace | 1 | J0: browse catalog → PDP → pick colour and size | J0 | ⚪ todo (Chạy được, chưa có e2e/) |
+| Workspace | 1 | J0: browse catalog → PDP → pick colour and size | J0 | 🔵 doing (Chạy được một phần (thiếu nhãn hết hàng)) |
 
 ### Khác: Inventory
 
@@ -189,7 +189,7 @@
 | Backend | 0 | Decide and enforce the owner of the `users` table | [be-demo#57](../../be-demo/docs/plan/tasks/todo/57-users-table-ownership/spec.md) | ⚪ todo |
 | CMS | 0 | Restructure: accounts and roles (API already in v0.7.1) | [cms#06/09](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/09-accounts-roles.md) | 🟠 blocked (chờ 07) |
 | CMS | 2 | Verify login, session refresh and Staff/Admin permissions on the real API | [cms#07/02](../../cms/docs/plan/tasks/todo/07-mvp-api-integration/issues/02-identity-session.md) | 🟠 blocked (chờ cms#06/09) |
-| Workspace | 2 | J7: Buyer B opens A's order; Staff calls an Admin action | J7 | ⚪ todo (Chạy được một phần (phần CMS), chưa có e2e/) |
+| Workspace | 2 | J7: Buyer B opens A's order; Staff calls an Admin action | J7 | ⚪ todo (Chưa build) |
 
 ### F06 Customer registers, logs in (incl. Google), refreshes, logs out, edits profile and addresses
 
@@ -240,7 +240,7 @@
 |---|---|---|---|---|
 | Backend | 2 | Guest order lookup, Customer order history/detail and ownership | [be-demo#30](../../be-demo/docs/plan/tasks/todo/30-buyer-order-access/spec.md) | ⚪ todo |
 | Storefront | 2 | Customer order history/detail and Guest lookup | [storefront#53](../../fe-ecommerce-nike-style/docs/plan/tasks/todo/53-order-history-guest-lookup/spec.md) | 🟠 blocked (chờ be-demo#30) |
-| Workspace | 2 | J7: Buyer B opens A's order; Staff calls an Admin action | J7 | ⚪ todo (Chạy được một phần (phần CMS), chưa có e2e/) |
+| Workspace | 2 | J7: Buyer B opens A's order; Staff calls an Admin action | J7 | ⚪ todo (Chưa build) |
 
 ### F12 Staff confirms a COD order to ĐANG ĐÓNG GÓI or cancels it with a reason
 
@@ -403,6 +403,6 @@ Chỉ việc đã bắt đầu trước quy tắc 2026-12-01 (be-demo#29) đư�
 
 - P3-PAY-BE be-demo#29 (Phase 3) đang làm trong khi Backend còn 10 việc làm được ở Phase trước: P0-CI-BE, P0-CON-BE-CART, P0-CON-BE-GUARD, P0-IDN-BE-57, P0-RET-BE, P0-FND-BE-WIN, P1-INV-BE, P1-IDN-BE-54, P1-PRC-BE-55, P2-ORD-BE-30
 
-### Cảnh báo (1)
+### Cảnh báo (0)
 
-- Thư mục e2e/ chưa có trong workspace, nhưng critical-journeys.md ghi J0, J7 là chạy được. Chưa có bằng chứng nên audit tính là todo.
+Không có.

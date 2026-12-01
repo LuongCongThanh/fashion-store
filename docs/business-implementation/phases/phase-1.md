@@ -120,7 +120,7 @@ Phase 1 proves the authoring and display items; Phase 2 adds the cart item and r
 
 [cms-07-01]: ../../../cms/docs/plan/tasks/todo/07-mvp-api-integration/issues/01-catalog-acceptance.md
 [sf-49]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/49-catalog-real-api-acceptance/spec.md
-[ws-01]: ../../plan/tasks/todo/01-full-stack-e2e-suite/spec.md
+[ws-01]: ../../plan/tasks/done/01-full-stack-e2e-suite/spec.md
 [adr-3]: ../../adr/0003-full-stack-e2e-in-workspace.md
 [be-51]: ../../../be-demo/docs/plan/tasks/todo/51-order-stock-movements/spec.md
 [be-46]: ../../../be-demo/docs/plan/tasks/done/46-migrate-checkout/spec.md
