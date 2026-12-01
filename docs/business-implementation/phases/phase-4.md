@@ -43,6 +43,7 @@ Rolling plan: rows marked `NEW` get a Ticket in the owning repo before Phase 4 s
 | P4-CNT-SF | Content | Storefront | Approved company, privacy, return, shipping, payment and complaint pages | NEW |  |
 | P4-E2E-J9 | E2E | Workspace | J9: delivered → return → partial accept → refund | J9 |  |
 | P4-SET-CMS-UI12 | Settings | CMS | UI hardening: dashboard reference | [cms#01/12][cms-01-12] | yes |
+| P4-CUS-BE | Customers | Backend | Staff Customer list/detail API (no Ticket covers it; be-demo#36 only audits access) | NEW |  |
 
 ## Backend checklist
 
@@ -81,6 +82,7 @@ Rolling plan: rows marked `NEW` get a Ticket in the owning repo before Phase 4 s
 - [ ] Money and inventory invariants pass tests.
 - [ ] P1 is complete and P2 is complete or formally excepted.
 - [ ] Every Phase 5 Work Item has a Ticket.
+- [ ] Every Feature of this Phase is Feature Done ([features](../features.md)).
 
 [be-25]: ../../../be-demo/docs/plan/tasks/todo/25-mvp-commerce-end-to-end/spec.md
 [be-52]: ../../../be-demo/docs/plan/tasks/todo/52-after-delivery-rules-design/spec.md
