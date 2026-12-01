@@ -11,6 +11,47 @@
 
 E2E full-stack bắt đầu ở nightly. Khi bộ này đã ổn định, người dùng quyết định hành trình nào thành gate của PR vào `dev`.
 
+## Job CI theo repo
+
+Đối chiếu ngày 2026-12-02 với `.github/workflows/*.yml` và cấu hình bảo vệ branch. "Bắt buộc" là check bắt buộc của branch PR nhắm vào: `dev` ở ba app, `main` ở workspace. Mọi app còn có `pr-title / conventional-title` và `pr-body / template-sections` (bắt buộc), gọi workflow dùng chung của workspace. Ở `main` của ba app, hai check này vẫn mang tên cũ `conventional-title` và `template-sections`.
+
+| Repo | Job | Lệnh chính | Bắt buộc | Workflow |
+|---|---|---|---|---|
+| Workspace | `conventional-title` | Kiểm tiêu đề PR | Có | `.github/workflows/pr-title.yml` |
+| Workspace | `cross-repo` | `scripts/sync.sh --check`, `node scripts/audit.mjs --strict`, test `git-policy`, lychee | Không: chờ nó xanh rồi mới merge | `.github/workflows/workspace.yml` |
+| Backend | `agent-config` | `npm run agents:test`, `agents:check`, `git-policy:test` | Có | `be-demo/.github/workflows/ci.yml` |
+| Backend | `commit-message-policy` | commitlint và git-policy trên các commit của PR | Có | `be-demo/.github/workflows/ci.yml` |
+| Backend | `lint` | `npm run lint`, `lint:boundaries:check` | Có | `be-demo/.github/workflows/ci.yml` |
+| Backend | `typecheck` | `npm run typecheck` | Có | `be-demo/.github/workflows/ci.yml` |
+| Backend | `unit-test` | `npm run test:cov` | Có | `be-demo/.github/workflows/ci.yml` |
+| Backend | `e2e-test` | `prisma migrate deploy`, kiểm migration khớp schema, seed, `npm run test:e2e` trên Postgres thật | Có | `be-demo/.github/workflows/ci.yml` |
+| Backend | `openapi-contract` | `npm run openapi:write`, `git diff --exit-code docs/openapi/openapi.json` | Có | `be-demo/.github/workflows/ci.yml` |
+| Backend | `docs-links` | lychee `--offline` trên mọi `.md` | Có | `be-demo/.github/workflows/ci.yml` |
+| Backend | `build` | `npm run build`, `docker build` | Có | `be-demo/.github/workflows/ci.yml` |
+| Backend | `tag`, `release` | Tag và phát hành Contract Version khi `openapi.json` đổi trên `dev` | Không (chạy sau merge) | `be-demo/.github/workflows/openapi-version.yml`, `openapi-release.yml` |
+| CMS | `lint` | `npm run lint`, `format:check`, `docs:check` | Có | `cms/.github/workflows/ci.yml` |
+| CMS | `commit-message-policy` | commitlint và git-policy | Có | `cms/.github/workflows/ci.yml` |
+| CMS | `typecheck` | `npm run typecheck` | Có | `cms/.github/workflows/ci.yml` |
+| CMS | `test` | `npm run test:coverage` | Có | `cms/.github/workflows/ci.yml` |
+| CMS | `openapi-contract` | `npm run gen:api`, `git diff --exit-code` file sinh | Có | `cms/.github/workflows/ci.yml` |
+| CMS | `build` | `npm run build` | Có | `cms/.github/workflows/ci.yml` |
+| CMS | `e2e` | `npm run test:e2e` (Playwright, Chromium, API mock) | Có | `cms/.github/workflows/ci.yml` |
+| CMS | `knip` | `npm run knip` | Có | `cms/.github/workflows/ci.yml` |
+| CMS | `dependency-review` | Kiểm dependency mới | Có | `cms/.github/workflows/ci.yml` |
+| CMS | `bump` | Mở PR `chore/contract-openapi-v*`; bỏ qua khi thiếu secret `CONTRACT_BUMP_TOKEN` | Không | `cms/.github/workflows/contract-bump.yml` |
+| Storefront | `Commit message policy` | commitlint và git-policy | Có | `fe-ecommerce-nike-style/.github/workflows/ci.yml` |
+| Storefront | `Documentation` | `pnpm docs:check` | Có | `fe-ecommerce-nike-style/.github/workflows/ci.yml` |
+| Storefront | `Lint & format` | `pnpm run lint`, `format:check` | Có | `fe-ecommerce-nike-style/.github/workflows/ci.yml` |
+| Storefront | `OpenAPI contract` | `pnpm gen:api`, `git diff --exit-code` thư mục sinh | Có | `fe-ecommerce-nike-style/.github/workflows/ci.yml` |
+| Storefront | `Typecheck` | `pnpm run typecheck` | Có | `fe-ecommerce-nike-style/.github/workflows/ci.yml` |
+| Storefront | `Unit tests` | `pnpm run test` | Có | `fe-ecommerce-nike-style/.github/workflows/ci.yml` |
+| Storefront | `Unit coverage` | `pnpm run test:coverage` | Có | `fe-ecommerce-nike-style/.github/workflows/ci.yml` |
+| Storefront | `Production build` | `pnpm run build` | Có | `fe-ecommerce-nike-style/.github/workflows/ci.yml` |
+| Storefront | `Production browser (Chromium)` | Build rồi `pnpm run test:e2e:production` | Có | `fe-ecommerce-nike-style/.github/workflows/ci.yml` |
+| Storefront | `bump` | Như CMS | Không | `fe-ecommerce-nike-style/.github/workflows/contract-bump.yml` |
+
+Backend có chạy e2e trong CI (`e2e-test`). E2E full-stack qua cả ba app chưa có trong CI nào (Ticket workspace 01).
+
 ## Gate không bù được bằng điểm
 
 Một gate fail thì không merge (PR) hoặc không release, dù điểm audit cao:
