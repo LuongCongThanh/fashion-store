@@ -7,7 +7,7 @@ The plan that takes the Backend (`be-demo`), CMS (`cms`) and Storefront (`fe-eco
 
 ## Read in this order
 
-1. [Roadmap](roadmap.md): the Phases and the next Tickets of each repository.
+1. [Roadmap](roadmap.md): the Phases and the execution plan (waves per repository).
 2. [Features](features.md): what each application has delivered, Feature by Feature.
 3. The current Phase: [Phase 0 — Foundation and decisions](phases/phase-0.md).
 4. [Decisions](decisions.md): what is still open.
@@ -16,7 +16,7 @@ The plan that takes the Backend (`be-demo`), CMS (`cms`) and Storefront (`fe-eco
 
 | File | Kind | Holds |
 |---|---|---|
-| [roadmap.md](roadmap.md) | Living | Phase sequence, goal and exit gate per Phase, next Tickets per repository |
+| [roadmap.md](roadmap.md) | Living | Phase sequence, goal and exit gate per Phase, execution plan in waves per repository |
 | [features.md](features.md) | Living | Status of Features F01–F23 per application |
 | [feature-work-items.md](feature-work-items.md) | Living | The Work Items that deliver each Feature |
 | [foundations.md](foundations.md) | Living | Each foundation and the Features it unblocks |
