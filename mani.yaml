@@ -2,6 +2,8 @@
 #   mani sync                  clone any repository that is missing
 #   mani run status --all      short git status everywhere
 #   mani run pull --all        fast-forward the current branch everywhere
+#   mani run install --all     clean install dependencies (npm or pnpm, per repository)
+#   mani run audit --all       report known vulnerabilities in dependencies
 
 projects:
   backend:
@@ -42,3 +44,12 @@ tasks:
   dev:
     desc: switch to dev and fast-forward it
     cmd: git switch dev && git pull --ff-only
+
+  install:
+    desc: clean install dependencies with the repository's package manager
+    # mise exec: use this repository's .nvmrc (the CMS needs Node 22), not the workspace Node.
+    cmd: mise exec -- node ../scripts/pm.mjs install
+
+  audit:
+    desc: report known vulnerabilities in dependencies
+    cmd: mise exec -- node ../scripts/pm.mjs audit

@@ -39,6 +39,8 @@ Sau đó chạy migration của Backend theo README của `be-demo`.
 | Xem trạng thái git cả 3 repo | `mani run status --all` |
 | Kéo code mới | `mani run pull --all` |
 | Chuyển cả 3 repo về `dev` | `mani run dev --all` |
+| Cài dependency cả 3 repo (npm hoặc pnpm tùy repo) | `mani run install --all` |
+| Kiểm tra lỗ hổng dependency | `mani run audit --all` |
 | Đẩy skill và hướng dẫn chung xuống 3 repo | `scripts/sync.sh` |
 | Mở cả 3 repo trong VS Code | `code fashion-store.code-workspace` |
 
