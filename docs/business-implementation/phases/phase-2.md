@@ -45,7 +45,7 @@ flowchart LR
 
 - [ ] Deliver [be-demo#30][be-30]: Guest order lookup, Customer order history/detail and ownership.
 - [ ] Deliver [be-demo#53][be-53]: order list/detail with filters and RBAC, `allowedActions[]`, Staff confirm to ĐANG ĐÓNG GÓI, Staff cancel with mandatory reason, audit of before/after values.
-- [ ] Merge and publish the COD Contract Version following the [contract rule](../release-gates.md#cross-repository-contract-rule).
+- [ ] Merge and publish the COD Contract Version following the [contract rule](../rules/contract.md).
 - [ ] Fix any contract compatibility issue discovered by CMS/Storefront.
 
 ## CMS checklist

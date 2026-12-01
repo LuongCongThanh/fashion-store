@@ -67,7 +67,7 @@ Rolling plan: rows marked `NEW` get a Ticket in the owning repo before Phase 3 s
 
 ## Phase exit checklist
 
-- [ ] Contract changes are published before consumer cutover ([contract rule](../release-gates.md#cross-repository-contract-rule)).
+- [ ] Contract changes are published before consumer cutover ([contract rule](../rules/contract.md)).
 - [ ] J6 and J8 pass; payment IPN/reconciliation, shipment callbacks, retries and exception recovery are tested.
 - [ ] CMS and Storefront display Backend-authoritative status.
 - [ ] Staff actions and Buyer cancellation obey ownership, permissions and order state.

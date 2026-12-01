@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Builds the release audit report from the Phase Work breakdowns and the three application repositories.
 //
-//   node scripts/audit.mjs            write docs/business-implementation/status-<today>.md
+//   node scripts/audit.mjs            write docs/business-implementation/reports/status-<today>.md
 //   node scripts/audit.mjs --stdout   print the report instead of writing it
 //   node scripts/audit.mjs --date 2026-12-01 --force
 //   node scripts/audit.mjs --stdout --strict   exit 1 when an open Ticket sits outside the plan (CI)
@@ -17,6 +17,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PLAN_DIR = join(ROOT, 'docs/business-implementation');
 const PHASE_DIR = join(PLAN_DIR, 'phases');
+const REPORT_DIR = join(PLAN_DIR, 'reports');
 const JOURNEYS = join(ROOT, 'docs/testing/critical-journeys.md');
 const REPOS = {
   Backend: 'be-demo',
@@ -421,7 +422,7 @@ const tally = (items) => {
 const openCarry = (items) => items.filter((i) => i.carryOver && !['done', 'dropped'].includes(i.status)).length;
 const bar = (pct) => '█'.repeat(Math.round(pct / 10)) + '░'.repeat(10 - Math.round(pct / 10));
 // Markdown links always use '/', even when the audit runs on Windows.
-const rel = (file) => relative(PLAN_DIR, file).replaceAll('\\', '/');
+const rel = (file) => relative(REPORT_DIR, file).replaceAll('\\', '/');
 const all = phases.flatMap((p) => p.items);
 
 const out = [];
@@ -559,7 +560,7 @@ const strictFailure = flag('--strict') && unplacedCount > 0;
 if (flag('--stdout')) {
   process.stdout.write(report);
 } else {
-  const target = join(PLAN_DIR, `status-${date}.md`);
+  const target = join(REPORT_DIR, `status-${date}.md`);
   if (existsSync(target) && !flag('--force')) {
     console.error(`${relative(ROOT, target)} đã tồn tại. Snapshot không được sửa; dùng --force nếu chắc chắn.`);
     process.exit(1);

@@ -26,13 +26,7 @@ flowchart LR
     B2 --> W1
 ```
 
-## What counts as foundation
-
-- **In Phase 0:** work that changes no visible behaviour and that every Feature of a repository needs: CI, test infrastructure, contract pin, typed HTTP boundary, structure, runtime, mock boundary. A CMS module is restructured here only when its Backend API is already published (Products, Categories, accounts and roles, Vouchers). The other modules are restructured just before they are integrated, so no screen is rewritten twice.
-- **Not in Phase 0:** anything a person can see change. That is a Feature (see [features](../features.md)). CMS UI hardening other than UI01 and UI02 is polish and stays with its screen.
-- **Exceptions to "foundation first":**
-  - be-demo#29 continues; it started before the rule.
-  - The security fix be-demo#54 may run before the Backend foundation is finished.
+What counts as a foundation, and the two exceptions to "foundation first" (be-demo#29, be-demo#54): [definition of done](../rules/definition-of-done.md#foundation) and [order of work](../rules/tracking.md#order-of-work). Which Features each foundation unblocks: [foundations](../foundations.md).
 
 ## Work breakdown
 
@@ -111,18 +105,17 @@ flowchart LR
 
 ## Decisions
 
-- [x] Create the Staff COD order Ticket split from [be-demo#33][be-33]: [be-demo#53][be-53].
-- [x] Update the P2 wording in [`03-user-stories.md`][stories] to match the release rule (be-demo PR #164).
-- [x] Category visibility, management and translation behaviour (category-e2e 04, 05, 07), resolved 2026-11-19.
-- [ ] Return model and after-delivery design ([be-demo#52][be-52]). Proposal: drop `return_shipping_paid_by`, derivable from `reason` (BR-RET-06).
-- [ ] The Backend reads [cms#05/07][cms-05-07] and records answers; they feed be-demo#53 and the inventory list API (P2-INV-BE).
-- [ ] Product list reference approved ([cms#01/07][cms-01-07]) at desktop and 375px, light and dark.
-- [ ] Every unresolved Release Gate has a person and a deadline ([release gates](../release-gates.md#external-release-gates)).
+Phase 0 closes when these open [decisions](../decisions.md#open) are made:
+
+- [ ] Return model and after-delivery design ([be-demo#52][be-52]).
+- [ ] Tier 1 contract needs answered ([cms#05/07][cms-05-07]).
+- [ ] Product list reference approved ([cms#01/07][cms-01-07]).
+- [ ] Every Release Gate has a person and a deadline ([release gates](../release-gates.md)).
 
 ## Phase exit checklist
 
 - [ ] Every Work Item above is done, and the four foundation checklists are checked with evidence.
-- [ ] The decisions above are made.
+- [ ] The four decisions above are made.
 - [ ] No consumer implementation assumes an unpublished OpenAPI contract.
 - [ ] Every Phase 1 and Phase 2 Work Item has a Ticket (no `NEW` left in those Phases).
 
@@ -148,14 +141,11 @@ flowchart LR
 [cat-04]: ../../../cms/docs/plan/initiatives/category-end-to-end/issues/04-visibility-product-contract.md
 [cat-05]: ../../../cms/docs/plan/initiatives/category-end-to-end/issues/05-cms-management.md
 [cat-07]: ../../../cms/docs/plan/initiatives/category-end-to-end/issues/07-translation-lifecycle.md
-[be-33]: ../../../be-demo/docs/plan/tasks/todo/33-staff-order-operations/spec.md
 [be-52]: ../../../be-demo/docs/plan/tasks/todo/52-after-delivery-rules-design/spec.md
-[be-53]: ../../../be-demo/docs/plan/tasks/todo/53-staff-cod-order-operations/spec.md
 [be-57]: ../../../be-demo/docs/plan/tasks/todo/57-users-table-ownership/spec.md
 [sf-33]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/33-remove-admin-route-guard/spec.md
 [ws-01]: ../../plan/tasks/todo/01-full-stack-e2e-suite/spec.md
 [adr-3]: ../../adr/0003-full-stack-e2e-in-workspace.md
-[stories]: ../../../be-demo/docs/business/03-user-stories.md
 [sf-54]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/54-api-client-foundation/spec.md
 [sf-55]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/55-mock-boundary-real-backend-e2e/spec.md
 [be-58]: ../../../be-demo/docs/plan/tasks/todo/58-e2e-ci-gate/spec.md
