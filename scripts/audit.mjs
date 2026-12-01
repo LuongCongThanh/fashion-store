@@ -131,8 +131,11 @@ function locate(file) {
 // Resolves one blocker name to a Ticket file: "28-cod-checkout" (a Ticket folder) or "06" (a sibling issue).
 function resolveBlocker(ticketFile, name) {
   const dir = dirname(ticketFile);
-  if (/^\d+$/.test(name)) {
-    const sibling = readdirSync(dir).find((f) => f.startsWith(`${name.padStart(2, '0')}-`) && f.endsWith('.md'));
+  // Same-folder blocker: a number with an optional letter suffix (5, 07, 04c).
+  const local = name.match(/^(\d+)([a-z]?)$/);
+  if (local) {
+    const prefix = `${local[1].padStart(2, '0')}${local[2]}-`;
+    const sibling = readdirSync(dir).find((f) => f.startsWith(prefix) && f.endsWith('.md'));
     return sibling ? join(dir, sibling) : null;
   }
   const tasks = ticketFile.match(/^(.*[\\/]docs[\\/]plan[\\/]tasks)[\\/]/)?.[1];
