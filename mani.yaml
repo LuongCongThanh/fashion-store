@@ -41,4 +41,7 @@ tasks:
 
   dev:
     desc: switch to dev and fast-forward it
-    cmd: git switch dev && git pull --ff-only
+    # Two steps instead of `&&`: mani uses Windows PowerShell 5.1 on Windows, which has no `&&`.
+    commands:
+      - cmd: git switch dev
+      - cmd: git pull --ff-only
