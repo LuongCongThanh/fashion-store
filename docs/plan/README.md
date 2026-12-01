@@ -1,6 +1,6 @@
 # Plan của workspace
 
-Chỉ chứa Ticket cho việc nằm trong chính repo này: bộ E2E full-stack trong `e2e/` ([ADR 0003](../adr/0003-full-stack-e2e-in-workspace.md)) và công cụ của workspace. Việc của từng ứng dụng nằm trong `docs/plan/` của ứng dụng đó. Kế hoạch release liên repo nằm ở [business-implementation](../business-implementation/README.md).
+Chỉ chứa Ticket cho việc nằm trong chính repo này, cùng Initiative điều phối quyết định liên repo (bảng cuối trang): bộ E2E full-stack trong `e2e/` ([ADR 0003](../adr/0003-full-stack-e2e-in-workspace.md)) và công cụ của workspace. Việc của từng ứng dụng nằm trong `docs/plan/` của ứng dụng đó. Kế hoạch release liên repo nằm ở [business-implementation](../business-implementation/README.md).
 
 Quy ước giống Backend: thư mục `tasks/{todo,done,wontfix}/NN-<slug>/spec.md`, frontmatter `status`, `pr`, `blocked-by`; phụ thuộc sang repo khác ghi ở dòng `Cross-repo blocked by:`.
 
@@ -12,3 +12,9 @@ Quy ước giống Backend: thư mục `tasks/{todo,done,wontfix}/NN-<slug>/spec
 | 04 | [Tài liệu agent dùng chung: Ticket, PR, job CI](tasks/todo/04-shared-agent-docs/spec.md) | todo |
 | 05 | [`docs:check` cho workspace chạy được ở máy local](tasks/todo/05-workspace-docs-check/spec.md) | todo |
 | 06 | [`scripts/doctor` kiểm môi trường máy dev](tasks/todo/06-doctor/spec.md) | todo |
+
+## Initiative
+
+| Initiative | Status |
+|---|---|
+| [Phase 0 không còn việc phải quyết](initiatives/phase-0-decisions/map.md): map Wayfinder cho các quyết định Phase 0 cần, khác với Ticket thực thi | open |
