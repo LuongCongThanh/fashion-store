@@ -14,7 +14,7 @@ jobs:
   conventional-title:
     runs-on: ubuntu-latest
     steps:
-      - uses: amannn/action-semantic-pull-request@v5
+      - uses: amannn/action-semantic-pull-request@v6
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
@@ -32,7 +32,7 @@ jobs:
             revert
             security
             architecture
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: LuongCongThanh/fashion-store
           ref: main
