@@ -16,24 +16,24 @@ jobs:
   cross-repo:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
         with:
           repository: LuongCongThanh/be-demo
           ref: dev
           path: be-demo
           fetch-depth: 0
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: LuongCongThanh/fashion-store-cms
           ref: dev
           path: cms
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: LuongCongThanh/fe-ecommerce-nike-style
           ref: dev
           path: fe-ecommerce-nike-style
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
       - name: Shared files are in sync in every repository
