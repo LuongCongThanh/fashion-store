@@ -36,6 +36,15 @@
 | PR title and body checks run as reusable workflows from this repository; the daily `Workspace` workflow checks sync drift, the plan and links | 2026-12-01 | [ADR 0005](../adr/0005-one-git-flow.md) |
 | First release (`dev → main`, tag `v0.1.0`) of the three applications is deferred; release PRs be-demo#167, fashion-store-cms#99, fe-ecommerce-nike-style#163 were closed unmerged | 2026-12-01 | — |
 | CMS moves to Node 24 (Carry-over in Phase 1) | 2026-12-01 | [Phase 1](phases/phase-1.md) |
+| A Feature counts as done only when Backend, every exposing application and its journey meet Feature Done; foundations name the Features they unblock | 2026-12-01 | [README](README.md#tracking-progress), [features](features.md) |
+| Category decisions category-e2e 04, 05, 07 were resolved on 2026-11-19; only Wayfinder bookkeeping kept them open | 2026-12-01 | [review](review-2026-12-01.md) |
+| cms#06 runs as parallel tracks after the 07 pilot (08; 09–10; 11 then 12/13; 14), each PR still reviewed on its own; 05 is blocked by 04c and is split | 2026-12-01 | [review](review-2026-12-01.md#10-decisions-still-open-for-the-user) |
+| CMS UI hardening (cms#01) is polish: it runs in the Phase of its screen and does not gate Feature Done | 2026-12-01 | [features](features.md) |
+| Wishlist is not hidden; its API is integrated later (Feature F23, needs a story and a Phase) | 2026-12-01 | [features](features.md#not-in-any-feature) |
+| The guest cart keeps the `X-Cart-Session` header; the Backend declares it in the contract (be-demo#66) | 2026-12-01 | [Phase 0](phases/phase-0.md) |
+| cms#06/09 (accounts, roles) and 10 (Vouchers) join Phase 0, since their API is published | 2026-12-01 | [Phase 0](phases/phase-0.md) |
+| The Storefront uses `openapi-fetch` for path-checked calls (storefront#54) | 2026-12-01 | [Phase 0](phases/phase-0.md) |
+| Phase 0 becomes "Foundation and decisions": each repository finishes its Phase 0 Work Items before any Feature; be-demo#56 moves to `wontfix` until after go-live; CMS Node 24 and storefront#33 join Phase 0 | 2026-12-01 | [Phase 0](phases/phase-0.md) |
 | Default branch of the three applications is `dev` until their first release, so scheduled and manual workflows run; switch to `main` at that release | 2026-12-01 | `shared/agents/git-flow.md` |
 
 ## Go-live checklist
@@ -52,13 +61,15 @@
 
 Legal and accounting answers take weeks and shape Phase 4 work, so each gate has a deadline Phase, not only the go-live check.
 
-| Owner | Confirmation needed | Decided before |
-|---|---|---|
-| Legal | Erasure deadline, incident notification, cross-border data transfer, return policy and website requirements | Phase 4 starts |
-| Accounting | E-invoice/VAT, export data and retention duration for payload/address data | Phase 4 starts |
-| Business/Operations | Launch scale, GHN/fallback shipping operation, support ownership | Phase 3 starts |
-| Business/Operations | Business/policy content and Ministry of Industry and Trade website notification | Phase 5 starts |
-| Engineering/Release | AWS, secrets, deploy/migration/rollback, backup/restore, monitoring, email/workers, E2E and approved load/correctness thresholds | Go-live |
+Every gate names one person (First Last) and a date. Assigned owners are still missing as of 2026-12-01.
+
+| Owner | Confirmation needed | Decided before | Person | Deadline |
+|---|---|---|---|---|
+| Legal | Erasure deadline, incident notification, cross-border data transfer, return policy and website requirements | Phase 4 starts | _unassigned_ | — |
+| Accounting | E-invoice/VAT, export data and retention duration for payload/address data | Phase 4 starts | _unassigned_ | — |
+| Business/Operations | Launch scale, GHN/fallback shipping operation, support ownership | Phase 3 starts | _unassigned_ | — |
+| Business/Operations | Business/policy content and Ministry of Industry and Trade website notification | Phase 5 starts | _unassigned_ | — |
+| Engineering/Release | AWS, secrets, deploy/migration/rollback, backup/restore, monitoring, email/workers, E2E and approved load/correctness thresholds | Go-live | _unassigned_ | — |
 
 ## Cross-repository contract rule
 

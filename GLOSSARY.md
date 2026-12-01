@@ -50,6 +50,18 @@ _Avoid_: milestone, sprint, stage
 One row of a Phase's Work breakdown: one module in one repository, pointing at the Ticket that delivers it, a full-stack journey, or `NEW` while no Ticket exists yet.
 _Avoid_: task, subtask (when meaning the row)
 
+**Feature**:
+One business capability a person can use from start to finish, such as "Staff confirms a COD order", delivered by the Backend together with every application that exposes it to that person. A Feature groups the Work Items of all repositories that deliver it.
+_Avoid_: module (when meaning the capability), ticket, story
+
+**Feature Done**:
+The state of a Feature whose Backend API is in a published Contract Version, which every exposing application calls on the real Backend through the generated contract types (no mocks), and which has passing tests on the Backend, in each consuming application, and in its full-stack journey when one exists. A Ticket being done in one repository never makes a Feature done.
+_Avoid_: done (alone, for a Feature), integrated, finished
+
+**Foundation Work Item**:
+A Work Item that changes no behaviour a person can see: restructure, refactor, tooling, test infrastructure or environment. It exists only to let named Features reach Feature Done, and names those Features; a Foundation Work Item that enables no Feature is out of the plan.
+_Avoid_: tech task, chore (when meaning the Work Item), refactor ticket
+
 **Carry-over Ticket**:
 A Ticket that was already open, or a debt that was already recorded, before the release plan was agreed on 2026-11-30. It belongs to a Phase like any other Work Item and is finished before new plans start.
 _Avoid_: legacy task, old backlog

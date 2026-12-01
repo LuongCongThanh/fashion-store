@@ -73,6 +73,7 @@ Rolling plan: rows marked `NEW` get a Ticket in the owning repo before Phase 3 s
 - [ ] Staff actions and Buyer cancellation obey ownership, permissions and order state.
 - [ ] AWS staging runs the current `dev` of all three applications.
 - [ ] Every Phase 4 Work Item has a Ticket.
+- [ ] Every Feature of this Phase is Feature Done ([features](../features.md)).
 
 [be-29]: ../../../be-demo/docs/plan/tasks/todo/29-online-payment/spec.md
 [be-31]: ../../../be-demo/docs/plan/tasks/todo/31-buyer-cancellation/spec.md

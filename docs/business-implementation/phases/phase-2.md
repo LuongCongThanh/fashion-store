@@ -22,9 +22,7 @@ flowchart LR
 |---|---|---|---|---|---|
 | P2-ORD-BE-30 | Orders | Backend | Guest order lookup, Customer order history/detail and ownership | [be-demo#30][be-30] | yes |
 | P2-ORD-BE-53 | Orders | Backend | Staff COD orders: list/detail, `allowedActions[]`, confirm to ĐANG ĐÓNG GÓI, cancel with reason, audit | [be-demo#53][be-53] |  |
-| P2-IDN-CMS-09 | Identity | CMS | Restructure: accounts and roles | [cms#06/09][cms-06-09] | yes |
 | P2-IDN-CMS | Identity | CMS | Verify login, session refresh and Staff/Admin permissions on the real API | [cms#07/02][cms-07-02] |  |
-| P2-VCH-CMS-10 | Voucher | CMS | Restructure: Vouchers | [cms#06/10][cms-06-10] | yes |
 | P2-ORD-CMS-11 | Orders | CMS | Restructure: Orders | [cms#06/11][cms-06-11] | yes |
 | P2-ORD-CMS | Orders | CMS | Orders list/detail/history on be-demo#53; render `allowedActions[]`; confirm and cancel COD with reason | [cms#07/03][cms-07-03] |  |
 | P2-INV-CMS-12 | Inventory | CMS | Restructure: Inventory | [cms#06/12][cms-06-12] | yes |
@@ -39,8 +37,9 @@ flowchart LR
 | P2-E2E-J4 | E2E | Workspace | J4: Guest cart merges on login | J4 |  |
 | P2-E2E-J5 | E2E | Workspace | J5: Staff confirms and packs; Staff cancels another with reason | J5 |  |
 | P2-E2E-J7 | E2E | Workspace | J7: Buyer B opens A's order; Staff calls an Admin action | J7 |  |
-| P2-IDN-BE-57 | Identity | Backend | Decide and enforce the owner of the `users` table | [be-demo#57][be-57] | yes |
 | P2-ORD-CMS-UI09 | Orders | CMS | UI hardening: Order detail reference | [cms#01/09][cms-01-09] | yes |
+| P2-INV-BE | Inventory | Backend | Inventory list per Variant with filters, and the movement history API that cms#05/07 asks for (be-demo#51 only records movements) | [be-demo#65][be-65] |  |
+| P2-VCH-CMS | Voucher | CMS | Accept Voucher management on the real API, every call-site typed | [cms#07/05][cms-07-05] |  |
 
 ## Backend checklist
 
@@ -78,6 +77,8 @@ The journeys are defined in [critical journeys](../../testing/critical-journeys.
 - [ ] Contract Version is published and consumers pin compatible versions.
 - [ ] J1–J5 and J7 pass across all three repos, ending at ĐANG ĐÓNG GÓI.
 - [ ] Cart merge, pricing, stock, idempotency, permissions and Guest ownership tests pass.
+- [ ] Every Feature of this Phase is Feature Done ([features](../features.md)).
+- [ ] Every Phase 3 Work Item has a Ticket.
 
 [be-30]: ../../../be-demo/docs/plan/tasks/todo/30-buyer-order-access/spec.md
 [be-33]: ../../../be-demo/docs/plan/tasks/todo/33-staff-order-operations/spec.md
@@ -96,3 +97,5 @@ The journeys are defined in [critical journeys](../../testing/critical-journeys.
 [sf-53]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/53-order-history-guest-lookup/spec.md
 [be-57]: ../../../be-demo/docs/plan/tasks/todo/57-users-table-ownership/spec.md
 [cms-01-09]: ../../../cms/docs/plan/tasks/todo/01-ui-ux-hardening/issues/09-order-detail-reference.md
+[cms-07-05]: ../../../cms/docs/plan/tasks/todo/07-mvp-api-integration/issues/05-voucher-acceptance.md
+[be-65]: ../../../be-demo/docs/plan/tasks/todo/65-inventory-list-movement-history/spec.md
