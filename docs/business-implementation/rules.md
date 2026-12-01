@@ -30,6 +30,8 @@ How the plan is kept, and what "done" means. Terms are defined in the [glossary]
 
 Run `node scripts/audit.mjs` from the workspace root. It rewrites [plan.md](plan.md): totals, then Phase → work (Module or Feature) → what each repository does, with Ticket links and status. `--stdout` prints it instead. Older dated snapshots are in git history.
 
+Its tests are `scripts/audit.test.mjs`: `node --test "scripts/*.test.mjs"` builds a fake workspace in a temporary folder and stubs git. The `Workspace` workflow runs them on Linux and Windows. Change the script only with a test for the branch you change.
+
 - **Inputs:** the Work breakdowns, Ticket status in every repository (YAML `status:` or a `Status:` line), journey status from [critical journeys](../testing/critical-journeys.md), and the pinned Contract Versions.
 - **Output:** progress by Phase and repository; every Work Item grouped by Module or Feature with its Ticket, status and blockers; open Tickets outside the plan; work out of Phase order; stale links.
 - A journey counts only when `e2e/` exists.
