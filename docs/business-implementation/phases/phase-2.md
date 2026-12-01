@@ -18,39 +18,39 @@ flowchart LR
 
 ## Work breakdown
 
-| ID | Module | Repo | Work | Ticket | Carry-over |
-|---|---|---|---|---|---|
-| P2-ORD-BE-30 | Orders | Backend | Guest order lookup, Customer order history/detail and ownership | [be-demo#30][be-30] | yes |
-| P2-ORD-BE-53 | Orders | Backend | Staff COD orders: list/detail, `allowedActions[]`, confirm to ĐANG ĐÓNG GÓI, cancel with reason, audit | [be-demo#53][be-53] |  |
-| P2-IDN-CMS | Identity | CMS | Verify login, session refresh and Staff/Admin permissions on the real API | [cms#07/02][cms-07-02] |  |
-| P2-ORD-CMS-11 | Orders | CMS | Restructure: Orders | [cms#06/11][cms-06-11] | yes |
-| P2-ORD-CMS | Orders | CMS | Orders list/detail/history on be-demo#53; render `allowedActions[]`; confirm and cancel COD with reason | [cms#07/03][cms-07-03] |  |
-| P2-INV-CMS-12 | Inventory | CMS | Restructure: Inventory | [cms#06/12][cms-06-12] | yes |
-| P2-INV-CMS | Inventory | CMS | Inventory list/filter, available quantity, adjustments and history on the real API | [cms#07/04][cms-07-04] |  |
-| P2-IDN-SF | Identity | Storefront | Cut auth/session over from MSW to the real API (Customer, refresh, logout) | [storefront#50][sf-50] |  |
-| P2-CRT-SF | Cart | Storefront | Server cart, Guest cookie, login merge, Add to Cart by Backend availability | [storefront#51][sf-51] |  |
-| P2-CHK-SF | Checkout | Storefront | Quote, Voucher, consent/invoice data and idempotent COD placement | [storefront#52][sf-52] |  |
-| P2-ORD-SF | Orders | Storefront | Customer order history/detail and Guest lookup | [storefront#53][sf-53] |  |
-| P2-E2E-J1 | E2E | Workspace | J1: Guest cart → quote → COD (double submit) | J1 |  |
-| P2-E2E-J2 | E2E | Workspace | J2: price or stock changes between quote and order | J2 |  |
-| P2-E2E-J3 | E2E | Workspace | J3: order with a percentage Voucher | J3 |  |
-| P2-E2E-J4 | E2E | Workspace | J4: Guest cart merges on login | J4 |  |
-| P2-E2E-J5 | E2E | Workspace | J5: Staff confirms and packs; Staff cancels another with reason | J5 |  |
-| P2-E2E-J7 | E2E | Workspace | J7: Buyer B opens A's order; Staff calls an Admin action | J7 |  |
-| P2-ORD-CMS-UI09 | Orders | CMS | UI hardening: Order detail reference | [cms#01/09][cms-01-09] | yes |
-| P2-INV-BE | Inventory | Backend | Inventory list per Variant with filters, and the movement history API that cms#05/07 asks for (be-demo#51 only records movements) | [be-demo#65][be-65] |  |
-| P2-VCH-CMS | Voucher | CMS | Accept Voucher management on the real API, every call-site typed | [cms#07/05][cms-07-05] |  |
+| ID | Module | Repo | Work | Ticket | Carry-over | Feature |
+|---|---|---|---|---|---|---|
+| P2-ORD-BE-30 | Orders | Backend | Guest order lookup, Customer order history/detail and ownership | [be-demo#30][be-30] | yes | F11 |
+| P2-ORD-BE-53 | Orders | Backend | Staff COD orders: list/detail, `allowedActions[]`, confirm to ĐANG ĐÓNG GÓI, cancel with reason, audit | [be-demo#53][be-53] |  | F12 |
+| P2-IDN-CMS | Identity | CMS | Verify login, session refresh and Staff/Admin permissions on the real API | [cms#07/02][cms-07-02] |  | F05 |
+| P2-ORD-CMS-11 | Orders | CMS | Restructure: Orders | [cms#06/11][cms-06-11] | yes | F12 |
+| P2-ORD-CMS | Orders | CMS | Orders list/detail/history on be-demo#53; render `allowedActions[]`; confirm and cancel COD with reason | [cms#07/03][cms-07-03] |  | F12 |
+| P2-INV-CMS-12 | Inventory | CMS | Restructure: Inventory | [cms#06/12][cms-06-12] | yes | F10 |
+| P2-INV-CMS | Inventory | CMS | Inventory list/filter, available quantity, adjustments and history on the real API | [cms#07/04][cms-07-04] |  | F10 |
+| P2-IDN-SF | Identity | Storefront | Cut auth/session over from MSW to the real API (Customer, refresh, logout) | [storefront#50][sf-50] |  | F06 |
+| P2-CRT-SF | Cart | Storefront | Server cart, Guest cookie, login merge, Add to Cart by Backend availability | [storefront#51][sf-51] |  | F08 |
+| P2-CHK-SF | Checkout | Storefront | Quote, Voucher, consent/invoice data and idempotent COD placement | [storefront#52][sf-52] |  | F09 |
+| P2-ORD-SF | Orders | Storefront | Customer order history/detail and Guest lookup | [storefront#53][sf-53] |  | F11 |
+| P2-E2E-J1 | E2E | Workspace | J1: Guest cart → quote → COD (double submit) | J1 |  | F09 |
+| P2-E2E-J2 | E2E | Workspace | J2: price or stock changes between quote and order | J2 |  | F09 |
+| P2-E2E-J3 | E2E | Workspace | J3: order with a percentage Voucher | J3 |  | F09 |
+| P2-E2E-J4 | E2E | Workspace | J4: Guest cart merges on login | J4 |  | F08 |
+| P2-E2E-J5 | E2E | Workspace | J5: Staff confirms and packs; Staff cancels another with reason | J5 |  | F12 |
+| P2-E2E-J7 | E2E | Workspace | J7: Buyer B opens A's order; Staff calls an Admin action | J7 |  | F05, F11 |
+| P2-ORD-CMS-UI09 | Orders | CMS | UI hardening: Order detail reference | [cms#01/09][cms-01-09] | yes | F12 |
+| P2-INV-BE | Inventory | Backend | Inventory list per Variant with filters, and the movement history API that cms#05/07 asks for (be-demo#51 only records movements) | [be-demo#65][be-65] |  | F10 |
+| P2-VCH-CMS | Voucher | CMS | Accept Voucher management on the real API, every call-site typed | [cms#07/05][cms-07-05] |  | F07 |
 
 ## Backend checklist
 
 - [ ] Deliver [be-demo#30][be-30]: Guest order lookup, Customer order history/detail and ownership.
 - [ ] Deliver [be-demo#53][be-53]: order list/detail with filters and RBAC, `allowedActions[]`, Staff confirm to ĐANG ĐÓNG GÓI, Staff cancel with mandatory reason, audit of before/after values.
-- [ ] Merge and publish the COD Contract Version following the [contract rule](../rules/contract.md).
+- [ ] Merge and publish the COD Contract Version following the [contract rule](../rules.md#contract).
 - [ ] Fix any contract compatibility issue discovered by CMS/Storefront.
 
 ## CMS checklist
 
-- [ ] Rerun the CMS items of the [catalog workflow checklist](../catalog-flow.md#acceptance-checklist) on the published contract, including archive/unarchive.
+- [ ] Rerun the CMS items of the [catalog workflow checklist](phase-1.md#acceptance-checklist) on the published contract, including archive/unarchive.
 - [ ] Restructure each module (cms#06 issues 09–12) before integrating it.
 - [ ] Connect Inventory list/filter, available quantity, adjustments and history; show permission/validation errors.
 - [ ] Connect Orders list/detail/history; render `allowedActions[]`; perform permitted COD actions with reason.
@@ -58,7 +58,7 @@ flowchart LR
 
 ## Storefront checklist
 
-- [ ] Rerun the Storefront items of the [catalog workflow checklist](../catalog-flow.md#acceptance-checklist) on the published contract.
+- [ ] Rerun the Storefront items of the [catalog workflow checklist](phase-1.md#acceptance-checklist) on the published contract.
 - [ ] Connect Variant selection to server cart and use Backend availability; refresh/respond to changed price or stock.
 - [ ] Connect Guest/Customer cart read/write, cookie, login merge, limits and multi-device behavior.
 - [ ] Connect quote/Voucher/consent/invoice data and COD placement with idempotency.

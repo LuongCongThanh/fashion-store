@@ -1,12 +1,30 @@
 # Kế hoạch theo Phase và repo
 
-> Sinh bởi `node scripts/audit.mjs` ngày 2026-12-02: không sửa tay. Sửa Work breakdown trong `phases/`, `features.md` hoặc `feature-work-items.md`, rồi chạy lại. Trạng thái là lúc sinh file; số mới nhất ở `reports/`. Thứ tự và các đợt: [Execution plan](roadmap.md#execution-plan).
+> Sinh bởi `node scripts/audit.mjs` ngày 2026-12-02: không sửa tay. Sửa bảng Work breakdown trong `phases/` (cột Feature) hoặc `features.md`, rồi chạy lại. Trạng thái lấy từ file Ticket của từng repo tại lúc sinh. Thứ tự và các đợt: [Execution plan](roadmap.md#execution-plan).
 
-Mỗi Phase chia theo việc. Phase 0 và 5 là nền móng nên chia theo Module; Phase 1–4 chia theo Feature, và một Feature liệt kê cả việc nền của nó ở Phase trước (cột Phase).
+**Toàn MVP:** 8/118 việc xong (7%) · 1 đang làm · 40 bị chặn · 19 chưa có Ticket.
 
-## [Phase 0 — Foundation and decisions](phases/phase-0.md)
+| Phase | Tiến độ | Xong | Đang làm | Todo | Bị chặn | Chưa có Ticket | Carry-over còn mở | Exit gate |
+|---|---|---|---|---|---|---|---|---|
+| [0](#phase-0) Foundation and decisions | `██░░░░░░░░` 16% | 8 | 0 | 27 | 14 | 0 | 18 | 0/4 |
+| [1](#phase-1) Catalog Features | `░░░░░░░░░░` 0% | 0 | 0 | 8 | 3 | 0 | 8 | 0/6 |
+| [2](#phase-2) Catalog to COD across repositories | `░░░░░░░░░░` 0% | 0 | 0 | 9 | 11 | 0 | 4 | 0/5 |
+| [3](#phase-3) Online payment and GHN | `░░░░░░░░░░` 0% | 0 | 1 | 3 | 3 | 6 | 5 | 0/7 |
+| [4](#phase-4) After-sales, notifications and compliance | `░░░░░░░░░░` 0% | 0 | 0 | 2 | 8 | 8 | 9 | 0/6 |
+| [5](#phase-5) Production readiness and go-live | `░░░░░░░░░░` 0% | 0 | 0 | 1 | 1 | 5 | 2 | 0/6 |
 
-8/49 xong · 0 đang làm · 14 bị chặn · 0 chưa có Ticket · exit gate 0/4.
+| Repo | P0 | P1 | P2 | P3 | P4 | P5 | Tổng |
+|---|---|---|---|---|---|---|---|
+| Backend | 1/13 | 0/3 | 0/3 | 0/5 | 0/5 | 0/2 | 1/31 (3%) |
+| CMS | 7/26 | 0/6 | 0/7 | 0/2 | 0/9 | 0/3 | 7/53 (13%) |
+| Storefront | 0/4 | 0/1 | 0/4 | 0/4 | 0/3 | 0/1 | 0/17 (0%) |
+| Workspace | 0/6 | 0/1 | 0/6 | 0/2 | 0/1 | 0/1 | 0/17 (0%) |
+
+**Contract Version:** mới nhất `openapi-v0.8.0`; CMS pin `openapi-v0.7.0` ⚠️, Storefront pin `openapi-v0.7.0` ⚠️.
+
+## Phase 0
+
+[Phase 0 — Foundation and decisions](phases/phase-0.md): 8/49 xong · 0 đang làm · 14 bị chặn · 0 chưa có Ticket · exit gate 0/4.
 
 ### Contract
 
@@ -97,9 +115,9 @@ Mỗi Phase chia theo việc. Phase 0 và 5 là nền móng nên chia theo Modul
 |---|---|---|---|
 | Workspace | Build the `e2e/` suite: runner, start-up script, reset, seed, artifacts, nightly ([ADR 0003][adr-3]) | [workspace#01](../plan/tasks/todo/01-full-stack-e2e-suite/spec.md) | ⚪ todo (ready-for-agent) |
 
-## [Phase 1 — Catalog Features](phases/phase-1.md)
+## Phase 1
 
-0/11 xong · 0 đang làm · 3 bị chặn · 0 chưa có Ticket · exit gate 0/6.
+[Phase 1 — Catalog Features](phases/phase-1.md): 0/11 xong · 0 đang làm · 3 bị chặn · 0 chưa có Ticket · exit gate 0/6.
 
 ### F01 Staff manages the Category tree, images and translations
 
@@ -159,9 +177,9 @@ Mỗi Phase chia theo việc. Phase 0 và 5 là nền móng nên chia theo Modul
 | CMS | UI hardening: Product editor reference | [cms#01/10](../../cms/docs/plan/tasks/todo/01-ui-ux-hardening/issues/10-product-editor-reference.md) | ⚪ todo (ready-for-agent) |
 | CMS | UI hardening: Category tree and size × colour matrix | [cms#01/11](../../cms/docs/plan/tasks/todo/01-ui-ux-hardening/issues/11-tree-matrix.md) | ⚪ todo (ready-for-agent) |
 
-## [Phase 2 — Catalog to COD across repositories](phases/phase-2.md)
+## Phase 2
 
-0/20 xong · 0 đang làm · 11 bị chặn · 0 chưa có Ticket · exit gate 0/5.
+[Phase 2 — Catalog to COD across repositories](phases/phase-2.md): 0/20 xong · 0 đang làm · 11 bị chặn · 0 chưa có Ticket · exit gate 0/5.
 
 ### F05 Staff logs in, keeps the session, manages accounts and roles
 
@@ -234,9 +252,9 @@ Mỗi Phase chia theo việc. Phase 0 và 5 là nền móng nên chia theo Modul
 | CMS | 2 | UI hardening: Order detail reference | [cms#01/09](../../cms/docs/plan/tasks/todo/01-ui-ux-hardening/issues/09-order-detail-reference.md) | 🟠 blocked (chờ 02) |
 | Workspace | 2 | J5: Staff confirms and packs; Staff cancels another with reason | J5 | ⚪ todo (Chưa build (be-demo#53)) |
 
-## [Phase 3 — Online payment and GHN](phases/phase-3.md)
+## Phase 3
 
-0/13 xong · 1 đang làm · 3 bị chặn · 6 chưa có Ticket · exit gate 0/7.
+[Phase 3 — Online payment and GHN](phases/phase-3.md): 0/13 xong · 1 đang làm · 3 bị chặn · 6 chưa có Ticket · exit gate 0/7.
 
 ### F13 Buyer pays online (VNPay/MoMo), retries, Backend reconciles
 
@@ -271,9 +289,9 @@ Mỗi Phase chia theo việc. Phase 0 và 5 là nền móng nên chia theo Modul
 |---|---|---|---|
 | Backend | Minimal AWS staging (API, PostgreSQL, Redis, mail) for E2E and later load tests | chưa có, viết trước Phase 3 | 🔴 chưa có Ticket |
 
-## [Phase 4 — After-sales, notifications and compliance](phases/phase-4.md)
+## Phase 4
 
-0/18 xong · 0 đang làm · 8 bị chặn · 8 chưa có Ticket · exit gate 0/6.
+[Phase 4 — After-sales, notifications and compliance](phases/phase-4.md): 0/18 xong · 0 đang làm · 8 bị chặn · 8 chưa có Ticket · exit gate 0/6.
 
 ### F16 Staff records a return per line and refunds
 
@@ -342,9 +360,9 @@ Mỗi Phase chia theo việc. Phase 0 và 5 là nền móng nên chia theo Modul
 |---|---|---|---|
 | CMS | Restructure: final reconcile | [cms#06/15](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/15-final-reconcile.md) | 🟠 blocked (chờ 04d, 08, 09, 10, 11, 12, 13, 14) |
 
-## [Phase 5 — Production readiness and go-live](phases/phase-5.md)
+## Phase 5
 
-0/7 xong · 0 đang làm · 1 bị chặn · 5 chưa có Ticket · exit gate 0/6.
+[Phase 5 — Production readiness and go-live](phases/phase-5.md): 0/7 xong · 0 đang làm · 1 bị chặn · 5 chưa có Ticket · exit gate 0/6.
 
 ### Deploy
 
@@ -367,3 +385,24 @@ Mỗi Phase chia theo việc. Phase 0 và 5 là nền móng nên chia theo Modul
 |---|---|---|---|
 | CMS | UI hardening: motion policy | [cms#01/14](../../cms/docs/plan/tasks/todo/01-ui-ux-hardening/issues/14-motion-policy.md) | 🟠 blocked (chờ 13) |
 | CMS | UI hardening: command palette | [cms#01/15](../../cms/docs/plan/tasks/todo/01-ui-ux-hardening/issues/15-command-palette.md) | ⚪ todo (ready-for-agent) |
+
+## Cần xử lý
+
+### ❌ Ticket mở nằm ngoài kế hoạch (0)
+
+Mọi Ticket mở phải thuộc một Phase. Thêm nó vào Work breakdown (Carry-over = yes nếu có từ trước), hoặc chuyển sang `wontfix` trong repo của nó kèm lý do.
+
+- **Backend** (0): không có
+- **CMS** (0): không có
+- **Storefront** (0): không có
+- **Workspace** (0): không có
+
+### Làm vượt Phase (1)
+
+Chỉ việc đã bắt đầu trước quy tắc 2026-12-01 (be-demo#29) được giữ; việc mới phải đợi các Phase trước của cùng repo hết việc làm được.
+
+- P3-PAY-BE be-demo#29 (Phase 3) đang làm trong khi Backend còn 10 việc làm được ở Phase trước: P0-CI-BE, P0-CON-BE-CART, P0-CON-BE-GUARD, P0-IDN-BE-57, P0-RET-BE, P0-FND-BE-WIN, P1-INV-BE, P1-IDN-BE-54, P1-PRC-BE-55, P2-ORD-BE-30
+
+### Cảnh báo (1)
+
+- Thư mục e2e/ chưa có trong workspace, nhưng critical-journeys.md ghi J0, J7 là chạy được. Chưa có bằng chứng nên audit tính là todo.

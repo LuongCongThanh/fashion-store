@@ -26,7 +26,7 @@ flowchart TB
 | Phase | Goal | Features | Exit gate |
 |---|---|---|---|
 | [0](phases/phase-0.md) | Foundation of every repository; open decisions | — | Four foundation checklists and decisions done; `e2e/` runs nightly |
-| [1](phases/phase-1.md) | Catalog from CMS to Storefront | F01–F04 | [Catalog workflow](catalog-flow.md) passes except Add to Cart; J0 |
+| [1](phases/phase-1.md) | Catalog from CMS to Storefront | F01–F04 | [Catalog workflow](phases/phase-1.md#catalog-workflow) passes except Add to Cart; J0 |
 | [2](phases/phase-2.md) | Real-API Catalog → COD | F05–F12 | J1–J5, J7; a COD order confirmed by Staff into ĐANG ĐÓNG GÓI |
 | [3](phases/phase-3.md) | Online payment and shipping; AWS staging | F13–F15 | J6, J8; retry, webhook, IPN and exception cases |
 | [4](phases/phase-4.md) | After-sales, notifications, compliance | F16–F22 | J9; P1 complete; P2 complete or excepted |
@@ -36,9 +36,9 @@ Feature F23 (wishlist) has no Phase yet ([decisions](decisions.md#open)).
 
 ## Execution plan
 
-Updated 2026-12-02. The order in which work runs across the four repositories. Each repository keeps its own order, with links to every Ticket, in its `docs/plan/README.md` ("Thứ tự thực hiện"); this section shows the waves and the points where one repository waits for another. Status lives only in each Ticket and in the [audit](rules/tracking.md#audit).
+Updated 2026-12-02. The order in which work runs across the four repositories. Each repository keeps its own order, with links to every Ticket, in its `docs/plan/README.md` ("Thứ tự thực hiện"); this section shows the waves and the points where one repository waits for another. Status lives only in each Ticket and in the [audit](rules.md#audit).
 
-Rules behind the order: [order of work](rules/tracking.md#order-of-work). Decisions Phase 0 still needs: the [Phase 0 decisions map](../plan/initiatives/phase-0-decisions/map.md).
+Rules behind the order: [order of work](rules.md#order-of-work). Decisions Phase 0 still needs: the [Phase 0 decisions map](../plan/initiatives/phase-0-decisions/map.md).
 
 ### Phase 0, in waves
 
@@ -83,15 +83,6 @@ Cross-repository waits in Phase 0:
 - Tier 1 gaps decision → may add Backend Tickets for Phase 2–3 before Phase 0 closes.
 - Phase 0 closes when every repository's Work Items, the four foundation checklists and the decisions are done ([exit checklist](phases/phase-0.md#phase-exit-checklist)).
 
-### Phase 1 and 2, in order
+### Phase 1 to 5
 
-Tickets exist; waves are drawn when Phase 0 of the repository closes.
-
-- **Backend:** Phase 1: #51 stock movements, #54 Google login lock, #55 Variant lock order. Phase 2: #30 Buyer order access, #53 Staff COD orders (after #51), #65 inventory list and history (after #51 and #58).
-- **CMS:** Phase 1: cms#07/01 catalog acceptance (after 06/08), category-e2e/06 handoff, UI hardening 01/08, 01/10, 01/11, 01/13. Phase 2: 06/11 Orders and 06/12 Inventory restructure (after 06/07), 07/02 login and permissions (after 06/09), 07/03 Orders (after 06/11 and be-demo#53), 07/04 Inventory (after 06/12), 07/05 Vouchers (after 06/10), 01/09 Order detail.
-- **Storefront:** Phase 1: #49 catalog acceptance. Phase 2: #50 auth → #51 server cart (needs be-demo#66) → #52 COD checkout → #53 order history (needs be-demo#30).
-- **Workspace:** Phase 1: J0. Phase 2: J1–J5, J7 once the Storefront and CMS run on the real API.
-
-### Phase 3 to 5
-
-Planned at Phase level only (table above). Their `NEW` rows get Tickets before the Phase starts, as the exit item of the Phase before it.
+Every Work Item of these Phases, per repository, with its Ticket: [plan](plan.md). Waves are drawn when Phase 0 of a repository closes. Phase 3–5 `NEW` rows get Tickets before their Phase starts, as the exit item of the Phase before it.

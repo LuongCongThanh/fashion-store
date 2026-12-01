@@ -24,26 +24,26 @@ flowchart LR
 
 Rolling plan: rows marked `NEW` get a Ticket in the owning repo before Phase 4 starts (a Phase 3 exit item).
 
-| ID | Module | Repo | Work | Ticket | Carry-over |
-|---|---|---|---|---|---|
-| P4-RET-BE | Returns | Backend | Staff returns by line/quantity, restock choice, manual idempotent refund | [be-demo#34][be-34] | yes |
-| P4-NTF-BE | Notifications | Backend | Transactional email through the outbox | [be-demo#35][be-35] | yes |
-| P4-CMP-BE | Compliance | Backend | Consent, erasure, PII access audit, operating settings, reporting/export | [be-demo#36][be-36] | yes |
-| P4-MVP-BE | Release | Backend | Backend MVP parent Ticket: closes when #26–#37 and #53 are done | [be-demo#25][be-25] | yes |
-| P4-CUS-CMS-13 | Customers | CMS | Restructure: Customers | [cms#06/13][cms-06-13] | yes |
-| P4-SET-CMS-14 | Settings | CMS | Restructure: Settings and dashboard | [cms#06/14][cms-06-14] | yes |
-| P4-FND-CMS-15 | Foundation | CMS | Restructure: final reconcile | [cms#06/15][cms-06-15] | yes |
-| P4-CUS-CMS | Customers | CMS | Customer list/detail and stock count on the real API | NEW |  |
-| P4-SET-CMS | Settings | CMS | Admin operating settings on be-demo#36 | NEW |  |
-| P4-RET-CMS | Returns | CMS | Staff return by line and manual refund | NEW |  |
-| P4-CMP-CMS | Compliance | CMS | Read-only audit/access logs and compliance requests | NEW |  |
-| P4-RPT-CMS | Reporting | CMS | Revenue report and export (US-1003, P2) | NEW |  |
-| P4-RET-SF-06 | Returns | Storefront | Return/refund status, realigned to the Backend per-line model | [storefront#06][sf-06] | yes |
-| P4-CMP-SF | Compliance | Storefront | Consent and data requests for Guest/Customer | NEW |  |
-| P4-CNT-SF | Content | Storefront | Approved company, privacy, return, shipping, payment and complaint pages | NEW |  |
-| P4-E2E-J9 | E2E | Workspace | J9: delivered → return → partial accept → refund | J9 |  |
-| P4-SET-CMS-UI12 | Settings | CMS | UI hardening: dashboard reference | [cms#01/12][cms-01-12] | yes |
-| P4-CUS-BE | Customers | Backend | Staff Customer list/detail API (no Ticket covers it; be-demo#36 only audits access) | NEW |  |
+| ID | Module | Repo | Work | Ticket | Carry-over | Feature |
+|---|---|---|---|---|---|---|
+| P4-RET-BE | Returns | Backend | Staff returns by line/quantity, restock choice, manual idempotent refund | [be-demo#34][be-34] | yes | F16 |
+| P4-NTF-BE | Notifications | Backend | Transactional email through the outbox | [be-demo#35][be-35] | yes | F17 |
+| P4-CMP-BE | Compliance | Backend | Consent, erasure, PII access audit, operating settings, reporting/export | [be-demo#36][be-36] | yes | F18, F19, F21 |
+| P4-MVP-BE | Release | Backend | Backend MVP parent Ticket: closes when #26–#37 and #53 are done | [be-demo#25][be-25] | yes | — |
+| P4-CUS-CMS-13 | Customers | CMS | Restructure: Customers | [cms#06/13][cms-06-13] | yes | F20 |
+| P4-SET-CMS-14 | Settings | CMS | Restructure: Settings and dashboard | [cms#06/14][cms-06-14] | yes | F19, F21 |
+| P4-FND-CMS-15 | Foundation | CMS | Restructure: final reconcile | [cms#06/15][cms-06-15] | yes | — |
+| P4-CUS-CMS | Customers | CMS | Customer list/detail and stock count on the real API | NEW |  | F20 |
+| P4-SET-CMS | Settings | CMS | Admin operating settings on be-demo#36 | NEW |  | F19 |
+| P4-RET-CMS | Returns | CMS | Staff return by line and manual refund | NEW |  | F16 |
+| P4-CMP-CMS | Compliance | CMS | Read-only audit/access logs and compliance requests | NEW |  | F18 |
+| P4-RPT-CMS | Reporting | CMS | Revenue report and export (US-1003, P2) | NEW |  | F21 |
+| P4-RET-SF-06 | Returns | Storefront | Return/refund status, realigned to the Backend per-line model | [storefront#06][sf-06] | yes | F16 |
+| P4-CMP-SF | Compliance | Storefront | Consent and data requests for Guest/Customer | NEW |  | F18 |
+| P4-CNT-SF | Content | Storefront | Approved company, privacy, return, shipping, payment and complaint pages | NEW |  | F22 |
+| P4-E2E-J9 | E2E | Workspace | J9: delivered → return → partial accept → refund | J9 |  | F16 |
+| P4-SET-CMS-UI12 | Settings | CMS | UI hardening: dashboard reference | [cms#01/12][cms-01-12] | yes | F21 |
+| P4-CUS-BE | Customers | Backend | Staff Customer list/detail API (no Ticket covers it; be-demo#36 only audits access) | NEW |  | F20 |
 
 ## Backend checklist
 

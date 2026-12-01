@@ -4,17 +4,16 @@ Living. Open decisions first, then the log of decisions taken. A decision taken 
 
 ## Open
 
+Phase 0 decisions (Tier 1 contract gaps, `users` table owner, Release Gate persons, Product list reference) are worked one by one in the [Phase 0 decisions map](../plan/initiatives/phase-0-decisions/map.md). The rest:
+
 | Decision | Current evidence | Proposal | Blocks |
 |---|---|---|---|
 | Return model and after-delivery design ([be-demo#52][be-52]) | Rules decided 2026-11-29; one schema choice open | Drop `return_shipping_paid_by`: derivable from `reason` (BR-RET-06) | be-demo#33, #34, storefront#06 |
-| Tier 1 contract needs ([cms#05/07][cms-05-07]) | `ready-for-human`; answers feed be-demo#53 and #65 | Answer while writing be-demo#65 | Phase 2 Orders and Inventory |
-| Product list reference ([cms#01/07][cms-01-07]) | Built on `feat/product-list-reference`, waiting for visual approval | Approve at desktop and 375px, light and dark | cms#01/08 rollout |
 | PDP availability UX | No stock on a Variant in the catalog; J0 expects an out-of-stock label | Disable purchase when the Backend says unavailable; show a label without exact quantity | J0, F04, F08 |
 | Refresh cookie scope | `Path=/api/v1/auth; SameSite=Strict`: server-rendered Storefront pages cannot see the session | Keep; the Storefront loads account and checkout data in the browser (storefront#50) | SSR of account pages |
 | `onShelfQuantity` and the inventory → catalog boundary ([be-demo#65][be-65]) | Backend meaning differs from the glossary; inventory may not call catalog | Decide in be-demo#65 before code | F10 |
 | Wishlist story and Phase (F23) | Not hidden; no story, no endpoint | Write the story, then give it a Phase before go-live | Go-live |
 | P2 reporting exception (US-1003) | P2 stays in the MVP unless approved | Complete it, or approve an exception with owner, risk and mitigation | MVP scope |
-| Release Gate persons and deadlines | Agreed to assign; names missing | Name one person and a date per gate ([release gates](release-gates.md)) | Phase 3 start |
 
 ## Log
 
@@ -29,7 +28,7 @@ Living. Open decisions first, then the log of decisions taken. A decision taken 
 | 2026-12-01 | J1 checks the order email only once be-demo#35 ships (Phase 4) | yes |
 | 2026-12-01 | The full-stack E2E suite and AWS staging are Work Items, not Phase 5 work | yes; the suite moved to Phase 0 (Phase 0 is foundation) |
 | 2026-12-01 | CMS restructure runs module by module inside the Phase that integrates the module | Narrowed by "Phase 0 is foundation": modules with a published API are restructured in Phase 0 |
-| 2026-12-01 | Progress is tracked by Work breakdowns plus the generated audit report ([tracking](rules/tracking.md)) | yes |
+| 2026-12-01 | Progress is tracked by Work breakdowns plus the generated audit report ([tracking](rules.md#tracking)) | yes |
 | 2026-12-01 | Backend catalog acceptance needs no Ticket: the Storefront catalog e2e tests prove visibility | yes |
 | 2026-12-01 | The unpublished contract becomes a `CONTRACT` Work Item; the audit warns when `dev` differs from the latest tag | yes; published as `openapi-v0.7.1` |
 | 2026-12-01 | Workspace work (`e2e/`) gets Tickets in the workspace `docs/plan/` | yes |
@@ -43,7 +42,7 @@ Living. Open decisions first, then the log of decisions taken. A decision taken 
 | 2026-12-01 | PR checks run as reusable workflows; the daily `Workspace` workflow checks sync drift, the plan and links ([ADR 0005](../adr/0005-one-git-flow.md)) | yes |
 | 2026-12-01 | First release (`dev → main`, `v0.1.0`) of the three applications deferred | yes |
 | 2026-12-01 | Default branch of the applications is `dev` until their first release | yes |
-| 2026-12-01 | A Feature counts as done only at Feature Done ([definition of done](rules/definition-of-done.md)) | yes |
+| 2026-12-01 | A Feature counts as done only at Feature Done ([definition of done](rules.md#definition-of-done)) | yes |
 | 2026-12-01 | Phase 0 is "Foundation and decisions": each repository finishes it before any Feature | yes |
 | 2026-12-01 | be-demo#56 moves to `wontfix` until after go-live; CMS Node 24 and storefront#33 join Phase 0 | yes |
 | 2026-12-01 | cms#06 runs as parallel tracks after the 07 pilot, each PR reviewed; 05 is split into 05a–05d | yes |

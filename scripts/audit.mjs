@@ -1,13 +1,11 @@
 #!/usr/bin/env node
 // Builds the release audit report from the Phase Work breakdowns and the three application repositories.
 //
-//   node scripts/audit.mjs            write docs/business-implementation/reports/status-<today>.md
-//   node scripts/audit.mjs --stdout   print the report instead of writing it
-//   node scripts/audit.mjs --date 2026-12-01 --force
+//   node scripts/audit.mjs            rewrite docs/business-implementation/plan.md
+//   node scripts/audit.mjs --stdout   print it instead of writing it
 //   node scripts/audit.mjs --stdout --strict   exit 1 when an open Ticket sits outside the plan (CI)
-//   node scripts/audit.mjs --plan     only rewrite docs/business-implementation/plan.md
 //
-// Writing the report also rewrites plan.md: Phase → việc (Module or Feature) → what each repository does, with links.
+// plan.md: totals, then Phase → việc (Module in Phase 0 and 5, Feature in Phase 1–4) → what each repository does.
 //
 // The Phase files own which Work Item belongs to which Phase. Each Ticket's own file owns its status.
 // This script only reads; it never edits a Ticket.
@@ -20,7 +18,6 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PLAN_DIR = join(ROOT, 'docs/business-implementation');
 const PHASE_DIR = join(PLAN_DIR, 'phases');
-const REPORT_DIR = join(PLAN_DIR, 'reports');
 const JOURNEYS = join(ROOT, 'docs/testing/critical-journeys.md');
 const REPOS = {
   Backend: 'be-demo',
@@ -248,8 +245,9 @@ function readPhase(file) {
   for (const line of section('Work breakdown').split('\n')) {
     const cells = line.split('|').map((c) => c.trim());
     if (cells.length < 7 || !/^P\d+-/.test(cells[1])) continue;
-    const [, id, module, repo, work, ticket, carry] = cells;
-    items.push({ id, module, repo, work, ticketCell: ticket, carryOver: carry === 'yes', phaseFile: file, refs });
+    const [, id, module, repo, work, ticket, carry, feature = ''] = cells;
+    const features = feature.split(',').map((f) => f.trim()).filter((f) => /^F\d+$/.test(f));
+    items.push({ id, module, repo, work, ticketCell: ticket, carryOver: carry === 'yes', features, phaseFile: file, refs });
   }
 
   const exit = section('Phase exit checklist') || section('Production go-live checklist');
@@ -427,36 +425,40 @@ const tally = (items) => {
 };
 const openCarry = (items) => items.filter((i) => i.carryOver && !['done', 'dropped'].includes(i.status)).length;
 const bar = (pct) => '█'.repeat(Math.round(pct / 10)) + '░'.repeat(10 - Math.round(pct / 10));
-// Markdown links always use '/', even when the audit runs on Windows.
-const rel = (file) => relative(REPORT_DIR, file).replaceAll('\\', '/');
 const all = phases.flatMap((p) => p.items);
+
+const PLAN_FILE = join(PLAN_DIR, 'plan.md');
+// Markdown links always use '/', even when the audit runs on Windows.
+const rel = (file) => relative(PLAN_DIR, file).replaceAll('\\', '/');
+const phaseOf = (i) => Number(i.id.match(/^P(\d+)/)[1]);
+
+// Feature names and Phase come from features.md; which Work Items serve a Feature, from the Feature column.
+const features = [];
+for (const line of readFileSync(join(PLAN_DIR, 'features.md'), 'utf8').split('\n')) {
+  const c = line.split('|').map((x) => x.trim());
+  if (/^F\d+$/.test(c[1] ?? '')) features.push({ id: c[1], name: c[2], phase: Number(c[3]), items: all.filter((i) => i.features.includes(c[1])) });
+}
 
 const out = [];
 const w = (s = '') => out.push(s);
 
-w(`# Audit report ${date}`);
+w('# Kế hoạch theo Phase và repo');
 w();
 w(
-  `> Sinh bởi \`node scripts/audit.mjs\`. Snapshot có ngày: không sửa tay, chạy lại script để tạo bản mới. Phase lấy từ bảng Work breakdown trong \`phases/\`; trạng thái lấy từ file Ticket của từng repo.`,
+  `> Sinh bởi \`node scripts/audit.mjs\` ngày ${date}: không sửa tay. Sửa bảng Work breakdown trong \`phases/\` (cột Feature) hoặc \`features.md\`, rồi chạy lại. Trạng thái lấy từ file Ticket của từng repo tại lúc sinh. Thứ tự và các đợt: [Execution plan](roadmap.md#execution-plan).`,
 );
 w();
 const total = tally(all);
-w(`**Toàn MVP:** ${total.done}/${total.total} Work Item xong (${total.pct}%) · ${total.doing} đang làm · ${total.blocked} bị chặn · ${total.missing} chưa có Ticket.`);
+w(`**Toàn MVP:** ${total.done}/${total.total} việc xong (${total.pct}%) · ${total.doing} đang làm · ${total.blocked} bị chặn · ${total.missing} chưa có Ticket.`);
 w();
-
-w('## Theo Phase');
-w();
-w('| Phase | Tiến độ | Done | Doing | Todo | Blocked | Chưa có Ticket | Carry-over còn mở | Exit gate |');
+w('| Phase | Tiến độ | Xong | Đang làm | Todo | Bị chặn | Chưa có Ticket | Carry-over còn mở | Exit gate |');
 w('|---|---|---|---|---|---|---|---|---|');
 for (const p of phases) {
   const t = tally(p.items);
   w(
-    `| [${p.number}](${rel(join(PHASE_DIR, `phase-${p.number}.md`))}) ${p.name.replace(/^Phase \d+ — /, '')} | \`${bar(t.pct)}\` ${t.pct}% | ${t.done} | ${t.doing} | ${t.todo} | ${t.blocked} | ${t.missing} | ${openCarry(p.items)} | ${p.gate.checked}/${p.gate.total} |`,
+    `| [${p.number}](#phase-${p.number}) ${p.name.replace(/^Phase \d+ — /, '')} | \`${bar(t.pct)}\` ${t.pct}% | ${t.done} | ${t.doing} | ${t.todo} | ${t.blocked} | ${t.missing} | ${openCarry(p.items)} | ${p.gate.checked}/${p.gate.total} |`,
   );
 }
-w();
-
-w('## Theo Repo × Phase');
 w();
 w(`| Repo | ${phases.map((p) => `P${p.number}`).join(' | ')} | Tổng |`);
 w(`|---|${phases.map(() => '---').join('|')}|---|`);
@@ -471,65 +473,52 @@ for (const repo of REPO_ORDER) {
   w(`| ${repo} | ${cells.join(' | ')} | ${t.done}/${t.total} (${t.pct}%) |`);
 }
 w();
+const pins = ['CMS', 'Storefront'].map((r) => `${r} pin \`${versions[r] ?? '?'}\`${versions[r] && versions[r] === versions.latest ? ' ✅' : ' ⚠️'}`);
+w(`**Contract Version:** mới nhất \`${versions.latest ?? '?'}\`; ${pins.join(', ')}.`);
 
-w('## Theo Module');
-w();
-w('| Module | Phase | Done | Tổng | Tiến độ |');
-w('|---|---|---|---|---|');
-const modules = [...new Set(all.map((i) => i.module))];
-for (const m of modules) {
-  const mine = all.filter((i) => i.module === m);
-  const t = tally(mine);
-  const ph = [...new Set(mine.map((i) => i.id.match(/^P(\d+)/)[1]))].join(', ');
-  w(`| ${m} | ${ph} | ${t.done} | ${t.total} | \`${bar(t.pct)}\` ${t.pct}% |`);
-}
-w();
+const sortItems = (items) =>
+  [...items].sort((a, b) => phaseOf(a) - phaseOf(b) || REPO_ORDER.indexOf(a.repo) - REPO_ORDER.indexOf(b.repo));
+const planRow = (i, withPhase, serves = []) => {
+  const ticket = i.file ? `[${i.ref}](${rel(i.file)})` : i.status === 'missing' ? `chưa có, viết trước Phase ${phaseOf(i)}` : i.ref;
+  const raw = i.rawStatus && !['done', 'todo'].includes(i.rawStatus) && i.status !== 'blocked' ? ` (${i.rawStatus})` : '';
+  const wait = i.openBlockers?.length ? ` (chờ ${i.openBlockers.join(', ')})` : '';
+  const work = serves.length ? `${i.work} (cho ${serves.join(', ')})` : i.work;
+  return `| ${i.repo} |${withPhase ? ` ${phaseOf(i)} |` : ''} ${work} | ${ticket} | ${ICON[i.status]}${raw}${wait} |`;
+};
 
-w('## Contract Version');
-w();
-w('| Repo | Pin | Trạng thái |');
-w('|---|---|---|');
-w(`| Backend (tag mới nhất) | \`${versions.latest ?? '?'}\` | — |`);
-for (const repo of ['CMS', 'Storefront']) {
-  const v = versions[repo];
-  const ok = v && v === versions.latest;
-  w(`| ${repo} | \`${v ?? '?'}\` | ${ok ? '✅ khớp' : '⚠️ cũ hơn tag mới nhất'} |`);
-}
-w();
-
-w('## Chi tiết từng Phase');
 for (const p of phases) {
   w();
-  w(`### ${p.name}`);
+  const t = tally(p.items);
+  w(`## Phase ${p.number}`);
   w();
-  w('| ID | Module | Repo | Việc | Ticket | Carry-over | Trạng thái | Chặn bởi |');
-  w('|---|---|---|---|---|---|---|---|');
-  for (const i of p.items) {
-    const ticket = i.file ? `[${i.ref}](${rel(i.file)})` : i.ref;
-    const raw = i.rawStatus && !['done', 'todo'].includes(i.rawStatus) ? ` (${i.rawStatus})` : '';
-    const blockers = i.openBlockers?.length ? i.openBlockers.join(', ') : '';
-    w(`| ${i.id} | ${i.module} | ${i.repo} | ${i.work} | ${ticket} | ${i.carryOver ? '↩' : ''} | ${ICON[i.status]}${raw} | ${blockers} |`);
+  w(`[${p.name}](phases/phase-${p.number}.md): ${t.done}/${t.total} xong · ${t.doing} đang làm · ${t.blocked} bị chặn · ${t.missing} chưa có Ticket · exit gate ${p.gate.checked}/${p.gate.total}.`);
+  const shown = new Set();
+  if (p.number >= 1 && p.number <= 4) {
+    for (const f of features.filter((x) => x.phase === p.number && x.items.length)) {
+      w();
+      w(`### ${f.id} ${f.name}`);
+      w();
+      w('| Repo | Phase | Làm gì | Ticket | Trạng thái |');
+      w('|---|---|---|---|---|');
+      for (const i of sortItems(f.items)) {
+        w(planRow(i, true));
+        if (phaseOf(i) === p.number) shown.add(i);
+      }
+    }
+  }
+  const rest = p.items.filter((i) => !shown.has(i));
+  for (const m of [...new Set(rest.map((i) => i.module))]) {
+    w();
+    w(p.number >= 1 && p.number <= 4 ? `### Khác: ${m}` : `### ${m}`);
+    w();
+    w('| Repo | Làm gì | Ticket | Trạng thái |');
+    w('|---|---|---|---|');
+    for (const i of sortItems(rest.filter((x) => x.module === m))) w(planRow(i, false, i.features));
   }
 }
-w();
 
+w();
 w('## Cần xử lý');
-w();
-const missing = all.filter((i) => i.status === 'missing');
-w(`### Work Item chưa có Ticket (${missing.length})`);
-w();
-w('Tạo Ticket trong repo sở hữu trước khi Phase đó bắt đầu, rồi thay `NEW` bằng link.');
-w();
-for (const p of phases) {
-  const mine = missing.filter((i) => i.id.startsWith(`P${p.number}-`));
-  if (mine.length) w(`- **Phase ${p.number}:** ${mine.map((i) => `${i.id} (${i.repo})`).join(', ')}`);
-}
-w();
-const blocked = all.filter((i) => i.status === 'blocked');
-w(`### Bị chặn (${blocked.length})`);
-w();
-for (const i of blocked) w(`- ${i.id} ${i.ref}: chờ ${i.openBlockers.join(', ')}`);
-if (!blocked.length) w('Không có.');
 w();
 const unplacedCount = Object.values(unplaced).reduce((n, f) => n + f.length, 0);
 w(`### ❌ Ticket mở nằm ngoài kế hoạch (${unplacedCount})`);
@@ -543,10 +532,8 @@ w();
 // Finish what is open first: a repository starts a later Phase only when nothing startable is left in earlier ones.
 const ahead = [];
 for (const i of all.filter((x) => x.status === 'doing' && x.kind === 'ticket')) {
-  const phase = Number(i.id.match(/^P(\d+)/)[1]);
-  const startable = all.filter(
-    (x) => x.repo === i.repo && x.kind === 'ticket' && x.status === 'todo' && Number(x.id.match(/^P(\d+)/)[1]) < phase,
-  );
+  const phase = phaseOf(i);
+  const startable = all.filter((x) => x.repo === i.repo && x.kind === 'ticket' && x.status === 'todo' && phaseOf(x) < phase);
   if (startable.length) ahead.push(`- ${i.id} ${i.ref} (Phase ${phase}) đang làm trong khi ${i.repo} còn ${startable.length} việc làm được ở Phase trước: ${startable.map((x) => x.id).join(', ')}`);
 }
 w(`### Làm vượt Phase (${ahead.length})`);
@@ -561,110 +548,13 @@ w();
 for (const m of warnings) w(`- ${m}`);
 if (!warnings.length) w('Không có.');
 
-
-// ---------- plan.md: Phase → việc → what each repository does ----------
-
-const PLAN_FILE = join(PLAN_DIR, 'plan.md');
-const relPlan = (file) => relative(PLAN_DIR, file).replaceAll('\\', '/');
-const byId = new Map(all.map((i) => [i.id, i]));
-const phaseOf = (i) => Number(i.id.match(/^P(\d+)/)[1]);
-
-// Features: name and Phase from features.md, Work Items from feature-work-items.md.
-const features = [];
-{
-  const names = {};
-  for (const line of readFileSync(join(PLAN_DIR, 'features.md'), 'utf8').split('\n')) {
-    const c = line.split('|').map((x) => x.trim());
-    if (/^F\d+$/.test(c[1] ?? '')) names[c[1]] = { name: c[2], phase: Number(c[3]) };
-  }
-  for (const line of readFileSync(join(PLAN_DIR, 'feature-work-items.md'), 'utf8').split('\n')) {
-    const c = line.split('|').map((x) => x.trim());
-    if (!/^F\d+$/.test(c[1] ?? '') || !names[c[1]]) continue;
-    const ids = new Set();
-    for (const cell of c.slice(2)) {
-      for (const m of cell.matchAll(/P\d+-[A-Z0-9]+(?:-[A-Z0-9]+)*/g)) if (byId.has(m[0])) ids.add(m[0]);
-      // "P2-E2E-J1, J2, J3" names three journeys.
-      const e2e = cell.match(/(P\d+-E2E-)J\d+/);
-      if (e2e) for (const m of cell.matchAll(/(?<!-)\bJ(\d+)\b/g)) if (byId.has(`${e2e[1]}J${m[1]}`)) ids.add(`${e2e[1]}J${m[1]}`);
-    }
-    features.push({ id: c[1], ...names[c[1]], items: [...ids].map((id) => byId.get(id)) });
-  }
-}
-const featuresOf = (i) => features.filter((f) => f.items.includes(i)).map((f) => f.id);
-const sortItems = (items) =>
-  [...items].sort((a, b) => phaseOf(a) - phaseOf(b) || REPO_ORDER.indexOf(a.repo) - REPO_ORDER.indexOf(b.repo));
-const planRow = (i, withPhase) => {
-  const ticket = i.file ? `[${i.ref}](${relPlan(i.file)})` : i.status === 'missing' ? `chưa có, viết trước Phase ${phaseOf(i)}` : i.ref;
-  const wait = i.openBlockers?.length ? ` (chờ ${i.openBlockers.join(', ')})` : '';
-  const raw = i.rawStatus && !['done', 'todo'].includes(i.rawStatus) && i.status !== 'blocked' ? ` (${i.rawStatus})` : '';
-  return `| ${i.repo} |${withPhase ? ` ${phaseOf(i)} |` : ''} ${i.work} | ${ticket} | ${ICON[i.status]}${raw}${wait} |`;
-};
-
-const plan = [];
-const pw = (x = '') => plan.push(x);
-pw('# Kế hoạch theo Phase và repo');
-pw();
-pw(
-  `> Sinh bởi \`node scripts/audit.mjs\` ngày ${date}: không sửa tay. Sửa Work breakdown trong \`phases/\`, \`features.md\` hoặc \`feature-work-items.md\`, rồi chạy lại. Trạng thái là lúc sinh file; số mới nhất ở \`reports/\`. Thứ tự và các đợt: [Execution plan](roadmap.md#execution-plan).`,
-);
-pw();
-pw('Mỗi Phase chia theo việc. Phase 0 và 5 là nền móng nên chia theo Module; Phase 1–4 chia theo Feature, và một Feature liệt kê cả việc nền của nó ở Phase trước (cột Phase).');
-for (const p of phases) {
-  pw();
-  const t = tally(p.items);
-  pw(`## [${p.name}](phases/phase-${p.number}.md)`);
-  pw();
-  pw(`${t.done}/${t.total} xong · ${t.doing} đang làm · ${t.blocked} bị chặn · ${t.missing} chưa có Ticket · exit gate ${p.gate.checked}/${p.gate.total}.`);
-  const shown = new Set();
-  if (p.number >= 1 && p.number <= 4) {
-    for (const f of features.filter((x) => x.phase === p.number)) {
-      if (!f.items.length) continue;
-      pw();
-      pw(`### ${f.id} ${f.name}`);
-      pw();
-      pw('| Repo | Phase | Làm gì | Ticket | Trạng thái |');
-      pw('|---|---|---|---|---|');
-      for (const i of sortItems(f.items)) {
-        pw(planRow(i, true));
-        if (phaseOf(i) === p.number) shown.add(i);
-      }
-    }
-  }
-  const rest = p.items.filter((i) => !shown.has(i));
-  const modulesHere = [...new Set(rest.map((i) => i.module))];
-  for (const m of modulesHere) {
-    pw();
-    pw(p.number >= 1 && p.number <= 4 ? `### Khác: ${m}` : `### ${m}`);
-    pw();
-    pw('| Repo | Làm gì | Ticket | Trạng thái |');
-    pw('|---|---|---|---|');
-    for (const i of sortItems(rest.filter((x) => x.module === m))) {
-      const serves = featuresOf(i);
-      const row = planRow(i, false);
-      pw(serves.length ? row.replace(` | ${i.work} |`, ` | ${i.work} (cho ${serves.join(', ')}) |`) : row);
-    }
-  }
-}
-const planText = `${plan.join('\n')}\n`;
-if (flag('--plan')) {
-  writeFileSync(PLAN_FILE, planText);
-  console.log(`Đã ghi ${relative(ROOT, PLAN_FILE)}.`);
-  process.exit(0);
-}
-
 const report = `${out.join('\n')}\n`;
 const strictFailure = flag('--strict') && unplacedCount > 0;
 if (flag('--stdout')) {
   process.stdout.write(report);
 } else {
-  const target = join(REPORT_DIR, `status-${date}.md`);
-  if (existsSync(target) && !flag('--force')) {
-    console.error(`${relative(ROOT, target)} đã tồn tại. Snapshot không được sửa; dùng --force nếu chắc chắn.`);
-    process.exit(1);
-  }
-  writeFileSync(target, report);
-  writeFileSync(PLAN_FILE, planText);
-  console.log(`Đã ghi ${relative(ROOT, target)}: ${total.done}/${total.total} Work Item xong (${total.pct}%).`);
+  writeFileSync(PLAN_FILE, report);
+  console.log(`Đã ghi ${relative(ROOT, PLAN_FILE)}: ${total.done}/${total.total} việc xong (${total.pct}%).`);
 }
 if (strictFailure) {
   console.error(`${unplacedCount} open Ticket(s) sit outside the plan; see "Ticket mở nằm ngoài kế hoạch".`);
