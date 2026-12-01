@@ -20,6 +20,8 @@ cd fashion-store
 scripts/bootstrap.sh   # cài công cụ, clone 3 repo, cài dependency, tạo file env
 ```
 
+Sau khi cài, chạy `node scripts/doctor.mjs`: nó kiểm công cụ và phiên bản, Node của từng repo, đăng nhập `gh`, trạng thái 3 repo, PostgreSQL, Redis và Mailpit (trên Windows thêm `core.symlinks` và Developer Mode). Mỗi dòng `FAIL` có kèm lệnh sửa. Script chỉ đọc, không sửa gì trên máy.
+
 ### PostgreSQL
 
 Chạy một lần để tạo user và database khớp với `DATABASE_URL` mặc định trong `be-demo/.env`:
@@ -42,6 +44,7 @@ Sau đó chạy migration của Backend theo README của `be-demo`.
 | Cài dependency cả 3 repo (npm hoặc pnpm tùy repo) | `mani run install --all` |
 | Kiểm tra lỗ hổng dependency | `mani run audit --all` |
 | Đẩy skill và hướng dẫn chung xuống 3 repo | `scripts/sync.sh` |
+| Kiểm máy dev khi có gì đó không chạy | `node scripts/doctor.mjs` |
 | Kiểm link và anchor trong tài liệu workspace | `node scripts/check-docs.mjs` |
 | Mở cả 3 repo trong VS Code | `code fashion-store.code-workspace` |
 

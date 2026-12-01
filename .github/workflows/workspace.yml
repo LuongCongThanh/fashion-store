@@ -26,6 +26,12 @@ jobs:
           node-version: 24
       - name: Workspace script tests
         run: node --test "scripts/*.test.mjs"
+      # The runner lacks mani, mprocs and PostgreSQL, so doctor reports FAIL lines; the step only proves it runs to the end.
+      - name: Doctor runs on this platform
+        shell: bash
+        run: |
+          node scripts/doctor.mjs | tee "$RUNNER_TEMP/doctor.txt" || true
+          grep -E '^[0-9]+ OK · [0-9]+ WARN · [0-9]+ FAIL$' "$RUNNER_TEMP/doctor.txt"
 
   cross-repo:
     runs-on: ubuntu-latest
