@@ -39,3 +39,4 @@ Run `node scripts/audit.mjs` from the workspace root. It writes `reports/status-
 - Snapshots in `reports/` are never edited. Record a new state as a new dated file.
 - Product states use the Backend terms `draft`, `active`, `archived`. "Back-office" is the operating surface; the application is the CMS.
 - One fact lives in one file. Link to it instead of repeating it.
+- These repositories are public. A document here speaks only about this project: no names, paths or data of the machine, other people or other projects. Reviewers of a docs PR check this line.

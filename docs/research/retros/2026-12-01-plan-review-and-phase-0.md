@@ -67,6 +67,16 @@ Mục tiêu của retro: cải tiến **môi trường** (check tự động, st
 - **Nhóm:** Tool economy.
 - **Sửa:** `docs/testing/quality-gates.md` có bảng "job CI của từng repo", để tra một chỗ thay vì đọc 3 workflow.
 
+## Theo dõi (2026-12-01)
+
+- Mục 1: be-demo#67, storefront#56.
+- Mục 2: workspace#03.
+- Mục 3: đã sửa ở Backend (`.claude/rules/git-workflow.md` trỏ tới `git-flow.md`).
+- Mục 4: workspace#02.
+- Mục 5, 8: workspace#04.
+- Mục 6: đã sửa (`ignore` major trong `dependabot.yml` của Backend và CMS); bật thêm Dependabot security updates, secret scanning và push protection ở cả 4 repo.
+- Mục 7: workspace#05.
+
 ## Thứ tự đề xuất
 
 1. Mục 1, 3, 6: nhỏ, sửa ngay, bỏ hẳn việc nhờ người dùng chạy lệnh.

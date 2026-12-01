@@ -49,3 +49,5 @@ Mailpit (xem email Backend gửi): http://localhost:8025
 ## Agent
 
 Claude Code, Codex và Copilot đều đọc [AGENTS.md](AGENTS.md). Tên gọi dùng chung nằm trong [GLOSSARY.md](GLOSSARY.md).
+
+Mở agent tại thư mục `fashion-store/` này, không phải thư mục cha: chỉ khi đó agent đọc được `AGENTS.md` của workspace và cấu hình riêng `.claude/settings.local.json` (phạm vi tin cậy của auto mode; file này không commit). Mỗi repo app có bản `.claude/settings.local.json` riêng cho khi mở thẳng trong repo đó.
