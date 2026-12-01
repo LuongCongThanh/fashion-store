@@ -1,0 +1,28 @@
+# Phase 0 không còn việc phải quyết
+
+Labels: wayfinder:map
+
+## Destination
+
+Mọi quyết định mà Foundation và exit gate của [Phase 0](../../../business-implementation/phases/phase-0.md) cần đều đã chốt và ghi vào Ticket hoặc ADR của repo sở hữu. Đích đạt khi mọi Ticket thực thi Phase 0 làm được mà không agent nào phải tự chọn thay người dùng.
+
+## Notes
+
+- Lập ngày 2026-12-01. Map chỉ lập kế hoạch: mỗi ticket ra một quyết định, không ra code. Ticket thực thi Phase 0 (be-demo#58–#64, chuỗi cms#06 04d→10, storefront#54/#55…) nằm ngoài map, theo dõi bằng `node scripts/audit.mjs`.
+- Mỗi phiên đọc skill wayfinder; ticket grilling gọi thêm grilling và domain-modeling. Đọc `AGENTS.md` của repo bị ảnh hưởng. Domain nghiệp vụ do Backend sở hữu (`be-demo/GLOSSARY.md`, `be-demo/docs/business/`).
+- Ticket dùng format của map CMS: `Type`, `Labels: wayfinder:<type>`, `Status: open|closed`, `Assignee:` (claim), `Blocked by:` theo số ticket trong `issues/`. Frontier = open, chưa claim, mọi blocker đã closed.
+- Ticket research ghi kết quả trên nhánh `research/<tên>` (đẩy lên, không mở PR) và để link trong ticket.
+- Một quyết định đổi Ticket của repo khác: sửa Ticket đó trong một PR của repo đó, link PR vào resolution.
+
+## Decisions so far
+
+## Not yet specified
+
+- **Duyệt Product list reference** ([cms#01/07](../../../../cms/docs/plan/tasks/todo/01-ui-ux-hardening/issues/07-product-list-reference.md)): duyệt trên code sau Products pilot (cms#06/07), không trên nhánh `feat/product-list-reference` ngày 2026-11-09. Thành ticket prototype khi cms#06/07 merge; khi đó mới rõ phải duyệt lại toàn bộ hay chỉ phần lệch.
+- Quyết định nảy ra từ ticket 03 (chỗ thiếu của Tier 1 có thể sinh Ticket Backend mới cho Phase 2–3) và ticket 05 (phương án sở hữu `users` có thể đổi Ticket be-demo#30, #53).
+
+## Out of scope
+
+- Ticket thực thi Phase 0 đã có, kể cả be-demo#52: quy tắc nghiệp vụ đã chốt ở be-demo PR #157, câu còn mở (`return_shipping_paid_by`) ticket tự hỏi người dùng. Quyết định 2026-12-01.
+- Quyết định của Phase 1–5 (lập theo quy tắc rolling planning trước khi Phase đó bắt đầu).
+- Chi tiết thiết kế bên trong từng Ticket CMS restructure: agent làm theo ADR của CMS.
