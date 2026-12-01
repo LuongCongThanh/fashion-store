@@ -42,6 +42,7 @@ Sau đó chạy migration của Backend theo README của `be-demo`.
 | Cài dependency cả 3 repo (npm hoặc pnpm tùy repo) | `mani run install --all` |
 | Kiểm tra lỗ hổng dependency | `mani run audit --all` |
 | Đẩy skill và hướng dẫn chung xuống 3 repo | `scripts/sync.sh` |
+| Kiểm link và anchor trong tài liệu workspace | `node scripts/check-docs.mjs` |
 | Mở cả 3 repo trong VS Code | `code fashion-store.code-workspace` |
 
 Mailpit (xem email Backend gửi): http://localhost:8025
