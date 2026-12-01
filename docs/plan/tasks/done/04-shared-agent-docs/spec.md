@@ -37,6 +37,6 @@ Work Item `P0-FND-WS-AGENTDOCS` trong [Phase 0](../../../../business-implementat
 
 ## Tiêu chí hoàn tất
 
-- [ ] `scripts/sync.sh --check` xanh sau khi 3 PR sync merge.
+- [x] `scripts/sync.sh --check` xanh sau khi 3 PR sync merge.
 - [x] Bảng job CI khớp với `.github/workflows/*.yml` hiện tại của 4 repo.
 - [x] Kiểm tra link tài liệu đạt.
