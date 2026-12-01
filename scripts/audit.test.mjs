@@ -1,0 +1,402 @@
+// Tests for scripts/audit.mjs. Run: node --test "scripts/*.test.mjs"
+//
+// The tests build a fake workspace (Phase files, three application repositories, Journeys) in a temporary folder
+// and stub git, so they need neither the real repositories nor their tags.
+
+import assert from 'node:assert/strict';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { after, before, describe, test } from 'node:test';
+
+import {
+  buildReport,
+  folderStatus,
+  frontmatter,
+  locate,
+  movedCandidates,
+  normaliseStatus,
+  readTicket,
+  resolveBlocker,
+  splitList,
+  tasksRoot,
+} from './audit.mjs';
+
+// ---------- fake workspace ----------
+
+let root;
+const write = (path, text) => {
+  const file = join(root, path);
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, text);
+  return file;
+};
+const spec = ({ status, blockedBy = [], cross, title = 'Ticket' }) =>
+  [
+    '---',
+    `status: ${status}`,
+    'pr:',
+    blockedBy.length ? `blocked-by:\n${blockedBy.map((b) => `  - ${b}`).join('\n')}` : 'blocked-by: []',
+    '---',
+    '',
+    `# ${title}`,
+    '',
+    cross ? `Cross-repo blocked by: ${cross}` : 'Cross-repo blocked by: —',
+    '',
+  ].join('\n');
+
+const BI = 'docs/business-implementation';
+
+function buildWorkspace() {
+  root = mkdtempSync(join(tmpdir(), 'audit-test-'));
+
+  // Backend: YAML `status:` Tickets.
+  write('be-demo/docs/plan/tasks/todo/28-cod-checkout/spec.md', spec({ status: 'in-progress', title: 'COD checkout' }));
+  write('be-demo/docs/plan/tasks/done/30-buyer-order-access/spec.md', spec({ status: 'done', title: 'Buyer order access' }));
+  write(
+    'be-demo/docs/plan/tasks/todo/51-order-stock-movements/spec.md',
+    spec({ status: 'ready-for-agent', blockedBy: ['28-cod-checkout'], title: 'Stock movements' }),
+  );
+  // Linked from the Phase as todo/, but already moved to done/.
+  write('be-demo/docs/plan/tasks/done/54-google-login-lock-check/spec.md', spec({ status: 'done', title: 'Google lock' }));
+  // An open Ticket no Phase lists.
+  write('be-demo/docs/plan/tasks/todo/70-stray/spec.md', spec({ status: 'todo', title: 'Stray' }));
+
+  // CMS: `Status:` lines per issue, sibling blockers by number.
+  const cms = 'cms/docs/plan/tasks/todo/06-cms-architecture-design';
+  write(`${cms}/spec.md`, '# CMS architecture\n');
+  write(`${cms}/issues/04c-auth.md`, '# Auth\n\nStatus: done\n');
+  write(`${cms}/issues/06-typed.md`, '# Typed endpoints\n\nStatus: ready-for-agent\n');
+  write(`${cms}/issues/07-products.md`, '# Products pilot\n\nStatus: needs-triage\n\nBlocked by: 04c, 06\n');
+  write(`${cms}/issues/08-categories.md`, '# Categories\n\nStatus: resolved — 2026-11-30\n');
+  write('cms/.env.development', 'VITE_CONTRACT=openapi-v0.7.0\n');
+
+  // Storefront: blocked across repositories.
+  write(
+    'fe-ecommerce-nike-style/docs/plan/tasks/todo/53-order-history/spec.md',
+    spec({ status: 'todo', cross: 'be-demo#30, cms#06/08, openapi-v0.7.1', title: 'Order history' }),
+  );
+  write(
+    'fe-ecommerce-nike-style/docs/plan/tasks/todo/51-server-cart/spec.md',
+    spec({ status: 'todo', cross: 'be-demo#51, openapi-v0.9.0', title: 'Server cart' }),
+  );
+  write(
+    'fe-ecommerce-nike-style/docs/plan/tasks/todo/49-catalog/spec.md',
+    spec({ status: 'todo', cross: 'be-demo#99', title: 'Catalog' }),
+  );
+  write('fe-ecommerce-nike-style/scripts/gen-api.mjs', "const tag = 'openapi-v0.7.1';\n");
+
+  // Workspace.
+  write('docs/plan/tasks/todo/01-e2e-suite/spec.md', spec({ status: 'ready-for-agent', title: 'E2E suite' }));
+  write(
+    'docs/testing/critical-journeys.md',
+    ['| ID | Journey | Status |', '|---|---|---|', '| J0 | Browse catalog | Chạy được |', '| J1 | COD | Chưa build |', ''].join('\n'),
+  );
+  write(`${BI}/features.md`, ['| ID | Feature | Phase |', '|---|---|---|', '| F01 | Category tree | 1 |', ''].join('\n'));
+
+  const be = '../../../be-demo/docs/plan/tasks';
+  const sf = '../../../fe-ecommerce-nike-style/docs/plan/tasks/todo';
+  write(
+    `${BI}/phases/phase-0.md`,
+    [
+      '# Phase 0 — Foundation',
+      '',
+      '## Work breakdown',
+      '',
+      '| ID | Module | Repo | Work | Ticket | Carry-over | Feature |',
+      '|---|---|---|---|---|---|---|',
+      '| P0-CON-BE | Contract | Backend | Publish the contract | CONTRACT |  |  |',
+      `| P0-ORD-BE | Orders | Backend | Stock movements | [be-demo#51](${be}/todo/51-order-stock-movements/spec.md) | yes |  |`,
+      `| P0-IDN-BE | Identity | Backend | Google lock | [be-demo#54][be-54] | yes |  |`,
+      `| P0-CAT-CMS | Catalog | CMS | Products pilot | [cms#06/07](../../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/07-products.md) |  |  |`,
+      `| P0-ORD-SF | Orders | Storefront | Order history | [storefront#53](${sf}/53-order-history/spec.md) |  |  |`,
+      `| P0-CRT-SF | Cart | Storefront | Server cart | [storefront#51](${sf}/51-server-cart/spec.md) |  |  |`,
+      `| P0-CAT-SF | Catalog | Storefront | Catalog | [storefront#49](${sf}/49-catalog/spec.md) |  |  |`,
+      '| P0-E2E-WS | E2E | Workspace | E2E suite | [workspace#01](../../plan/tasks/todo/01-e2e-suite/spec.md) |  |  |',
+      '| P0-GONE-WS | E2E | Workspace | Missing file | [workspace#09](../../plan/tasks/todo/09-gone/spec.md) |  |  |',
+      '',
+      '## Phase exit checklist',
+      '',
+      '- [x] Contract published',
+      '- [ ] Everything else',
+      '',
+      `[be-54]: ${be}/todo/54-google-login-lock-check/spec.md`,
+      '',
+    ].join('\n'),
+  );
+  write(
+    `${BI}/phases/phase-1.md`,
+    [
+      '# Phase 1 — Catalog',
+      '',
+      '## Work breakdown',
+      '',
+      '| ID | Module | Repo | Work | Ticket | Carry-over | Feature |',
+      '|---|---|---|---|---|---|---|',
+      '| P1-E2E-J0 | E2E | Workspace | J0 browse | J0 |  | F01 |',
+      '| P1-E2E-J9 | E2E | Workspace | J9 unknown | J9 |  |  |',
+      '| P1-NEW-CMS | Catalog | CMS | Not written yet | NEW |  | F01 |',
+      '',
+      '## Phase exit checklist',
+      '',
+      '- [ ] Catalog accepted',
+      '',
+    ].join('\n'),
+  );
+}
+
+// git stub: the Backend has two Contract Versions; dev equals the latest one unless told otherwise.
+const gitStub =
+  ({ devContract = '{"v":"0.7.1"}' } = {}) =>
+  (args) => {
+    if (args.includes('tag')) return 'openapi-v0.7.1\nopenapi-v0.7.0\n';
+    const ref = args.at(-1).split(':')[0];
+    if (ref === 'openapi-v0.7.1') return '{"v":"0.7.1"}';
+    if (ref === 'origin/dev' && devContract !== null) return devContract;
+    throw new Error(`no ${ref}`);
+  };
+
+const run = (options = {}) => buildReport({ root, date: '2026-12-02', git: gitStub(options) });
+const row = (report, id) => report.split('\n').find((l) => l.includes(id)) ?? '';
+
+before(buildWorkspace);
+after(() => rmSync(root, { recursive: true, force: true }));
+
+// ---------- reading Tickets ----------
+
+describe('normaliseStatus', () => {
+  test('maps every repository status onto done, doing, dropped or todo', () => {
+    assert.equal(normaliseStatus('done'), 'done');
+    assert.equal(normaliseStatus('Resolved — 2026-11-19'), 'done');
+    assert.equal(normaliseStatus('superseded (split into 04a)'), 'done');
+    assert.equal(normaliseStatus('in-progress'), 'doing');
+    assert.equal(normaliseStatus('wontfix'), 'dropped');
+    assert.equal(normaliseStatus('ready-for-agent'), 'todo');
+    assert.equal(normaliseStatus('needs-triage'), 'todo');
+    assert.equal(normaliseStatus(undefined), 'todo');
+  });
+});
+
+describe('frontmatter and splitList', () => {
+  test('reads scalars, empty lists and list items', () => {
+    const fm = frontmatter('---\nstatus: todo\npr:\nblocked-by:\n  - 28-cod-checkout\n  - 06\n---\n# T');
+    assert.deepEqual(fm, { status: 'todo', pr: [], 'blocked-by': ['28-cod-checkout', '06'] });
+  });
+  test('returns null without frontmatter', () => {
+    assert.equal(frontmatter('# T\n\nStatus: done'), null);
+  });
+  test('splitList drops placeholders and bold markers', () => {
+    assert.deepEqual(splitList('**be-demo#30**, cms#06/08; openapi-v0.7.1'), ['be-demo#30', 'cms#06/08', 'openapi-v0.7.1']);
+    assert.deepEqual(splitList('—'), []);
+    assert.deepEqual(splitList('none'), []);
+  });
+});
+
+describe('readTicket', () => {
+  test('YAML `status:` with blockers and a cross-repository line', () => {
+    const t = readTicket(join(root, 'fe-ecommerce-nike-style/docs/plan/tasks/todo/53-order-history/spec.md'), root);
+    assert.equal(t.title, 'Order history');
+    assert.equal(t.status, 'todo');
+    assert.deepEqual(t.blockers, []);
+    assert.deepEqual(t.cross, ['be-demo#30', 'cms#06/08', 'openapi-v0.7.1']);
+  });
+  test('`Status:` line and `Blocked by:` line (CMS issue)', () => {
+    const t = readTicket(join(root, 'cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/07-products.md'), root);
+    assert.equal(t.rawStatus, 'needs-triage');
+    assert.equal(t.status, 'todo');
+    assert.deepEqual(t.blockers, ['04c', '06']);
+  });
+  test('CRLF line endings (Windows checkout) read the same as LF', () => {
+    const file = write('be-demo/docs/plan/tasks/todo/13-crlf/spec.md', spec({ status: 'done', blockedBy: ['06'], title: 'CRLF' }).replaceAll('\n', '\r\n'));
+    const t = readTicket(file, root);
+    assert.equal(t.status, 'done');
+    assert.equal(t.title, 'CRLF');
+    assert.deepEqual(t.blockers, ['06']);
+  });
+  test('without a status line the folder decides', () => {
+    const file = write('be-demo/docs/plan/tasks/done/12-no-status/spec.md', '# No status\n');
+    assert.equal(readTicket(file, root).status, 'done');
+  });
+});
+
+describe('folderStatus', () => {
+  test('reads the folder with either separator', () => {
+    assert.equal(folderStatus('/r/docs/plan/tasks/done/12-x/spec.md'), 'done');
+    assert.equal(folderStatus('C:\\r\\docs\\plan\\tasks\\done\\12-x\\spec.md'), 'done');
+    assert.equal(folderStatus('C:\\r\\docs\\plan\\tasks\\wontfix\\12-x\\spec.md'), 'wontfix');
+    assert.equal(folderStatus('C:\\r\\docs\\plan\\tasks\\todo\\12-x\\spec.md'), 'todo');
+  });
+});
+
+// ---------- resolving blockers and moved Tickets ----------
+
+describe('resolveBlocker', () => {
+  test('same-repository Ticket folder', () => {
+    const from = join(root, 'be-demo/docs/plan/tasks/todo/51-order-stock-movements/spec.md');
+    assert.equal(resolveBlocker(from, '28-cod-checkout'), join(root, 'be-demo/docs/plan/tasks/todo/28-cod-checkout/spec.md'));
+    assert.equal(resolveBlocker(from, '30-buyer-order-access'), join(root, 'be-demo/docs/plan/tasks/done/30-buyer-order-access/spec.md'));
+    assert.equal(resolveBlocker(from, '99-nothing'), null);
+  });
+  test('sibling issue by number, with or without a letter', () => {
+    const issues = join(root, 'cms/docs/plan/tasks/todo/06-cms-architecture-design/issues');
+    const from = join(issues, '07-products.md');
+    assert.equal(resolveBlocker(from, '06'), join(issues, '06-typed.md'));
+    assert.equal(resolveBlocker(from, '6'), join(issues, '06-typed.md'));
+    assert.equal(resolveBlocker(from, '04c'), join(issues, '04c-auth.md'));
+    assert.equal(resolveBlocker(from, '09'), null);
+  });
+});
+
+describe('Windows paths', () => {
+  test('tasksRoot finds the tasks folder with `\\` separators', () => {
+    assert.equal(tasksRoot('C:\\ws\\be-demo\\docs\\plan\\tasks\\todo\\51-x\\spec.md'), 'C:\\ws\\be-demo\\docs\\plan\\tasks');
+    assert.equal(tasksRoot('/ws/be-demo/docs/plan/tasks/todo/51-x/spec.md'), '/ws/be-demo/docs/plan/tasks');
+    assert.equal(tasksRoot('/ws/README.md'), null);
+  });
+  test('movedCandidates swaps the status folder with `\\` separators', () => {
+    const file = 'C:\\ws\\be-demo\\docs\\plan\\tasks\\todo\\54-x\\spec.md';
+    assert.deepEqual(movedCandidates(file), [
+      'C:\\ws\\be-demo\\docs\\plan\\tasks\\done\\54-x\\spec.md',
+      'C:\\ws\\be-demo\\docs\\plan\\tasks\\wontfix\\54-x\\spec.md',
+    ]);
+  });
+  test('locate follows a Ticket moved to done/ on a Windows path', () => {
+    const moved = 'C:\\ws\\be-demo\\docs\\plan\\tasks\\done\\54-x\\spec.md';
+    const found = locate('C:\\ws\\be-demo\\docs\\plan\\tasks\\todo\\54-x\\spec.md', (f) => f === moved);
+    assert.deepEqual(found, { file: moved, stale: true });
+  });
+});
+
+describe('locate', () => {
+  test('an existing file is not stale', () => {
+    const file = join(root, 'be-demo/docs/plan/tasks/todo/28-cod-checkout/spec.md');
+    assert.deepEqual(locate(file), { file, stale: false });
+  });
+  test('a Ticket moved from todo/ to done/ is found and marked stale', () => {
+    const found = locate(join(root, 'be-demo/docs/plan/tasks/todo/30-buyer-order-access/spec.md'));
+    assert.deepEqual(found, { file: join(root, 'be-demo/docs/plan/tasks/done/30-buyer-order-access/spec.md'), stale: true });
+  });
+  test('a file that is nowhere returns null', () => {
+    assert.equal(locate(join(root, 'be-demo/docs/plan/tasks/todo/98-gone/spec.md')), null);
+  });
+});
+
+// ---------- the whole report ----------
+
+describe('buildReport', () => {
+  test('a Work Item blocked by an open same-repository Ticket is blocked', () => {
+    assert.match(row(run().report, 'Stock movements'), /🟠 blocked \(chờ 28-cod-checkout\)/);
+  });
+
+  test('sibling blockers: done ones are dropped, open ones are listed', () => {
+    assert.match(row(run().report, 'Products pilot'), /🟠 blocked \(chờ 06\) \|$/);
+  });
+
+  test('cross-repository blockers that are done or published do not block', () => {
+    assert.match(row(run().report, 'Order history'), /⚪ todo \|$/);
+  });
+
+  test('cross-repository blockers that are open or unpublished block', () => {
+    assert.match(row(run().report, 'Server cart'), /🟠 blocked \(chờ be-demo#51, openapi-v0\.9\.0\)/);
+  });
+
+  test('an unknown cross-repository blocker is marked (?)', () => {
+    assert.match(row(run().report, '| Catalog |'), /chờ be-demo#99 \(\?\)/);
+  });
+
+  test('a link to a Ticket moved to done/ counts it done and warns the link is stale, not missing', () => {
+    const { report } = run();
+    assert.match(row(report, 'Google lock'), /✅ done/);
+    assert.match(report, /P0-IDN-BE: link tới be-demo#54 đã cũ, Ticket nằm ở be-demo[\\/]docs[\\/]plan[\\/]tasks[\\/]done/);
+    assert.doesNotMatch(report, /P0-IDN-BE: link .* không trỏ tới file nào/);
+  });
+
+  test('a link to no file at all is reported missing', () => {
+    const { report } = run();
+    assert.match(row(report, 'Missing file'), /🔴 chưa có Ticket/);
+    assert.match(report, /P0-GONE-WS: link \.\.\/\.\.\/plan\/tasks\/todo\/09-gone\/spec\.md không trỏ tới file nào/);
+  });
+
+  test('CONTRACT is done when dev matches the latest tag', () => {
+    assert.match(row(run().report, 'Publish the contract'), /contract openapi-v0\.7\.1 \| ✅ done \(đã phát hành\)/);
+  });
+
+  test('CONTRACT is todo when dev has unpublished changes', () => {
+    const { report } = run({ devContract: '{"v":"next"}' });
+    assert.match(row(report, 'Publish the contract'), /⚪ todo \(dev có thay đổi chưa phát hành\)/);
+    assert.match(report, /có thay đổi contract chưa phát hành/);
+  });
+
+  test('CONTRACT is todo when the contract cannot be read', () => {
+    assert.match(row(run({ devContract: null }).report, 'Publish the contract'), /⚪ todo \(không đọc được\)/);
+  });
+
+  test('a Journey counts only when e2e/ exists', () => {
+    assert.match(row(run().report, 'J0 browse'), /⚪ todo \(Chạy được, chưa có e2e\/\)/);
+    mkdirSync(join(root, 'e2e'));
+    try {
+      assert.match(row(run().report, 'J0 browse'), /✅ done/);
+    } finally {
+      rmSync(join(root, 'e2e'), { recursive: true });
+    }
+  });
+
+  test('an unknown Journey is reported missing', () => {
+    const { report } = run();
+    assert.match(row(report, 'J9 unknown'), /🔴 chưa có Ticket/);
+    assert.match(report, /P1-E2E-J9: hành trình J9 không có/);
+  });
+
+  test('NEW is a Work Item without a Ticket, due before its Phase', () => {
+    assert.match(row(run().report, 'Not written yet'), /chưa có, viết trước Phase 1 \| 🔴 chưa có Ticket/);
+  });
+
+  test('an open Ticket that no Phase lists is counted outside the plan', () => {
+    const { report, unplacedCount } = run();
+    assert.equal(unplacedCount, 3); // be-demo 28 (in progress) and 70-stray, CMS 06-typed
+    assert.match(report, /\*\*Backend\*\* \(2\): .*`docs[\\/]plan[\\/]tasks[\\/]todo[\\/]70-stray[\\/]spec\.md`/);
+  });
+
+  test('a later-Phase Ticket in progress while an earlier one is startable is flagged', () => {
+    // be-demo#28 is in progress; place it in Phase 1 while be-demo has startable Phase 0 work.
+    const file = write(
+      `${BI}/phases/phase-2.md`,
+      [
+        '# Phase 2 — Orders',
+        '',
+        '## Work breakdown',
+        '',
+        '| ID | Module | Repo | Work | Ticket | Carry-over | Feature |',
+        '|---|---|---|---|---|---|---|',
+        '| P2-ORD-BE | Orders | Backend | COD | [be-demo#28](../../../be-demo/docs/plan/tasks/todo/28-cod-checkout/spec.md) |  |  |',
+        '',
+      ].join('\n'),
+    );
+    try {
+      assert.match(run().report, /### Làm vượt Phase \(0\)/); // Backend's Phase 0 items are blocked or done
+      rmSync(join(root, 'be-demo/docs/plan/tasks/todo/51-order-stock-movements/spec.md'));
+      write(
+        'be-demo/docs/plan/tasks/todo/51-order-stock-movements/spec.md',
+        spec({ status: 'ready-for-agent', title: 'Stock movements' }),
+      );
+      assert.match(run().report, /- P2-ORD-BE be-demo#28 \(Phase 2\) đang làm trong khi Backend còn 1 việc làm được ở Phase trước: P0-ORD-BE/);
+    } finally {
+      rmSync(file);
+      write(
+        'be-demo/docs/plan/tasks/todo/51-order-stock-movements/spec.md',
+        spec({ status: 'ready-for-agent', blockedBy: ['28-cod-checkout'], title: 'Stock movements' }),
+      );
+    }
+  });
+
+  test('totals, exit gate and Contract pins', () => {
+    const { report, total } = run();
+    assert.equal(total.total, 12);
+    assert.match(report, /\| \[0\]\(#phase-0\) Foundation \|.* \| 1\/2 \|$/m);
+    assert.match(report, /CMS pin `openapi-v0\.7\.0` ⚠️, Storefront pin `openapi-v0\.7\.1` ✅/);
+  });
+
+  test('links in the report use `/` on every platform', () => {
+    for (const [, link] of run().report.matchAll(/\]\(([^)]+)\)/g)) assert.doesNotMatch(link, /\\/);
+  });
+});
