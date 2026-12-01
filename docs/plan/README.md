@@ -6,4 +6,4 @@ Quy ước giống Backend: thư mục `tasks/{todo,done,wontfix}/NN-<slug>/spec
 
 | # | Ticket | Status |
 |---|---|---|
-| 01 | [Dựng bộ E2E full-stack và chạy J0](tasks/todo/01-full-stack-e2e-suite/spec.md) | todo |
+| 01 | [Dựng bộ E2E full-stack và chạy J0](tasks/todo/01-full-stack-e2e-suite/spec.md) | ready-for-agent |
