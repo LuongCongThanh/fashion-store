@@ -171,7 +171,7 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 [be-52]: ../../../be-demo/docs/plan/tasks/todo/52-after-delivery-rules-design/spec.md
 [be-57]: ../../../be-demo/docs/plan/tasks/todo/57-users-table-ownership/spec.md
 [sf-33]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/33-remove-admin-route-guard/spec.md
-[ws-01]: ../../plan/tasks/todo/01-full-stack-e2e-suite/spec.md
+[ws-01]: ../../plan/tasks/done/01-full-stack-e2e-suite/spec.md
 [adr-3]: ../../adr/0003-full-stack-e2e-in-workspace.md
 [sf-54]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/54-api-client-foundation/spec.md
 [sf-55]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/55-mock-boundary-real-backend-e2e/spec.md

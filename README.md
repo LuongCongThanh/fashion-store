@@ -45,6 +45,7 @@ Sau đó chạy migration của Backend theo README của `be-demo`.
 | Kiểm tra lỗ hổng dependency | `mani run audit --all` |
 | Đẩy skill và hướng dẫn chung xuống 3 repo | `scripts/sync.sh` |
 | Kiểm máy dev khi có gì đó không chạy | `node scripts/doctor.mjs` |
+| Chạy bộ E2E full-stack (dừng `mprocs` trước) | `cd e2e && npx playwright test` ([hướng dẫn](e2e/README.md)) |
 | Kiểm link và anchor trong tài liệu workspace | `node scripts/check-docs.mjs` |
 | Mở cả 3 repo trong VS Code | `code fashion-store.code-workspace` |
 

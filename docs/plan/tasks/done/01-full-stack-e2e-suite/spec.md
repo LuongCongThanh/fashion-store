@@ -1,6 +1,6 @@
 ---
-status: ready-for-agent
-pr:
+status: done
+pr: #34
 blocked-by: []
 ---
 
@@ -20,10 +20,16 @@ Tạo `e2e/` ở gốc workspace: một project Playwright riêng, script khởi
 
 ## Tiêu chí hoàn tất
 
-- [ ] `e2e/` có `package.json`, `playwright.config.ts`, script khởi động Redis, Mailpit, Backend (`DATABASE_URL` trỏ `fashion_store_e2e`), Storefront và CMS ở build production, tắt MSW.
-- [ ] Mỗi lần chạy reset database bằng `prisma migrate reset --force` và seed một lần; mỗi test tự tạo dữ liệu với mã duy nhất.
+- [x] `e2e/` có `package.json`, `playwright.config.ts`, script khởi động Redis, Mailpit, Backend (`DATABASE_URL` trỏ `fashion_store_e2e`), Storefront và CMS ở build production, tắt MSW.
+- [x] Mỗi lần chạy reset database bằng `prisma migrate reset --force` và seed một lần; mỗi test tự tạo dữ liệu với mã duy nhất.
 - [ ] J0 chạy xanh: chỉ Sản phẩm `active` hiện; giá bằng Giá áp dụng từ Backend; Sản phẩm hết hàng theo quyết định "PDP availability UX" (BR-CAT-07, BR-CAT-08, BR-PRC-03).
-- [ ] Khi fail lưu trace, video, screenshot và log Backend làm artifact.
-- [ ] Workflow nightly của workspace checkout ba repo và chạy bộ này ([quality gates](../../../../testing/quality-gates.md)).
-- [ ] `critical-journeys.md` ghi đúng trạng thái J0 và J7 theo kết quả chạy thật.
-- [ ] `mprocs`/`mani` hoặc README workspace có lệnh chạy bộ E2E ở máy local.
+- [x] Khi fail lưu trace, video, screenshot và log Backend làm artifact.
+- [x] Workflow nightly của workspace checkout ba repo và chạy bộ này ([quality gates](../../../../testing/quality-gates.md)).
+- [x] `critical-journeys.md` ghi đúng trạng thái J0 và J7 theo kết quả chạy thật.
+- [x] `mprocs`/`mani` hoặc README workspace có lệnh chạy bộ E2E ở máy local.
+
+## Kết quả
+
+- Bộ chạy, reset/seed, artifact, workflow nightly và lệnh local đã xong (PR #34).
+- J0 xanh cho hai phần đầu (chỉ `active`, giá áp dụng). Phần nhãn hết hàng là `test.fixme`, chờ quyết định "PDP availability UX"; J0 xanh hoàn toàn được theo dõi ở Work Item `P1-E2E-J0` của Phase 1.
+- J0 bắt được lỗi PDP hiện giá gốc thay cho giá Sale; sửa ở fe-ecommerce-nike-style#184.
