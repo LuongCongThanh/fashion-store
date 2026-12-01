@@ -85,6 +85,14 @@ Xếp theo mức độ ảnh hưởng: số lần lặp lại, số lần agent 
 3. Mục 2, 6, 7: guardrail và tài liệu kiểm thử.
 4. Mục 8: thói quen dùng skill, không cần sửa môi trường.
 
+## Theo dõi (2026-12-01)
+
+- Mục 2: workspace#06.
+- Mục 3: workspace#04.
+- Mục 6: cms#08/04.
+- Mục 7: cms#08/05.
+- Mục 8: thói quen dùng skill, không có Ticket.
+
 ## Đã áp dụng (2026-12-01)
 
 - Mục 1: gỡ hook `pr-body-guard.py` ở CMS (fashion-store-cms #105); skill `pr` cấp người dùng viết theo template của repo, kiểm bằng `scripts/git-policy.mjs`, dùng đường dẫn tuyệt đối, PR không ở dạng draft.

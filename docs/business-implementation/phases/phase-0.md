@@ -71,6 +71,15 @@ What counts as a foundation, and the two exceptions to "foundation first" (be-de
 | P0-FND-SF-MOCK | Foundation | Storefront | No MSW in a production build; Playwright project on a real Backend | [storefront#55][sf-55] |  |
 | P0-FND-SF-33 | Foundation | Storefront | Remove the `/admin` guard from the proxy | [storefront#33][sf-33] | yes |
 | P0-E2E-WS | E2E | Workspace | Build the `e2e/` suite: runner, start-up script, reset, seed, artifacts, nightly ([ADR 0003][adr-3]) | [workspace#01][ws-01] |  |
+| P0-FND-BE-WIN | Foundation | Backend | `agents:check` and its pre-commit hook pass on a Windows checkout without symlinks; Windows CI job | [be-demo#67][be-67] |  |
+| P0-FND-CMS-TEST | Foundation | CMS | Stabilise slow tests that hit the 5 s timeout (`eslint.config.spec.ts`, `ProductListView.spec.ts`) | [cms#08/04][cms-08-04] |  |
+| P0-FND-CMS-UICHECK | Foundation | CMS | Guide to run the CMS locally and check the UI with a real login; Playwright MCP output in the repo | [cms#08/05][cms-08-05] |  |
+| P0-FND-SF-WIN | Foundation | Storefront | Tooling tests pass on Windows; Windows CI job | [storefront#56][sf-56] |  |
+| P0-FND-WS-AUDIT | Foundation | Workspace | Tests for `scripts/audit.mjs`, on Linux and Windows | [workspace#02][ws-02] |  |
+| P0-FND-WS-SYNC | Foundation | Workspace | Open sync PRs when `shared/` changes; one source for required checks; alert on red scheduled runs | [workspace#03][ws-03] |  |
+| P0-FND-WS-AGENTDOCS | Foundation | Workspace | Shared Ticket conventions, PR draft and stacked-PR rules, CI job table | [workspace#04][ws-04] |  |
+| P0-FND-WS-DOCS | Foundation | Workspace | Local `docs:check` for the workspace | [workspace#05][ws-05] |  |
+| P0-FND-WS-DOCTOR | Foundation | Workspace | `scripts/doctor` checks the developer machine | [workspace#06][ws-06] |  |
 
 ## Foundation checklists
 
@@ -158,3 +167,12 @@ Phase 0 closes when these open [decisions](../decisions.md#open) are made:
 [cms-06-09]: ../../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/09-accounts-roles.md
 [cms-06-10]: ../../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/10-vouchers.md
 [be-66]: ../../../be-demo/docs/plan/tasks/todo/66-cart-session-header-contract/spec.md
+[be-67]: ../../../be-demo/docs/plan/tasks/todo/67-agents-check-windows/spec.md
+[cms-08-04]: ../../../cms/docs/plan/tasks/todo/08-phase-0-foundation/issues/04-test-timeouts.md
+[cms-08-05]: ../../../cms/docs/plan/tasks/todo/08-phase-0-foundation/issues/05-local-ui-check-guide.md
+[sf-56]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/56-windows-tooling-tests/spec.md
+[ws-02]: ../../plan/tasks/todo/02-audit-tests/spec.md
+[ws-03]: ../../plan/tasks/todo/03-shared-sync-automation/spec.md
+[ws-04]: ../../plan/tasks/todo/04-shared-agent-docs/spec.md
+[ws-05]: ../../plan/tasks/todo/05-workspace-docs-check/spec.md
+[ws-06]: ../../plan/tasks/todo/06-doctor/spec.md

@@ -8,7 +8,7 @@ blocked-by: []
 
 Cross-repo blocked by: —
 
-Work Item `P1-E2E-WS` trong [Phase 1](../../../../business-implementation/phases/phase-1.md). Thiết kế: [critical journeys](../../../../testing/critical-journeys.md#thiết-kế-runner), [ADR 0003](../../../../adr/0003-full-stack-e2e-in-workspace.md).
+Work Item `P0-E2E-WS` trong [Phase 0](../../../../business-implementation/phases/phase-0.md). Thiết kế: [critical journeys](../../../../testing/critical-journeys.md#thiết-kế-runner), [ADR 0003](../../../../adr/0003-full-stack-e2e-in-workspace.md).
 
 ## Vấn đề
 
