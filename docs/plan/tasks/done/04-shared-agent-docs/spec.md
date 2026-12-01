@@ -1,6 +1,6 @@
 ---
-status: in-progress
-pr:
+status: done
+pr: #30
 blocked-by: []
 ---
 
@@ -38,5 +38,5 @@ Work Item `P0-FND-WS-AGENTDOCS` trong [Phase 0](../../../../business-implementat
 ## Tiêu chí hoàn tất
 
 - [ ] `scripts/sync.sh --check` xanh sau khi 3 PR sync merge.
-- [ ] Bảng job CI khớp với `.github/workflows/*.yml` hiện tại của 4 repo.
-- [ ] Kiểm tra link tài liệu đạt.
+- [x] Bảng job CI khớp với `.github/workflows/*.yml` hiện tại của 4 repo.
+- [x] Kiểm tra link tài liệu đạt.
