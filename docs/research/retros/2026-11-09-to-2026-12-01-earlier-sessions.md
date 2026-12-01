@@ -90,4 +90,4 @@ Xếp theo mức độ ảnh hưởng: số lần lặp lại, số lần agent 
 - Mục 1: gỡ hook `pr-body-guard.py` ở CMS (fashion-store-cms #105); skill `pr` cấp người dùng viết theo template của repo, kiểm bằng `scripts/git-policy.mjs`, dùng đường dẫn tuyệt đối, PR không ở dạng draft.
 - Mục 4: `~/.claude/settings.json` đặt `"language": "vietnamese"`, thiết lập có sẵn thay cho một dòng trong `CLAUDE.md`.
 - Mục 5: `~/.claude/settings.json` đặt `env.PYTHONUTF8=1`; `~/.claude/CLAUDE.md` có một dòng: script nhiều dòng ghi ra file rồi chạy.
-- Phát hiện thêm khi sửa: `autoMode.environment` trong `~/.claude/settings.json` mô tả dự án khác (`Saafehouse/saafehouse-fe`), nên 4 repo `LuongCongThanh/*` không nằm trong phạm vi tin cậy của auto mode. Chờ người dùng quyết định cập nhật.
+- Phát hiện thêm khi sửa: `autoMode.environment` trong `~/.claude/settings.json` còn mô tả một dự án khác từng mở trên máy, nên 4 repo `LuongCongThanh/*` không nằm trong phạm vi tin cậy của auto mode. Đã viết lại riêng cho fashion-store (2026-12-01).
