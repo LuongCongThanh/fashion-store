@@ -67,12 +67,13 @@ Rolling plan: rows marked `NEW` get a Ticket in the owning repo before Phase 3 s
 
 ## Phase exit checklist
 
-- [ ] Contract changes are published before consumer cutover ([contract rule](../release-gates.md#cross-repository-contract-rule)).
+- [ ] Contract changes are published before consumer cutover ([contract rule](../rules/contract.md)).
 - [ ] J6 and J8 pass; payment IPN/reconciliation, shipment callbacks, retries and exception recovery are tested.
 - [ ] CMS and Storefront display Backend-authoritative status.
 - [ ] Staff actions and Buyer cancellation obey ownership, permissions and order state.
 - [ ] AWS staging runs the current `dev` of all three applications.
 - [ ] Every Phase 4 Work Item has a Ticket.
+- [ ] Every Feature of this Phase is Feature Done ([features](../features.md)).
 
 [be-29]: ../../../be-demo/docs/plan/tasks/todo/29-online-payment/spec.md
 [be-31]: ../../../be-demo/docs/plan/tasks/todo/31-buyer-cancellation/spec.md

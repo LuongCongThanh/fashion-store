@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Builds the release audit report from the Phase Work breakdowns and the three application repositories.
 //
-//   node scripts/audit.mjs            write docs/business-implementation/status-<today>.md
+//   node scripts/audit.mjs            write docs/business-implementation/reports/status-<today>.md
 //   node scripts/audit.mjs --stdout   print the report instead of writing it
 //   node scripts/audit.mjs --date 2026-12-01 --force
 //   node scripts/audit.mjs --stdout --strict   exit 1 when an open Ticket sits outside the plan (CI)
@@ -17,6 +17,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PLAN_DIR = join(ROOT, 'docs/business-implementation');
 const PHASE_DIR = join(PLAN_DIR, 'phases');
+const REPORT_DIR = join(PLAN_DIR, 'reports');
 const JOURNEYS = join(ROOT, 'docs/testing/critical-journeys.md');
 const REPOS = {
   Backend: 'be-demo',
@@ -115,10 +116,12 @@ function readTicket(file) {
 // A link breaks when a Ticket moves between todo/, done/ and wontfix/. Find it in its new folder.
 function locate(file) {
   if (existsSync(file)) return { file, stale: false };
-  for (const from of ['/todo/', '/done/', '/wontfix/']) {
-    if (!file.includes(from)) continue;
-    for (const to of ['/todo/', '/done/', '/wontfix/']) {
-      const moved = file.replace(from, to);
+  // Either separator, so the audit gives the same result on Windows as on Linux.
+  for (const from of ['todo', 'done', 'wontfix']) {
+    const folder = new RegExp(`([\\\\/])${from}([\\\\/])`);
+    if (!folder.test(file)) continue;
+    for (const to of ['todo', 'done', 'wontfix']) {
+      const moved = file.replace(folder, `$1${to}$2`);
       if (moved !== file && existsSync(moved)) return { file: moved, stale: true };
     }
   }
@@ -132,7 +135,7 @@ function resolveBlocker(ticketFile, name) {
     const sibling = readdirSync(dir).find((f) => f.startsWith(`${name.padStart(2, '0')}-`) && f.endsWith('.md'));
     return sibling ? join(dir, sibling) : null;
   }
-  const tasks = ticketFile.match(/^(.*\/docs\/plan\/tasks)\//)?.[1];
+  const tasks = ticketFile.match(/^(.*[\\/]docs[\\/]plan[\\/]tasks)[\\/]/)?.[1];
   if (!tasks) return null;
   for (const folder of ['todo', 'done', 'wontfix']) {
     const spec = join(tasks, folder, name, 'spec.md');
@@ -418,7 +421,8 @@ const tally = (items) => {
 };
 const openCarry = (items) => items.filter((i) => i.carryOver && !['done', 'dropped'].includes(i.status)).length;
 const bar = (pct) => '█'.repeat(Math.round(pct / 10)) + '░'.repeat(10 - Math.round(pct / 10));
-const rel = (file) => relative(PLAN_DIR, file);
+// Markdown links always use '/', even when the audit runs on Windows.
+const rel = (file) => relative(REPORT_DIR, file).replaceAll('\\', '/');
 const all = phases.flatMap((p) => p.items);
 
 const out = [];
@@ -556,7 +560,7 @@ const strictFailure = flag('--strict') && unplacedCount > 0;
 if (flag('--stdout')) {
   process.stdout.write(report);
 } else {
-  const target = join(PLAN_DIR, `status-${date}.md`);
+  const target = join(REPORT_DIR, `status-${date}.md`);
   if (existsSync(target) && !flag('--force')) {
     console.error(`${relative(ROOT, target)} đã tồn tại. Snapshot không được sửa; dùng --force nếu chắc chắn.`);
     process.exit(1);
