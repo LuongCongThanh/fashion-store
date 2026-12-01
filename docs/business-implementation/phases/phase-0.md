@@ -190,7 +190,7 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 [cms-08-04]: ../../../cms/docs/plan/tasks/todo/08-phase-0-foundation/issues/04-test-timeouts.md
 [cms-08-05]: ../../../cms/docs/plan/tasks/todo/08-phase-0-foundation/issues/05-local-ui-check-guide.md
 [sf-56]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/56-windows-tooling-tests/spec.md
-[ws-02]: ../../plan/tasks/todo/02-audit-tests/spec.md
+[ws-02]: ../../plan/tasks/done/02-audit-tests/spec.md
 [ws-03]: ../../plan/tasks/todo/03-shared-sync-automation/spec.md
 [ws-04]: ../../plan/tasks/done/04-shared-agent-docs/spec.md
 [ws-05]: ../../plan/tasks/todo/05-workspace-docs-check/spec.md

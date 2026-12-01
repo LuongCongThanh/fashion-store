@@ -1,6 +1,6 @@
 ---
-status: in-progress
-pr:
+status: done
+pr: #31
 blocked-by: []
 ---
 
@@ -27,6 +27,6 @@ Work Item `P0-FND-WS-AUDIT` trong [Phase 0](../../../../business-implementation/
 
 ## Tiêu chí hoàn tất
 
-- [ ] Mỗi nhánh trên có ít nhất một case; đảo ngược bản sửa đường dẫn Windows ngày 01/12 làm ít nhất một case fail.
-- [ ] Report sinh trước và sau khi tách hàm giống hệt nhau (`node scripts/audit.mjs --stdout`).
-- [ ] Workflow chạy test trên cả hai nền tảng và xanh.
+- [x] Mỗi nhánh trên có ít nhất một case; đảo ngược bản sửa đường dẫn Windows ngày 01/12 làm ít nhất một case fail.
+- [x] Report sinh trước và sau khi tách hàm giống hệt nhau (`node scripts/audit.mjs --stdout`).
+- [x] Workflow chạy test trên cả hai nền tảng và xanh.
