@@ -115,10 +115,12 @@ function readTicket(file) {
 // A link breaks when a Ticket moves between todo/, done/ and wontfix/. Find it in its new folder.
 function locate(file) {
   if (existsSync(file)) return { file, stale: false };
-  for (const from of ['/todo/', '/done/', '/wontfix/']) {
-    if (!file.includes(from)) continue;
-    for (const to of ['/todo/', '/done/', '/wontfix/']) {
-      const moved = file.replace(from, to);
+  // Either separator, so the audit gives the same result on Windows as on Linux.
+  for (const from of ['todo', 'done', 'wontfix']) {
+    const folder = new RegExp(`([\\\\/])${from}([\\\\/])`);
+    if (!folder.test(file)) continue;
+    for (const to of ['todo', 'done', 'wontfix']) {
+      const moved = file.replace(folder, `$1${to}$2`);
       if (moved !== file && existsSync(moved)) return { file: moved, stale: true };
     }
   }
@@ -132,7 +134,7 @@ function resolveBlocker(ticketFile, name) {
     const sibling = readdirSync(dir).find((f) => f.startsWith(`${name.padStart(2, '0')}-`) && f.endsWith('.md'));
     return sibling ? join(dir, sibling) : null;
   }
-  const tasks = ticketFile.match(/^(.*\/docs\/plan\/tasks)\//)?.[1];
+  const tasks = ticketFile.match(/^(.*[\\/]docs[\\/]plan[\\/]tasks)[\\/]/)?.[1];
   if (!tasks) return null;
   for (const folder of ['todo', 'done', 'wontfix']) {
     const spec = join(tasks, folder, name, 'spec.md');
@@ -418,7 +420,8 @@ const tally = (items) => {
 };
 const openCarry = (items) => items.filter((i) => i.carryOver && !['done', 'dropped'].includes(i.status)).length;
 const bar = (pct) => '█'.repeat(Math.round(pct / 10)) + '░'.repeat(10 - Math.round(pct / 10));
-const rel = (file) => relative(PLAN_DIR, file);
+// Markdown links always use '/', even when the audit runs on Windows.
+const rel = (file) => relative(PLAN_DIR, file).replaceAll('\\', '/');
 const all = phases.flatMap((p) => p.items);
 
 const out = [];
