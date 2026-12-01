@@ -1,6 +1,6 @@
 ---
-status: ready-for-agent
-pr:
+status: done
+pr: #33
 blocked-by: []
 ---
 
@@ -28,6 +28,6 @@ Các phiên trước mất nhiều lượt cho lỗi môi trường mà không l
 
 ## Tiêu chí hoàn tất
 
-- [ ] Trên máy Windows hiện tại, `node scripts/doctor.mjs` báo đúng `core.symlinks=false` và Developer Mode tắt, kèm lệnh sửa.
-- [ ] Trên Linux (CI), script chạy được và bỏ qua các mục chỉ dành cho Windows.
-- [ ] Test các hàm kiểm tra bằng `node --test` (giả lập output lệnh, không gọi lệnh thật).
+- [x] Trên máy Windows hiện tại, `node scripts/doctor.mjs` báo đúng `core.symlinks=false` và Developer Mode tắt, kèm lệnh sửa.
+- [x] Trên Linux (CI), script chạy được và bỏ qua các mục chỉ dành cho Windows.
+- [x] Test các hàm kiểm tra bằng `node --test` (giả lập output lệnh, không gọi lệnh thật).

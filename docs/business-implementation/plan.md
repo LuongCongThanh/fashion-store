@@ -2,11 +2,11 @@
 
 > Sinh bởi `node scripts/audit.mjs` ngày 2026-12-02: không sửa tay. Sửa bảng Work breakdown trong `phases/` (cột Feature) hoặc `features.md`, rồi chạy lại. Trạng thái lấy từ file Ticket của từng repo tại lúc sinh. Thứ tự và các đợt: [Execution plan](roadmap.md#execution-plan).
 
-**Toàn MVP:** 11/118 việc xong (9%) · 1 đang làm · 40 bị chặn · 19 chưa có Ticket.
+**Toàn MVP:** 12/118 việc xong (10%) · 1 đang làm · 40 bị chặn · 19 chưa có Ticket.
 
 | Phase | Tiến độ | Xong | Đang làm | Todo | Bị chặn | Chưa có Ticket | Carry-over còn mở | Exit gate |
 |---|---|---|---|---|---|---|---|---|
-| [0](#phase-0) Foundation and decisions | `██░░░░░░░░` 22% | 11 | 0 | 24 | 14 | 0 | 18 | 0/4 |
+| [0](#phase-0) Foundation and decisions | `██░░░░░░░░` 24% | 12 | 0 | 23 | 14 | 0 | 18 | 0/4 |
 | [1](#phase-1) Catalog Features | `░░░░░░░░░░` 0% | 0 | 0 | 8 | 3 | 0 | 8 | 0/6 |
 | [2](#phase-2) Catalog to COD across repositories | `░░░░░░░░░░` 0% | 0 | 0 | 9 | 11 | 0 | 4 | 0/5 |
 | [3](#phase-3) Online payment and GHN | `░░░░░░░░░░` 0% | 0 | 1 | 3 | 3 | 6 | 5 | 0/7 |
@@ -18,13 +18,13 @@
 | Backend | 1/13 | 0/3 | 0/3 | 0/5 | 0/5 | 0/2 | 1/31 (3%) |
 | CMS | 7/26 | 0/6 | 0/7 | 0/2 | 0/9 | 0/3 | 7/53 (13%) |
 | Storefront | 0/4 | 0/1 | 0/4 | 0/4 | 0/3 | 0/1 | 0/17 (0%) |
-| Workspace | 3/6 | 0/1 | 0/6 | 0/2 | 0/1 | 0/1 | 3/17 (18%) |
+| Workspace | 4/6 | 0/1 | 0/6 | 0/2 | 0/1 | 0/1 | 4/17 (24%) |
 
 **Contract Version:** mới nhất `openapi-v0.8.0`; CMS pin `openapi-v0.7.0` ⚠️, Storefront pin `openapi-v0.7.0` ⚠️.
 
 ## Phase 0
 
-[Phase 0 — Foundation and decisions](phases/phase-0.md): 11/49 xong · 0 đang làm · 14 bị chặn · 0 chưa có Ticket · exit gate 0/4.
+[Phase 0 — Foundation and decisions](phases/phase-0.md): 12/49 xong · 0 đang làm · 14 bị chặn · 0 chưa có Ticket · exit gate 0/4.
 
 ### Contract
 
@@ -72,7 +72,7 @@
 | Workspace | Open sync PRs when `shared/` changes; one source for required checks; alert on red scheduled runs | [workspace#03](../plan/tasks/todo/03-shared-sync-automation/spec.md) | ⚪ todo (ready-for-agent) |
 | Workspace | Shared Ticket conventions, PR draft and stacked-PR rules, CI job table | [workspace#04](../plan/tasks/done/04-shared-agent-docs/spec.md) | ✅ done |
 | Workspace | Local `docs:check` for the workspace | [workspace#05](../plan/tasks/done/05-workspace-docs-check/spec.md) | ✅ done |
-| Workspace | `scripts/doctor` checks the developer machine | [workspace#06](../plan/tasks/todo/06-doctor/spec.md) | ⚪ todo (ready-for-agent) |
+| Workspace | `scripts/doctor` checks the developer machine | [workspace#06](../plan/tasks/done/06-doctor/spec.md) | ✅ done |
 
 ### Returns
 

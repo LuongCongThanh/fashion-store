@@ -194,4 +194,4 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 [ws-03]: ../../plan/tasks/todo/03-shared-sync-automation/spec.md
 [ws-04]: ../../plan/tasks/done/04-shared-agent-docs/spec.md
 [ws-05]: ../../plan/tasks/done/05-workspace-docs-check/spec.md
-[ws-06]: ../../plan/tasks/todo/06-doctor/spec.md
+[ws-06]: ../../plan/tasks/done/06-doctor/spec.md
