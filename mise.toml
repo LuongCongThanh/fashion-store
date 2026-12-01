@@ -5,7 +5,7 @@
 node = "24"
 pnpm = "11.24.0"
 "github:alajmo/mani" = "latest"
-"github:pvolok/mprocs" = "latest"
+"github:pvolok/mprocs" = "0.9.6"  # 0.10+ ships only `dekit`; `mprocs` binary ends at 0.9.6
 
 [settings]
 idiomatic_version_file_enable_tools = ["node"]
