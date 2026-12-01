@@ -26,7 +26,7 @@ How the plan is kept. Terms are defined in the [glossary](../../../GLOSSARY.md);
 
 ## Audit
 
-Run `node scripts/audit.mjs` from the workspace root. It writes `reports/status-YYYY-MM-DD.md`, or prints it with `--stdout`.
+Run `node scripts/audit.mjs` from the workspace root. It writes `reports/status-YYYY-MM-DD.md`, or prints it with `--stdout`. Writing the report also rewrites [plan.md](../plan.md) (Phase → work → what each repository does); `--plan` rewrites only that file.
 
 - **Inputs:** the Work breakdowns, Ticket status in every repository (YAML `status:` or a `Status:` line), journey status from [critical journeys](../../testing/critical-journeys.md), and the pinned Contract Versions.
 - **Output:** progress by Phase, repository and module; blocked Work Items; missing Tickets; open Tickets outside the plan; work out of Phase order; stale links.

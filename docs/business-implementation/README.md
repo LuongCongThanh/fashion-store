@@ -7,15 +7,17 @@ The plan that takes the Backend (`be-demo`), CMS (`cms`) and Storefront (`fe-eco
 
 ## Read in this order
 
-1. [Roadmap](roadmap.md): the Phases and the execution plan (waves per repository).
-2. [Features](features.md): what each application has delivered, Feature by Feature.
-3. The current Phase: [Phase 0 — Foundation and decisions](phases/phase-0.md).
-4. [Decisions](decisions.md): what is still open.
+1. [Kế hoạch theo Phase và repo](plan.md): each Phase, its work, and what each repository does, with Ticket links. Generated.
+2. [Roadmap](roadmap.md): the Phases and the execution plan (waves per repository).
+3. [Features](features.md): what each application has delivered, Feature by Feature.
+4. The current Phase: [Phase 0 — Foundation and decisions](phases/phase-0.md).
+5. [Decisions](decisions.md): what is still open.
 
 ## Files
 
 | File | Kind | Holds |
 |---|---|---|
+| [plan.md](plan.md) | Generated, never edited | Phase → work (Module or Feature) → what each repository does, Ticket link and status; rewritten by `node scripts/audit.mjs` |
 | [roadmap.md](roadmap.md) | Living | Phase sequence, goal and exit gate per Phase, execution plan in waves per repository |
 | [features.md](features.md) | Living | Status of Features F01–F23 per application |
 | [feature-work-items.md](feature-work-items.md) | Living | The Work Items that deliver each Feature |
