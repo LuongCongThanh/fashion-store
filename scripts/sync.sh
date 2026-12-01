@@ -24,6 +24,7 @@ SHARED_FILES=(
   "shared/agents/workspace.md:docs/agents/workspace.md"
   "shared/agents/docs-structure.md:docs/agents/docs-structure.md"
   "shared/agents/git-flow.md:docs/agents/git-flow.md"
+  "shared/agents/ticket-flow.md:docs/agents/ticket-flow.md"
   "shared/git/git-policy.mjs:scripts/git-policy.mjs"
   "shared/git/git-policy.test.mjs:scripts/git-policy.test.mjs"
   "shared/git/check-pr-body.sh:scripts/check-pr-body.sh"
@@ -43,10 +44,14 @@ copy_shared_files() {
     cp "$ROOT/${pair%%:*}" "$dir/${pair#*:}"
   done
   # The repository's Prettier would reformat the copies on commit and make them drift.
+  # Paths added to SHARED_FILES later are appended too, under the existing marker.
   touch "$dir/.prettierignore"
   if ! grep -qxF "$marker" "$dir/.prettierignore"; then
-    { echo; echo "$marker"; for pair in "${SHARED_FILES[@]}"; do echo "${pair#*:}"; done; } >>"$dir/.prettierignore"
+    { echo; echo "$marker"; } >>"$dir/.prettierignore"
   fi
+  for pair in "${SHARED_FILES[@]}"; do
+    grep -qxF "${pair#*:}" "$dir/.prettierignore" || echo "${pair#*:}" >>"$dir/.prettierignore"
+  done
 }
 
 # scripts/sync.sh --check [repo...]: exit 1 when a repository's copy differs from shared/.

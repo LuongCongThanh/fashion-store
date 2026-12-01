@@ -33,7 +33,7 @@ _Avoid_: major change
 ## Planning
 
 **Ticket**:
-One numbered unit of work. Its status is `todo`, `done` or `wontfix`, and its spec is the source of truth for that status.
+One numbered unit of work. Its status moves `todo` → `ready-for-agent` → `in-progress` → `done`, or ends in `wontfix`; only a person moves it to `ready-for-agent`, and it is `done` only once its PR is merged. Its spec is the source of truth for that status.
 _Avoid_: task (when meaning the whole folder), card
 
 **Initiative**:
