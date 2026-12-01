@@ -25,15 +25,15 @@ AWS staging already exists from Phase 3; this Phase promotes the same setup to p
 
 Rolling plan: rows marked `NEW` get a Ticket in the owning repo before Phase 5 starts (a Phase 4 exit item).
 
-| ID | Module | Repo | Work | Ticket | Carry-over |
-|---|---|---|---|---|---|
-| P5-DEP-BE | Deploy | Backend | AWS production: topology, secrets, migrations/rollback, workers, health, alerts | NEW |  |
-| P5-OPS-BE | Deploy | Backend | Backup/restore drill and incident/recovery runbooks | NEW |  |
-| P5-DEP-CMS | Deploy | CMS | Production build, environment, API origin, smoke tests | NEW |  |
-| P5-DEP-SF | Deploy | Storefront | Production domain, HTTPS, cookies, locale, SEO, browser journeys | NEW |  |
-| P5-E2E-LOAD | E2E | Workspace | Load and correctness run on staging against the approved thresholds | NEW |  |
-| P5-UI-CMS-UI14 | UI | CMS | UI hardening: motion policy | [cms#01/14][cms-01-14] | yes |
-| P5-UI-CMS-UI15 | UI | CMS | UI hardening: command palette | [cms#01/15][cms-01-15] | yes |
+| ID | Module | Repo | Work | Ticket | Carry-over | Feature |
+|---|---|---|---|---|---|---|
+| P5-DEP-BE | Deploy | Backend | AWS production: topology, secrets, migrations/rollback, workers, health, alerts | NEW |  | — |
+| P5-OPS-BE | Deploy | Backend | Backup/restore drill and incident/recovery runbooks | NEW |  | — |
+| P5-DEP-CMS | Deploy | CMS | Production build, environment, API origin, smoke tests | NEW |  | — |
+| P5-DEP-SF | Deploy | Storefront | Production domain, HTTPS, cookies, locale, SEO, browser journeys | NEW |  | — |
+| P5-E2E-LOAD | E2E | Workspace | Load and correctness run on staging against the approved thresholds | NEW |  | — |
+| P5-UI-CMS-UI14 | UI | CMS | UI hardening: motion policy | [cms#01/14][cms-01-14] | yes | — |
+| P5-UI-CMS-UI15 | UI | CMS | UI hardening: command palette | [cms#01/15][cms-01-15] | yes | — |
 
 ## Backend checklist
 
@@ -72,5 +72,20 @@ Rolling plan: rows marked `NEW` get a Ticket in the owning repo before Phase 5 s
 - [ ] AWS deploy/rollback, backup/restore, monitoring and runbooks are ready.
 - [ ] Business, Legal, Accounting and Operations gates have evidence.
 - [ ] Go-live is explicitly approved by the release owner.
+
+## Release Gates
+
+Living. The conditions outside engineering that must have a person and evidence before go-live ([glossary](../../../GLOSSARY.md)). Legal and accounting answers take weeks and shape Phase 4 work, so each gate has a deadline Phase, not only the go-live check. The go-live checklist itself is in [Phase 5](#production-go-live-checklist).
+
+Every gate names one person (First Last) and a date. As of 2026-12-01 no person is assigned yet ([Phase 0 decisions map](../../plan/initiatives/phase-0-decisions/issues/06-release-gate-owners.md)).
+
+| Owner | Confirmation needed | Decided before | Person | Deadline |
+|---|---|---|---|---|
+| Legal | Erasure deadline, incident notification, cross-border data transfer, return policy and website requirements | Phase 4 starts | _unassigned_ | — |
+| Accounting | E-invoice/VAT, export data and retention duration for payload/address data | Phase 4 starts | _unassigned_ | — |
+| Business/Operations | Launch scale, load and availability thresholds (RPO/RTO; draft NFRs are not SLAs), GHN/fallback shipping operation, support ownership, translation key on or off at launch | Phase 3 starts | _unassigned_ | — |
+| Business/Operations | Business and policy content, Ministry of Industry and Trade website notification | Phase 5 starts | _unassigned_ | — |
+| Engineering/Release | AWS, secrets, deploy/migration/rollback, backup/restore, monitoring, email/workers, E2E and approved load/correctness thresholds | Go-live | _unassigned_ | — |
+
 [cms-01-14]: ../../../cms/docs/plan/tasks/todo/01-ui-ux-hardening/issues/14-motion-policy.md
 [cms-01-15]: ../../../cms/docs/plan/tasks/todo/01-ui-ux-hardening/issues/15-command-palette.md

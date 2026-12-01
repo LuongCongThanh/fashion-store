@@ -1,6 +1,6 @@
 # Features
 
-Living. The one list of [Features](../../GLOSSARY.md) of the MVP and what each application has delivered for them, measured against [Feature Done](rules/definition-of-done.md). A Phase exit needs every Feature of that Phase to be Feature Done. Which Work Items deliver each Feature: [feature work items](feature-work-items.md). What they wait on: [foundations](foundations.md).
+Living. The one list of [Features](../../GLOSSARY.md) of the MVP and what each application has delivered for them, measured against [Feature Done](rules.md#feature-done). A Phase exit needs every Feature of that Phase to be Feature Done. Which Work Items deliver each Feature, per repository: [plan](plan.md) (from the Feature column of each Work breakdown). What they wait on: [foundations](phases/phase-0.md#foundations-and-the-features-they-unblock).
 
 Columns per application: ✅ meets its part of Feature Done · 🟡 exists but misses a condition (named) · ❌ missing · — the application does not expose this Feature. Evidence is the review of 2026-12-01 ([review](reports/review-2026-12-01.md)); update a cell only with new evidence.
 

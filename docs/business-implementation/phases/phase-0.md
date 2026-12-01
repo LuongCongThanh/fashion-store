@@ -26,61 +26,61 @@ flowchart LR
     B2 --> W1
 ```
 
-What counts as a foundation, and the two exceptions to "foundation first" (be-demo#29, be-demo#54): [definition of done](../rules/definition-of-done.md#foundation) and [order of work](../rules/tracking.md#order-of-work). Which Features each foundation unblocks: [foundations](../foundations.md).
+What counts as a foundation, and the two exceptions to "foundation first" (be-demo#29, be-demo#54): [definition of done](../rules.md#foundation) and [order of work](../rules.md#order-of-work). Which Features each foundation unblocks: [below](#foundations-and-the-features-they-unblock).
 
 ## Work breakdown
 
-| ID | Module | Repo | Work | Ticket | Carry-over |
-|---|---|---|---|---|---|
-| P0-CON-BE | Contract | Backend | Publish the Contract Version that carries cart, checkout, inventory and Customer profile | CONTRACT | yes |
-| P0-CI-BE | Foundation | Backend | The existing `e2e-test` CI job gets Redis, becomes a required check, and reports contract operations no e2e exercises; shared e2e fixtures | [be-demo#58][be-58] |  |
-| P0-TST-BE-CART | Foundation | Backend | e2e: cart (Guest cookie, Customer, merge, limits, availability) | [be-demo#59][be-59] |  |
-| P0-TST-BE-PRC | Foundation | Backend | e2e: Sale Price and Voucher admin | [be-demo#60][be-60] |  |
-| P0-TST-BE-INV | Foundation | Backend | e2e: inventory adjust, count, confirm over HTTP | [be-demo#61][be-61] |  |
-| P0-TST-BE-IDN | Foundation | Backend | e2e: Google login, `/me`, addresses, roles and role assignment | [be-demo#62][be-62] |  |
-| P0-TST-BE-CHK | Foundation | Backend | e2e: checkout concurrency (last unit, concurrent double submit, changed price/stock) | [be-demo#63][be-63] |  |
-| P0-TST-BE-IMG | Foundation | Backend | e2e: Product image presign → attach → primary → delete | [be-demo#64][be-64] |  |
-| P0-CON-BE-CART | Contract | Backend | Declare the `X-Cart-Session` header in the API Contract (next patch, released by CI) | [be-demo#66][be-66] |  |
-| P0-CON-BE-GUARD | Contract | Backend | CI fails when a dependency update changes `openapi.json`, so a Contract Version changes only on purpose | [be-demo#68][be-68] |  |
-| P0-IDN-BE-57 | Foundation | Backend | Decide and enforce the owner of the `users` table | [be-demo#57][be-57] | yes |
-| P0-RET-BE | Returns | Backend | Design the after-delivery rules that be-demo#33 and #34 depend on | [be-demo#52][be-52] | yes |
-| P0-FND-CMS-01 | Foundation | CMS | Restructure: inventory and baseline | [cms#06/01][cms-06-01] | yes |
-| P0-FND-CMS-02 | Foundation | CMS | Restructure: naming and boundaries | [cms#06/02][cms-06-02] | yes |
-| P0-FND-CMS-03 | Foundation | CMS | Restructure: Backend HTTP foundation | [cms#06/03][cms-06-03] | yes |
-| P0-FND-CMS-04 | Foundation | CMS | Restructure: shared, i18n, testing | [cms#06/04][cms-06-04] | yes |
-| P0-FND-CMS-04D | Foundation | CMS | Restructure: styles and PWA | [cms#06/04d][cms-06-04d] | yes |
-| P0-FND-CMS-05A | Foundation | CMS | Restructure: runtime, providers, QueryClient factory | [cms#06/05a][cms-06-05a] | yes |
-| P0-FND-CMS-05B | Foundation | CMS | Restructure: session into `integrations/backend/session` | [cms#06/05b][cms-06-05b] | yes |
-| P0-FND-CMS-05C | Foundation | CMS | Restructure: auth module and its public entry, every consumer moved | [cms#06/05c][cms-06-05c] | yes |
-| P0-FND-CMS-05D | Foundation | CMS | Restructure: layouts and router | [cms#06/05d][cms-06-05d] | yes |
-| P0-FND-CMS-06 | Foundation | CMS | Typed endpoint proof; every auth/session call typed | [cms#06/06][cms-06-06] | yes |
-| P0-CON-CMS | Contract | CMS | Pin the latest Contract Version, run `gen:api`, fix what breaks | [cms#08/01][cms-08-01] |  |
-| P0-CAT-CMS-PILOT | Catalog | CMS | Restructure: Products pilot | [cms#06/07][cms-06-07] | yes |
-| P0-CAT-CMS-OPT | Catalog | CMS | Restructure: Categories and options | [cms#06/08][cms-06-08] | yes |
-| P0-IDN-CMS-09 | Identity | CMS | Restructure: accounts and roles (API already in v0.7.1) | [cms#06/09][cms-06-09] | yes |
-| P0-VCH-CMS-10 | Voucher | CMS | Restructure: Vouchers (API already in v0.7.1) | [cms#06/10][cms-06-10] | yes |
-| P0-FND-CMS-NOCON | Foundation | CMS | Mark the 10 no-contract call-sites `blocked-no-contract`, keep them hidden, refresh the API checklist paths | [cms#08/02][cms-08-02] |  |
-| P0-FND-CMS-NODE | Foundation | CMS | Upgrade the CMS to Node 24 like the Backend and Storefront | [cms#08/03][cms-08-03] | yes |
-| P0-FND-CMS-UI01 | Foundation | CMS | UI hardening: reconcile the inventory baseline | [cms#01/01][cms-01-01] | yes |
-| P0-FND-CMS-UI02 | Foundation | CMS | UI hardening: shared formatters | [cms#01/02][cms-01-02] | yes |
-| P0-ORD-CMS | Orders | CMS | List what the CMS needs from the Tier 1 API contract | [cms#05/07][cms-05-07] | yes |
-| P0-CAT-CMS-DEC04 | Catalog | CMS | Decide the Category visibility and product filter contract (resolved 2026-11-19) | [category-e2e/04][cat-04] | yes |
-| P0-CAT-CMS-DEC05 | Catalog | CMS | Decide Category management and ordering (resolved 2026-11-19) | [category-e2e/05][cat-05] | yes |
-| P0-CAT-CMS-DEC07 | Catalog | CMS | Decide the Category auto-translation lifecycle (resolved 2026-11-19) | [category-e2e/07][cat-07] | yes |
-| P0-CAT-CMS-UI | Catalog | CMS | Approve the Product list reference design | [cms#01/07][cms-01-07] | yes |
-| P0-FND-SF-API | Foundation | Storefront | Pin the latest Contract Version; one `/api/v1` client: auth header, one refresh on 401, cookie, per-request SSR session | [storefront#54][sf-54] |  |
-| P0-FND-SF-MOCK | Foundation | Storefront | No MSW in a production build; Playwright project on a real Backend | [storefront#55][sf-55] |  |
-| P0-FND-SF-33 | Foundation | Storefront | Remove the `/admin` guard from the proxy | [storefront#33][sf-33] | yes |
-| P0-E2E-WS | E2E | Workspace | Build the `e2e/` suite: runner, start-up script, reset, seed, artifacts, nightly ([ADR 0003][adr-3]) | [workspace#01][ws-01] |  |
-| P0-FND-BE-WIN | Foundation | Backend | `agents:check` and its pre-commit hook pass on a Windows checkout without symlinks; Windows CI job | [be-demo#67][be-67] |  |
-| P0-FND-CMS-TEST | Foundation | CMS | Stabilise slow tests that hit the 5 s timeout (`eslint.config.spec.ts`, `ProductListView.spec.ts`) | [cms#08/04][cms-08-04] |  |
-| P0-FND-CMS-UICHECK | Foundation | CMS | Guide to run the CMS locally and check the UI with a real login; Playwright MCP output in the repo | [cms#08/05][cms-08-05] |  |
-| P0-FND-SF-WIN | Foundation | Storefront | Tooling tests pass on Windows; Windows CI job | [storefront#56][sf-56] |  |
-| P0-FND-WS-AUDIT | Foundation | Workspace | Tests for `scripts/audit.mjs`, on Linux and Windows | [workspace#02][ws-02] |  |
-| P0-FND-WS-SYNC | Foundation | Workspace | Open sync PRs when `shared/` changes; one source for required checks; alert on red scheduled runs | [workspace#03][ws-03] |  |
-| P0-FND-WS-AGENTDOCS | Foundation | Workspace | Shared Ticket conventions, PR draft and stacked-PR rules, CI job table | [workspace#04][ws-04] |  |
-| P0-FND-WS-DOCS | Foundation | Workspace | Local `docs:check` for the workspace | [workspace#05][ws-05] |  |
-| P0-FND-WS-DOCTOR | Foundation | Workspace | `scripts/doctor` checks the developer machine | [workspace#06][ws-06] |  |
+| ID | Module | Repo | Work | Ticket | Carry-over | Feature |
+|---|---|---|---|---|---|---|
+| P0-CON-BE | Contract | Backend | Publish the Contract Version that carries cart, checkout, inventory and Customer profile | CONTRACT | yes | — |
+| P0-CI-BE | Foundation | Backend | The existing `e2e-test` CI job gets Redis, becomes a required check, and reports contract operations no e2e exercises; shared e2e fixtures | [be-demo#58][be-58] |  | — |
+| P0-TST-BE-CART | Foundation | Backend | e2e: cart (Guest cookie, Customer, merge, limits, availability) | [be-demo#59][be-59] |  | F08 |
+| P0-TST-BE-PRC | Foundation | Backend | e2e: Sale Price and Voucher admin | [be-demo#60][be-60] |  | F03, F07 |
+| P0-TST-BE-INV | Foundation | Backend | e2e: inventory adjust, count, confirm over HTTP | [be-demo#61][be-61] |  | — |
+| P0-TST-BE-IDN | Foundation | Backend | e2e: Google login, `/me`, addresses, roles and role assignment | [be-demo#62][be-62] |  | F05, F06 |
+| P0-TST-BE-CHK | Foundation | Backend | e2e: checkout concurrency (last unit, concurrent double submit, changed price/stock) | [be-demo#63][be-63] |  | — |
+| P0-TST-BE-IMG | Foundation | Backend | e2e: Product image presign → attach → primary → delete | [be-demo#64][be-64] |  | F02 |
+| P0-CON-BE-CART | Contract | Backend | Declare the `X-Cart-Session` header in the API Contract (next patch, released by CI) | [be-demo#66][be-66] |  | F08 |
+| P0-CON-BE-GUARD | Contract | Backend | CI fails when a dependency update changes `openapi.json`, so a Contract Version changes only on purpose | [be-demo#68][be-68] |  | — |
+| P0-IDN-BE-57 | Foundation | Backend | Decide and enforce the owner of the `users` table | [be-demo#57][be-57] | yes | F05 |
+| P0-RET-BE | Returns | Backend | Design the after-delivery rules that be-demo#33 and #34 depend on | [be-demo#52][be-52] | yes | F16 |
+| P0-FND-CMS-01 | Foundation | CMS | Restructure: inventory and baseline | [cms#06/01][cms-06-01] | yes | — |
+| P0-FND-CMS-02 | Foundation | CMS | Restructure: naming and boundaries | [cms#06/02][cms-06-02] | yes | — |
+| P0-FND-CMS-03 | Foundation | CMS | Restructure: Backend HTTP foundation | [cms#06/03][cms-06-03] | yes | — |
+| P0-FND-CMS-04 | Foundation | CMS | Restructure: shared, i18n, testing | [cms#06/04][cms-06-04] | yes | — |
+| P0-FND-CMS-04D | Foundation | CMS | Restructure: styles and PWA | [cms#06/04d][cms-06-04d] | yes | — |
+| P0-FND-CMS-05A | Foundation | CMS | Restructure: runtime, providers, QueryClient factory | [cms#06/05a][cms-06-05a] | yes | — |
+| P0-FND-CMS-05B | Foundation | CMS | Restructure: session into `integrations/backend/session` | [cms#06/05b][cms-06-05b] | yes | — |
+| P0-FND-CMS-05C | Foundation | CMS | Restructure: auth module and its public entry, every consumer moved | [cms#06/05c][cms-06-05c] | yes | — |
+| P0-FND-CMS-05D | Foundation | CMS | Restructure: layouts and router | [cms#06/05d][cms-06-05d] | yes | — |
+| P0-FND-CMS-06 | Foundation | CMS | Typed endpoint proof; every auth/session call typed | [cms#06/06][cms-06-06] | yes | — |
+| P0-CON-CMS | Contract | CMS | Pin the latest Contract Version, run `gen:api`, fix what breaks | [cms#08/01][cms-08-01] |  | — |
+| P0-CAT-CMS-PILOT | Catalog | CMS | Restructure: Products pilot | [cms#06/07][cms-06-07] | yes | F02, F03 |
+| P0-CAT-CMS-OPT | Catalog | CMS | Restructure: Categories and options | [cms#06/08][cms-06-08] | yes | F01 |
+| P0-IDN-CMS-09 | Identity | CMS | Restructure: accounts and roles (API already in v0.7.1) | [cms#06/09][cms-06-09] | yes | F05 |
+| P0-VCH-CMS-10 | Voucher | CMS | Restructure: Vouchers (API already in v0.7.1) | [cms#06/10][cms-06-10] | yes | F07 |
+| P0-FND-CMS-NOCON | Foundation | CMS | Mark the 10 no-contract call-sites `blocked-no-contract`, keep them hidden, refresh the API checklist paths | [cms#08/02][cms-08-02] |  | — |
+| P0-FND-CMS-NODE | Foundation | CMS | Upgrade the CMS to Node 24 like the Backend and Storefront | [cms#08/03][cms-08-03] | yes | — |
+| P0-FND-CMS-UI01 | Foundation | CMS | UI hardening: reconcile the inventory baseline | [cms#01/01][cms-01-01] | yes | — |
+| P0-FND-CMS-UI02 | Foundation | CMS | UI hardening: shared formatters | [cms#01/02][cms-01-02] | yes | — |
+| P0-ORD-CMS | Orders | CMS | List what the CMS needs from the Tier 1 API contract | [cms#05/07][cms-05-07] | yes | — |
+| P0-CAT-CMS-DEC04 | Catalog | CMS | Decide the Category visibility and product filter contract (resolved 2026-11-19) | [category-e2e/04][cat-04] | yes | — |
+| P0-CAT-CMS-DEC05 | Catalog | CMS | Decide Category management and ordering (resolved 2026-11-19) | [category-e2e/05][cat-05] | yes | — |
+| P0-CAT-CMS-DEC07 | Catalog | CMS | Decide the Category auto-translation lifecycle (resolved 2026-11-19) | [category-e2e/07][cat-07] | yes | — |
+| P0-CAT-CMS-UI | Catalog | CMS | Approve the Product list reference design | [cms#01/07][cms-01-07] | yes | — |
+| P0-FND-SF-API | Foundation | Storefront | Pin the latest Contract Version; one `/api/v1` client: auth header, one refresh on 401, cookie, per-request SSR session | [storefront#54][sf-54] |  | — |
+| P0-FND-SF-MOCK | Foundation | Storefront | No MSW in a production build; Playwright project on a real Backend | [storefront#55][sf-55] |  | — |
+| P0-FND-SF-33 | Foundation | Storefront | Remove the `/admin` guard from the proxy | [storefront#33][sf-33] | yes | — |
+| P0-E2E-WS | E2E | Workspace | Build the `e2e/` suite: runner, start-up script, reset, seed, artifacts, nightly ([ADR 0003][adr-3]) | [workspace#01][ws-01] |  | — |
+| P0-FND-BE-WIN | Foundation | Backend | `agents:check` and its pre-commit hook pass on a Windows checkout without symlinks; Windows CI job | [be-demo#67][be-67] |  | — |
+| P0-FND-CMS-TEST | Foundation | CMS | Stabilise slow tests that hit the 5 s timeout (`eslint.config.spec.ts`, `ProductListView.spec.ts`) | [cms#08/04][cms-08-04] |  | — |
+| P0-FND-CMS-UICHECK | Foundation | CMS | Guide to run the CMS locally and check the UI with a real login; Playwright MCP output in the repo | [cms#08/05][cms-08-05] |  | — |
+| P0-FND-SF-WIN | Foundation | Storefront | Tooling tests pass on Windows; Windows CI job | [storefront#56][sf-56] |  | — |
+| P0-FND-WS-AUDIT | Foundation | Workspace | Tests for `scripts/audit.mjs`, on Linux and Windows | [workspace#02][ws-02] |  | — |
+| P0-FND-WS-SYNC | Foundation | Workspace | Open sync PRs when `shared/` changes; one source for required checks; alert on red scheduled runs | [workspace#03][ws-03] |  | — |
+| P0-FND-WS-AGENTDOCS | Foundation | Workspace | Shared Ticket conventions, PR draft and stacked-PR rules, CI job table | [workspace#04][ws-04] |  | — |
+| P0-FND-WS-DOCS | Foundation | Workspace | Local `docs:check` for the workspace | [workspace#05][ws-05] |  | — |
+| P0-FND-WS-DOCTOR | Foundation | Workspace | `scripts/doctor` checks the developer machine | [workspace#06][ws-06] |  | — |
 
 ## Foundation checklists
 
@@ -115,17 +115,34 @@ What counts as a foundation, and the two exceptions to "foundation first" (be-de
 
 ## Decisions
 
-Phase 0 closes when these open [decisions](../decisions.md#open) are made:
+Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-decisions/map.md) has no open ticket and [be-demo#52][be-52] (after-delivery design) is done.
 
-- [ ] Return model and after-delivery design ([be-demo#52][be-52]).
-- [ ] Tier 1 contract needs answered ([cms#05/07][cms-05-07]).
-- [ ] Product list reference approved ([cms#01/07][cms-01-07]).
-- [ ] Every Release Gate has a person and a deadline ([release gates](../release-gates.md)).
+## Foundations and the Features they unblock
+
+| Foundation | Work Items | Unblocks | Why it is needed |
+|---|---|---|---|
+| **CMS typed boundary** | P0-FND-CMS-05, P0-FND-CMS-06 | every CMS Feature: F01, F02, F03, F05, F07, F10, F12, F19–F21 | Turns on `HasPaths`; until then no CMS call meets Feature Done condition 2 |
+| CMS module restructure | cms#06/07–10 in Phase 0; 11–15 before their module is integrated | the Feature of that module | A module is restructured once its API is published, so no screen moves twice |
+| **Contract pin bump to the latest Contract Version** | P0-CON-CMS, P0-FND-SF-API | F01 (images, translations), F06, F08, F09, F10 | The endpoints those Features call exist from v0.7.1 on |
+| **Full-stack E2E suite** | P0-E2E-WS | every Feature with a journey | Feature Done condition 3 has nowhere to run |
+| **Storefront off MSW** | P0-FND-SF-API, P0-FND-SF-MOCK; then the Features P2-IDN-SF → P2-CRT-SF → P2-CHK-SF → P2-ORD-SF | F06, F08, F09, F11 | Old paths and the MSW session must go from the shipped code path |
+| **Backend e2e for published endpoints** | P0-CI-BE, P0-TST-BE-CART, -PRC, -INV, -IDN, -CHK, -IMG | F02, F03, F05, F06, F07, F08 | Covers what is published but tested only by unit tests, or not tested at all: cart, Sale Price, Voucher CRUD, inventory adjust/count over HTTP, Google login, `/me`, addresses, roles, image presign. Also covers the old Phase 1 item "verify Cart/Quote/COD" |
+| Backend boundary cleanup | be-demo#56 | **none named** | Moved to `wontfix` until after go-live (2026-12-01) |
+| `users` table owner | P0-IDN-BE-57 | F05, F06 | Staff and Customer share one table |
+| CMS Node 24 | P0-FND-CMS-NODE | every CMS Feature (CI parity) | Phase 0 (2026-12-01) |
+| Storefront `/admin` guard removal | P0-FND-SF-33 | every Storefront Feature (dead code) | Phase 0 (2026-12-01) |
+| CMS UI hardening | cms#01/01, 02, 08, 10, 11, 13 (P1); 09 (P2); 12 (P4); 14, 15 (P5) | the Feature of the screen | Visible change, so not a foundation by definition. Polish: does not gate Feature Done (decided 2026-12-01) |
+| AWS staging / production | P3-DEP-BE, P5-DEP-* , P5-OPS-BE | Release Gates, J6/J8 on staging, load test | Not a Feature; tracked by the Release Gates |
+
+### Not in any Feature
+
+- **Wishlist (F23):** decided 2026-12-01: not hidden; its API is integrated later. It needs a user story, a Backend Ticket and a Phase before go-live, because after storefront#55 a production build shows it with no Backend.
+- **Public stock availability:** the Backend has no availability on a Variant, only `availableQuantity` in a quote line. F04/F08 depend on the open "PDP availability UX" decision in [decisions](../decisions.md#open).
 
 ## Phase exit checklist
 
 - [ ] Every Work Item above is done, and the four foundation checklists are checked with evidence.
-- [ ] The four decisions above are made.
+- [ ] The decisions above are made.
 - [ ] No consumer implementation assumes an unpublished OpenAPI contract.
 - [ ] Every Phase 1 and Phase 2 Work Item has a Ticket (no `NEW` left in those Phases).
 
