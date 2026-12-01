@@ -20,6 +20,7 @@ E2E full-stack bắt đầu ở nightly. Khi bộ này đã ổn định, ngư�
 | Workspace | `conventional-title` | Kiểm tiêu đề PR | Có | `.github/workflows/pr-title.yml` |
 | Workspace | `cross-repo` | `scripts/sync.sh --check`, `node scripts/audit.mjs --strict`, test `git-policy`, `node scripts/check-docs.mjs` (link và anchor) | Không: chờ nó xanh rồi mới merge | `.github/workflows/workspace.yml` |
 | Workspace | `script-tests` (ubuntu, windows) | `node --test "scripts/*.test.mjs"`, `node scripts/doctor.mjs` chạy hết trên từng nền tảng | Không: chờ nó xanh rồi mới merge | `.github/workflows/workspace.yml` |
+| Workspace | `journeys` (workflow `E2E`) | `npx playwright test` trong `e2e/`, ba app build production trên `dev` | Không: nightly, và chạy trên PR đổi `e2e/` | `.github/workflows/e2e.yml` |
 | Backend | `agent-config` | `npm run agents:test`, `agents:check`, `git-policy:test` | Có | `be-demo/.github/workflows/ci.yml` |
 | Backend | `commit-message-policy` | commitlint và git-policy trên các commit của PR | Có | `be-demo/.github/workflows/ci.yml` |
 | Backend | `lint` | `npm run lint`, `lint:boundaries:check` | Có | `be-demo/.github/workflows/ci.yml` |
@@ -51,7 +52,7 @@ E2E full-stack bắt đầu ở nightly. Khi bộ này đã ổn định, ngư�
 | Storefront | `Production browser (Chromium)` | Build rồi `pnpm run test:e2e:production` | Có | `fe-ecommerce-nike-style/.github/workflows/ci.yml` |
 | Storefront | `bump` | Như CMS | Không | `fe-ecommerce-nike-style/.github/workflows/contract-bump.yml` |
 
-Backend có chạy e2e trong CI (`e2e-test`). E2E full-stack qua cả ba app chưa có trong CI nào (Ticket workspace 01).
+Backend có chạy e2e trong CI (`e2e-test`). E2E full-stack qua cả ba app chạy ở workflow `E2E` của workspace (`.github/workflows/e2e.yml`): hằng đêm trên `dev` của ba app, và trên PR đổi `e2e/`. Cách chạy local: [`e2e/README.md`](../../e2e/README.md).
 
 ## Gate không bù được bằng điểm
 
