@@ -75,7 +75,7 @@ flowchart LR
 |---|---|---|---|---|
 | 1 · now | be-demo#58 e2e as a required check; #66 `X-Cart-Session` in the contract; #52 after-delivery design; #67 `agents:check` on Windows; #68 contract guard | cms#08/01 pin the latest Contract Version; 06/04d; 06/05a; 08/02 no-contract call-sites; 08/03 Node 24; 08/04 test timeouts; 08/05 local UI check; 01/01, 01/02 UI hardening | storefront#54 `/api/v1` client; #33 remove `/admin` guard; #56 Windows tooling tests | workspace#01 e2e suite; #02 audit tests first (every number depends on it); #03–#06 tooling. Decisions: Tier 1 gaps, `users` owner, Release Gate owners |
 | 2 | #59–#64 e2e gaps, after #58, in parallel; #57 after the `users` owner decision | 05b → 05c → 05d, one after another | #55 MSW boundary and Playwright on a real Backend, after #54 | workspace#01 keeps going until J0 runs nightly |
-| 3 | — | 06 typed endpoints (needs 05d and 08/01) → 07 Products pilot → 08, 09, 10 in parallel | #59 shop route structure, #62 search JSON-LD and #63 git test isolation in parallel; then #60 catalog listing results and #61 mutation toasts in parallel. #59 merges before #50–#53 start | Product list reference approved on the restructured code (cms#01/07) |
+| 3 | — | 06 typed endpoints (needs 05d and 08/01) → 07 Products pilot → 08, 09, 10 in parallel | #59 shop route structure, #62 search JSON-LD, #63 git test isolation and #64 `(auth)` shared `_lib` in parallel; then #60 catalog listing results and #61 mutation toasts in parallel. #59 and #64 merge before #50–#53 start | Product list reference approved on the restructured code (cms#01/07) |
 
 Cross-repository waits in Phase 0:
 
