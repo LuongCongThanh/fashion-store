@@ -179,9 +179,9 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 [be-59]: ../../../be-demo/docs/plan/tasks/done/59-cart-e2e/spec.md
 [be-60]: ../../../be-demo/docs/plan/tasks/done/60-sale-price-voucher-e2e/spec.md
 [be-61]: ../../../be-demo/docs/plan/tasks/done/61-inventory-http-e2e/spec.md
-[be-62]: ../../../be-demo/docs/plan/tasks/todo/62-identity-e2e-gaps/spec.md
-[be-63]: ../../../be-demo/docs/plan/tasks/todo/63-checkout-concurrency-e2e/spec.md
-[be-64]: ../../../be-demo/docs/plan/tasks/todo/64-product-image-presign-e2e/spec.md
+[be-62]: ../../../be-demo/docs/plan/tasks/done/62-identity-e2e-gaps/spec.md
+[be-63]: ../../../be-demo/docs/plan/tasks/done/63-checkout-concurrency-e2e/spec.md
+[be-64]: ../../../be-demo/docs/plan/tasks/done/64-product-image-presign-e2e/spec.md
 [cms-06-09]: ../../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/09-accounts-roles.md
 [cms-06-10]: ../../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/10-vouchers.md
 [be-66]: ../../../be-demo/docs/plan/tasks/done/66-cart-session-header-contract/spec.md

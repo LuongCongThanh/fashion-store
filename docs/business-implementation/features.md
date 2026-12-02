@@ -16,15 +16,15 @@ Shared facts behind the cells (2026-12-01):
 | ID | Feature | Phase | Backend | CMS | Storefront | Journey | Feature Done |
 |---|---|---|---|---|---|---|---|
 | F01 | Staff manages the Category tree, images and translations | 1 | ✅ API and thorough e2e | 🟡 real paths, untyped, mocked tests; images/translations from v0.7.1 not wired | — (read side is F04) | — | ❌ |
-| F02 | Staff authors a Product: Variants, sizes/colours, images, `draft` → `active` → `archived` | 1 | 🟡 no e2e for image presign | 🟡 untyped; images, variants, sizes, colours untested | — | — | ❌ |
-| F03 | Staff schedules Sale Prices | 1 | 🟡 no e2e (unit only); deadlock be-demo#55 | 🟡 untyped, no tests | 🟡 `salePrice`/`effectivePrice` not mapped: PDP and cards show list price | — | ❌ |
+| F02 | Staff authors a Product: Variants, sizes/colours, images, `draft` → `active` → `archived` | 1 | 🟡 image flow e2e (be-demo#64); a second colour's primary image is 409 (be-demo#76) | 🟡 untyped; images, variants, sizes, colours untested | — | — | ❌ |
+| F03 | Staff schedules Sale Prices | 1 | ✅ e2e (be-demo#60); deadlock be-demo#55 open | 🟡 untyped, no tests | ✅ PDP and cards show `effectivePrice` (storefront#184) | — | ❌ |
 | F04 | Shopper browses Home, Category, search and PDP | 1 | ✅ | — | 🟡 real API and typed, but tests use a fixture harness; storefront#49 todo | J0 ❌ | ❌ |
-| F05 | Staff logs in, keeps the session, manages accounts and roles | 2 | 🟡 no e2e for role CRUD/assignment | 🟡 real paths, untyped, mocked tests | — | J7 ❌ | ❌ |
-| F06 | Customer registers, logs in (incl. Google), refreshes, logs out, edits profile and addresses | 2 | 🟡 no e2e for Google, `PATCH /me`, addresses; be-demo#54 (locked account) | — | ❌ MSW on old paths; no Google UI | — | ❌ |
-| F07 | Staff manages Vouchers | 2 | 🟡 no e2e for Voucher CRUD | 🟡 untyped, no tests | — (applied in F09) | — | ❌ |
-| F08 | Shopper keeps a cart: Guest cookie, merge on login, availability | 2 | 🟡 API published, unit tests only | — | ❌ local store + MSW | J4 ❌ | ❌ |
-| F09 | Shopper gets a quote with a Voucher and places a COD order | 2 | ✅ 4 e2e cases; stock movement be-demo#51 open | — | ❌ MSW; no Voucher input | J1, J2, J3 ❌ | ❌ |
-| F10 | Staff sees stock, adjusts, counts and reads the movement history | 2 | ❌ no list or movement-history endpoint; no HTTP e2e | ❌ calls `/inventory/...` that does not exist | — | — | ❌ |
+| F05 | Staff logs in, keeps the session, manages accounts and roles | 2 | ✅ e2e for roles and assignment (be-demo#62) | 🟡 real paths, untyped, mocked tests | — | J7 ❌ | ❌ |
+| F06 | Customer registers, logs in (incl. Google), refreshes, logs out, edits profile and addresses | 2 | 🟡 e2e for Google, `/me`, addresses (be-demo#62); be-demo#54 (locked account), #74 open | — | ❌ MSW on old paths; no Google UI | — | ❌ |
+| F07 | Staff manages Vouchers | 2 | ✅ Voucher CRUD e2e (be-demo#60) | 🟡 untyped, no tests | — (applied in F09) | — | ❌ |
+| F08 | Shopper keeps a cart: Guest cookie, merge on login, availability | 2 | 🟡 e2e (be-demo#59); be-demo#69–72 open | — | ❌ local store + MSW | J4 ❌ | ❌ |
+| F09 | Shopper gets a quote with a Voucher and places a COD order | 2 | 🟡 e2e incl. concurrency (be-demo#63); be-demo#51 and #75 (one order makes other quotes stale) open | — | ❌ MSW; no Voucher input | J1, J2, J3 ❌ | ❌ |
+| F10 | Staff sees stock, adjusts, counts and reads the movement history | 2 | ❌ no list or movement-history endpoint; HTTP e2e (be-demo#61), be-demo#73 open | ❌ calls `/inventory/...` that does not exist | — | — | ❌ |
 | F11 | Buyer sees own orders; Guest looks an order up | 2 | ❌ be-demo#30 | — | ❌ MSW | J7 ❌ | ❌ |
 | F12 | Staff confirms a COD order to ĐANG ĐÓNG GÓI or cancels it with a reason | 2 | ❌ be-demo#53 | ❌ calls `/orders` that does not exist; no actions | — | J5 ❌ | ❌ |
 | F13 | Buyer pays online (VNPay/MoMo), retries, Backend reconciles | 3 | ❌ be-demo#29: gateways, no controller | ❌ display only | ❌ | J6 ❌ | ❌ |

@@ -2,20 +2,20 @@
 
 > Sinh bởi `node scripts/audit.mjs` ngày 2026-12-02: không sửa tay. Sửa bảng Work breakdown trong `phases/` (cột Feature) hoặc `features.md`, rồi chạy lại. Trạng thái lấy từ file Ticket của từng repo tại lúc sinh. Thứ tự và các đợt: [Execution plan](roadmap.md#execution-plan).
 
-**Toàn MVP:** 33/123 việc xong (27%) · 2 đang làm · 30 bị chặn · 19 chưa có Ticket.
+**Toàn MVP:** 36/126 việc xong (29%) · 2 đang làm · 30 bị chặn · 19 chưa có Ticket.
 
 | Phase | Tiến độ | Xong | Đang làm | Todo | Bị chặn | Chưa có Ticket | Carry-over còn mở | Exit gate |
 |---|---|---|---|---|---|---|---|---|
-| [0](#phase-0) Foundation and decisions | `███████░░░` 67% | 33 | 0 | 9 | 7 | 0 | 11 | 0/4 |
-| [1](#phase-1) Catalog Features | `░░░░░░░░░░` 0% | 0 | 1 | 7 | 3 | 0 | 8 | 0/6 |
-| [2](#phase-2) Catalog to COD across repositories | `░░░░░░░░░░` 0% | 0 | 0 | 16 | 9 | 0 | 4 | 0/5 |
+| [0](#phase-0) Foundation and decisions | `███████░░░` 73% | 36 | 0 | 6 | 7 | 0 | 11 | 0/4 |
+| [1](#phase-1) Catalog Features | `░░░░░░░░░░` 0% | 0 | 1 | 8 | 3 | 0 | 8 | 0/6 |
+| [2](#phase-2) Catalog to COD across repositories | `░░░░░░░░░░` 0% | 0 | 0 | 18 | 9 | 0 | 4 | 0/5 |
 | [3](#phase-3) Online payment and GHN | `░░░░░░░░░░` 0% | 0 | 1 | 3 | 3 | 6 | 5 | 0/7 |
 | [4](#phase-4) After-sales, notifications and compliance | `░░░░░░░░░░` 0% | 0 | 0 | 3 | 7 | 8 | 9 | 0/6 |
 | [5](#phase-5) Production readiness and go-live | `░░░░░░░░░░` 0% | 0 | 0 | 1 | 1 | 5 | 2 | 0/6 |
 
 | Repo | P0 | P1 | P2 | P3 | P4 | P5 | Tổng |
 |---|---|---|---|---|---|---|---|
-| Backend | 9/13 | 0/3 | 0/8 | 0/5 | 0/5 | 0/2 | 9/36 (25%) |
+| Backend | 12/13 | 0/4 | 0/10 | 0/5 | 0/5 | 0/2 | 12/39 (31%) |
 | CMS | 16/26 | 0/6 | 0/7 | 0/2 | 0/9 | 0/3 | 16/53 (30%) |
 | Storefront | 3/4 | 0/1 | 0/4 | 0/4 | 0/3 | 0/1 | 3/17 (18%) |
 | Workspace | 5/6 | 0/1 | 0/6 | 0/2 | 0/1 | 0/1 | 5/17 (29%) |
@@ -24,7 +24,7 @@
 
 ## Phase 0
 
-[Phase 0 — Foundation and decisions](phases/phase-0.md): 33/49 xong · 0 đang làm · 7 bị chặn · 0 chưa có Ticket · exit gate 0/4.
+[Phase 0 — Foundation and decisions](phases/phase-0.md): 36/49 xong · 0 đang làm · 7 bị chặn · 0 chưa có Ticket · exit gate 0/4.
 
 ### Contract
 
@@ -43,9 +43,9 @@
 | Backend | e2e: cart (Guest cookie, Customer, merge, limits, availability) (cho F08) | [be-demo#59](../../be-demo/docs/plan/tasks/done/59-cart-e2e/spec.md) | ✅ done |
 | Backend | e2e: Sale Price and Voucher admin (cho F03, F07) | [be-demo#60](../../be-demo/docs/plan/tasks/done/60-sale-price-voucher-e2e/spec.md) | ✅ done |
 | Backend | e2e: inventory adjust, count, confirm over HTTP | [be-demo#61](../../be-demo/docs/plan/tasks/done/61-inventory-http-e2e/spec.md) | ✅ done |
-| Backend | e2e: Google login, `/me`, addresses, roles and role assignment (cho F05, F06) | [be-demo#62](../../be-demo/docs/plan/tasks/todo/62-identity-e2e-gaps/spec.md) | ⚪ todo (ready-for-agent) |
-| Backend | e2e: checkout concurrency (last unit, concurrent double submit, changed price/stock) | [be-demo#63](../../be-demo/docs/plan/tasks/todo/63-checkout-concurrency-e2e/spec.md) | ⚪ todo (ready-for-agent) |
-| Backend | e2e: Product image presign → attach → primary → delete (cho F02) | [be-demo#64](../../be-demo/docs/plan/tasks/todo/64-product-image-presign-e2e/spec.md) | ⚪ todo (ready-for-agent) |
+| Backend | e2e: Google login, `/me`, addresses, roles and role assignment (cho F05, F06) | [be-demo#62](../../be-demo/docs/plan/tasks/done/62-identity-e2e-gaps/spec.md) | ✅ done |
+| Backend | e2e: checkout concurrency (last unit, concurrent double submit, changed price/stock) | [be-demo#63](../../be-demo/docs/plan/tasks/done/63-checkout-concurrency-e2e/spec.md) | ✅ done |
+| Backend | e2e: Product image presign → attach → primary → delete (cho F02) | [be-demo#64](../../be-demo/docs/plan/tasks/done/64-product-image-presign-e2e/spec.md) | ✅ done |
 | Backend | Decide and enforce the owner of the `users` table (cho F05) | [be-demo#57](../../be-demo/docs/plan/tasks/todo/57-users-table-ownership/spec.md) | ⚪ todo |
 | Backend | `agents:check` and its pre-commit hook pass on a Windows checkout without symlinks; Windows CI job | [be-demo#67](../../be-demo/docs/plan/tasks/done/67-agents-check-windows/spec.md) | ✅ done |
 | CMS | Restructure: inventory and baseline | [cms#06/01](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/01-inventory-baseline.md) | ✅ done |
@@ -117,7 +117,7 @@
 
 ## Phase 1
 
-[Phase 1 — Catalog Features](phases/phase-1.md): 0/11 xong · 1 đang làm · 3 bị chặn · 0 chưa có Ticket · exit gate 0/6.
+[Phase 1 — Catalog Features](phases/phase-1.md): 0/12 xong · 1 đang làm · 3 bị chặn · 0 chưa có Ticket · exit gate 0/6.
 
 ### F01 Staff manages the Category tree, images and translations
 
@@ -131,8 +131,9 @@
 
 | Repo | Phase | Làm gì | Ticket | Trạng thái |
 |---|---|---|---|---|
-| Backend | 0 | e2e: Product image presign → attach → primary → delete | [be-demo#64](../../be-demo/docs/plan/tasks/todo/64-product-image-presign-e2e/spec.md) | ⚪ todo (ready-for-agent) |
+| Backend | 0 | e2e: Product image presign → attach → primary → delete | [be-demo#64](../../be-demo/docs/plan/tasks/done/64-product-image-presign-e2e/spec.md) | ✅ done |
 | CMS | 0 | Restructure: Products pilot | [cms#06/07](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/07-products-pilot.md) | 🟠 blocked (chờ 06) |
+| Backend | 1 | Each colour keeps its own primary image: drop the old one-primary-per-Product index (found by be-demo#64) | [be-demo#76](../../be-demo/docs/plan/tasks/todo/76-drop-one-primary-per-product-index/spec.md) | ⚪ todo |
 | CMS | 1 | Accept the CMS catalog workflow on the real API, every call-site typed | [cms#07/01](../../cms/docs/plan/tasks/todo/07-mvp-api-integration/issues/01-catalog-acceptance.md) | 🟠 blocked (chờ cms#06/08) |
 
 ### F03 Staff schedules Sale Prices
@@ -179,13 +180,13 @@
 
 ## Phase 2
 
-[Phase 2 — Catalog to COD across repositories](phases/phase-2.md): 0/25 xong · 0 đang làm · 9 bị chặn · 0 chưa có Ticket · exit gate 0/5.
+[Phase 2 — Catalog to COD across repositories](phases/phase-2.md): 0/27 xong · 0 đang làm · 9 bị chặn · 0 chưa có Ticket · exit gate 0/5.
 
 ### F05 Staff logs in, keeps the session, manages accounts and roles
 
 | Repo | Phase | Làm gì | Ticket | Trạng thái |
 |---|---|---|---|---|
-| Backend | 0 | e2e: Google login, `/me`, addresses, roles and role assignment | [be-demo#62](../../be-demo/docs/plan/tasks/todo/62-identity-e2e-gaps/spec.md) | ⚪ todo (ready-for-agent) |
+| Backend | 0 | e2e: Google login, `/me`, addresses, roles and role assignment | [be-demo#62](../../be-demo/docs/plan/tasks/done/62-identity-e2e-gaps/spec.md) | ✅ done |
 | Backend | 0 | Decide and enforce the owner of the `users` table | [be-demo#57](../../be-demo/docs/plan/tasks/todo/57-users-table-ownership/spec.md) | ⚪ todo |
 | CMS | 0 | Restructure: accounts and roles (API already in v0.7.1) | [cms#06/09](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/09-accounts-roles.md) | 🟠 blocked (chờ 07) |
 | CMS | 2 | Verify login, session refresh and Staff/Admin permissions on the real API | [cms#07/02](../../cms/docs/plan/tasks/todo/07-mvp-api-integration/issues/02-identity-session.md) | 🟠 blocked (chờ cms#06/09) |
@@ -195,8 +196,9 @@
 
 | Repo | Phase | Làm gì | Ticket | Trạng thái |
 |---|---|---|---|---|
-| Backend | 0 | e2e: Google login, `/me`, addresses, roles and role assignment | [be-demo#62](../../be-demo/docs/plan/tasks/todo/62-identity-e2e-gaps/spec.md) | ⚪ todo (ready-for-agent) |
+| Backend | 0 | e2e: Google login, `/me`, addresses, roles and role assignment | [be-demo#62](../../be-demo/docs/plan/tasks/done/62-identity-e2e-gaps/spec.md) | ✅ done |
 | Backend | 1 | Google login honours a locked account (security) | [be-demo#54](../../be-demo/docs/plan/tasks/todo/54-google-login-lock-check/spec.md) | ⚪ todo |
+| Backend | 2 | A `/me` `addressId` that is not a UUID is 404 or 400, not 500 (found by be-demo#62) | [be-demo#74](../../be-demo/docs/plan/tasks/todo/74-me-address-id-uuid/spec.md) | ⚪ todo |
 | Storefront | 2 | Cut auth/session over from MSW to the real API (Customer, refresh, logout) | [storefront#50](../../fe-ecommerce-nike-style/docs/plan/tasks/todo/50-auth-session-real-api/spec.md) | ⚪ todo |
 
 ### F07 Staff manages Vouchers
@@ -225,6 +227,7 @@
 | Repo | Phase | Làm gì | Ticket | Trạng thái |
 |---|---|---|---|---|
 | Backend | 1 | Record stock movements when an order takes stock | [be-demo#51](../../be-demo/docs/plan/tasks/todo/51-order-stock-movements/spec.md) | ⚪ todo |
+| Backend | 2 | The quote fingerprint leaves stock out, so one order does not make every other open quote stale (found by be-demo#63) | [be-demo#75](../../be-demo/docs/plan/tasks/todo/75-quote-fingerprint-without-stock/spec.md) | ⚪ todo |
 | Storefront | 2 | Quote, Voucher, consent/invoice data and idempotent COD placement | [storefront#52](../../fe-ecommerce-nike-style/docs/plan/tasks/todo/52-cod-checkout-real-api/spec.md) | ⚪ todo |
 | Workspace | 2 | J1: Guest cart → quote → COD (double submit) | J1 | ⚪ todo (Chờ Storefront nối API) |
 | Workspace | 2 | J2: price or stock changes between quote and order | J2 | ⚪ todo (Chờ Storefront nối API) |
@@ -406,7 +409,7 @@ Mọi Ticket mở phải thuộc một Phase. Thêm nó vào Work breakdown (Car
 
 Chỉ việc đã bắt đầu trước quy tắc 2026-12-01 (be-demo#29) được giữ; việc mới phải đợi các Phase trước của cùng repo hết việc làm được.
 
-- P3-PAY-BE be-demo#29 (Phase 3) đang làm trong khi Backend còn 13 việc làm được ở Phase trước: P0-TST-BE-IDN, P0-TST-BE-CHK, P0-TST-BE-IMG, P0-IDN-BE-57, P1-INV-BE, P1-IDN-BE-54, P1-PRC-BE-55, P2-ORD-BE-30, P2-CRT-BE-69, P2-CRT-BE-70, P2-CRT-BE-71, P2-CRT-BE-72, P2-INV-BE-73
+- P3-PAY-BE be-demo#29 (Phase 3) đang làm trong khi Backend còn 13 việc làm được ở Phase trước: P0-IDN-BE-57, P1-INV-BE, P1-IDN-BE-54, P1-CAT-BE-76, P1-PRC-BE-55, P2-ORD-BE-30, P2-CRT-BE-69, P2-CRT-BE-70, P2-CRT-BE-71, P2-CRT-BE-72, P2-INV-BE-73, P2-IDN-BE-74, P2-CHK-BE-75
 
 ### Cảnh báo (0)
 
