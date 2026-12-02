@@ -85,6 +85,7 @@ What counts as a foundation, and the two exceptions to "foundation first" (be-de
 | P0-FND-SF-SEO | Foundation | Storefront | Site search JSON-LD points at `/search` | [storefront#62][sf-62] |  | — |
 | P0-FND-SF-GITENV | Foundation | Storefront | Git tests strip the `GIT_*` variables a hook sets, so a push from a worktree neither fails nor writes into the real repository | [storefront#63][sf-63] |  | — |
 | P0-FND-SF-AUTHLIB | Foundation | Storefront | Screen code of the `(auth)` routes in one group-level `(auth)/_lib`; `src/modules/auth` keeps the session, store and service; before 50 | [storefront#64][sf-64] |  | — |
+| P0-FND-SF-BACKEND | Foundation | Storefront | Backend code placed by who uses it (ADR 0004): `src/shared/api/` for what several routes use, route `_lib` for one route, MSW in `src/testing/msw/`; no `src/integrations` or `src/layouts`; before 50–53 | [storefront#65][sf-65] |  | — |
 | P0-FND-WS-AUDIT | Foundation | Workspace | Tests for `scripts/audit.mjs`, on Linux and Windows | [workspace#02][ws-02] |  | — |
 | P0-FND-WS-SYNC | Foundation | Workspace | Open sync PRs when `shared/` changes; one source for required checks; alert on red scheduled runs | [workspace#03][ws-03] |  | — |
 | P0-FND-WS-AGENTDOCS | Foundation | Workspace | Shared Ticket conventions, PR draft and stacked-PR rules, CI job table | [workspace#04][ws-04] |  | — |
@@ -211,6 +212,7 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 [sf-62]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/62-json-ld-search-target/spec.md
 [sf-63]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/63-git-tests-ignore-hook-env/spec.md
 [sf-64]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/done/64-auth-route-group-lib/spec.md
+[sf-65]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/done/65-backend-code-shared-or-module/spec.md
 [ws-02]: ../../plan/tasks/done/02-audit-tests/spec.md
 [ws-03]: ../../plan/tasks/todo/03-shared-sync-automation/spec.md
 [ws-04]: ../../plan/tasks/done/04-shared-agent-docs/spec.md

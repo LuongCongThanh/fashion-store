@@ -1,12 +1,12 @@
 # Kế hoạch theo Phase và repo
 
-> Sinh bởi `node scripts/audit.mjs` ngày 2026-12-02: không sửa tay. Sửa bảng Work breakdown trong `phases/` (cột Feature) hoặc `features.md`, rồi chạy lại. Trạng thái lấy từ file Ticket của từng repo tại lúc sinh. Thứ tự và các đợt: [Execution plan](roadmap.md#execution-plan).
+> Sinh bởi `node scripts/audit.mjs` ngày 2026-12-03: không sửa tay. Sửa bảng Work breakdown trong `phases/` (cột Feature) hoặc `features.md`, rồi chạy lại. Trạng thái lấy từ file Ticket của từng repo tại lúc sinh. Thứ tự và các đợt: [Execution plan](roadmap.md#execution-plan).
 
-**Toàn MVP:** 49/135 việc xong (36%) · 2 đang làm · 18 bị chặn · 19 chưa có Ticket.
+**Toàn MVP:** 50/136 việc xong (37%) · 2 đang làm · 18 bị chặn · 19 chưa có Ticket.
 
 | Phase | Tiến độ | Xong | Đang làm | Todo | Bị chặn | Chưa có Ticket | Carry-over còn mở | Exit gate |
 |---|---|---|---|---|---|---|---|---|
-| [0](#phase-0) Foundation and decisions | `████████░░` 84% | 49 | 0 | 9 | 0 | 0 | 3 | 0/4 |
+| [0](#phase-0) Foundation and decisions | `█████████░` 85% | 50 | 0 | 9 | 0 | 0 | 3 | 0/4 |
 | [1](#phase-1) Catalog Features | `░░░░░░░░░░` 0% | 0 | 1 | 9 | 2 | 0 | 8 | 0/6 |
 | [2](#phase-2) Catalog to COD across repositories | `░░░░░░░░░░` 0% | 0 | 0 | 20 | 6 | 0 | 4 | 0/5 |
 | [3](#phase-3) Online payment and GHN | `░░░░░░░░░░` 0% | 0 | 1 | 3 | 3 | 6 | 5 | 0/7 |
@@ -17,14 +17,14 @@
 |---|---|---|---|---|---|---|---|
 | Backend | 14/15 | 0/4 | 0/9 | 0/5 | 0/5 | 0/2 | 14/40 (35%) |
 | CMS | 24/26 | 0/6 | 0/7 | 0/2 | 0/9 | 0/3 | 24/53 (45%) |
-| Storefront | 6/11 | 0/1 | 0/4 | 0/4 | 0/3 | 0/2 | 6/25 (24%) |
+| Storefront | 7/12 | 0/1 | 0/4 | 0/4 | 0/3 | 0/2 | 7/26 (27%) |
 | Workspace | 5/6 | 0/1 | 0/6 | 0/2 | 0/1 | 0/1 | 5/17 (29%) |
 
 **Contract Version:** mới nhất `openapi-v0.9.0`; CMS pin `openapi-v0.9.0` ✅, Storefront pin `openapi-v0.9.0` ✅.
 
 ## Phase 0
 
-[Phase 0 — Foundation and decisions](phases/phase-0.md): 49/58 xong · 0 đang làm · 0 bị chặn · 0 chưa có Ticket · exit gate 0/4.
+[Phase 0 — Foundation and decisions](phases/phase-0.md): 50/59 xong · 0 đang làm · 0 bị chặn · 0 chưa có Ticket · exit gate 0/4.
 
 ### Contract
 
@@ -76,6 +76,7 @@
 | Storefront | Site search JSON-LD points at `/search` | [storefront#62](../../fe-ecommerce-nike-style/docs/plan/tasks/todo/62-json-ld-search-target/spec.md) | ⚪ todo |
 | Storefront | Git tests strip the `GIT_*` variables a hook sets, so a push from a worktree neither fails nor writes into the real repository | [storefront#63](../../fe-ecommerce-nike-style/docs/plan/tasks/todo/63-git-tests-ignore-hook-env/spec.md) | ⚪ todo |
 | Storefront | Screen code of the `(auth)` routes in one group-level `(auth)/_lib`; `src/modules/auth` keeps the session, store and service; before 50 | [storefront#64](../../fe-ecommerce-nike-style/docs/plan/tasks/done/64-auth-route-group-lib/spec.md) | ✅ done |
+| Storefront | Backend code placed by who uses it (ADR 0004): `src/shared/api/` for what several routes use, route `_lib` for one route, MSW in `src/testing/msw/`; no `src/integrations` or `src/layouts`; before 50–53 | [storefront#65](../../fe-ecommerce-nike-style/docs/plan/tasks/done/65-backend-code-shared-or-module/spec.md) | ✅ done |
 | Workspace | Tests for `scripts/audit.mjs`, on Linux and Windows | [workspace#02](../plan/tasks/done/02-audit-tests/spec.md) | ✅ done |
 | Workspace | Open sync PRs when `shared/` changes; one source for required checks; alert on red scheduled runs | [workspace#03](../plan/tasks/todo/03-shared-sync-automation/spec.md) | ⚪ todo (ready-for-agent) |
 | Workspace | Shared Ticket conventions, PR draft and stacked-PR rules, CI job table | [workspace#04](../plan/tasks/done/04-shared-agent-docs/spec.md) | ✅ done |
