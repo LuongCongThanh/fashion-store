@@ -8,7 +8,9 @@
 # For each repository it resets the branch chore/shared-sync to origin/dev,
 # installs the skills in shared/skills.txt, copies every file in shared/agents/
 # (workspace.md, docs-structure.md, git-flow.md) to docs/agents/, copies the Git
-# tooling in shared/git/ (hooks, commitlint, policy, PR template, PR workflows) and commits.
+# tooling in shared/git/ (hooks, commitlint, policy, PR template, PR workflows, Dependabot
+# config) and commits. A file named <name>.<repository>.<extension> beside a shared file
+# replaces it for that repository only.
 # SKIP_SKILLS=1 skips the skill installation. SYNC_BRANCH=<name> commits on that branch
 # instead and stops if it already exists, so a named branch is never overwritten.
 # It does not push: open the PR yourself so it follows that repository's own PR template
@@ -43,13 +45,22 @@ SHARED_FILES=(
   "shared/git/github/workflows/pr-title.yml:.github/workflows/pr-title.yml"
   "shared/git/github/workflows/pr-body.yml:.github/workflows/pr-body.yml"
   ".github/workflows/pr-metadata.yml:.github/workflows/pr-metadata.yml"
+  "shared/git/github/dependabot.yml:.github/dependabot.yml"
 )
+
+# A repository that needs its own version of a shared file keeps it beside the shared one,
+# named <name>.<repository>.<extension>: shared/git/github/dependabot.be-demo.yml.
+source_for() {
+  local repo=$1 src=$2
+  local own="${src%.*}.$repo.${src##*.}"
+  if [[ -f "$ROOT/$own" ]]; then echo "$own"; else echo "$src"; fi
+}
 
 copy_shared_files() {
   local dir=$1 pair marker='# Synced from the fashion-store workspace by scripts/sync.sh: keep byte-identical.'
   for pair in "${SHARED_FILES[@]}"; do
     mkdir -p "$(dirname "$dir/${pair#*:}")"
-    cp "$ROOT/${pair%%:*}" "$dir/${pair#*:}"
+    cp "$ROOT/$(source_for "$(basename "$dir")" "${pair%%:*}")" "$dir/${pair#*:}"
   done
   # The repository's Prettier would reformat the copies on commit and make them drift.
   # Paths added to SHARED_FILES later are appended too, under the existing marker.
@@ -70,8 +81,9 @@ if [[ "${1:-}" == --check ]]; then
   drift=0
   for repo in "${check_repos[@]}"; do
     for pair in "${SHARED_FILES[@]}"; do
-      if ! cmp -s "$ROOT/${pair%%:*}" "$ROOT/$repo/${pair#*:}"; then
-        echo "drift: $repo/${pair#*:} differs from ${pair%%:*}"
+      src=$(source_for "$repo" "${pair%%:*}")
+      if ! cmp -s "$ROOT/$src" "$ROOT/$repo/${pair#*:}"; then
+        echo "drift: $repo/${pair#*:} differs from $src"
         drift=1
       fi
     done
