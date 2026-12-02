@@ -212,7 +212,7 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 [sf-62]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/62-json-ld-search-target/spec.md
 [sf-63]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/63-git-tests-ignore-hook-env/spec.md
 [sf-64]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/done/64-auth-route-group-lib/spec.md
-[sf-65]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/65-backend-code-shared-or-module/spec.md
+[sf-65]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/done/65-backend-code-shared-or-module/spec.md
 [ws-02]: ../../plan/tasks/done/02-audit-tests/spec.md
 [ws-03]: ../../plan/tasks/todo/03-shared-sync-automation/spec.md
 [ws-04]: ../../plan/tasks/done/04-shared-agent-docs/spec.md
