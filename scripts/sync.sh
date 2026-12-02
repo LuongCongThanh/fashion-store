@@ -5,15 +5,22 @@
 #   scripts/sync.sh be-demo cms      only these
 #   scripts/sync.sh --check          exit 1 if a repository's copy differs from shared/ (CI)
 #
-# For each repository it creates the branch chore/shared-sync from origin/dev,
+# For each repository it resets the branch chore/shared-sync to origin/dev,
 # installs the skills in shared/skills.txt, copies every file in shared/agents/
 # (workspace.md, docs-structure.md, git-flow.md) to docs/agents/, copies the Git
 # tooling in shared/git/ (hooks, commitlint, policy, PR template, PR workflows) and commits.
-# SKIP_SKILLS=1 skips the skill installation. It does not push: open the PR yourself so it
-# follows that repository's own PR template and checks.
+# SKIP_SKILLS=1 skips the skill installation. SYNC_BRANCH=<name> commits on that branch
+# instead and stops if it already exists, so a named branch is never overwritten.
+# It does not push: open the PR yourself so it follows that repository's own PR template
+# and checks.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-BRANCH="${SYNC_BRANCH:-chore/shared-sync}"
+BRANCH=chore/shared-sync
+SWITCH=-C
+if [[ -n "${SYNC_BRANCH:-}" ]]; then
+  BRANCH="$SYNC_BRANCH"
+  SWITCH=-c
+fi
 MESSAGE='chore(config): sync shared workspace guidance and skills'
 
 repos=("$@")
@@ -85,11 +92,7 @@ for repo in "${repos[@]}"; do
   fi
 
   git -C "$dir" fetch --quiet origin dev
-  if [[ -n "${SYNC_BRANCH:-}" ]]; then
-    git -C "$dir" switch --quiet -c "$BRANCH" origin/dev
-  else
-    git -C "$dir" switch --quiet -C "$BRANCH" origin/dev
-  fi
+  git -C "$dir" switch --quiet "$SWITCH" "$BRANCH" origin/dev
 
   if [[ "${SKIP_SKILLS:-0}" != 1 ]]; then
     for line in "${skills[@]}"; do

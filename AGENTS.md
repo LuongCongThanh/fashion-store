@@ -37,5 +37,5 @@ This is the coordination repository for three separate application repositories.
 
 - `shared/skills.txt` lists the skills every repository gets. Every file in `shared/agents/` (`workspace.md`, `docs-structure.md`, `git-flow.md`, `ticket-flow.md`) is copied to `docs/agents/` in each repository.
 - `shared/agents/docs-structure.md` is the folder layout every repository's `docs/` follows (ADR 0004).
-- To change them, edit this repository, then run `scripts/sync.sh`. It commits on `chore/shared-sync` in each repository without pushing. Then open one PR per repository using that repository's template.
+- To change them, edit this repository, then run `scripts/sync.sh`. It commits on `chore/shared-sync` in each repository without pushing (`SYNC_BRANCH=<name>` uses another branch and stops if it already exists). Then open one PR per repository using that repository's template.
 - `shared/git/` holds the one Git flow's tooling (hooks, commitlint config, `git-policy.mjs`, PR template, PR title and body workflows); `scripts/sync.sh` copies it into each repository (ADR 0005). The flow itself is `shared/agents/git-flow.md`. Do not edit the copies in an application: the daily `Workspace` workflow runs `scripts/sync.sh --check` and fails on drift.
