@@ -35,6 +35,7 @@ SHARED_FILES=(
   "shared/git/github/pull_request_template.md:.github/pull_request_template.md"
   "shared/git/github/workflows/pr-title.yml:.github/workflows/pr-title.yml"
   "shared/git/github/workflows/pr-body.yml:.github/workflows/pr-body.yml"
+  "shared/git/github/workflows/pr-metadata.yml:.github/workflows/pr-metadata.yml"
 )
 
 copy_shared_files() {
