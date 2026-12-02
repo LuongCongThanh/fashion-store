@@ -39,6 +39,7 @@ What counts as a foundation, and the two exceptions to "foundation first" (be-de
 | P0-TST-BE-INV | Foundation | Backend | e2e: inventory adjust, count, confirm over HTTP | [be-demo#61][be-61] |  | — |
 | P0-TST-BE-IDN | Foundation | Backend | e2e: Google login, `/me`, addresses, roles and role assignment | [be-demo#62][be-62] |  | F05, F06 |
 | P0-TST-BE-CHK | Foundation | Backend | e2e: checkout concurrency (last unit, concurrent double submit, changed price/stock) | [be-demo#63][be-63] |  | — |
+| P0-CHK-BE-75 | Checkout | Backend | The quote fingerprint leaves stock out, so one order does not make every other open quote stale (found by be-demo#63) | [be-demo#75][be-75] |  | F09 |
 | P0-TST-BE-IMG | Foundation | Backend | e2e: Product image presign → attach → primary → delete | [be-demo#64][be-64] |  | F02 |
 | P0-CON-BE-CART | Contract | Backend | Declare the `X-Cart-Session` header in the API Contract (next patch, released by CI) | [be-demo#66][be-66] |  | F08 |
 | P0-CON-BE-GUARD | Contract | Backend | CI fails when a dependency update changes `openapi.json`, so a Contract Version changes only on purpose | [be-demo#68][be-68] |  | — |
@@ -84,11 +85,13 @@ What counts as a foundation, and the two exceptions to "foundation first" (be-de
 
 ## Foundation checklists
 
+The [Audit report](../plan.md#phase-0) tracks Ticket status. The checklist below tracks acceptance evidence, including any follow-up still needed after a Ticket is done.
+
 ### Backend
 
 - [x] The `e2e-test` CI job runs with PostgreSQL and Redis on every PR and is a required check. Evidence: be-demo#190 (Redis service); `e2e-test` is required on `dev` and `main` (branch protection, 2026-12-02).
 - [ ] Every operation of the latest Contract Version is exercised by at least one e2e test (happy path, permission, validation); the CI report lists none missing.
-- [ ] Cart/Quote/COD race and idempotency cases pass.
+- [ ] Cart/Quote/COD race and idempotency cases pass. Evidence: be-demo#63 ([report][be-63-report]): the stale-quote and double-submit cases pass; the last-unit case passes, but its 409 may come from the quote fingerprint rather than the stock check. Open: [be-demo#75][be-75] (with 2 units in stock, five concurrent orders place one order instead of two).
 - [ ] The `users` table owner is recorded in an ADR and enforced by lint or test.
 
 ### CMS
@@ -174,19 +177,21 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 [ws-01]: ../../plan/tasks/done/01-full-stack-e2e-suite/spec.md
 [adr-3]: ../../adr/0003-full-stack-e2e-in-workspace.md
 [sf-54]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/done/54-api-client-foundation/spec.md
-[sf-55]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/55-mock-boundary-real-backend-e2e/spec.md
+[sf-55]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/done/55-mock-boundary-real-backend-e2e/spec.md
 [be-58]: ../../../be-demo/docs/plan/tasks/done/58-e2e-ci-gate/spec.md
 [be-59]: ../../../be-demo/docs/plan/tasks/done/59-cart-e2e/spec.md
 [be-60]: ../../../be-demo/docs/plan/tasks/done/60-sale-price-voucher-e2e/spec.md
 [be-61]: ../../../be-demo/docs/plan/tasks/done/61-inventory-http-e2e/spec.md
 [be-62]: ../../../be-demo/docs/plan/tasks/done/62-identity-e2e-gaps/spec.md
 [be-63]: ../../../be-demo/docs/plan/tasks/done/63-checkout-concurrency-e2e/spec.md
+[be-63-report]: ../../../be-demo/docs/plan/tasks/done/63-checkout-concurrency-e2e/report.md
 [be-64]: ../../../be-demo/docs/plan/tasks/done/64-product-image-presign-e2e/spec.md
 [cms-06-09]: ../../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/09-accounts-roles.md
 [cms-06-10]: ../../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/10-vouchers.md
 [be-66]: ../../../be-demo/docs/plan/tasks/done/66-cart-session-header-contract/spec.md
 [be-67]: ../../../be-demo/docs/plan/tasks/done/67-agents-check-windows/spec.md
 [be-68]: ../../../be-demo/docs/plan/tasks/done/68-contract-change-from-dependency/spec.md
+[be-75]: ../../../be-demo/docs/plan/tasks/done/75-quote-fingerprint-without-stock/spec.md
 [cms-08-04]: ../../../cms/docs/plan/tasks/done/08-phase-0-foundation/issues/04-test-timeouts.md
 [cms-08-05]: ../../../cms/docs/plan/tasks/done/08-phase-0-foundation/issues/05-local-ui-check-guide.md
 [sf-56]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/done/56-windows-tooling-tests/spec.md

@@ -27,7 +27,6 @@ flowchart LR
 | P2-CRT-BE-72 | Cart | Backend | A cart `itemId` that is not a UUID is 404 or 400, not 500 (found by be-demo#59) | [be-demo#72][be-72] |  | F08 |
 | P2-INV-BE-73 | Inventory | Backend | Inventory `variantId`/`countId` that is not a UUID is 404 or 400, not 500 (found by be-demo#61) | [be-demo#73][be-73] |  | F10 |
 | P2-IDN-BE-74 | Identity | Backend | A `/me` `addressId` that is not a UUID is 404 or 400, not 500 (found by be-demo#62) | [be-demo#74][be-74] |  | F06 |
-| P2-CHK-BE-75 | Checkout | Backend | The quote fingerprint leaves stock out, so one order does not make every other open quote stale (found by be-demo#63) | [be-demo#75][be-75] |  | F09 |
 | P2-ORD-BE-53 | Orders | Backend | Staff COD orders: list/detail, `allowedActions[]`, confirm to ĐANG ĐÓNG GÓI, cancel with reason, audit | [be-demo#53][be-53] |  | F12 |
 | P2-IDN-CMS | Identity | CMS | Verify login, session refresh and Staff/Admin permissions on the real API | [cms#07/02][cms-07-02] |  | F05 |
 | P2-ORD-CMS-11 | Orders | CMS | Restructure: Orders | [cms#06/11][cms-06-11] | yes | F12 |
@@ -94,7 +93,6 @@ The journeys are defined in [critical journeys](../../testing/critical-journeys.
 [be-72]: ../../../be-demo/docs/plan/tasks/todo/72-cart-item-id-uuid/spec.md
 [be-73]: ../../../be-demo/docs/plan/tasks/todo/73-inventory-id-uuid/spec.md
 [be-74]: ../../../be-demo/docs/plan/tasks/todo/74-me-address-id-uuid/spec.md
-[be-75]: ../../../be-demo/docs/plan/tasks/todo/75-quote-fingerprint-without-stock/spec.md
 [be-33]: ../../../be-demo/docs/plan/tasks/todo/33-staff-order-operations/spec.md
 [be-36]: ../../../be-demo/docs/plan/tasks/todo/36-compliance-operations-reporting/spec.md
 [be-53]: ../../../be-demo/docs/plan/tasks/todo/53-staff-cod-order-operations/spec.md
