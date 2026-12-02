@@ -24,7 +24,7 @@ jobs:
             gh api --method POST "$path/assignees" -f "assignees[]=$PR_AUTHOR"
           fi
       - name: Add Conventional Commit type label
-        if: ${{ !cancelled() }}
+        if: success() || failure()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -36,7 +36,6 @@ jobs:
           const { pull_request: pr, repository } = event;
           const path = `repos/${repository.full_name}/issues/${pr.number}`;
           const api = (...args) => execFileSync('gh', ['api', ...args], { encoding: 'utf8' });
-          // Keep in sync with the types in pr-title.yml.
           const types = new Set([
             'architecture', 'build', 'chore', 'ci', 'docs', 'feat', 'fix',
             'perf', 'refactor', 'revert', 'security', 'style', 'test',
