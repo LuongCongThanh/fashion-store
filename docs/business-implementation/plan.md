@@ -2,7 +2,7 @@
 
 > Sinh bởi `node scripts/audit.mjs` ngày 2026-12-02: không sửa tay. Sửa bảng Work breakdown trong `phases/` (cột Feature) hoặc `features.md`, rồi chạy lại. Trạng thái lấy từ file Ticket của từng repo tại lúc sinh. Thứ tự và các đợt: [Execution plan](roadmap.md#execution-plan).
 
-**Toàn MVP:** 46/126 việc xong (37%) · 2 đang làm · 18 bị chặn · 19 chưa có Ticket.
+**Toàn MVP:** 46/127 việc xong (36%) · 2 đang làm · 18 bị chặn · 19 chưa có Ticket.
 
 | Phase | Tiến độ | Xong | Đang làm | Todo | Bị chặn | Chưa có Ticket | Carry-over còn mở | Exit gate |
 |---|---|---|---|---|---|---|---|---|
@@ -11,13 +11,13 @@
 | [2](#phase-2) Catalog to COD across repositories | `░░░░░░░░░░` 0% | 0 | 0 | 20 | 6 | 0 | 4 | 0/5 |
 | [3](#phase-3) Online payment and GHN | `░░░░░░░░░░` 0% | 0 | 1 | 3 | 3 | 6 | 5 | 0/7 |
 | [4](#phase-4) After-sales, notifications and compliance | `░░░░░░░░░░` 0% | 0 | 0 | 4 | 6 | 8 | 9 | 0/6 |
-| [5](#phase-5) Production readiness and go-live | `░░░░░░░░░░` 0% | 0 | 0 | 1 | 1 | 5 | 2 | 0/6 |
+| [5](#phase-5) Production readiness and go-live | `░░░░░░░░░░` 0% | 0 | 0 | 2 | 1 | 5 | 2 | 0/6 |
 
 | Repo | P0 | P1 | P2 | P3 | P4 | P5 | Tổng |
 |---|---|---|---|---|---|---|---|
 | Backend | 13/14 | 0/4 | 0/9 | 0/5 | 0/5 | 0/2 | 13/39 (33%) |
 | CMS | 24/26 | 0/6 | 0/7 | 0/2 | 0/9 | 0/3 | 24/53 (45%) |
-| Storefront | 4/4 | 0/1 | 0/4 | 0/4 | 0/3 | 0/1 | 4/17 (24%) |
+| Storefront | 4/4 | 0/1 | 0/4 | 0/4 | 0/3 | 0/2 | 4/18 (22%) |
 | Workspace | 5/6 | 0/1 | 0/6 | 0/2 | 0/1 | 0/1 | 5/17 (29%) |
 
 **Contract Version:** mới nhất `openapi-v0.9.0`; CMS pin `openapi-v0.9.0` ✅, Storefront pin `openapi-v0.9.0` ✅.
@@ -376,7 +376,7 @@
 
 ## Phase 5
 
-[Phase 5 — Production readiness and go-live](phases/phase-5.md): 0/7 xong · 0 đang làm · 1 bị chặn · 5 chưa có Ticket · exit gate 0/6.
+[Phase 5 — Production readiness and go-live](phases/phase-5.md): 0/8 xong · 0 đang làm · 1 bị chặn · 5 chưa có Ticket · exit gate 0/6.
 
 ### Deploy
 
@@ -399,6 +399,12 @@
 |---|---|---|---|
 | CMS | UI hardening: motion policy | [cms#01/14](../../cms/docs/plan/tasks/todo/01-ui-ux-hardening/issues/14-motion-policy.md) | 🟠 blocked (chờ 13) |
 | CMS | UI hardening: command palette | [cms#01/15](../../cms/docs/plan/tasks/todo/01-ui-ux-hardening/issues/15-command-palette.md) | ⚪ todo (ready-for-agent) |
+
+### Dependencies
+
+| Repo | Làm gì | Ticket | Trạng thái |
+|---|---|---|---|
+| Storefront | Major upgrades closed out of Dependabot: four GitHub Actions, Vitest 5, `@hookform/resolvers` 7 (ADR 0006) | [storefront#57](../../fe-ecommerce-nike-style/docs/plan/tasks/todo/57-major-dependency-upgrades/spec.md) | ⚪ todo |
 
 ## Cần xử lý
 
