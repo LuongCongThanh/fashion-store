@@ -13,7 +13,7 @@
 # follows that repository's own PR template and checks.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-BRANCH=chore/shared-sync
+BRANCH="${SYNC_BRANCH:-chore/shared-sync}"
 MESSAGE='chore(config): sync shared workspace guidance and skills'
 
 repos=("$@")
@@ -85,7 +85,11 @@ for repo in "${repos[@]}"; do
   fi
 
   git -C "$dir" fetch --quiet origin dev
-  git -C "$dir" switch --quiet -C "$BRANCH" origin/dev
+  if [[ -n "${SYNC_BRANCH:-}" ]]; then
+    git -C "$dir" switch --quiet -c "$BRANCH" origin/dev
+  else
+    git -C "$dir" switch --quiet -C "$BRANCH" origin/dev
+  fi
 
   if [[ "${SKIP_SKILLS:-0}" != 1 ]]; then
     for line in "${skills[@]}"; do
