@@ -2,20 +2,20 @@
 
 > Sinh bởi `node scripts/audit.mjs` ngày 2026-12-02: không sửa tay. Sửa bảng Work breakdown trong `phases/` (cột Feature) hoặc `features.md`, rồi chạy lại. Trạng thái lấy từ file Ticket của từng repo tại lúc sinh. Thứ tự và các đợt: [Execution plan](roadmap.md#execution-plan).
 
-**Toàn MVP:** 30/118 việc xong (25%) · 2 đang làm · 30 bị chặn · 19 chưa có Ticket.
+**Toàn MVP:** 31/122 việc xong (25%) · 2 đang làm · 30 bị chặn · 19 chưa có Ticket.
 
 | Phase | Tiến độ | Xong | Đang làm | Todo | Bị chặn | Chưa có Ticket | Carry-over còn mở | Exit gate |
 |---|---|---|---|---|---|---|---|---|
-| [0](#phase-0) Foundation and decisions | `██████░░░░` 61% | 30 | 0 | 12 | 7 | 0 | 11 | 0/4 |
+| [0](#phase-0) Foundation and decisions | `██████░░░░` 63% | 31 | 0 | 11 | 7 | 0 | 11 | 0/4 |
 | [1](#phase-1) Catalog Features | `░░░░░░░░░░` 0% | 0 | 1 | 7 | 3 | 0 | 8 | 0/6 |
-| [2](#phase-2) Catalog to COD across repositories | `░░░░░░░░░░` 0% | 0 | 0 | 11 | 9 | 0 | 4 | 0/5 |
+| [2](#phase-2) Catalog to COD across repositories | `░░░░░░░░░░` 0% | 0 | 0 | 15 | 9 | 0 | 4 | 0/5 |
 | [3](#phase-3) Online payment and GHN | `░░░░░░░░░░` 0% | 0 | 1 | 3 | 3 | 6 | 5 | 0/7 |
 | [4](#phase-4) After-sales, notifications and compliance | `░░░░░░░░░░` 0% | 0 | 0 | 3 | 7 | 8 | 9 | 0/6 |
 | [5](#phase-5) Production readiness and go-live | `░░░░░░░░░░` 0% | 0 | 0 | 1 | 1 | 5 | 2 | 0/6 |
 
 | Repo | P0 | P1 | P2 | P3 | P4 | P5 | Tổng |
 |---|---|---|---|---|---|---|---|
-| Backend | 6/13 | 0/3 | 0/3 | 0/5 | 0/5 | 0/2 | 6/31 (19%) |
+| Backend | 7/13 | 0/3 | 0/7 | 0/5 | 0/5 | 0/2 | 7/35 (20%) |
 | CMS | 16/26 | 0/6 | 0/7 | 0/2 | 0/9 | 0/3 | 16/53 (30%) |
 | Storefront | 3/4 | 0/1 | 0/4 | 0/4 | 0/3 | 0/1 | 3/17 (18%) |
 | Workspace | 5/6 | 0/1 | 0/6 | 0/2 | 0/1 | 0/1 | 5/17 (29%) |
@@ -24,7 +24,7 @@
 
 ## Phase 0
 
-[Phase 0 — Foundation and decisions](phases/phase-0.md): 30/49 xong · 0 đang làm · 7 bị chặn · 0 chưa có Ticket · exit gate 0/4.
+[Phase 0 — Foundation and decisions](phases/phase-0.md): 31/49 xong · 0 đang làm · 7 bị chặn · 0 chưa có Ticket · exit gate 0/4.
 
 ### Contract
 
@@ -40,7 +40,7 @@
 | Repo | Làm gì | Ticket | Trạng thái |
 |---|---|---|---|
 | Backend | The existing `e2e-test` CI job gets Redis, becomes a required check, and reports contract operations no e2e exercises; shared e2e fixtures | [be-demo#58](../../be-demo/docs/plan/tasks/done/58-e2e-ci-gate/spec.md) | ✅ done |
-| Backend | e2e: cart (Guest cookie, Customer, merge, limits, availability) (cho F08) | [be-demo#59](../../be-demo/docs/plan/tasks/todo/59-cart-e2e/spec.md) | ⚪ todo (ready-for-agent) |
+| Backend | e2e: cart (Guest cookie, Customer, merge, limits, availability) (cho F08) | [be-demo#59](../../be-demo/docs/plan/tasks/done/59-cart-e2e/spec.md) | ✅ done |
 | Backend | e2e: Sale Price and Voucher admin (cho F03, F07) | [be-demo#60](../../be-demo/docs/plan/tasks/todo/60-sale-price-voucher-e2e/spec.md) | ⚪ todo (ready-for-agent) |
 | Backend | e2e: inventory adjust, count, confirm over HTTP | [be-demo#61](../../be-demo/docs/plan/tasks/todo/61-inventory-http-e2e/spec.md) | ⚪ todo (ready-for-agent) |
 | Backend | e2e: Google login, `/me`, addresses, roles and role assignment (cho F05, F06) | [be-demo#62](../../be-demo/docs/plan/tasks/todo/62-identity-e2e-gaps/spec.md) | ⚪ todo (ready-for-agent) |
@@ -179,7 +179,7 @@
 
 ## Phase 2
 
-[Phase 2 — Catalog to COD across repositories](phases/phase-2.md): 0/20 xong · 0 đang làm · 9 bị chặn · 0 chưa có Ticket · exit gate 0/5.
+[Phase 2 — Catalog to COD across repositories](phases/phase-2.md): 0/24 xong · 0 đang làm · 9 bị chặn · 0 chưa có Ticket · exit gate 0/5.
 
 ### F05 Staff logs in, keeps the session, manages accounts and roles
 
@@ -211,8 +211,12 @@
 
 | Repo | Phase | Làm gì | Ticket | Trạng thái |
 |---|---|---|---|---|
-| Backend | 0 | e2e: cart (Guest cookie, Customer, merge, limits, availability) | [be-demo#59](../../be-demo/docs/plan/tasks/todo/59-cart-e2e/spec.md) | ⚪ todo (ready-for-agent) |
+| Backend | 0 | e2e: cart (Guest cookie, Customer, merge, limits, availability) | [be-demo#59](../../be-demo/docs/plan/tasks/done/59-cart-e2e/spec.md) | ✅ done |
 | Backend | 0 | Declare the `X-Cart-Session` header in the API Contract (next patch, released by CI) | [be-demo#66](../../be-demo/docs/plan/tasks/done/66-cart-session-header-contract/spec.md) | ✅ done |
+| Backend | 2 | Reading a guest cart extends it by 30 days (found by be-demo#59) | [be-demo#69](../../be-demo/docs/plan/tasks/todo/69-guest-cart-read-extends-ttl/spec.md) | ⚪ todo |
+| Backend | 2 | The cart refuses a Variant whose Product is not `ACTIVE` (found by be-demo#59) | [be-demo#70](../../be-demo/docs/plan/tasks/todo/70-cart-rejects-inactive-product/spec.md) | ⚪ todo |
+| Backend | 2 | An expired guest cart session gives a new empty cart, not 409 (found by be-demo#59) | [be-demo#71](../../be-demo/docs/plan/tasks/todo/71-expired-guest-cart-session/spec.md) | ⚪ todo |
+| Backend | 2 | A cart `itemId` that is not a UUID is 404 or 400, not 500 (found by be-demo#59) | [be-demo#72](../../be-demo/docs/plan/tasks/todo/72-cart-item-id-uuid/spec.md) | ⚪ todo |
 | Storefront | 2 | Server cart, Guest cookie, login merge, Add to Cart by Backend availability | [storefront#51](../../fe-ecommerce-nike-style/docs/plan/tasks/todo/51-server-cart/spec.md) | ⚪ todo |
 | Workspace | 2 | J4: Guest cart merges on login | J4 | ⚪ todo (Chờ Storefront nối API) |
 
@@ -401,8 +405,8 @@ Mọi Ticket mở phải thuộc một Phase. Thêm nó vào Work breakdown (Car
 
 Chỉ việc đã bắt đầu trước quy tắc 2026-12-01 (be-demo#29) được giữ; việc mới phải đợi các Phase trước của cùng repo hết việc làm được.
 
-- P3-PAY-BE be-demo#29 (Phase 3) đang làm trong khi Backend còn 11 việc làm được ở Phase trước: P0-TST-BE-CART, P0-TST-BE-PRC, P0-TST-BE-INV, P0-TST-BE-IDN, P0-TST-BE-CHK, P0-TST-BE-IMG, P0-IDN-BE-57, P1-INV-BE, P1-IDN-BE-54, P1-PRC-BE-55, P2-ORD-BE-30
+- P3-PAY-BE be-demo#29 (Phase 3) đang làm trong khi Backend còn 14 việc làm được ở Phase trước: P0-TST-BE-PRC, P0-TST-BE-INV, P0-TST-BE-IDN, P0-TST-BE-CHK, P0-TST-BE-IMG, P0-IDN-BE-57, P1-INV-BE, P1-IDN-BE-54, P1-PRC-BE-55, P2-ORD-BE-30, P2-CRT-BE-69, P2-CRT-BE-70, P2-CRT-BE-71, P2-CRT-BE-72
 
-### Cảnh báo (0)
+### Cảnh báo (1)
 
-Không có.
+- P0-TST-BE-CART: link tới be-demo#59 đã cũ, Ticket nằm ở be-demo/docs/plan/tasks/done/59-cart-e2e/spec.md.

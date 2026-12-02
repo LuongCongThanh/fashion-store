@@ -21,6 +21,10 @@ flowchart LR
 | ID | Module | Repo | Work | Ticket | Carry-over | Feature |
 |---|---|---|---|---|---|---|
 | P2-ORD-BE-30 | Orders | Backend | Guest order lookup, Customer order history/detail and ownership | [be-demo#30][be-30] | yes | F11 |
+| P2-CRT-BE-69 | Cart | Backend | Reading a guest cart extends it by 30 days (found by be-demo#59) | [be-demo#69][be-69] |  | F08 |
+| P2-CRT-BE-70 | Cart | Backend | The cart refuses a Variant whose Product is not `ACTIVE` (found by be-demo#59) | [be-demo#70][be-70] |  | F08 |
+| P2-CRT-BE-71 | Cart | Backend | An expired guest cart session gives a new empty cart, not 409 (found by be-demo#59) | [be-demo#71][be-71] |  | F08 |
+| P2-CRT-BE-72 | Cart | Backend | A cart `itemId` that is not a UUID is 404 or 400, not 500 (found by be-demo#59) | [be-demo#72][be-72] |  | F08 |
 | P2-ORD-BE-53 | Orders | Backend | Staff COD orders: list/detail, `allowedActions[]`, confirm to ĐANG ĐÓNG GÓI, cancel with reason, audit | [be-demo#53][be-53] |  | F12 |
 | P2-IDN-CMS | Identity | CMS | Verify login, session refresh and Staff/Admin permissions on the real API | [cms#07/02][cms-07-02] |  | F05 |
 | P2-ORD-CMS-11 | Orders | CMS | Restructure: Orders | [cms#06/11][cms-06-11] | yes | F12 |
@@ -81,6 +85,10 @@ The journeys are defined in [critical journeys](../../testing/critical-journeys.
 - [ ] Every Phase 3 Work Item has a Ticket.
 
 [be-30]: ../../../be-demo/docs/plan/tasks/todo/30-buyer-order-access/spec.md
+[be-69]: ../../../be-demo/docs/plan/tasks/todo/69-guest-cart-read-extends-ttl/spec.md
+[be-70]: ../../../be-demo/docs/plan/tasks/todo/70-cart-rejects-inactive-product/spec.md
+[be-71]: ../../../be-demo/docs/plan/tasks/todo/71-expired-guest-cart-session/spec.md
+[be-72]: ../../../be-demo/docs/plan/tasks/todo/72-cart-item-id-uuid/spec.md
 [be-33]: ../../../be-demo/docs/plan/tasks/todo/33-staff-order-operations/spec.md
 [be-36]: ../../../be-demo/docs/plan/tasks/todo/36-compliance-operations-reporting/spec.md
 [be-53]: ../../../be-demo/docs/plan/tasks/todo/53-staff-cod-order-operations/spec.md
