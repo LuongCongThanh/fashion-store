@@ -92,15 +92,15 @@ The [Audit report](../plan.md#phase-0) tracks Ticket status. The checklist below
 ### Backend
 
 - [x] The `e2e-test` CI job runs with PostgreSQL and Redis on every PR and is a required check. Evidence: be-demo#190 (Redis service); `e2e-test` is required on `dev` and `main` (branch protection, 2026-12-02).
-- [ ] Every operation of the latest Contract Version is exercised by at least one e2e test (happy path, permission, validation); the CI report lists none missing.
-- [ ] Cart/Quote/COD race and idempotency cases pass. Evidence: be-demo#63 ([report][be-63-report]): the stale-quote and double-submit cases pass; the last-unit case passes, but its 409 may come from the quote fingerprint rather than the stock check. Open: [be-demo#75][be-75] (with 2 units in stock, five concurrent orders place one order instead of two).
-- [ ] The `users` table owner is recorded in an ADR and enforced by lint or test.
+- [x] Every operation of the latest Contract Version has at least one happy-path e2e test; the CI report lists none missing. Evidence: be-demo#77 (PR #205): `e2e:contract-report` shows 102/102. Permission and validation cases per operation belong to Feature Done, not to this foundation (decided 2026-12-02).
+- [x] Cart/Quote/COD race and idempotency cases pass. Evidence: be-demo#63 ([report][be-63-report], PR #200): the stale-quote, double-submit and last-unit cases pass; [be-demo#75][be-75] (PR #204) took stock out of the quote fingerprint, and the "many buyers" case (2 units, five concurrent orders, two placed) now runs and passes.
+- [ ] The `users` table owner (the `identity` module, decided 2026-12-02) is recorded in an ADR and enforced by lint or test.
 
 ### CMS
 
-- [ ] cms#06/04d–10 merged (09 and 10 joined Phase 0 on 2026-12-01: their API is published).
-- [ ] `HasPaths = true`: a wrong path, body or response fails `typecheck`.
-- [ ] Every call-site to a published endpoint is typed; every other call-site is `blocked-no-contract` and hidden.
+- [x] cms#06/04d–10 merged (09 and 10 joined Phase 0 on 2026-12-01: their API is published). Evidence: cms#128 (04d), #129 (05a), #132 (05b), #133 (05c), #134 (05d), #139 (06), #140 (07), #141 (08), #142 (09), #143 (10).
+- [x] A moved endpoint goes through `ContractClient`, so a wrong path, body or response fails `typecheck`. `HasPaths` stays `false` on purpose so endpoints not moved yet still run (cms#06/06). Evidence: cms#139.
+- [x] Every call-site to a published endpoint is typed; every other call-site is `blocked-no-contract` and hidden. Evidence: cms#139–#143, cms#08/02. One known exception: the hidden inventory screen still calls `/inventory/{id}/adjustments` untyped although `POST /admin/inventory/{variantId}/adjust` is published; it is typed when the CMS inventory slice (cms#06/11–15) starts (decided 2026-12-02).
 - [x] Pinned the latest Contract Version; `gen:api` leaves no diff. Evidence: cms#122 (`openapi-v0.9.0`).
 - [x] Node 24 locally and in CI. Evidence: cms#123.
 - [x] The API contract checklist matches today's source paths. Evidence: cms#126.
@@ -108,9 +108,9 @@ The [Audit report](../plan.md#phase-0) tracks Ticket status. The checklist below
 ### Storefront
 
 - [x] Pinned the latest Contract Version; the CI drift check passes. Evidence: storefront#186 (`openapi-v0.9.0`, `openapi-contract` job).
-- [ ] Every Backend call goes through the one `/api/v1` client; refresh, cookie and SSR session isolation have tests.
-- [ ] An automated check proves a production build contains no MSW.
-- [ ] A Playwright project runs against a local Backend.
+- [x] One `/api/v1` client exists, with tests for refresh, cookie and SSR session isolation; catalog goes through it. The other modules (auth, cart, checkout, orders, profile, address) move to it in the Phase 2 Features P2-IDN-SF → P2-CRT-SF → P2-CHK-SF → P2-ORD-SF (decided 2026-12-02). Evidence: storefront#186.
+- [x] An automated check proves a production build contains no MSW. Evidence: storefront#188 (`check:no-msw` in the CI `build` and `production-browser` jobs).
+- [x] A Playwright project runs against a local Backend. Evidence: storefront#188 (`test:e2e:real-backend`).
 - [x] The `/admin` guard is gone. Wishlist stays visible; it gets its API later (F23). Evidence: storefront#185.
 
 ### Workspace
