@@ -137,7 +137,7 @@ Phase 1 proves the authoring and display items; Phase 2 adds the cart item and r
 [cms-06-08]: ../../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/08-categories-options.md
 [be-54]: ../../../be-demo/docs/plan/tasks/todo/54-google-login-lock-check/spec.md
 [be-55]: ../../../be-demo/docs/plan/tasks/todo/55-ordered-variant-locks/spec.md
-[sf-33]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/33-remove-admin-route-guard/spec.md
+[sf-33]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/done/33-remove-admin-route-guard/spec.md
 [cms-01-01]: ../../../cms/docs/plan/tasks/todo/01-ui-ux-hardening/issues/01-reconcile-inventory-baseline.md
 [cms-01-02]: ../../../cms/docs/plan/tasks/todo/01-ui-ux-hardening/issues/02-shared-formatters.md
 [cms-01-08]: ../../../cms/docs/plan/tasks/todo/01-ui-ux-hardening/issues/08-list-rollout.md

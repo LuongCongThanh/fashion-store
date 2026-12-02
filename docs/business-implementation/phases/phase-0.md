@@ -86,7 +86,7 @@ What counts as a foundation, and the two exceptions to "foundation first" (be-de
 
 ### Backend
 
-- [ ] The `e2e-test` CI job runs with PostgreSQL and Redis on every PR and is a required check.
+- [x] The `e2e-test` CI job runs with PostgreSQL and Redis on every PR and is a required check. Evidence: be-demo#190 (Redis service); `e2e-test` is required on `dev` and `main` (branch protection, 2026-12-02).
 - [ ] Every operation of the latest Contract Version is exercised by at least one e2e test (happy path, permission, validation); the CI report lists none missing.
 - [ ] Cart/Quote/COD race and idempotency cases pass.
 - [ ] The `users` table owner is recorded in an ADR and enforced by lint or test.
@@ -96,22 +96,22 @@ What counts as a foundation, and the two exceptions to "foundation first" (be-de
 - [ ] cms#06/04d–10 merged (09 and 10 joined Phase 0 on 2026-12-01: their API is published).
 - [ ] `HasPaths = true`: a wrong path, body or response fails `typecheck`.
 - [ ] Every call-site to a published endpoint is typed; every other call-site is `blocked-no-contract` and hidden.
-- [ ] Pinned the latest Contract Version; `gen:api` leaves no diff.
-- [ ] Node 24 locally and in CI.
-- [ ] The API contract checklist matches today's source paths.
+- [x] Pinned the latest Contract Version; `gen:api` leaves no diff. Evidence: cms#122 (`openapi-v0.9.0`).
+- [x] Node 24 locally and in CI. Evidence: cms#123.
+- [x] The API contract checklist matches today's source paths. Evidence: cms#126.
 
 ### Storefront
 
-- [ ] Pinned the latest Contract Version; the CI drift check passes.
+- [x] Pinned the latest Contract Version; the CI drift check passes. Evidence: storefront#186 (`openapi-v0.9.0`, `openapi-contract` job).
 - [ ] Every Backend call goes through the one `/api/v1` client; refresh, cookie and SSR session isolation have tests.
 - [ ] An automated check proves a production build contains no MSW.
 - [ ] A Playwright project runs against a local Backend.
-- [ ] The `/admin` guard is gone. Wishlist stays visible; it gets its API later (F23).
+- [x] The `/admin` guard is gone. Wishlist stays visible; it gets its API later (F23). Evidence: storefront#185.
 
 ### Workspace
 
-- [ ] `e2e/` starts the three applications in production build with MSW off, resets and seeds the database, and stores trace, video and logs on failure.
-- [ ] The nightly workflow runs it. J0 runs; a J0 failure is filed against Feature F04, not this Phase.
+- [x] `e2e/` starts the three applications in production build with MSW off, resets and seeds the database, and stores trace, video and logs on failure. Evidence: workspace#34.
+- [x] The nightly workflow runs it. J0 runs; a J0 failure is filed against Feature F04, not this Phase. Evidence: workflow `E2E` (workspace#34); the out-of-stock part of J0 is `fixme` until the PDP availability UX decision.
 
 ## Decisions
 
@@ -159,23 +159,23 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 [cms-06-05b]: ../../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/05b-session.md
 [cms-06-05c]: ../../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/05c-auth-module.md
 [cms-06-05d]: ../../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/05d-layouts-router.md
-[cms-08-01]: ../../../cms/docs/plan/tasks/todo/08-phase-0-foundation/issues/01-contract-pin-latest.md
-[cms-08-02]: ../../../cms/docs/plan/tasks/todo/08-phase-0-foundation/issues/02-no-contract-call-sites.md
-[cms-08-03]: ../../../cms/docs/plan/tasks/todo/08-phase-0-foundation/issues/03-node-24.md
+[cms-08-01]: ../../../cms/docs/plan/tasks/done/08-phase-0-foundation/issues/01-contract-pin-latest.md
+[cms-08-02]: ../../../cms/docs/plan/tasks/done/08-phase-0-foundation/issues/02-no-contract-call-sites.md
+[cms-08-03]: ../../../cms/docs/plan/tasks/done/08-phase-0-foundation/issues/03-node-24.md
 [cms-06-06]: ../../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/06-typed-endpoint-proof.md
 [cms-06-07]: ../../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/07-products-pilot.md
 [cms-06-08]: ../../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/08-categories-options.md
 [cat-04]: ../../../cms/docs/plan/initiatives/category-end-to-end/issues/04-visibility-product-contract.md
 [cat-05]: ../../../cms/docs/plan/initiatives/category-end-to-end/issues/05-cms-management.md
 [cat-07]: ../../../cms/docs/plan/initiatives/category-end-to-end/issues/07-translation-lifecycle.md
-[be-52]: ../../../be-demo/docs/plan/tasks/todo/52-after-delivery-rules-design/spec.md
+[be-52]: ../../../be-demo/docs/plan/tasks/done/52-after-delivery-rules-design/spec.md
 [be-57]: ../../../be-demo/docs/plan/tasks/todo/57-users-table-ownership/spec.md
-[sf-33]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/33-remove-admin-route-guard/spec.md
+[sf-33]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/done/33-remove-admin-route-guard/spec.md
 [ws-01]: ../../plan/tasks/done/01-full-stack-e2e-suite/spec.md
 [adr-3]: ../../adr/0003-full-stack-e2e-in-workspace.md
-[sf-54]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/54-api-client-foundation/spec.md
+[sf-54]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/done/54-api-client-foundation/spec.md
 [sf-55]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/55-mock-boundary-real-backend-e2e/spec.md
-[be-58]: ../../../be-demo/docs/plan/tasks/todo/58-e2e-ci-gate/spec.md
+[be-58]: ../../../be-demo/docs/plan/tasks/done/58-e2e-ci-gate/spec.md
 [be-59]: ../../../be-demo/docs/plan/tasks/todo/59-cart-e2e/spec.md
 [be-60]: ../../../be-demo/docs/plan/tasks/todo/60-sale-price-voucher-e2e/spec.md
 [be-61]: ../../../be-demo/docs/plan/tasks/todo/61-inventory-http-e2e/spec.md
@@ -184,12 +184,12 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 [be-64]: ../../../be-demo/docs/plan/tasks/todo/64-product-image-presign-e2e/spec.md
 [cms-06-09]: ../../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/09-accounts-roles.md
 [cms-06-10]: ../../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/10-vouchers.md
-[be-66]: ../../../be-demo/docs/plan/tasks/todo/66-cart-session-header-contract/spec.md
-[be-67]: ../../../be-demo/docs/plan/tasks/todo/67-agents-check-windows/spec.md
-[be-68]: ../../../be-demo/docs/plan/tasks/todo/68-contract-change-from-dependency/spec.md
-[cms-08-04]: ../../../cms/docs/plan/tasks/todo/08-phase-0-foundation/issues/04-test-timeouts.md
-[cms-08-05]: ../../../cms/docs/plan/tasks/todo/08-phase-0-foundation/issues/05-local-ui-check-guide.md
-[sf-56]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/56-windows-tooling-tests/spec.md
+[be-66]: ../../../be-demo/docs/plan/tasks/done/66-cart-session-header-contract/spec.md
+[be-67]: ../../../be-demo/docs/plan/tasks/done/67-agents-check-windows/spec.md
+[be-68]: ../../../be-demo/docs/plan/tasks/done/68-contract-change-from-dependency/spec.md
+[cms-08-04]: ../../../cms/docs/plan/tasks/done/08-phase-0-foundation/issues/04-test-timeouts.md
+[cms-08-05]: ../../../cms/docs/plan/tasks/done/08-phase-0-foundation/issues/05-local-ui-check-guide.md
+[sf-56]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/done/56-windows-tooling-tests/spec.md
 [ws-02]: ../../plan/tasks/done/02-audit-tests/spec.md
 [ws-03]: ../../plan/tasks/todo/03-shared-sync-automation/spec.md
 [ws-04]: ../../plan/tasks/done/04-shared-agent-docs/spec.md
