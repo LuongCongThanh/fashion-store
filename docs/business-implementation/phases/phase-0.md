@@ -177,7 +177,7 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 [ws-01]: ../../plan/tasks/done/01-full-stack-e2e-suite/spec.md
 [adr-3]: ../../adr/0003-full-stack-e2e-in-workspace.md
 [sf-54]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/done/54-api-client-foundation/spec.md
-[sf-55]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/55-mock-boundary-real-backend-e2e/spec.md
+[sf-55]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/done/55-mock-boundary-real-backend-e2e/spec.md
 [be-58]: ../../../be-demo/docs/plan/tasks/done/58-e2e-ci-gate/spec.md
 [be-59]: ../../../be-demo/docs/plan/tasks/done/59-cart-e2e/spec.md
 [be-60]: ../../../be-demo/docs/plan/tasks/done/60-sale-price-voucher-e2e/spec.md
@@ -191,7 +191,7 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 [be-66]: ../../../be-demo/docs/plan/tasks/done/66-cart-session-header-contract/spec.md
 [be-67]: ../../../be-demo/docs/plan/tasks/done/67-agents-check-windows/spec.md
 [be-68]: ../../../be-demo/docs/plan/tasks/done/68-contract-change-from-dependency/spec.md
-[be-75]: ../../../be-demo/docs/plan/tasks/todo/75-quote-fingerprint-without-stock/spec.md
+[be-75]: ../../../be-demo/docs/plan/tasks/done/75-quote-fingerprint-without-stock/spec.md
 [cms-08-04]: ../../../cms/docs/plan/tasks/done/08-phase-0-foundation/issues/04-test-timeouts.md
 [cms-08-05]: ../../../cms/docs/plan/tasks/done/08-phase-0-foundation/issues/05-local-ui-check-guide.md
 [sf-56]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/done/56-windows-tooling-tests/spec.md

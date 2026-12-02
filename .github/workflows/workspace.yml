@@ -25,7 +25,7 @@ jobs:
         with:
           node-version: 24
       - name: Workspace script tests
-        run: node --test "scripts/*.test.mjs"
+        run: node --test "scripts/*.test.mjs" shared/git/git-policy.test.mjs
       # The runner lacks mani, mprocs and PostgreSQL, so doctor reports FAIL lines; the step only proves it runs to the end.
       - name: Doctor runs on this platform
         shell: bash
