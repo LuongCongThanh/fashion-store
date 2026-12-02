@@ -90,7 +90,7 @@ The [MVP progress report](../plan.md#phase-0) tracks ticket status. The checklis
 
 - [x] The `e2e-test` CI job runs with PostgreSQL and Redis on every PR and is a required check. Evidence: be-demo#190 (Redis service); `e2e-test` is required on `dev` and `main` (branch protection, 2026-12-02).
 - [ ] Every operation of the latest Contract Version is exercised by at least one e2e test (happy path, permission, validation); the CI report lists none missing.
-- [ ] Cart/Quote/COD race and idempotency cases pass. The [checkout E2E report](../../../be-demo/docs/plan/tasks/done/63-checkout-concurrency-e2e/report.md) records passing stale-quote and race cases, with the concurrent checkout case where stock remains tracked in be-demo#75.
+- [ ] Cart/Quote/COD race and idempotency cases pass. The [checkout E2E report](../../../be-demo/docs/plan/tasks/done/63-checkout-concurrency-e2e/report.md) records passing stale-quote and race cases, with the concurrent checkout case where stock remains tracked in [be-demo Ticket 75](../../../be-demo/docs/plan/tasks/todo/75-quote-fingerprint-without-stock/spec.md).
 - [ ] The `users` table owner is recorded in an ADR and enforced by lint or test.
 
 ### CMS
