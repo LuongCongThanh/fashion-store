@@ -407,6 +407,6 @@ Chỉ việc đã bắt đầu trước quy tắc 2026-12-01 (be-demo#29) đư�
 
 - P3-PAY-BE be-demo#29 (Phase 3) đang làm trong khi Backend còn 14 việc làm được ở Phase trước: P0-TST-BE-PRC, P0-TST-BE-INV, P0-TST-BE-IDN, P0-TST-BE-CHK, P0-TST-BE-IMG, P0-IDN-BE-57, P1-INV-BE, P1-IDN-BE-54, P1-PRC-BE-55, P2-ORD-BE-30, P2-CRT-BE-69, P2-CRT-BE-70, P2-CRT-BE-71, P2-CRT-BE-72
 
-### Cảnh báo (1)
+### Cảnh báo (0)
 
-- P0-TST-BE-CART: link tới be-demo#59 đã cũ, Ticket nằm ở be-demo/docs/plan/tasks/done/59-cart-e2e/spec.md.
+Không có.

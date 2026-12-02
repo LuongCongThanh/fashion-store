@@ -176,7 +176,7 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 [sf-54]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/done/54-api-client-foundation/spec.md
 [sf-55]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/55-mock-boundary-real-backend-e2e/spec.md
 [be-58]: ../../../be-demo/docs/plan/tasks/done/58-e2e-ci-gate/spec.md
-[be-59]: ../../../be-demo/docs/plan/tasks/todo/59-cart-e2e/spec.md
+[be-59]: ../../../be-demo/docs/plan/tasks/done/59-cart-e2e/spec.md
 [be-60]: ../../../be-demo/docs/plan/tasks/todo/60-sale-price-voucher-e2e/spec.md
 [be-61]: ../../../be-demo/docs/plan/tasks/todo/61-inventory-http-e2e/spec.md
 [be-62]: ../../../be-demo/docs/plan/tasks/todo/62-identity-e2e-gaps/spec.md
