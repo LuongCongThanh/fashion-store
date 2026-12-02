@@ -28,6 +28,7 @@ The CMS restructure of Products and Categories ([cms#06][cms-06] 01–08), the c
 | P1-CAT-SF | Catalog | Storefront | Accept the SSR catalog routes (storefront#45–48) against the catalog workflow | [storefront#49][sf-49] |  | F03, F04 |
 | P1-E2E-J0 | E2E | Workspace | J0: browse catalog → PDP → pick colour and size | J0 |  | F04 |
 | P1-IDN-BE-54 | Identity | Backend | Google login honours a locked account (security) | [be-demo#54][be-54] | yes | F06 |
+| P1-CAT-BE-76 | Catalog | Backend | Each colour keeps its own primary image: drop the old one-primary-per-Product index (found by be-demo#64) | [be-demo#76][be-76] |  | F02 |
 | P1-PRC-BE-55 | Pricing | Backend | Lock Variants in id order when editing Sale Prices (deadlock) | [be-demo#55][be-55] | yes | F03 |
 | P1-FND-CMS-UI13 | Foundation | CMS | UI hardening: quality gates (screenshot, axe, budget) | [cms#01/13][cms-01-13] | yes | — |
 | P1-CAT-CMS-UI08 | Catalog | CMS | UI hardening: roll the List archetype out | [cms#01/08][cms-01-08] | yes | — |
@@ -137,6 +138,7 @@ Phase 1 proves the authoring and display items; Phase 2 adds the cart item and r
 [cms-06-08]: ../../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/08-categories-options.md
 [be-54]: ../../../be-demo/docs/plan/tasks/todo/54-google-login-lock-check/spec.md
 [be-55]: ../../../be-demo/docs/plan/tasks/todo/55-ordered-variant-locks/spec.md
+[be-76]: ../../../be-demo/docs/plan/tasks/todo/76-drop-one-primary-per-product-index/spec.md
 [sf-33]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/done/33-remove-admin-route-guard/spec.md
 [cms-01-01]: ../../../cms/docs/plan/tasks/todo/01-ui-ux-hardening/issues/01-reconcile-inventory-baseline.md
 [cms-01-02]: ../../../cms/docs/plan/tasks/todo/01-ui-ux-hardening/issues/02-shared-formatters.md
