@@ -2,21 +2,21 @@
 
 > Sinh bởi `node scripts/audit.mjs` ngày 2026-12-02: không sửa tay. Sửa bảng Work breakdown trong `phases/` (cột Feature) hoặc `features.md`, rồi chạy lại. Trạng thái lấy từ file Ticket của từng repo tại lúc sinh. Thứ tự và các đợt: [Execution plan](roadmap.md#execution-plan).
 
-**Toàn MVP:** 36/126 việc xong (29%) · 2 đang làm · 30 bị chặn · 19 chưa có Ticket.
+**Toàn MVP:** 39/126 việc xong (31%) · 2 đang làm · 27 bị chặn · 19 chưa có Ticket.
 
 | Phase | Tiến độ | Xong | Đang làm | Todo | Bị chặn | Chưa có Ticket | Carry-over còn mở | Exit gate |
 |---|---|---|---|---|---|---|---|---|
-| [0](#phase-0) Foundation and decisions | `███████░░░` 73% | 36 | 0 | 6 | 7 | 0 | 11 | 0/4 |
+| [0](#phase-0) Foundation and decisions | `████████░░` 78% | 39 | 0 | 7 | 4 | 0 | 8 | 0/4 |
 | [1](#phase-1) Catalog Features | `░░░░░░░░░░` 0% | 0 | 1 | 8 | 3 | 0 | 8 | 0/6 |
-| [2](#phase-2) Catalog to COD across repositories | `░░░░░░░░░░` 0% | 0 | 0 | 18 | 9 | 0 | 4 | 0/5 |
+| [2](#phase-2) Catalog to COD across repositories | `░░░░░░░░░░` 0% | 0 | 0 | 17 | 9 | 0 | 4 | 0/5 |
 | [3](#phase-3) Online payment and GHN | `░░░░░░░░░░` 0% | 0 | 1 | 3 | 3 | 6 | 5 | 0/7 |
 | [4](#phase-4) After-sales, notifications and compliance | `░░░░░░░░░░` 0% | 0 | 0 | 3 | 7 | 8 | 9 | 0/6 |
 | [5](#phase-5) Production readiness and go-live | `░░░░░░░░░░` 0% | 0 | 0 | 1 | 1 | 5 | 2 | 0/6 |
 
 | Repo | P0 | P1 | P2 | P3 | P4 | P5 | Tổng |
 |---|---|---|---|---|---|---|---|
-| Backend | 12/13 | 0/4 | 0/10 | 0/5 | 0/5 | 0/2 | 12/39 (31%) |
-| CMS | 16/26 | 0/6 | 0/7 | 0/2 | 0/9 | 0/3 | 16/53 (30%) |
+| Backend | 12/14 | 0/4 | 0/9 | 0/5 | 0/5 | 0/2 | 12/39 (31%) |
+| CMS | 19/26 | 0/6 | 0/7 | 0/2 | 0/9 | 0/3 | 19/53 (36%) |
 | Storefront | 3/4 | 0/1 | 0/4 | 0/4 | 0/3 | 0/1 | 3/17 (18%) |
 | Workspace | 5/6 | 0/1 | 0/6 | 0/2 | 0/1 | 0/1 | 5/17 (29%) |
 
@@ -24,7 +24,7 @@
 
 ## Phase 0
 
-[Phase 0 — Foundation and decisions](phases/phase-0.md): 36/49 xong · 0 đang làm · 7 bị chặn · 0 chưa có Ticket · exit gate 0/4.
+[Phase 0 — Foundation and decisions](phases/phase-0.md): 39/50 xong · 0 đang làm · 4 bị chặn · 0 chưa có Ticket · exit gate 0/4.
 
 ### Contract
 
@@ -54,10 +54,10 @@
 | CMS | Restructure: shared, i18n, testing | [cms#06/04](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/04-shared-i18n-testing.md) | ✅ done (superseded) |
 | CMS | Restructure: styles and PWA | [cms#06/04d](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/04d-styles-pwa.md) | ✅ done |
 | CMS | Restructure: runtime, providers, QueryClient factory | [cms#06/05a](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/05a-runtime-providers.md) | ✅ done |
-| CMS | Restructure: session into `integrations/backend/session` | [cms#06/05b](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/05b-session.md) | ⚪ todo (ready-for-agent) |
-| CMS | Restructure: auth module and its public entry, every consumer moved | [cms#06/05c](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/05c-auth-module.md) | 🟠 blocked (chờ 05b) |
-| CMS | Restructure: layouts and router | [cms#06/05d](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/05d-layouts-router.md) | 🟠 blocked (chờ 05c) |
-| CMS | Typed endpoint proof; every auth/session call typed | [cms#06/06](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/06-typed-endpoint-proof.md) | 🟠 blocked (chờ 05b, 05c, 05d) |
+| CMS | Restructure: session into `integrations/backend/session` | [cms#06/05b](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/05b-session.md) | ✅ done |
+| CMS | Restructure: auth module and its public entry, every consumer moved | [cms#06/05c](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/05c-auth-module.md) | ✅ done |
+| CMS | Restructure: layouts and router | [cms#06/05d](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/05d-layouts-router.md) | ✅ done |
+| CMS | Typed endpoint proof; every auth/session call typed | [cms#06/06](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/06-typed-endpoint-proof.md) | ⚪ todo (ready-for-agent) |
 | CMS | Mark the 10 no-contract call-sites `blocked-no-contract`, keep them hidden, refresh the API checklist paths | [cms#08/02](../../cms/docs/plan/tasks/done/08-phase-0-foundation/issues/02-no-contract-call-sites.md) | ✅ done |
 | CMS | Upgrade the CMS to Node 24 like the Backend and Storefront | [cms#08/03](../../cms/docs/plan/tasks/done/08-phase-0-foundation/issues/03-node-24.md) | ✅ done |
 | CMS | UI hardening: reconcile the inventory baseline | [cms#01/01](../../cms/docs/plan/tasks/todo/01-ui-ux-hardening/issues/01-reconcile-inventory-baseline.md) | ✅ done |
@@ -73,6 +73,12 @@
 | Workspace | Shared Ticket conventions, PR draft and stacked-PR rules, CI job table | [workspace#04](../plan/tasks/done/04-shared-agent-docs/spec.md) | ✅ done |
 | Workspace | Local `docs:check` for the workspace | [workspace#05](../plan/tasks/done/05-workspace-docs-check/spec.md) | ✅ done |
 | Workspace | `scripts/doctor` checks the developer machine | [workspace#06](../plan/tasks/done/06-doctor/spec.md) | ✅ done |
+
+### Checkout
+
+| Repo | Làm gì | Ticket | Trạng thái |
+|---|---|---|---|
+| Backend | The quote fingerprint leaves stock out, so one order does not make every other open quote stale (found by be-demo#63) (cho F09) | [be-demo#75](../../be-demo/docs/plan/tasks/todo/75-quote-fingerprint-without-stock/spec.md) | ⚪ todo |
 
 ### Returns
 
@@ -180,7 +186,7 @@
 
 ## Phase 2
 
-[Phase 2 — Catalog to COD across repositories](phases/phase-2.md): 0/27 xong · 0 đang làm · 9 bị chặn · 0 chưa có Ticket · exit gate 0/5.
+[Phase 2 — Catalog to COD across repositories](phases/phase-2.md): 0/26 xong · 0 đang làm · 9 bị chặn · 0 chưa có Ticket · exit gate 0/5.
 
 ### F05 Staff logs in, keeps the session, manages accounts and roles
 
@@ -226,8 +232,8 @@
 
 | Repo | Phase | Làm gì | Ticket | Trạng thái |
 |---|---|---|---|---|
+| Backend | 0 | The quote fingerprint leaves stock out, so one order does not make every other open quote stale (found by be-demo#63) | [be-demo#75](../../be-demo/docs/plan/tasks/todo/75-quote-fingerprint-without-stock/spec.md) | ⚪ todo |
 | Backend | 1 | Record stock movements when an order takes stock | [be-demo#51](../../be-demo/docs/plan/tasks/todo/51-order-stock-movements/spec.md) | ⚪ todo |
-| Backend | 2 | The quote fingerprint leaves stock out, so one order does not make every other open quote stale (found by be-demo#63) | [be-demo#75](../../be-demo/docs/plan/tasks/todo/75-quote-fingerprint-without-stock/spec.md) | ⚪ todo |
 | Storefront | 2 | Quote, Voucher, consent/invoice data and idempotent COD placement | [storefront#52](../../fe-ecommerce-nike-style/docs/plan/tasks/todo/52-cod-checkout-real-api/spec.md) | ⚪ todo |
 | Workspace | 2 | J1: Guest cart → quote → COD (double submit) | J1 | ⚪ todo (Chờ Storefront nối API) |
 | Workspace | 2 | J2: price or stock changes between quote and order | J2 | ⚪ todo (Chờ Storefront nối API) |
@@ -409,7 +415,7 @@ Mọi Ticket mở phải thuộc một Phase. Thêm nó vào Work breakdown (Car
 
 Chỉ việc đã bắt đầu trước quy tắc 2026-12-01 (be-demo#29) được giữ; việc mới phải đợi các Phase trước của cùng repo hết việc làm được.
 
-- P3-PAY-BE be-demo#29 (Phase 3) đang làm trong khi Backend còn 13 việc làm được ở Phase trước: P0-IDN-BE-57, P1-INV-BE, P1-IDN-BE-54, P1-CAT-BE-76, P1-PRC-BE-55, P2-ORD-BE-30, P2-CRT-BE-69, P2-CRT-BE-70, P2-CRT-BE-71, P2-CRT-BE-72, P2-INV-BE-73, P2-IDN-BE-74, P2-CHK-BE-75
+- P3-PAY-BE be-demo#29 (Phase 3) đang làm trong khi Backend còn 13 việc làm được ở Phase trước: P0-CHK-BE-75, P0-IDN-BE-57, P1-INV-BE, P1-IDN-BE-54, P1-CAT-BE-76, P1-PRC-BE-55, P2-ORD-BE-30, P2-CRT-BE-69, P2-CRT-BE-70, P2-CRT-BE-71, P2-CRT-BE-72, P2-INV-BE-73, P2-IDN-BE-74
 
 ### Cảnh báo (0)
 
