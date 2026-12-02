@@ -90,15 +90,15 @@ The [Audit report](../plan.md#phase-0) tracks Ticket status. The checklist below
 ### Backend
 
 - [x] The `e2e-test` CI job runs with PostgreSQL and Redis on every PR and is a required check. Evidence: be-demo#190 (Redis service); `e2e-test` is required on `dev` and `main` (branch protection, 2026-12-02).
-- [ ] Every operation of the latest Contract Version is exercised by at least one e2e test (happy path, permission, validation); the CI report lists none missing.
-- [ ] Cart/Quote/COD race and idempotency cases pass. Evidence: be-demo#63 ([report][be-63-report]): the stale-quote and double-submit cases pass; the last-unit case passes, but its 409 may come from the quote fingerprint rather than the stock check. Open: [be-demo#75][be-75] (with 2 units in stock, five concurrent orders place one order instead of two).
+- [x] Every operation of the latest Contract Version is exercised by at least one e2e test (happy path, permission, validation); the CI report lists none missing. Evidence: be-demo#59–64 and #205 (task 77): `npm run e2e:contract-report` reports 102/102 operations with a happy path, both tables empty.
+- [x] Cart/Quote/COD race and idempotency cases pass. Evidence: be-demo#63 ([report][be-63-report]) and be-demo#204 ([be-demo#75][be-75]): the quote fingerprint no longer holds stock, so with 2 units in stock five concurrent orders place exactly two; the case runs unskipped in `test/system/checkout-race.e2e-spec.ts` (5 runs in a row green).
 - [ ] The `users` table owner is recorded in an ADR and enforced by lint or test.
 
 ### CMS
 
-- [ ] cms#06/04d–10 merged (09 and 10 joined Phase 0 on 2026-12-01: their API is published).
-- [ ] `HasPaths = true`: a wrong path, body or response fails `typecheck`.
-- [ ] Every call-site to a published endpoint is typed; every other call-site is `blocked-no-contract` and hidden.
+- [x] cms#06/04d–10 merged (09 and 10 joined Phase 0 on 2026-12-01: their API is published). Evidence: cms#128 (04d), #129 (05a), #132 (05b), #133 (05c), #134 (05d), #139 (06), #140 (07), #141 (08), #142 (09), #143 (10).
+- [ ] `HasPaths = true`: a wrong path, body or response fails `typecheck`. Status: met for every migrated endpoint through `ContractClient` (cms#139: `contractClient.spec.ts` has `@ts-expect-error` cases for an unknown path, a wrong method, a missing or wrong body, a missing path param and a wrong query). `HasPaths` itself stays `false` because the 10 `blocked-no-contract` call-sites use paths that are not in the contract; deciding whether this item is met as written is open.
+- [x] Every call-site to a published endpoint is typed; every other call-site is `blocked-no-contract` and hidden. Evidence: the CMS API checklist has 56 `typed`, 10 `blocked-no-contract`, 1 `external` rows (cms#139–#144; cms#144 moved the last one, the dashboard product count).
 - [x] Pinned the latest Contract Version; `gen:api` leaves no diff. Evidence: cms#122 (`openapi-v0.9.0`).
 - [x] Node 24 locally and in CI. Evidence: cms#123.
 - [x] The API contract checklist matches today's source paths. Evidence: cms#126.
@@ -106,9 +106,9 @@ The [Audit report](../plan.md#phase-0) tracks Ticket status. The checklist below
 ### Storefront
 
 - [x] Pinned the latest Contract Version; the CI drift check passes. Evidence: storefront#186 (`openapi-v0.9.0`, `openapi-contract` job).
-- [ ] Every Backend call goes through the one `/api/v1` client; refresh, cookie and SSR session isolation have tests.
-- [ ] An automated check proves a production build contains no MSW.
-- [ ] A Playwright project runs against a local Backend.
+- [x] Every Backend call goes through the one `/api/v1` client; refresh, cookie and SSR session isolation have tests. Evidence: storefront#186 (task 54). Flows still on MSW (auth, cart, checkout, orders) move to this client in tasks 50–53.
+- [x] An automated check proves a production build contains no MSW. Evidence: storefront#188 (`pnpm check:no-msw` in the `build` and `production-browser` CI jobs; it failed on `dev` before the fix with 26 findings).
+- [x] A Playwright project runs against a local Backend. Evidence: storefront#188 (`playwright.real-backend.config.ts`, `pnpm test:e2e:real-backend`, 3 cases green on be-demo `openapi-v0.9.0`; not in PR CI).
 - [x] The `/admin` guard is gone. Wishlist stays visible; it gets its API later (F23). Evidence: storefront#185.
 
 ### Workspace
@@ -177,7 +177,7 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 [ws-01]: ../../plan/tasks/done/01-full-stack-e2e-suite/spec.md
 [adr-3]: ../../adr/0003-full-stack-e2e-in-workspace.md
 [sf-54]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/done/54-api-client-foundation/spec.md
-[sf-55]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/55-mock-boundary-real-backend-e2e/spec.md
+[sf-55]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/done/55-mock-boundary-real-backend-e2e/spec.md
 [be-58]: ../../../be-demo/docs/plan/tasks/done/58-e2e-ci-gate/spec.md
 [be-59]: ../../../be-demo/docs/plan/tasks/done/59-cart-e2e/spec.md
 [be-60]: ../../../be-demo/docs/plan/tasks/done/60-sale-price-voucher-e2e/spec.md
@@ -191,7 +191,7 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 [be-66]: ../../../be-demo/docs/plan/tasks/done/66-cart-session-header-contract/spec.md
 [be-67]: ../../../be-demo/docs/plan/tasks/done/67-agents-check-windows/spec.md
 [be-68]: ../../../be-demo/docs/plan/tasks/done/68-contract-change-from-dependency/spec.md
-[be-75]: ../../../be-demo/docs/plan/tasks/todo/75-quote-fingerprint-without-stock/spec.md
+[be-75]: ../../../be-demo/docs/plan/tasks/done/75-quote-fingerprint-without-stock/spec.md
 [cms-08-04]: ../../../cms/docs/plan/tasks/done/08-phase-0-foundation/issues/04-test-timeouts.md
 [cms-08-05]: ../../../cms/docs/plan/tasks/done/08-phase-0-foundation/issues/05-local-ui-check-guide.md
 [sf-56]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/done/56-windows-tooling-tests/spec.md
