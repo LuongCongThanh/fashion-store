@@ -85,7 +85,7 @@ Rolling plan: rows marked `NEW` get a Ticket in the owning repo before Phase 4 s
 - [ ] Every Feature of this Phase is Feature Done ([features](../features.md)).
 
 [be-25]: ../../../be-demo/docs/plan/tasks/todo/25-mvp-commerce-end-to-end/spec.md
-[be-52]: ../../../be-demo/docs/plan/tasks/todo/52-after-delivery-rules-design/spec.md
+[be-52]: ../../../be-demo/docs/plan/tasks/done/52-after-delivery-rules-design/spec.md
 [be-34]: ../../../be-demo/docs/plan/tasks/todo/34-returns-refunds/spec.md
 [be-35]: ../../../be-demo/docs/plan/tasks/todo/35-order-notifications/spec.md
 [be-36]: ../../../be-demo/docs/plan/tasks/todo/36-compliance-operations-reporting/spec.md
