@@ -84,16 +84,18 @@ What counts as a foundation, and the two exceptions to "foundation first" (be-de
 
 ## Foundation checklists
 
+The [MVP progress report](../plan.md#phase-0) tracks ticket status. The checklist below tracks acceptance evidence, including any follow-ups still needed after a ticket is done.
+
 ### Backend
 
 - [x] The `e2e-test` CI job runs with PostgreSQL and Redis on every PR and is a required check. Evidence: be-demo#190 (Redis service); `e2e-test` is required on `dev` and `main` (branch protection, 2026-12-02).
 - [ ] Every operation of the latest Contract Version is exercised by at least one e2e test (happy path, permission, validation); the CI report lists none missing.
-- [ ] Cart/Quote/COD race and idempotency cases pass.
+- [ ] Cart/Quote/COD race and idempotency cases pass. The [checkout E2E report](../../../be-demo/docs/plan/tasks/done/63-checkout-concurrency-e2e/report.md) records passing stale-quote and race cases, with the concurrent checkout case where stock remains tracked in be-demo#75.
 - [ ] The `users` table owner is recorded in an ADR and enforced by lint or test.
 
 ### CMS
 
-- [ ] cms#06/04d–10 merged (09 and 10 joined Phase 0 on 2026-12-01: their API is published).
+- [ ] cms#06/04d–10 merged. The tracker records 04d and 05a–05d as done. [06 (typed endpoint proof)][cms-06-06] is ready to start, followed by [07 (Products pilot)][cms-06-07] and the remaining module slices.
 - [ ] `HasPaths = true`: a wrong path, body or response fails `typecheck`.
 - [ ] Every call-site to a published endpoint is typed; every other call-site is `blocked-no-contract` and hidden.
 - [x] Pinned the latest Contract Version; `gen:api` leaves no diff. Evidence: cms#122 (`openapi-v0.9.0`).
@@ -116,6 +118,8 @@ What counts as a foundation, and the two exceptions to "foundation first" (be-de
 ## Decisions
 
 Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-decisions/map.md) has no open ticket and [be-demo#52][be-52] (after-delivery design) is done.
+
+[be-demo#52][be-52] is done. The map still tracks the Tier 1 contract gaps, `users` table ownership, and release gate owners. The CMS Product list reference is pending review after the Products pilot.
 
 ## Foundations and the Features they unblock
 
