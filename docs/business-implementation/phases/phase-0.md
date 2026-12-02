@@ -74,9 +74,11 @@ What counts as a foundation, and the two exceptions to "foundation first" (be-de
 | P0-FND-SF-33 | Foundation | Storefront | Remove the `/admin` guard from the proxy | [storefront#33][sf-33] | yes | — |
 | P0-E2E-WS | E2E | Workspace | Build the `e2e/` suite: runner, start-up script, reset, seed, artifacts, nightly ([ADR 0003][adr-3]) | [workspace#01][ws-01] |  | — |
 | P0-FND-BE-WIN | Foundation | Backend | `agents:check` and its pre-commit hook pass on a Windows checkout without symlinks; Windows CI job | [be-demo#67][be-67] |  | — |
+| P0-FND-BE-WIN-TEST | Foundation | Backend | `npm test` passes on Windows (oxlint spawn, hook path), so pushes from Windows need no `--no-verify` | [be-demo#78][be-78] |  | — |
 | P0-FND-CMS-TEST | Foundation | CMS | Stabilise slow tests that hit the 5 s timeout (`eslint.config.spec.ts`, `ProductListView.spec.ts`) | [cms#08/04][cms-08-04] |  | — |
 | P0-FND-CMS-UICHECK | Foundation | CMS | Guide to run the CMS locally and check the UI with a real login; Playwright MCP output in the repo | [cms#08/05][cms-08-05] |  | — |
 | P0-FND-SF-WIN | Foundation | Storefront | Tooling tests pass on Windows; Windows CI job | [storefront#56][sf-56] |  | — |
+| P0-FND-SF-FLAKY | Foundation | Storefront | Backend client timeout/abort test no longer hangs under load | [storefront#58][sf-58] |  | — |
 | P0-FND-WS-AUDIT | Foundation | Workspace | Tests for `scripts/audit.mjs`, on Linux and Windows | [workspace#02][ws-02] |  | — |
 | P0-FND-WS-SYNC | Foundation | Workspace | Open sync PRs when `shared/` changes; one source for required checks; alert on red scheduled runs | [workspace#03][ws-03] |  | — |
 | P0-FND-WS-AGENTDOCS | Foundation | Workspace | Shared Ticket conventions, PR draft and stacked-PR rules, CI job table | [workspace#04][ws-04] |  | — |
@@ -192,9 +194,11 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 [be-67]: ../../../be-demo/docs/plan/tasks/done/67-agents-check-windows/spec.md
 [be-68]: ../../../be-demo/docs/plan/tasks/done/68-contract-change-from-dependency/spec.md
 [be-75]: ../../../be-demo/docs/plan/tasks/done/75-quote-fingerprint-without-stock/spec.md
+[be-78]: ../../../be-demo/docs/plan/tasks/todo/78-windows-unit-tests/spec.md
 [cms-08-04]: ../../../cms/docs/plan/tasks/done/08-phase-0-foundation/issues/04-test-timeouts.md
 [cms-08-05]: ../../../cms/docs/plan/tasks/done/08-phase-0-foundation/issues/05-local-ui-check-guide.md
 [sf-56]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/done/56-windows-tooling-tests/spec.md
+[sf-58]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/58-flaky-backend-client-abort-test/spec.md
 [ws-02]: ../../plan/tasks/done/02-audit-tests/spec.md
 [ws-03]: ../../plan/tasks/todo/03-shared-sync-automation/spec.md
 [ws-04]: ../../plan/tasks/done/04-shared-agent-docs/spec.md
