@@ -199,12 +199,12 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 [be-67]: ../../../be-demo/docs/plan/tasks/done/67-agents-check-windows/spec.md
 [be-68]: ../../../be-demo/docs/plan/tasks/done/68-contract-change-from-dependency/spec.md
 [be-75]: ../../../be-demo/docs/plan/tasks/done/75-quote-fingerprint-without-stock/spec.md
-[be-78]: ../../../be-demo/docs/plan/tasks/todo/78-windows-unit-tests/spec.md
+[be-78]: ../../../be-demo/docs/plan/tasks/done/78-windows-unit-tests/spec.md
 [cms-08-04]: ../../../cms/docs/plan/tasks/done/08-phase-0-foundation/issues/04-test-timeouts.md
 [cms-08-05]: ../../../cms/docs/plan/tasks/done/08-phase-0-foundation/issues/05-local-ui-check-guide.md
 [sf-56]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/done/56-windows-tooling-tests/spec.md
 [sf-58]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/58-flaky-backend-client-abort-test/spec.md
-[sf-59]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/59-shop-route-structure/spec.md
+[sf-59]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/done/59-shop-route-structure/spec.md
 [sf-60]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/60-catalog-listing-results/spec.md
 [sf-61]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/61-mutation-toast-i18n/spec.md
 [sf-62]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/62-json-ld-search-target/spec.md
