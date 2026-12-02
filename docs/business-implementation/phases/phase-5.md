@@ -34,6 +34,7 @@ Rolling plan: rows marked `NEW` get a Ticket in the owning repo before Phase 5 s
 | P5-E2E-LOAD | E2E | Workspace | Load and correctness run on staging against the approved thresholds | NEW |  | — |
 | P5-UI-CMS-UI14 | UI | CMS | UI hardening: motion policy | [cms#01/14][cms-01-14] | yes | — |
 | P5-UI-CMS-UI15 | UI | CMS | UI hardening: command palette | [cms#01/15][cms-01-15] | yes | — |
+| P5-DEPS-SF | Dependencies | Storefront | Major upgrades closed out of Dependabot: four GitHub Actions, Vitest 5, `@hookform/resolvers` 7 (ADR 0006) | [storefront#57][sf-57] |  | — |
 
 ## Backend checklist
 
@@ -89,3 +90,4 @@ Every gate names one person (First Last) and a date. As of 2026-12-01 no person 
 
 [cms-01-14]: ../../../cms/docs/plan/tasks/todo/01-ui-ux-hardening/issues/14-motion-policy.md
 [cms-01-15]: ../../../cms/docs/plan/tasks/todo/01-ui-ux-hardening/issues/15-command-palette.md
+[sf-57]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/57-major-dependency-upgrades/spec.md
