@@ -2,11 +2,11 @@
 
 > Sinh bởi `node scripts/audit.mjs` ngày 2026-12-03: không sửa tay. Sửa bảng Work breakdown trong `phases/` (cột Feature) hoặc `features.md`, rồi chạy lại. Trạng thái lấy từ file Ticket của từng repo tại lúc sinh. Thứ tự và các đợt: [Execution plan](roadmap.md#execution-plan).
 
-**Toàn MVP:** 50/136 việc xong (37%) · 2 đang làm · 18 bị chặn · 19 chưa có Ticket.
+**Toàn MVP:** 51/139 việc xong (37%) · 2 đang làm · 18 bị chặn · 22 chưa có Ticket.
 
 | Phase | Tiến độ | Xong | Đang làm | Todo | Bị chặn | Chưa có Ticket | Carry-over còn mở | Exit gate |
 |---|---|---|---|---|---|---|---|---|
-| [0](#phase-0) Foundation and decisions | `█████████░` 85% | 50 | 0 | 9 | 0 | 0 | 3 | 0/4 |
+| [0](#phase-0) Foundation and decisions | `████████░░` 82% | 51 | 0 | 8 | 0 | 3 | 2 | 0/4 |
 | [1](#phase-1) Catalog Features | `░░░░░░░░░░` 0% | 0 | 1 | 9 | 2 | 0 | 8 | 0/6 |
 | [2](#phase-2) Catalog to COD across repositories | `░░░░░░░░░░` 0% | 0 | 0 | 20 | 6 | 0 | 4 | 0/5 |
 | [3](#phase-3) Online payment and GHN | `░░░░░░░░░░` 0% | 0 | 1 | 3 | 3 | 6 | 5 | 0/7 |
@@ -15,16 +15,16 @@
 
 | Repo | P0 | P1 | P2 | P3 | P4 | P5 | Tổng |
 |---|---|---|---|---|---|---|---|
-| Backend | 14/15 | 0/4 | 0/9 | 0/5 | 0/5 | 0/2 | 14/40 (35%) |
-| CMS | 24/26 | 0/6 | 0/7 | 0/2 | 0/9 | 0/3 | 24/53 (45%) |
-| Storefront | 7/12 | 0/1 | 0/4 | 0/4 | 0/3 | 0/2 | 7/26 (27%) |
+| Backend | 14/16 | 0/4 | 0/9 | 0/5 | 0/5 | 0/2 | 14/41 (34%) |
+| CMS | 25/27 | 0/6 | 0/7 | 0/2 | 0/9 | 0/3 | 25/54 (46%) |
+| Storefront | 7/13 | 0/1 | 0/4 | 0/4 | 0/3 | 0/2 | 7/27 (26%) |
 | Workspace | 5/6 | 0/1 | 0/6 | 0/2 | 0/1 | 0/1 | 5/17 (29%) |
 
 **Contract Version:** mới nhất `openapi-v0.9.0`; CMS pin `openapi-v0.9.0` ✅, Storefront pin `openapi-v0.9.0` ✅.
 
 ## Phase 0
 
-[Phase 0 — Foundation and decisions](phases/phase-0.md): 50/59 xong · 0 đang làm · 0 bị chặn · 0 chưa có Ticket · exit gate 0/4.
+[Phase 0 — Foundation and decisions](phases/phase-0.md): 51/62 xong · 0 đang làm · 0 bị chặn · 3 chưa có Ticket · exit gate 0/4.
 
 ### Contract
 
@@ -49,6 +49,7 @@
 | Backend | Decide and enforce the owner of the `users` table (cho F05) | [be-demo#57](../../be-demo/docs/plan/tasks/todo/57-users-table-ownership/spec.md) | ⚪ todo |
 | Backend | `agents:check` and its pre-commit hook pass on a Windows checkout without symlinks; Windows CI job | [be-demo#67](../../be-demo/docs/plan/tasks/done/67-agents-check-windows/spec.md) | ✅ done |
 | Backend | `npm test` passes on Windows (oxlint spawn, hook path), so pushes from Windows need no `--no-verify` | [be-demo#78](../../be-demo/docs/plan/tasks/done/78-windows-unit-tests/spec.md) | ✅ done |
+| Backend | CI runs only the checks a PR's change group needs (`git-policy.mjs group`), via a changes job and per-job `if`, so required checks still report; scripts the build or tests call count as code | chưa có, viết trước Phase 0 | 🔴 chưa có Ticket |
 | CMS | Restructure: inventory and baseline | [cms#06/01](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/01-inventory-baseline.md) | ✅ done |
 | CMS | Restructure: naming and boundaries | [cms#06/02](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/02-naming-boundaries.md) | ✅ done |
 | CMS | Restructure: Backend HTTP foundation | [cms#06/03](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/03-backend-foundation.md) | ✅ done |
@@ -65,6 +66,7 @@
 | CMS | UI hardening: shared formatters | [cms#01/02](../../cms/docs/plan/tasks/todo/01-ui-ux-hardening/issues/02-shared-formatters.md) | ✅ done |
 | CMS | Stabilise slow tests that hit the 5 s timeout (`eslint.config.spec.ts`, `ProductListView.spec.ts`) | [cms#08/04](../../cms/docs/plan/tasks/done/08-phase-0-foundation/issues/04-test-timeouts.md) | ✅ done |
 | CMS | Guide to run the CMS locally and check the UI with a real login; Playwright MCP output in the repo | [cms#08/05](../../cms/docs/plan/tasks/done/08-phase-0-foundation/issues/05-local-ui-check-guide.md) | ✅ done |
+| CMS | Same as P0-FND-BE-CIGROUP for the CMS CI | chưa có, viết trước Phase 0 | 🔴 chưa có Ticket |
 | Storefront | Pin the latest Contract Version; one `/api/v1` client: auth header, one refresh on 401, cookie, per-request SSR session | [storefront#54](../../fe-ecommerce-nike-style/docs/plan/tasks/done/54-api-client-foundation/spec.md) | ✅ done |
 | Storefront | No MSW in a production build; Playwright project on a real Backend | [storefront#55](../../fe-ecommerce-nike-style/docs/plan/tasks/done/55-mock-boundary-real-backend-e2e/spec.md) | ✅ done |
 | Storefront | Remove the `/admin` guard from the proxy | [storefront#33](../../fe-ecommerce-nike-style/docs/plan/tasks/done/33-remove-admin-route-guard/spec.md) | ✅ done |
@@ -77,6 +79,7 @@
 | Storefront | Git tests strip the `GIT_*` variables a hook sets, so a push from a worktree neither fails nor writes into the real repository | [storefront#63](../../fe-ecommerce-nike-style/docs/plan/tasks/todo/63-git-tests-ignore-hook-env/spec.md) | ⚪ todo |
 | Storefront | Screen code of the `(auth)` routes in one group-level `(auth)/_lib`; `src/modules/auth` keeps the session, store and service; before 50 | [storefront#64](../../fe-ecommerce-nike-style/docs/plan/tasks/done/64-auth-route-group-lib/spec.md) | ✅ done |
 | Storefront | Backend code placed by who uses it (ADR 0004): `src/shared/api/` for what several routes use, route `_lib` for one route, MSW in `src/testing/msw/`; no `src/integrations` or `src/layouts`; before 50–53 | [storefront#65](../../fe-ecommerce-nike-style/docs/plan/tasks/done/65-backend-code-shared-or-module/spec.md) | ✅ done |
+| Storefront | Same as P0-FND-BE-CIGROUP for the Storefront CI (tooling group runs `lint:tooling`, `test:tooling`, scripts typecheck) | chưa có, viết trước Phase 0 | 🔴 chưa có Ticket |
 | Workspace | Tests for `scripts/audit.mjs`, on Linux and Windows | [workspace#02](../plan/tasks/done/02-audit-tests/spec.md) | ✅ done |
 | Workspace | Open sync PRs when `shared/` changes; one source for required checks; alert on red scheduled runs | [workspace#03](../plan/tasks/todo/03-shared-sync-automation/spec.md) | ⚪ todo (ready-for-agent) |
 | Workspace | Shared Ticket conventions, PR draft and stacked-PR rules, CI job table | [workspace#04](../plan/tasks/done/04-shared-agent-docs/spec.md) | ✅ done |
@@ -122,7 +125,7 @@
 
 | Repo | Làm gì | Ticket | Trạng thái |
 |---|---|---|---|
-| CMS | List what the CMS needs from the Tier 1 API contract | [cms#05/07](../../cms/docs/plan/tasks/todo/05-three-repo-restructure/issues/07-tier1-contract-needs.md) | ⚪ todo (ready-for-human) |
+| CMS | List what the CMS needs from the Tier 1 API contract | [cms#05/07](../../cms/docs/plan/tasks/todo/05-three-repo-restructure/issues/07-tier1-contract-needs.md) | ✅ done (resolved) |
 
 ### E2E
 
@@ -417,13 +420,13 @@
 
 ## Cần xử lý
 
-### ❌ Ticket mở nằm ngoài kế hoạch (0)
+### ❌ Ticket mở nằm ngoài kế hoạch (1)
 
 Mọi Ticket mở phải thuộc một Phase. Thêm nó vào Work breakdown (Carry-over = yes nếu có từ trước), hoặc chuyển sang `wontfix` trong repo của nó kèm lý do.
 
 - **Backend** (0): không có
 - **CMS** (0): không có
-- **Storefront** (0): không có
+- **Storefront** (1): `docs\plan\tasks\todo\66-endpoint-list-route-request-functions\spec.md`
 - **Workspace** (0): không có
 
 ### Làm vượt Phase (1)

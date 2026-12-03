@@ -91,6 +91,9 @@ What counts as a foundation, and the two exceptions to "foundation first" (be-de
 | P0-FND-WS-AGENTDOCS | Foundation | Workspace | Shared Ticket conventions, PR draft and stacked-PR rules, CI job table | [workspace#04][ws-04] |  | — |
 | P0-FND-WS-DOCS | Foundation | Workspace | Local `docs:check` for the workspace | [workspace#05][ws-05] |  | — |
 | P0-FND-WS-DOCTOR | Foundation | Workspace | `scripts/doctor` checks the developer machine | [workspace#06][ws-06] |  | — |
+| P0-FND-BE-CIGROUP | Foundation | Backend | CI runs only the checks a PR's change group needs (`git-policy.mjs group`), via a changes job and per-job `if`, so required checks still report; scripts the build or tests call count as code | NEW |  | — |
+| P0-FND-CMS-CIGROUP | Foundation | CMS | Same as P0-FND-BE-CIGROUP for the CMS CI | NEW |  | — |
+| P0-FND-SF-CIGROUP | Foundation | Storefront | Same as P0-FND-BE-CIGROUP for the Storefront CI (tooling group runs `lint:tooling`, `test:tooling`, scripts typecheck) | NEW |  | — |
 
 ## Foundation checklists
 
