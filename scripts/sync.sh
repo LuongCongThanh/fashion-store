@@ -37,6 +37,7 @@ SHARED_FILES=(
   "shared/git/git-policy.mjs:scripts/git-policy.mjs"
   "shared/git/git-policy.test.mjs:scripts/git-policy.test.mjs"
   "shared/git/check-pr-body.sh:scripts/check-pr-body.sh"
+  "shared/git/check-pr-command.mjs:scripts/check-pr-command.mjs"
   "shared/git/commitlint.config.mjs:commitlint.config.mjs"
   "shared/git/husky/pre-commit:.husky/pre-commit"
   "shared/git/husky/commit-msg:.husky/commit-msg"
