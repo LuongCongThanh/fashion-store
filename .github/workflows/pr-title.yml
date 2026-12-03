@@ -36,7 +36,8 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: LuongCongThanh/fashion-store
-          ref: main
+          # A workspace PR checks itself with the policy it changes; the applications use main's.
+          ref: ${{ github.repository == 'LuongCongThanh/fashion-store' && github.event.pull_request.head.sha || 'main' }}
           path: .fashion-store
           sparse-checkout: shared/git
       - name: No AI tool names or attribution in the title
