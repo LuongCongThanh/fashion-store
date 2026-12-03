@@ -45,3 +45,12 @@ jobs:
         run: |
           printf '%s' "$TITLE" > "$RUNNER_TEMP/pr-title.txt"
           node .fashion-store/shared/git/git-policy.mjs commit "$RUNNER_TEMP/pr-title.txt"
+      - name: A docs or test PR changes only what its type promises
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TITLE: ${{ github.event.pull_request.title }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh pr diff "$PR" --repo "$REPO" --name-only > "$RUNNER_TEMP/pr-files.txt"
+          node .fashion-store/shared/git/git-policy.mjs changes "$RUNNER_TEMP/pr-files.txt" "$TITLE"
