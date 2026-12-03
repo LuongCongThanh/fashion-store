@@ -2,21 +2,21 @@
 
 > Sinh bởi `node scripts/audit.mjs` ngày 2026-12-03: không sửa tay. Sửa bảng Work breakdown trong `phases/` (cột Feature) hoặc `features.md`, rồi chạy lại. Trạng thái lấy từ file Ticket của từng repo tại lúc sinh. Thứ tự và các đợt: [Execution plan](roadmap.md#execution-plan).
 
-**Toàn MVP:** 51/139 việc xong (37%) · 2 đang làm · 18 bị chặn · 22 chưa có Ticket.
+**Toàn MVP:** 56/139 việc xong (40%) · 2 đang làm · 16 bị chặn · 22 chưa có Ticket.
 
 | Phase | Tiến độ | Xong | Đang làm | Todo | Bị chặn | Chưa có Ticket | Carry-over còn mở | Exit gate |
 |---|---|---|---|---|---|---|---|---|
 | [0](#phase-0) Foundation and decisions | `████████░░` 82% | 51 | 0 | 8 | 0 | 3 | 2 | 0/4 |
 | [1](#phase-1) Catalog Features | `░░░░░░░░░░` 0% | 0 | 1 | 9 | 2 | 0 | 8 | 0/6 |
-| [2](#phase-2) Catalog to COD across repositories | `░░░░░░░░░░` 0% | 0 | 0 | 20 | 6 | 0 | 4 | 0/5 |
+| [2](#phase-2) Catalog to COD across repositories | `█░░░░░░░░░` 8% | 2 | 0 | 18 | 6 | 0 | 2 | 0/5 |
 | [3](#phase-3) Online payment and GHN | `░░░░░░░░░░` 0% | 0 | 1 | 3 | 3 | 6 | 5 | 0/7 |
-| [4](#phase-4) After-sales, notifications and compliance | `░░░░░░░░░░` 0% | 0 | 0 | 4 | 6 | 8 | 9 | 0/6 |
+| [4](#phase-4) After-sales, notifications and compliance | `██░░░░░░░░` 17% | 3 | 0 | 3 | 4 | 8 | 6 | 0/6 |
 | [5](#phase-5) Production readiness and go-live | `░░░░░░░░░░` 0% | 0 | 0 | 2 | 1 | 5 | 2 | 0/6 |
 
 | Repo | P0 | P1 | P2 | P3 | P4 | P5 | Tổng |
 |---|---|---|---|---|---|---|---|
 | Backend | 14/16 | 0/4 | 0/9 | 0/5 | 0/5 | 0/2 | 14/41 (34%) |
-| CMS | 25/27 | 0/6 | 0/7 | 0/2 | 0/9 | 0/3 | 25/54 (46%) |
+| CMS | 25/27 | 0/6 | 2/7 | 0/2 | 3/9 | 0/3 | 30/54 (56%) |
 | Storefront | 7/13 | 0/1 | 0/4 | 0/4 | 0/3 | 0/2 | 7/27 (26%) |
 | Workspace | 5/6 | 0/1 | 0/6 | 0/2 | 0/1 | 0/1 | 5/17 (29%) |
 
@@ -50,16 +50,16 @@
 | Backend | `agents:check` and its pre-commit hook pass on a Windows checkout without symlinks; Windows CI job | [be-demo#67](../../be-demo/docs/plan/tasks/done/67-agents-check-windows/spec.md) | ✅ done |
 | Backend | `npm test` passes on Windows (oxlint spawn, hook path), so pushes from Windows need no `--no-verify` | [be-demo#78](../../be-demo/docs/plan/tasks/done/78-windows-unit-tests/spec.md) | ✅ done |
 | Backend | CI runs only the checks a PR's change group needs (`git-policy.mjs group`), via a changes job and per-job `if`, so required checks still report; scripts the build or tests call count as code | chưa có, viết trước Phase 0 | 🔴 chưa có Ticket |
-| CMS | Restructure: inventory and baseline | [cms#06/01](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/01-inventory-baseline.md) | ✅ done |
-| CMS | Restructure: naming and boundaries | [cms#06/02](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/02-naming-boundaries.md) | ✅ done |
-| CMS | Restructure: Backend HTTP foundation | [cms#06/03](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/03-backend-foundation.md) | ✅ done |
-| CMS | Restructure: shared, i18n, testing | [cms#06/04](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/04-shared-i18n-testing.md) | ✅ done (superseded) |
-| CMS | Restructure: styles and PWA | [cms#06/04d](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/04d-styles-pwa.md) | ✅ done |
-| CMS | Restructure: runtime, providers, QueryClient factory | [cms#06/05a](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/05a-runtime-providers.md) | ✅ done |
-| CMS | Restructure: session into `integrations/backend/session` | [cms#06/05b](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/05b-session.md) | ✅ done |
-| CMS | Restructure: auth module and its public entry, every consumer moved | [cms#06/05c](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/05c-auth-module.md) | ✅ done |
-| CMS | Restructure: layouts and router | [cms#06/05d](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/05d-layouts-router.md) | ✅ done |
-| CMS | Typed endpoint proof; every auth/session call typed | [cms#06/06](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/06-typed-endpoint-proof.md) | ✅ done |
+| CMS | Restructure: inventory and baseline | [cms#06/01](../../cms/docs/plan/tasks/done/06-cms-architecture-design/issues/01-inventory-baseline.md) | ✅ done |
+| CMS | Restructure: naming and boundaries | [cms#06/02](../../cms/docs/plan/tasks/done/06-cms-architecture-design/issues/02-naming-boundaries.md) | ✅ done |
+| CMS | Restructure: Backend HTTP foundation | [cms#06/03](../../cms/docs/plan/tasks/done/06-cms-architecture-design/issues/03-backend-foundation.md) | ✅ done |
+| CMS | Restructure: shared, i18n, testing | [cms#06/04](../../cms/docs/plan/tasks/done/06-cms-architecture-design/issues/04-shared-i18n-testing.md) | ✅ done (superseded) |
+| CMS | Restructure: styles and PWA | [cms#06/04d](../../cms/docs/plan/tasks/done/06-cms-architecture-design/issues/04d-styles-pwa.md) | ✅ done |
+| CMS | Restructure: runtime, providers, QueryClient factory | [cms#06/05a](../../cms/docs/plan/tasks/done/06-cms-architecture-design/issues/05a-runtime-providers.md) | ✅ done |
+| CMS | Restructure: session into `integrations/backend/session` | [cms#06/05b](../../cms/docs/plan/tasks/done/06-cms-architecture-design/issues/05b-session.md) | ✅ done |
+| CMS | Restructure: auth module and its public entry, every consumer moved | [cms#06/05c](../../cms/docs/plan/tasks/done/06-cms-architecture-design/issues/05c-auth-module.md) | ✅ done |
+| CMS | Restructure: layouts and router | [cms#06/05d](../../cms/docs/plan/tasks/done/06-cms-architecture-design/issues/05d-layouts-router.md) | ✅ done |
+| CMS | Typed endpoint proof; every auth/session call typed | [cms#06/06](../../cms/docs/plan/tasks/done/06-cms-architecture-design/issues/06-typed-endpoint-proof.md) | ✅ done |
 | CMS | Mark the 10 no-contract call-sites `blocked-no-contract`, keep them hidden, refresh the API checklist paths | [cms#08/02](../../cms/docs/plan/tasks/done/08-phase-0-foundation/issues/02-no-contract-call-sites.md) | ✅ done |
 | CMS | Upgrade the CMS to Node 24 like the Backend and Storefront | [cms#08/03](../../cms/docs/plan/tasks/done/08-phase-0-foundation/issues/03-node-24.md) | ✅ done |
 | CMS | UI hardening: reconcile the inventory baseline | [cms#01/01](../../cms/docs/plan/tasks/todo/01-ui-ux-hardening/issues/01-reconcile-inventory-baseline.md) | ✅ done |
@@ -102,8 +102,8 @@
 
 | Repo | Làm gì | Ticket | Trạng thái |
 |---|---|---|---|
-| CMS | Restructure: Products pilot (cho F02, F03) | [cms#06/07](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/07-products-pilot.md) | ✅ done |
-| CMS | Restructure: Categories and options (cho F01) | [cms#06/08](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/08-categories-options.md) | ✅ done |
+| CMS | Restructure: Products pilot (cho F02, F03) | [cms#06/07](../../cms/docs/plan/tasks/done/06-cms-architecture-design/issues/07-products-pilot.md) | ✅ done |
+| CMS | Restructure: Categories and options (cho F01) | [cms#06/08](../../cms/docs/plan/tasks/done/06-cms-architecture-design/issues/08-categories-options.md) | ✅ done |
 | CMS | Decide the Category visibility and product filter contract (resolved 2026-11-19) | [category-e2e/04](../../cms/docs/plan/initiatives/category-end-to-end/issues/04-visibility-product-contract.md) | ✅ done (resolved) |
 | CMS | Decide Category management and ordering (resolved 2026-11-19) | [category-e2e/05](../../cms/docs/plan/initiatives/category-end-to-end/issues/05-cms-management.md) | ✅ done (resolved) |
 | CMS | Decide the Category auto-translation lifecycle (resolved 2026-11-19) | [category-e2e/07](../../cms/docs/plan/initiatives/category-end-to-end/issues/07-translation-lifecycle.md) | ✅ done (resolved) |
@@ -113,13 +113,13 @@
 
 | Repo | Làm gì | Ticket | Trạng thái |
 |---|---|---|---|
-| CMS | Restructure: accounts and roles (API already in v0.7.1) (cho F05) | [cms#06/09](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/09-accounts-roles.md) | ✅ done |
+| CMS | Restructure: accounts and roles (API already in v0.7.1) (cho F05) | [cms#06/09](../../cms/docs/plan/tasks/done/06-cms-architecture-design/issues/09-accounts-roles.md) | ✅ done |
 
 ### Voucher
 
 | Repo | Làm gì | Ticket | Trạng thái |
 |---|---|---|---|
-| CMS | Restructure: Vouchers (API already in v0.7.1) (cho F07) | [cms#06/10](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/10-vouchers.md) | ✅ done |
+| CMS | Restructure: Vouchers (API already in v0.7.1) (cho F07) | [cms#06/10](../../cms/docs/plan/tasks/done/06-cms-architecture-design/issues/10-vouchers.md) | ✅ done |
 
 ### Orders
 
@@ -141,7 +141,7 @@
 
 | Repo | Phase | Làm gì | Ticket | Trạng thái |
 |---|---|---|---|---|
-| CMS | 0 | Restructure: Categories and options | [cms#06/08](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/08-categories-options.md) | ✅ done |
+| CMS | 0 | Restructure: Categories and options | [cms#06/08](../../cms/docs/plan/tasks/done/06-cms-architecture-design/issues/08-categories-options.md) | ✅ done |
 | CMS | 1 | Accept the CMS catalog workflow on the real API, every call-site typed | [cms#07/01](../../cms/docs/plan/tasks/todo/07-mvp-api-integration/issues/01-catalog-acceptance.md) | ⚪ todo (needs-triage) |
 | CMS | 1 | Category handoff acceptance across the three repositories | [category-e2e/06](../../cms/docs/plan/initiatives/category-end-to-end/issues/06-handoff-acceptance.md) | ⚪ todo (open) |
 
@@ -150,7 +150,7 @@
 | Repo | Phase | Làm gì | Ticket | Trạng thái |
 |---|---|---|---|---|
 | Backend | 0 | e2e: Product image presign → attach → primary → delete | [be-demo#64](../../be-demo/docs/plan/tasks/done/64-product-image-presign-e2e/spec.md) | ✅ done |
-| CMS | 0 | Restructure: Products pilot | [cms#06/07](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/07-products-pilot.md) | ✅ done |
+| CMS | 0 | Restructure: Products pilot | [cms#06/07](../../cms/docs/plan/tasks/done/06-cms-architecture-design/issues/07-products-pilot.md) | ✅ done |
 | Backend | 1 | Each colour keeps its own primary image: drop the old one-primary-per-Product index (found by be-demo#64) | [be-demo#76](../../be-demo/docs/plan/tasks/todo/76-drop-one-primary-per-product-index/spec.md) | ⚪ todo |
 | CMS | 1 | Accept the CMS catalog workflow on the real API, every call-site typed | [cms#07/01](../../cms/docs/plan/tasks/todo/07-mvp-api-integration/issues/01-catalog-acceptance.md) | ⚪ todo (needs-triage) |
 
@@ -159,7 +159,7 @@
 | Repo | Phase | Làm gì | Ticket | Trạng thái |
 |---|---|---|---|---|
 | Backend | 0 | e2e: Sale Price and Voucher admin | [be-demo#60](../../be-demo/docs/plan/tasks/done/60-sale-price-voucher-e2e/spec.md) | ✅ done |
-| CMS | 0 | Restructure: Products pilot | [cms#06/07](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/07-products-pilot.md) | ✅ done |
+| CMS | 0 | Restructure: Products pilot | [cms#06/07](../../cms/docs/plan/tasks/done/06-cms-architecture-design/issues/07-products-pilot.md) | ✅ done |
 | Backend | 1 | Lock Variants in id order when editing Sale Prices (deadlock) | [be-demo#55](../../be-demo/docs/plan/tasks/todo/55-ordered-variant-locks/spec.md) | ⚪ todo |
 | Storefront | 1 | Accept the SSR catalog routes (storefront#45–48) against the catalog workflow | [storefront#49](../../fe-ecommerce-nike-style/docs/plan/tasks/todo/49-catalog-real-api-acceptance/spec.md) | ⚪ todo |
 
@@ -198,7 +198,7 @@
 
 ## Phase 2
 
-[Phase 2 — Catalog to COD across repositories](phases/phase-2.md): 0/26 xong · 0 đang làm · 6 bị chặn · 0 chưa có Ticket · exit gate 0/5.
+[Phase 2 — Catalog to COD across repositories](phases/phase-2.md): 2/26 xong · 0 đang làm · 6 bị chặn · 0 chưa có Ticket · exit gate 0/5.
 
 ### F05 Staff logs in, keeps the session, manages accounts and roles
 
@@ -206,7 +206,7 @@
 |---|---|---|---|---|
 | Backend | 0 | e2e: Google login, `/me`, addresses, roles and role assignment | [be-demo#62](../../be-demo/docs/plan/tasks/done/62-identity-e2e-gaps/spec.md) | ✅ done |
 | Backend | 0 | Decide and enforce the owner of the `users` table | [be-demo#57](../../be-demo/docs/plan/tasks/todo/57-users-table-ownership/spec.md) | ⚪ todo |
-| CMS | 0 | Restructure: accounts and roles (API already in v0.7.1) | [cms#06/09](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/09-accounts-roles.md) | ✅ done |
+| CMS | 0 | Restructure: accounts and roles (API already in v0.7.1) | [cms#06/09](../../cms/docs/plan/tasks/done/06-cms-architecture-design/issues/09-accounts-roles.md) | ✅ done |
 | CMS | 2 | Verify login, session refresh and Staff/Admin permissions on the real API | [cms#07/02](../../cms/docs/plan/tasks/todo/07-mvp-api-integration/issues/02-identity-session.md) | ⚪ todo (needs-triage) |
 | Workspace | 2 | J7: Buyer B opens A's order; Staff calls an Admin action | J7 | ⚪ todo (Chưa build) |
 
@@ -224,7 +224,7 @@
 | Repo | Phase | Làm gì | Ticket | Trạng thái |
 |---|---|---|---|---|
 | Backend | 0 | e2e: Sale Price and Voucher admin | [be-demo#60](../../be-demo/docs/plan/tasks/done/60-sale-price-voucher-e2e/spec.md) | ✅ done |
-| CMS | 0 | Restructure: Vouchers (API already in v0.7.1) | [cms#06/10](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/10-vouchers.md) | ✅ done |
+| CMS | 0 | Restructure: Vouchers (API already in v0.7.1) | [cms#06/10](../../cms/docs/plan/tasks/done/06-cms-architecture-design/issues/10-vouchers.md) | ✅ done |
 | CMS | 2 | Accept Voucher management on the real API, every call-site typed | [cms#07/05](../../cms/docs/plan/tasks/todo/07-mvp-api-integration/issues/05-voucher-acceptance.md) | 🟠 blocked (chờ 02) |
 
 ### F08 Shopper keeps a cart: Guest cookie, merge on login, availability
@@ -257,8 +257,8 @@
 |---|---|---|---|---|
 | Backend | 2 | Inventory `variantId`/`countId` that is not a UUID is 404 or 400, not 500 (found by be-demo#61) | [be-demo#73](../../be-demo/docs/plan/tasks/todo/73-inventory-id-uuid/spec.md) | ⚪ todo |
 | Backend | 2 | Inventory list per Variant with filters, and the movement history API that cms#05/07 asks for (be-demo#51 only records movements) | [be-demo#65](../../be-demo/docs/plan/tasks/todo/65-inventory-list-movement-history/spec.md) | 🟠 blocked (chờ 51-order-stock-movements) |
-| CMS | 2 | Restructure: Inventory | [cms#06/12](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/12-inventory.md) | ⚪ todo (needs-triage) |
-| CMS | 2 | Inventory list/filter, available quantity, adjustments and history on the real API | [cms#07/04](../../cms/docs/plan/tasks/todo/07-mvp-api-integration/issues/04-inventory.md) | 🟠 blocked (chờ 02, cms#06/12) |
+| CMS | 2 | Restructure: Inventory | [cms#06/12](../../cms/docs/plan/tasks/done/06-cms-architecture-design/issues/12-inventory.md) | ✅ done |
+| CMS | 2 | Inventory list/filter, available quantity, adjustments and history on the real API | [cms#07/04](../../cms/docs/plan/tasks/todo/07-mvp-api-integration/issues/04-inventory.md) | 🟠 blocked (chờ 02) |
 
 ### F11 Buyer sees own orders; Guest looks an order up
 
@@ -273,8 +273,8 @@
 | Repo | Phase | Làm gì | Ticket | Trạng thái |
 |---|---|---|---|---|
 | Backend | 2 | Staff COD orders: list/detail, `allowedActions[]`, confirm to ĐANG ĐÓNG GÓI, cancel with reason, audit | [be-demo#53](../../be-demo/docs/plan/tasks/todo/53-staff-cod-order-operations/spec.md) | 🟠 blocked (chờ 51-order-stock-movements) |
-| CMS | 2 | Restructure: Orders | [cms#06/11](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/11-orders.md) | ⚪ todo (needs-triage) |
-| CMS | 2 | Orders list/detail/history on be-demo#53; render `allowedActions[]`; confirm and cancel COD with reason | [cms#07/03](../../cms/docs/plan/tasks/todo/07-mvp-api-integration/issues/03-cod-orders.md) | 🟠 blocked (chờ 02, cms#06/11, be-demo#53) |
+| CMS | 2 | Restructure: Orders | [cms#06/11](../../cms/docs/plan/tasks/done/06-cms-architecture-design/issues/11-orders.md) | ✅ done |
+| CMS | 2 | Orders list/detail/history on be-demo#53; render `allowedActions[]`; confirm and cancel COD with reason | [cms#07/03](../../cms/docs/plan/tasks/todo/07-mvp-api-integration/issues/03-cod-orders.md) | 🟠 blocked (chờ 02, be-demo#53) |
 | CMS | 2 | UI hardening: Order detail reference | [cms#01/09](../../cms/docs/plan/tasks/todo/01-ui-ux-hardening/issues/09-order-detail-reference.md) | ⚪ todo (ready-for-agent) |
 | Workspace | 2 | J5: Staff confirms and packs; Staff cancels another with reason | J5 | ⚪ todo (Chưa build (be-demo#53)) |
 
@@ -317,7 +317,7 @@
 
 ## Phase 4
 
-[Phase 4 — After-sales, notifications and compliance](phases/phase-4.md): 0/18 xong · 0 đang làm · 6 bị chặn · 8 chưa có Ticket · exit gate 0/6.
+[Phase 4 — After-sales, notifications and compliance](phases/phase-4.md): 3/18 xong · 0 đang làm · 4 bị chặn · 8 chưa có Ticket · exit gate 0/6.
 
 ### F16 Staff records a return per line and refunds
 
@@ -348,7 +348,7 @@
 | Repo | Phase | Làm gì | Ticket | Trạng thái |
 |---|---|---|---|---|
 | Backend | 4 | Consent, erasure, PII access audit, operating settings, reporting/export | [be-demo#36](../../be-demo/docs/plan/tasks/todo/36-compliance-operations-reporting/spec.md) | 🟠 blocked (chờ 33-staff-order-operations, 34-returns-refunds) |
-| CMS | 4 | Restructure: Settings and dashboard | [cms#06/14](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/14-settings-dashboard.md) | ⚪ todo (needs-triage) |
+| CMS | 4 | Restructure: Settings and dashboard | [cms#06/14](../../cms/docs/plan/tasks/done/06-cms-architecture-design/issues/14-settings-dashboard.md) | ✅ done |
 | CMS | 4 | Admin operating settings on be-demo#36 | chưa có, viết trước Phase 4 | 🔴 chưa có Ticket |
 
 ### F20 Staff views Customers
@@ -356,7 +356,7 @@
 | Repo | Phase | Làm gì | Ticket | Trạng thái |
 |---|---|---|---|---|
 | Backend | 4 | Staff Customer list/detail API (no Ticket covers it; be-demo#36 only audits access) | chưa có, viết trước Phase 4 | 🔴 chưa có Ticket |
-| CMS | 4 | Restructure: Customers | [cms#06/13](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/13-customers.md) | 🟠 blocked (chờ 11) |
+| CMS | 4 | Restructure: Customers | [cms#06/13](../../cms/docs/plan/tasks/done/06-cms-architecture-design/issues/13-customers.md) | ✅ done |
 | CMS | 4 | Customer list/detail and stock count on the real API | chưa có, viết trước Phase 4 | 🔴 chưa có Ticket |
 
 ### F21 Revenue report, export and dashboard (US-1003, P2)
@@ -364,7 +364,7 @@
 | Repo | Phase | Làm gì | Ticket | Trạng thái |
 |---|---|---|---|---|
 | Backend | 4 | Consent, erasure, PII access audit, operating settings, reporting/export | [be-demo#36](../../be-demo/docs/plan/tasks/todo/36-compliance-operations-reporting/spec.md) | 🟠 blocked (chờ 33-staff-order-operations, 34-returns-refunds) |
-| CMS | 4 | Restructure: Settings and dashboard | [cms#06/14](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/14-settings-dashboard.md) | ⚪ todo (needs-triage) |
+| CMS | 4 | Restructure: Settings and dashboard | [cms#06/14](../../cms/docs/plan/tasks/done/06-cms-architecture-design/issues/14-settings-dashboard.md) | ✅ done |
 | CMS | 4 | Revenue report and export (US-1003, P2) | chưa có, viết trước Phase 4 | 🔴 chưa có Ticket |
 | CMS | 4 | UI hardening: dashboard reference | [cms#01/12](../../cms/docs/plan/tasks/todo/01-ui-ux-hardening/issues/12-dashboard-reference.md) | ⚪ todo (ready-for-agent) |
 
@@ -384,7 +384,7 @@
 
 | Repo | Làm gì | Ticket | Trạng thái |
 |---|---|---|---|
-| CMS | Restructure: final reconcile | [cms#06/15](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/15-final-reconcile.md) | 🟠 blocked (chờ 11, 12, 13, 14) |
+| CMS | Restructure: final reconcile | [cms#06/15](../../cms/docs/plan/tasks/done/06-cms-architecture-design/issues/15-final-reconcile.md) | ✅ done |
 
 ## Phase 5
 
@@ -426,7 +426,7 @@ Mọi Ticket mở phải thuộc một Phase. Thêm nó vào Work breakdown (Car
 
 - **Backend** (0): không có
 - **CMS** (0): không có
-- **Storefront** (1): `docs\plan\tasks\todo\66-endpoint-list-route-request-functions\spec.md`
+- **Storefront** (1): `docs/plan/tasks/todo/66-endpoint-list-route-request-functions/spec.md`
 - **Workspace** (0): không có
 
 ### Làm vượt Phase (1)
