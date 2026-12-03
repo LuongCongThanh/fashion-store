@@ -176,8 +176,9 @@ for repo in "${repos[@]}"; do
       echo "   pushed onto Sync PR #$open_pr"
     else
       # The branch was rebuilt from origin/dev, so a leftover remote branch of a merged Sync PR is replaced.
-      git -C "$dir" fetch --quiet origin "$BRANCH" 2>/dev/null || true
-      git -C "$dir" push --quiet --force-with-lease -u origin "$BRANCH"
+      # Lease on the remote's actual tip: a clone may not track the branch, which makes a bare lease "stale".
+      remote_tip=$(git -C "$dir" ls-remote --heads origin "$BRANCH" | cut -f1)
+      git -C "$dir" push --quiet --force-with-lease="$BRANCH:$remote_tip" -u origin "$BRANCH"
       (cd "$dir" && gh pr create --base dev --head "$BRANCH" --title "$MESSAGE" --body-file "$ROOT/shared/git/sync-pr-body.md" | tail -1)
     fi
   fi
