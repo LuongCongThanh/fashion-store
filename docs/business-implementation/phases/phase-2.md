@@ -96,10 +96,10 @@ The journeys are defined in [critical journeys](../../testing/critical-journeys.
 [be-33]: ../../../be-demo/docs/plan/tasks/todo/33-staff-order-operations/spec.md
 [be-36]: ../../../be-demo/docs/plan/tasks/todo/36-compliance-operations-reporting/spec.md
 [be-53]: ../../../be-demo/docs/plan/tasks/todo/53-staff-cod-order-operations/spec.md
-[cms-06-09]: ../../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/09-accounts-roles.md
-[cms-06-10]: ../../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/10-vouchers.md
-[cms-06-11]: ../../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/11-orders.md
-[cms-06-12]: ../../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/12-inventory.md
+[cms-06-09]: ../../../cms/docs/plan/tasks/done/06-cms-architecture-design/issues/09-accounts-roles.md
+[cms-06-10]: ../../../cms/docs/plan/tasks/done/06-cms-architecture-design/issues/10-vouchers.md
+[cms-06-11]: ../../../cms/docs/plan/tasks/done/06-cms-architecture-design/issues/11-orders.md
+[cms-06-12]: ../../../cms/docs/plan/tasks/done/06-cms-architecture-design/issues/12-inventory.md
 [cms-07-02]: ../../../cms/docs/plan/tasks/todo/07-mvp-api-integration/issues/02-identity-session.md
 [cms-07-03]: ../../../cms/docs/plan/tasks/todo/07-mvp-api-integration/issues/03-cod-orders.md
 [cms-07-04]: ../../../cms/docs/plan/tasks/todo/07-mvp-api-integration/issues/04-inventory.md
