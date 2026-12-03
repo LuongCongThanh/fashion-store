@@ -30,6 +30,10 @@ _Avoid_: API version, openapi tag
 A change to the API Contract that can make an existing CMS or Storefront build fail or misbehave.
 _Avoid_: major change
 
+**Sync PR**:
+The one open pull request per application that brings the application's copies of the workspace's shared guidance and Git tooling up to date with the workspace.
+_Avoid_: shared-sync PR, sync branch
+
 ## Planning
 
 **Ticket**:

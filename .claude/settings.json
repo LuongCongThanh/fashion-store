@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "ask": ["Bash(gh pr merge:*)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/shared/git/check-pr-command.mjs"],
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
