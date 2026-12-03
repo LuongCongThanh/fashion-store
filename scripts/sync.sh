@@ -140,7 +140,7 @@ for repo in "${repos[@]}"; do
   if [[ "${SKIP_SKILLS:-0}" == 1 ]]; then
     :
   elif grep -q '"agents:sync"' "$dir/package.json" 2>/dev/null; then
-    (cd "$dir" && npm run --silent agents:sync >/dev/null)
+    (cd "$dir" && npm run --silent agents:sync -- --from .agents/skills >/dev/null)
   elif [[ -d "$dir/.github/skills" ]]; then
     for line in "${skills[@]}"; do
       read -r _ skill <<<"$line"
