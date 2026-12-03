@@ -30,6 +30,10 @@ test('shellWords keeps quoted words together', () => {
   ]);
 });
 
+test('a quoted separator does not split the command', () => {
+  assert.deepEqual(checkPrCommand('git commit -m "a; then gh pr create --body x" && git log', '/repo', read), []);
+});
+
 test('commands that send no PR body pass', () => {
   assert.deepEqual(checkPrCommand('git status && gh pr view 7', '/repo', read), []);
   assert.deepEqual(checkPrCommand('gh pr edit 7 --add-label type:chore', '/repo', read), []);

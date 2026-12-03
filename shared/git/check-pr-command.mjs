@@ -11,12 +11,22 @@ import { fileURLToPath } from 'node:url';
 
 import { validatePullRequestBody } from './git-policy.mjs';
 
-/** Split a shell command into words, honouring single and double quotes. */
-export function shellWords(command) {
-  const words = [];
+const SEPARATOR = Symbol('separator');
+
+/**
+ * Split a shell command into words, honouring single and double quotes. An unquoted `;`, `&`,
+ * `|` or newline ends a simple command and becomes the SEPARATOR token.
+ */
+function shellTokens(command) {
+  const tokens = [];
   let word = '';
   let quote = '';
   let started = false;
+  const end = () => {
+    if (started) tokens.push(word);
+    word = '';
+    started = false;
+  };
   for (const char of command) {
     if (quote) {
       if (char === quote) quote = '';
@@ -24,17 +34,33 @@ export function shellWords(command) {
     } else if (char === '"' || char === "'") {
       quote = char;
       started = true;
+    } else if (/[;&|\n]/.test(char)) {
+      end();
+      if (tokens.at(-1) !== SEPARATOR) tokens.push(SEPARATOR);
     } else if (/\s/.test(char)) {
-      if (started) words.push(word);
-      word = '';
-      started = false;
+      end();
     } else {
       word += char;
       started = true;
     }
   }
-  if (started) words.push(word);
-  return words;
+  end();
+  return tokens;
+}
+
+/** The simple commands of a shell command line, each as its list of words. */
+export function simpleCommands(command) {
+  const commands = [[]];
+  for (const token of shellTokens(command)) {
+    if (token === SEPARATOR) commands.push([]);
+    else commands.at(-1).push(token);
+  }
+  return commands.filter((words) => words.length > 0);
+}
+
+/** Split a shell command into words, honouring single and double quotes. */
+export function shellWords(command) {
+  return simpleCommands(command).flat();
 }
 
 function optionValue(words, names) {
@@ -52,10 +78,8 @@ function optionValue(words, names) {
  * the command sends no body to check.
  */
 export function checkPrCommand(command, cwd, readFile = (path) => readFileSync(path, 'utf8')) {
-  const segments = command.split(/&&|\|\||;|\n/);
   let dir = cwd;
-  for (const segment of segments) {
-    const words = shellWords(segment.trim());
+  for (const words of simpleCommands(command)) {
     if (words[0] === 'cd' && words[1]) {
       dir = isAbsolute(words[1]) || /^[A-Za-z]:[\\/]/.test(words[1]) ? words[1] : resolve(dir, words[1]);
       continue;
