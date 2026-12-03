@@ -79,6 +79,13 @@ What counts as a foundation, and the two exceptions to "foundation first" (be-de
 | P0-FND-CMS-UICHECK | Foundation | CMS | Guide to run the CMS locally and check the UI with a real login; Playwright MCP output in the repo | [cms#08/05][cms-08-05] |  | — |
 | P0-FND-SF-WIN | Foundation | Storefront | Tooling tests pass on Windows; Windows CI job | [storefront#56][sf-56] |  | — |
 | P0-FND-SF-FLAKY | Foundation | Storefront | Backend client timeout/abort test no longer hangs under load | [storefront#58][sf-58] |  | — |
+| P0-FND-SF-STRUCT | Foundation | Storefront | Screen code of every shop route in its route `_lib`, feature folders only where a category has two or more, one protected layout; before 50–53 | [storefront#59][sf-59] |  | — |
+| P0-FND-SF-LIST | Foundation | Storefront | One catalog listing results module for `/products` and `/categories/[slug]`; category page translated | [storefront#60][sf-60] |  | — |
+| P0-FND-SF-I18N | Foundation | Storefront | Mutation toasts and reservation errors through next-intl | [storefront#61][sf-61] |  | — |
+| P0-FND-SF-SEO | Foundation | Storefront | Site search JSON-LD points at `/search` | [storefront#62][sf-62] |  | — |
+| P0-FND-SF-GITENV | Foundation | Storefront | Git tests strip the `GIT_*` variables a hook sets, so a push from a worktree neither fails nor writes into the real repository | [storefront#63][sf-63] |  | — |
+| P0-FND-SF-AUTHLIB | Foundation | Storefront | Screen code of the `(auth)` routes in one group-level `(auth)/_lib`; `src/modules/auth` keeps the session, store and service; before 50 | [storefront#64][sf-64] |  | — |
+| P0-FND-SF-BACKEND | Foundation | Storefront | Backend code placed by who uses it (ADR 0004): `src/shared/api/` for what several routes use, route `_lib` for one route, MSW in `src/testing/msw/`; no `src/integrations` or `src/layouts`; before 50–53 | [storefront#65][sf-65] |  | — |
 | P0-FND-WS-AUDIT | Foundation | Workspace | Tests for `scripts/audit.mjs`, on Linux and Windows | [workspace#02][ws-02] |  | — |
 | P0-FND-WS-SYNC | Foundation | Workspace | Open sync PRs when `shared/` changes; one source for required checks; alert on red scheduled runs | [workspace#03][ws-03] |  | — |
 | P0-FND-WS-AGENTDOCS | Foundation | Workspace | Shared Ticket conventions, PR draft and stacked-PR rules, CI job table | [workspace#04][ws-04] |  | — |
@@ -194,11 +201,18 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 [be-67]: ../../../be-demo/docs/plan/tasks/done/67-agents-check-windows/spec.md
 [be-68]: ../../../be-demo/docs/plan/tasks/done/68-contract-change-from-dependency/spec.md
 [be-75]: ../../../be-demo/docs/plan/tasks/done/75-quote-fingerprint-without-stock/spec.md
-[be-78]: ../../../be-demo/docs/plan/tasks/todo/78-windows-unit-tests/spec.md
+[be-78]: ../../../be-demo/docs/plan/tasks/done/78-windows-unit-tests/spec.md
 [cms-08-04]: ../../../cms/docs/plan/tasks/done/08-phase-0-foundation/issues/04-test-timeouts.md
 [cms-08-05]: ../../../cms/docs/plan/tasks/done/08-phase-0-foundation/issues/05-local-ui-check-guide.md
 [sf-56]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/done/56-windows-tooling-tests/spec.md
 [sf-58]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/58-flaky-backend-client-abort-test/spec.md
+[sf-59]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/done/59-shop-route-structure/spec.md
+[sf-60]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/60-catalog-listing-results/spec.md
+[sf-61]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/61-mutation-toast-i18n/spec.md
+[sf-62]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/62-json-ld-search-target/spec.md
+[sf-63]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/63-git-tests-ignore-hook-env/spec.md
+[sf-64]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/done/64-auth-route-group-lib/spec.md
+[sf-65]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/done/65-backend-code-shared-or-module/spec.md
 [ws-02]: ../../plan/tasks/done/02-audit-tests/spec.md
 [ws-03]: ../../plan/tasks/todo/03-shared-sync-automation/spec.md
 [ws-04]: ../../plan/tasks/done/04-shared-agent-docs/spec.md
