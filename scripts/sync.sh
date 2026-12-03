@@ -4,6 +4,11 @@
 #   scripts/sync.sh                  all three repositories
 #   scripts/sync.sh be-demo cms      only these
 #   scripts/sync.sh --check          exit 1 if a repository's copy differs from shared/ (CI)
+#   scripts/sync.sh --pr [repo...]   also push chore/shared-sync and open its Sync PR into dev
+#
+# --pr uses your own `gh` login. When a Sync PR is already open, the new commit goes on top of
+# its branch (fix commits pushed there are kept); otherwise the branch starts from origin/dev.
+# A repository with uncommitted changes is skipped; the script prints the command to rerun.
 #
 # For each repository it resets the branch chore/shared-sync to origin/dev,
 # installs the skills in shared/skills.txt, copies every file in shared/agents/
@@ -25,8 +30,12 @@ if [[ -n "${SYNC_BRANCH:-}" ]]; then
 fi
 MESSAGE='chore(config): sync shared workspace guidance and skills'
 
-repos=("$@")
-[[ ${#repos[@]} -gt 0 ]] || repos=(be-demo cms fe-ecommerce-nike-style)
+OPEN_PR=0
+repos=()
+for arg in "$@"; do
+  if [[ "$arg" == --pr ]]; then OPEN_PR=1; else repos+=("$arg"); fi
+done
+[[ ${#repos[@]} -gt 0 || "${1:-}" == --check ]] || repos=(be-demo cms fe-ecommerce-nike-style)
 
 # Shared file -> path inside an application repository. --check compares exactly these.
 SHARED_FILES=(
@@ -100,12 +109,23 @@ for repo in "${repos[@]}"; do
   echo "== $repo"
   [[ -d "$dir/.git" ]] || { echo "   not cloned, run scripts/bootstrap.sh" >&2; exit 1; }
   if [[ -n "$(git -C "$dir" status --porcelain)" ]]; then
-    echo "   has uncommitted changes, skipped" >&2
+    hint="bash scripts/sync.sh $repo"
+    [[ $OPEN_PR == 1 ]] && hint="bash scripts/sync.sh --pr $repo"
+    echo "   has uncommitted changes, skipped; commit or stash them, then run: $hint" >&2
     continue
   fi
 
   git -C "$dir" fetch --quiet origin dev
-  git -C "$dir" switch --quiet "$SWITCH" "$BRANCH" origin/dev
+  open_pr=""
+  if [[ $OPEN_PR == 1 ]]; then
+    open_pr=$(cd "$dir" && gh pr list --head "$BRANCH" --base dev --state open --json number -q '.[0].number')
+  fi
+  if [[ -n "$open_pr" ]]; then
+    git -C "$dir" fetch --quiet origin "$BRANCH"
+    git -C "$dir" switch --quiet -C "$BRANCH" "origin/$BRANCH"
+  else
+    git -C "$dir" switch --quiet "$SWITCH" "$BRANCH" origin/dev
+  fi
 
   if [[ "${SKIP_SKILLS:-0}" != 1 ]]; then
     for line in "${skills[@]}"; do
@@ -149,6 +169,16 @@ for repo in "${repos[@]}"; do
     git -C "$dir" branch --quiet -D "$BRANCH"
   else
     git -C "$dir" commit --quiet -m "$MESSAGE"
-    echo "   committed on $BRANCH, push it and open a PR into dev"
+    if [[ $OPEN_PR != 1 ]]; then
+      echo "   committed on $BRANCH, push it and open a PR into dev"
+    elif [[ -n "$open_pr" ]]; then
+      git -C "$dir" push --quiet origin "$BRANCH"
+      echo "   pushed onto Sync PR #$open_pr"
+    else
+      # The branch was rebuilt from origin/dev, so a leftover remote branch of a merged Sync PR is replaced.
+      git -C "$dir" fetch --quiet origin "$BRANCH" 2>/dev/null || true
+      git -C "$dir" push --quiet --force-with-lease -u origin "$BRANCH"
+      (cd "$dir" && gh pr create --base dev --head "$BRANCH" --title "$MESSAGE" --body-file "$ROOT/shared/git/sync-pr-body.md" | tail -1)
+    fi
   fi
 done

@@ -42,6 +42,8 @@ Rules behind the order: [order of work](rules.md#order-of-work). Decisions Phase
 
 ### Phase 0, in waves
 
+**First, before the rest of Wave 1 (decided 2026-12-03):** the Windows and flaky-test Tickets, because flaky tests turn CI red at random: be-demo#78 (also `scripts/hooks/hook-parity.spec.ts`, which hits the 5 s timeout under a full run), cms#08/04, storefront#56 and storefront#58.
+
 A wave starts when the Tickets it waits on are merged, not when the whole previous wave is done. Tickets inside one wave run in parallel (at most five agent worktrees at once).
 
 ```mermaid

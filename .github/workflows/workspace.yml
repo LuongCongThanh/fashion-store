@@ -33,7 +33,10 @@ jobs:
           node scripts/doctor.mjs | tee "$RUNNER_TEMP/doctor.txt" || true
           grep -E '^[0-9]+ OK · [0-9]+ WARN · [0-9]+ FAIL$' "$RUNNER_TEMP/doctor.txt"
 
+  # Compares with the applications' dev branches, so it does not run on pull requests: a PR that
+  # changes shared/ may merge before or after the Sync PRs (scripts/sync.sh --pr).
   cross-repo:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
