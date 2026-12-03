@@ -74,9 +74,18 @@ What counts as a foundation, and the two exceptions to "foundation first" (be-de
 | P0-FND-SF-33 | Foundation | Storefront | Remove the `/admin` guard from the proxy | [storefront#33][sf-33] | yes | — |
 | P0-E2E-WS | E2E | Workspace | Build the `e2e/` suite: runner, start-up script, reset, seed, artifacts, nightly ([ADR 0003][adr-3]) | [workspace#01][ws-01] |  | — |
 | P0-FND-BE-WIN | Foundation | Backend | `agents:check` and its pre-commit hook pass on a Windows checkout without symlinks; Windows CI job | [be-demo#67][be-67] |  | — |
+| P0-FND-BE-WIN-TEST | Foundation | Backend | `npm test` passes on Windows (oxlint spawn, hook path), so pushes from Windows need no `--no-verify` | [be-demo#78][be-78] |  | — |
 | P0-FND-CMS-TEST | Foundation | CMS | Stabilise slow tests that hit the 5 s timeout (`eslint.config.spec.ts`, `ProductListView.spec.ts`) | [cms#08/04][cms-08-04] |  | — |
 | P0-FND-CMS-UICHECK | Foundation | CMS | Guide to run the CMS locally and check the UI with a real login; Playwright MCP output in the repo | [cms#08/05][cms-08-05] |  | — |
 | P0-FND-SF-WIN | Foundation | Storefront | Tooling tests pass on Windows; Windows CI job | [storefront#56][sf-56] |  | — |
+| P0-FND-SF-FLAKY | Foundation | Storefront | Backend client timeout/abort test no longer hangs under load | [storefront#58][sf-58] |  | — |
+| P0-FND-SF-STRUCT | Foundation | Storefront | Screen code of every shop route in its route `_lib`, feature folders only where a category has two or more, one protected layout; before 50–53 | [storefront#59][sf-59] |  | — |
+| P0-FND-SF-LIST | Foundation | Storefront | One catalog listing results module for `/products` and `/categories/[slug]`; category page translated | [storefront#60][sf-60] |  | — |
+| P0-FND-SF-I18N | Foundation | Storefront | Mutation toasts and reservation errors through next-intl | [storefront#61][sf-61] |  | — |
+| P0-FND-SF-SEO | Foundation | Storefront | Site search JSON-LD points at `/search` | [storefront#62][sf-62] |  | — |
+| P0-FND-SF-GITENV | Foundation | Storefront | Git tests strip the `GIT_*` variables a hook sets, so a push from a worktree neither fails nor writes into the real repository | [storefront#63][sf-63] |  | — |
+| P0-FND-SF-AUTHLIB | Foundation | Storefront | Screen code of the `(auth)` routes in one group-level `(auth)/_lib`; `src/modules/auth` keeps the session, store and service; before 50 | [storefront#64][sf-64] |  | — |
+| P0-FND-SF-BACKEND | Foundation | Storefront | Backend code placed by who uses it (ADR 0004): `src/shared/api/` for what several routes use, route `_lib` for one route, MSW in `src/testing/msw/`; no `src/integrations` or `src/layouts`; before 50–53 | [storefront#65][sf-65] |  | — |
 | P0-FND-WS-AUDIT | Foundation | Workspace | Tests for `scripts/audit.mjs`, on Linux and Windows | [workspace#02][ws-02] |  | — |
 | P0-FND-WS-SYNC | Foundation | Workspace | Open sync PRs when `shared/` changes; one source for required checks; alert on red scheduled runs | [workspace#03][ws-03] |  | — |
 | P0-FND-WS-AGENTDOCS | Foundation | Workspace | Shared Ticket conventions, PR draft and stacked-PR rules, CI job table | [workspace#04][ws-04] |  | — |
@@ -90,15 +99,15 @@ The [Audit report](../plan.md#phase-0) tracks Ticket status. The checklist below
 ### Backend
 
 - [x] The `e2e-test` CI job runs with PostgreSQL and Redis on every PR and is a required check. Evidence: be-demo#190 (Redis service); `e2e-test` is required on `dev` and `main` (branch protection, 2026-12-02).
-- [x] Every operation of the latest Contract Version is exercised by at least one e2e test (happy path, permission, validation); the CI report lists none missing. Evidence: be-demo#59–64 and #205 (task 77): `npm run e2e:contract-report` reports 102/102 operations with a happy path, both tables empty.
-- [x] Cart/Quote/COD race and idempotency cases pass. Evidence: be-demo#63 ([report][be-63-report]) and be-demo#204 ([be-demo#75][be-75]): the quote fingerprint no longer holds stock, so with 2 units in stock five concurrent orders place exactly two; the case runs unskipped in `test/system/checkout-race.e2e-spec.ts` (5 runs in a row green).
-- [ ] The `users` table owner is recorded in an ADR and enforced by lint or test.
+- [x] Every operation of the latest Contract Version has at least one happy-path e2e test; the CI report lists none missing. Evidence: be-demo#77 (PR #205): `e2e:contract-report` shows 102/102. Permission and validation cases per operation belong to Feature Done, not to this foundation (decided 2026-12-02).
+- [x] Cart/Quote/COD race and idempotency cases pass. Evidence: be-demo#63 ([report][be-63-report], PR #200): the stale-quote, double-submit and last-unit cases pass; [be-demo#75][be-75] (PR #204) took stock out of the quote fingerprint, and the "many buyers" case (2 units, five concurrent orders, two placed) now runs and passes.
+- [ ] The `users` table owner (the `identity` module, decided 2026-12-02) is recorded in an ADR and enforced by lint or test.
 
 ### CMS
 
 - [x] cms#06/04d–10 merged (09 and 10 joined Phase 0 on 2026-12-01: their API is published). Evidence: cms#128 (04d), #129 (05a), #132 (05b), #133 (05c), #134 (05d), #139 (06), #140 (07), #141 (08), #142 (09), #143 (10).
-- [ ] `HasPaths = true`: a wrong path, body or response fails `typecheck`. Status: met for every migrated endpoint through `ContractClient` (cms#139: `contractClient.spec.ts` has `@ts-expect-error` cases for an unknown path, a wrong method, a missing or wrong body, a missing path param and a wrong query). `HasPaths` itself stays `false` because the 10 `blocked-no-contract` call-sites use paths that are not in the contract; deciding whether this item is met as written is open.
-- [x] Every call-site to a published endpoint is typed; every other call-site is `blocked-no-contract` and hidden. Evidence: the CMS API checklist has 56 `typed`, 10 `blocked-no-contract`, 1 `external` rows (cms#139–#144; cms#144 moved the last one, the dashboard product count).
+- [x] A moved endpoint goes through `ContractClient`, so a wrong path, body or response fails `typecheck`. `HasPaths` stays `false` on purpose so endpoints not moved yet still run (cms#06/06). Evidence: cms#139.
+- [x] Every call-site to a published endpoint is typed; every other call-site is `blocked-no-contract` and hidden. Evidence: cms#139–#143, cms#08/02. One known exception: the hidden inventory screen still calls `/inventory/{id}/adjustments` untyped although `POST /admin/inventory/{variantId}/adjust` is published; it is typed when the CMS inventory slice (cms#06/11–15) starts (decided 2026-12-02).
 - [x] Pinned the latest Contract Version; `gen:api` leaves no diff. Evidence: cms#122 (`openapi-v0.9.0`).
 - [x] Node 24 locally and in CI. Evidence: cms#123.
 - [x] The API contract checklist matches today's source paths. Evidence: cms#126.
@@ -106,9 +115,9 @@ The [Audit report](../plan.md#phase-0) tracks Ticket status. The checklist below
 ### Storefront
 
 - [x] Pinned the latest Contract Version; the CI drift check passes. Evidence: storefront#186 (`openapi-v0.9.0`, `openapi-contract` job).
-- [x] Every Backend call goes through the one `/api/v1` client; refresh, cookie and SSR session isolation have tests. Evidence: storefront#186 (task 54). Flows still on MSW (auth, cart, checkout, orders) move to this client in tasks 50–53.
-- [x] An automated check proves a production build contains no MSW. Evidence: storefront#188 (`pnpm check:no-msw` in the `build` and `production-browser` CI jobs; it failed on `dev` before the fix with 26 findings).
-- [x] A Playwright project runs against a local Backend. Evidence: storefront#188 (`playwright.real-backend.config.ts`, `pnpm test:e2e:real-backend`, 3 cases green on be-demo `openapi-v0.9.0`; not in PR CI).
+- [x] One `/api/v1` client exists, with tests for refresh, cookie and SSR session isolation; catalog goes through it. The other modules (auth, cart, checkout, orders, profile, address) move to it in the Phase 2 Features P2-IDN-SF → P2-CRT-SF → P2-CHK-SF → P2-ORD-SF (decided 2026-12-02). Evidence: storefront#186.
+- [x] An automated check proves a production build contains no MSW. Evidence: storefront#188 (`check:no-msw` in the CI `build` and `production-browser` jobs).
+- [x] A Playwright project runs against a local Backend. Evidence: storefront#188 (`test:e2e:real-backend`).
 - [x] The `/admin` guard is gone. Wishlist stays visible; it gets its API later (F23). Evidence: storefront#185.
 
 ### Workspace
@@ -192,9 +201,18 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 [be-67]: ../../../be-demo/docs/plan/tasks/done/67-agents-check-windows/spec.md
 [be-68]: ../../../be-demo/docs/plan/tasks/done/68-contract-change-from-dependency/spec.md
 [be-75]: ../../../be-demo/docs/plan/tasks/done/75-quote-fingerprint-without-stock/spec.md
+[be-78]: ../../../be-demo/docs/plan/tasks/done/78-windows-unit-tests/spec.md
 [cms-08-04]: ../../../cms/docs/plan/tasks/done/08-phase-0-foundation/issues/04-test-timeouts.md
 [cms-08-05]: ../../../cms/docs/plan/tasks/done/08-phase-0-foundation/issues/05-local-ui-check-guide.md
 [sf-56]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/done/56-windows-tooling-tests/spec.md
+[sf-58]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/58-flaky-backend-client-abort-test/spec.md
+[sf-59]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/done/59-shop-route-structure/spec.md
+[sf-60]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/60-catalog-listing-results/spec.md
+[sf-61]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/61-mutation-toast-i18n/spec.md
+[sf-62]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/62-json-ld-search-target/spec.md
+[sf-63]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/63-git-tests-ignore-hook-env/spec.md
+[sf-64]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/done/64-auth-route-group-lib/spec.md
+[sf-65]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/done/65-backend-code-shared-or-module/spec.md
 [ws-02]: ../../plan/tasks/done/02-audit-tests/spec.md
 [ws-03]: ../../plan/tasks/todo/03-shared-sync-automation/spec.md
 [ws-04]: ../../plan/tasks/done/04-shared-agent-docs/spec.md

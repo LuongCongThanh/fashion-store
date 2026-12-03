@@ -52,6 +52,7 @@ Phase 0 decisions (Tier 1 contract gaps, `users` table owner, Release Gate perso
 | 2026-12-01 | Wishlist is not hidden; its API is integrated later (F23) | yes |
 | 2026-12-01 | Dependabot never opens major-version updates (every ecosystem, `dependency-name: '*'`); a major version is planned work with its own Ticket. Security updates stay on and move only to the smallest patched version | yes |
 | 2026-12-01 | Consumers pin the latest Contract Version when their Ticket starts (`openapi-v0.8.0` today, straight from `v0.7.0`); plans name no fixed number. A dependency update that changes `openapi.json` fails CI (be-demo#68) ([decision](../plan/initiatives/phase-0-decisions/issues/01-consumer-contract-pin.md)) | yes |
+| 2026-12-02 | Dependabot version updates run once a month, one grouped PR per ecosystem for minor and patch updates, from one shared config ([ADR 0006](../adr/0006-dependabot-security-first.md)) | yes |
 
 [be-52]: ../../be-demo/docs/plan/tasks/done/52-after-delivery-rules-design/spec.md
 [be-53]: ../../be-demo/docs/plan/tasks/todo/53-staff-cod-order-operations/spec.md

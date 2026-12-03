@@ -1,30 +1,30 @@
 # Kế hoạch theo Phase và repo
 
-> Sinh bởi `node scripts/audit.mjs` ngày 2026-12-02: không sửa tay. Sửa bảng Work breakdown trong `phases/` (cột Feature) hoặc `features.md`, rồi chạy lại. Trạng thái lấy từ file Ticket của từng repo tại lúc sinh. Thứ tự và các đợt: [Execution plan](roadmap.md#execution-plan).
+> Sinh bởi `node scripts/audit.mjs` ngày 2026-12-03: không sửa tay. Sửa bảng Work breakdown trong `phases/` (cột Feature) hoặc `features.md`, rồi chạy lại. Trạng thái lấy từ file Ticket của từng repo tại lúc sinh. Thứ tự và các đợt: [Execution plan](roadmap.md#execution-plan).
 
-**Toàn MVP:** 46/126 việc xong (37%) · 2 đang làm · 18 bị chặn · 19 chưa có Ticket.
+**Toàn MVP:** 50/136 việc xong (37%) · 2 đang làm · 18 bị chặn · 19 chưa có Ticket.
 
 | Phase | Tiến độ | Xong | Đang làm | Todo | Bị chặn | Chưa có Ticket | Carry-over còn mở | Exit gate |
 |---|---|---|---|---|---|---|---|---|
-| [0](#phase-0) Foundation and decisions | `█████████░` 92% | 46 | 0 | 4 | 0 | 0 | 3 | 0/4 |
+| [0](#phase-0) Foundation and decisions | `█████████░` 85% | 50 | 0 | 9 | 0 | 0 | 3 | 0/4 |
 | [1](#phase-1) Catalog Features | `░░░░░░░░░░` 0% | 0 | 1 | 9 | 2 | 0 | 8 | 0/6 |
 | [2](#phase-2) Catalog to COD across repositories | `░░░░░░░░░░` 0% | 0 | 0 | 20 | 6 | 0 | 4 | 0/5 |
 | [3](#phase-3) Online payment and GHN | `░░░░░░░░░░` 0% | 0 | 1 | 3 | 3 | 6 | 5 | 0/7 |
 | [4](#phase-4) After-sales, notifications and compliance | `░░░░░░░░░░` 0% | 0 | 0 | 4 | 6 | 8 | 9 | 0/6 |
-| [5](#phase-5) Production readiness and go-live | `░░░░░░░░░░` 0% | 0 | 0 | 1 | 1 | 5 | 2 | 0/6 |
+| [5](#phase-5) Production readiness and go-live | `░░░░░░░░░░` 0% | 0 | 0 | 2 | 1 | 5 | 2 | 0/6 |
 
 | Repo | P0 | P1 | P2 | P3 | P4 | P5 | Tổng |
 |---|---|---|---|---|---|---|---|
-| Backend | 13/14 | 0/4 | 0/9 | 0/5 | 0/5 | 0/2 | 13/39 (33%) |
+| Backend | 14/15 | 0/4 | 0/9 | 0/5 | 0/5 | 0/2 | 14/40 (35%) |
 | CMS | 24/26 | 0/6 | 0/7 | 0/2 | 0/9 | 0/3 | 24/53 (45%) |
-| Storefront | 4/4 | 0/1 | 0/4 | 0/4 | 0/3 | 0/1 | 4/17 (24%) |
+| Storefront | 7/12 | 0/1 | 0/4 | 0/4 | 0/3 | 0/2 | 7/26 (27%) |
 | Workspace | 5/6 | 0/1 | 0/6 | 0/2 | 0/1 | 0/1 | 5/17 (29%) |
 
 **Contract Version:** mới nhất `openapi-v0.9.0`; CMS pin `openapi-v0.9.0` ✅, Storefront pin `openapi-v0.9.0` ✅.
 
 ## Phase 0
 
-[Phase 0 — Foundation and decisions](phases/phase-0.md): 46/50 xong · 0 đang làm · 0 bị chặn · 0 chưa có Ticket · exit gate 0/4.
+[Phase 0 — Foundation and decisions](phases/phase-0.md): 50/59 xong · 0 đang làm · 0 bị chặn · 0 chưa có Ticket · exit gate 0/4.
 
 ### Contract
 
@@ -48,6 +48,7 @@
 | Backend | e2e: Product image presign → attach → primary → delete (cho F02) | [be-demo#64](../../be-demo/docs/plan/tasks/done/64-product-image-presign-e2e/spec.md) | ✅ done |
 | Backend | Decide and enforce the owner of the `users` table (cho F05) | [be-demo#57](../../be-demo/docs/plan/tasks/todo/57-users-table-ownership/spec.md) | ⚪ todo |
 | Backend | `agents:check` and its pre-commit hook pass on a Windows checkout without symlinks; Windows CI job | [be-demo#67](../../be-demo/docs/plan/tasks/done/67-agents-check-windows/spec.md) | ✅ done |
+| Backend | `npm test` passes on Windows (oxlint spawn, hook path), so pushes from Windows need no `--no-verify` | [be-demo#78](../../be-demo/docs/plan/tasks/done/78-windows-unit-tests/spec.md) | ✅ done |
 | CMS | Restructure: inventory and baseline | [cms#06/01](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/01-inventory-baseline.md) | ✅ done |
 | CMS | Restructure: naming and boundaries | [cms#06/02](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/02-naming-boundaries.md) | ✅ done |
 | CMS | Restructure: Backend HTTP foundation | [cms#06/03](../../cms/docs/plan/tasks/todo/06-cms-architecture-design/issues/03-backend-foundation.md) | ✅ done |
@@ -68,6 +69,14 @@
 | Storefront | No MSW in a production build; Playwright project on a real Backend | [storefront#55](../../fe-ecommerce-nike-style/docs/plan/tasks/done/55-mock-boundary-real-backend-e2e/spec.md) | ✅ done |
 | Storefront | Remove the `/admin` guard from the proxy | [storefront#33](../../fe-ecommerce-nike-style/docs/plan/tasks/done/33-remove-admin-route-guard/spec.md) | ✅ done |
 | Storefront | Tooling tests pass on Windows; Windows CI job | [storefront#56](../../fe-ecommerce-nike-style/docs/plan/tasks/done/56-windows-tooling-tests/spec.md) | ✅ done |
+| Storefront | Backend client timeout/abort test no longer hangs under load | [storefront#58](../../fe-ecommerce-nike-style/docs/plan/tasks/todo/58-flaky-backend-client-abort-test/spec.md) | ⚪ todo |
+| Storefront | Screen code of every shop route in its route `_lib`, feature folders only where a category has two or more, one protected layout; before 50–53 | [storefront#59](../../fe-ecommerce-nike-style/docs/plan/tasks/done/59-shop-route-structure/spec.md) | ✅ done |
+| Storefront | One catalog listing results module for `/products` and `/categories/[slug]`; category page translated | [storefront#60](../../fe-ecommerce-nike-style/docs/plan/tasks/todo/60-catalog-listing-results/spec.md) | ⚪ todo |
+| Storefront | Mutation toasts and reservation errors through next-intl | [storefront#61](../../fe-ecommerce-nike-style/docs/plan/tasks/todo/61-mutation-toast-i18n/spec.md) | ⚪ todo |
+| Storefront | Site search JSON-LD points at `/search` | [storefront#62](../../fe-ecommerce-nike-style/docs/plan/tasks/todo/62-json-ld-search-target/spec.md) | ⚪ todo |
+| Storefront | Git tests strip the `GIT_*` variables a hook sets, so a push from a worktree neither fails nor writes into the real repository | [storefront#63](../../fe-ecommerce-nike-style/docs/plan/tasks/todo/63-git-tests-ignore-hook-env/spec.md) | ⚪ todo |
+| Storefront | Screen code of the `(auth)` routes in one group-level `(auth)/_lib`; `src/modules/auth` keeps the session, store and service; before 50 | [storefront#64](../../fe-ecommerce-nike-style/docs/plan/tasks/done/64-auth-route-group-lib/spec.md) | ✅ done |
+| Storefront | Backend code placed by who uses it (ADR 0004): `src/shared/api/` for what several routes use, route `_lib` for one route, MSW in `src/testing/msw/`; no `src/integrations` or `src/layouts`; before 50–53 | [storefront#65](../../fe-ecommerce-nike-style/docs/plan/tasks/done/65-backend-code-shared-or-module/spec.md) | ✅ done |
 | Workspace | Tests for `scripts/audit.mjs`, on Linux and Windows | [workspace#02](../plan/tasks/done/02-audit-tests/spec.md) | ✅ done |
 | Workspace | Open sync PRs when `shared/` changes; one source for required checks; alert on red scheduled runs | [workspace#03](../plan/tasks/todo/03-shared-sync-automation/spec.md) | ⚪ todo (ready-for-agent) |
 | Workspace | Shared Ticket conventions, PR draft and stacked-PR rules, CI job table | [workspace#04](../plan/tasks/done/04-shared-agent-docs/spec.md) | ✅ done |
@@ -376,7 +385,7 @@
 
 ## Phase 5
 
-[Phase 5 — Production readiness and go-live](phases/phase-5.md): 0/7 xong · 0 đang làm · 1 bị chặn · 5 chưa có Ticket · exit gate 0/6.
+[Phase 5 — Production readiness and go-live](phases/phase-5.md): 0/8 xong · 0 đang làm · 1 bị chặn · 5 chưa có Ticket · exit gate 0/6.
 
 ### Deploy
 
@@ -399,6 +408,12 @@
 |---|---|---|---|
 | CMS | UI hardening: motion policy | [cms#01/14](../../cms/docs/plan/tasks/todo/01-ui-ux-hardening/issues/14-motion-policy.md) | 🟠 blocked (chờ 13) |
 | CMS | UI hardening: command palette | [cms#01/15](../../cms/docs/plan/tasks/todo/01-ui-ux-hardening/issues/15-command-palette.md) | ⚪ todo (ready-for-agent) |
+
+### Dependencies
+
+| Repo | Làm gì | Ticket | Trạng thái |
+|---|---|---|---|
+| Storefront | Major upgrades closed out of Dependabot: four GitHub Actions, Vitest 5, `@hookform/resolvers` 7 (ADR 0006) | [storefront#57](../../fe-ecommerce-nike-style/docs/plan/tasks/todo/57-major-dependency-upgrades/spec.md) | ⚪ todo |
 
 ## Cần xử lý
 
