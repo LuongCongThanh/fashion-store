@@ -121,9 +121,15 @@ export function locate(file, exists = existsSync) {
   return moved ? { file: moved, stale: true } : null;
 }
 
-// The `docs/plan/tasks` folder a Ticket file sits in, whichever separator the path uses.
+// The `docs/supporting/plan/tasks` (or older `docs/plan/tasks`) folder a Ticket file sits in, whichever separator the path uses.
 export function tasksRoot(file) {
-  return file.match(/^(.*[\\/]docs[\\/]plan[\\/]tasks)[\\/]/)?.[1] ?? null;
+  return file.match(/^(.*[\\/]docs[\\/](?:supporting[\\/])?plan[\\/]tasks)[\\/]/)?.[1] ?? null;
+}
+
+// A repository's plan folder: `docs/supporting/plan` (ADR 0007), or `docs/plan` until the repository has moved.
+export function planDir(repoRoot, exists = existsSync) {
+  const moved = join(repoRoot, 'docs/supporting/plan');
+  return exists(moved) ? moved : join(repoRoot, 'docs/plan');
 }
 
 // Resolves one blocker name to a Ticket file: "28-cod-checkout" (a Ticket folder) or "06" (a sibling issue).
@@ -165,7 +171,7 @@ export function buildReport({ root, date, git = runGit }) {
     const m = name.match(/^([\w-]+)#(\d+)(?:\/(\d+))?$/);
     const dir = m && PREFIX[m[1]];
     if (!dir) return null;
-    const tasks = join(ROOT, dir, 'docs/plan/tasks');
+    const tasks = join(planDir(join(ROOT, dir)), 'tasks');
     for (const folder of ['todo', 'done', 'wontfix']) {
       const base = join(tasks, folder);
       if (!existsSync(base)) continue;
@@ -365,7 +371,7 @@ export function buildReport({ root, date, git = runGit }) {
   // Open Tickets in the repositories that no Phase lists.
   function openTicketFiles(repoDir) {
     const files = [];
-    const plan = join(ROOT, repoDir, 'docs/plan');
+    const plan = planDir(join(ROOT, repoDir));
     const todo = join(plan, 'tasks/todo');
     if (existsSync(todo)) {
       for (const t of readdirSync(todo)) {

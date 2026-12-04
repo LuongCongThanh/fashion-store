@@ -19,6 +19,7 @@ import {
   readTicket,
   resolveBlocker,
   splitList,
+  planDir,
   tasksRoot,
 } from './audit.mjs';
 
@@ -398,5 +399,16 @@ describe('buildReport', () => {
 
   test('links in the report use `/` on every platform', () => {
     for (const [, link] of run().report.matchAll(/\]\(([^)]+)\)/g)) assert.doesNotMatch(link, /\\/);
+  });
+});
+
+describe('ADR 0007 plan layout', () => {
+  test('tasksRoot finds docs/supporting/plan/tasks', () => {
+    assert.equal(tasksRoot('/ws/cms/docs/supporting/plan/tasks/todo/07-x/spec.md'), '/ws/cms/docs/supporting/plan/tasks');
+    assert.equal(tasksRoot('C:\\ws\\cms\\docs\\supporting\\plan\\tasks\\done\\07-x\\spec.md'), 'C:\\ws\\cms\\docs\\supporting\\plan\\tasks');
+  });
+  test('planDir prefers docs/supporting/plan and falls back to docs/plan', () => {
+    assert.equal(planDir('/ws/cms', () => true), join('/ws/cms', 'docs/supporting/plan'));
+    assert.equal(planDir('/ws/be-demo', () => false), join('/ws/be-demo', 'docs/plan'));
   });
 });

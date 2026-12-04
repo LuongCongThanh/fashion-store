@@ -36,6 +36,6 @@ This is the coordination repository for three separate application repositories.
 ## Shared files
 
 - `shared/skills.txt` lists the skills every repository gets. Every file in `shared/agents/` (`workspace.md`, `docs-structure.md`, `git-flow.md`, `ticket-flow.md`) is copied to `docs/agents/` in each repository.
-- `shared/agents/docs-structure.md` is the folder layout every repository's `docs/` follows (ADR 0004).
+- `shared/agents/docs-structure.md` is the folder layout every repository's `docs/` follows: canonical docs in `docs/canonical/`, supporting docs in `docs/supporting/` (ADR 0004, ADR 0007).
 - To change them, edit this repository and open its PR. After it merges, the user runs `bash scripts/sync.sh --pr`, which opens or updates one Sync PR per repository; run it yourself only when the user asks (`git-flow.md`, workspace section).
 - `shared/git/` holds the one Git flow's tooling (hooks, commitlint config, `git-policy.mjs`, PR template, PR title and body workflows, Dependabot config); `scripts/sync.sh` copies it into each repository (ADR 0005). The flow itself is `shared/agents/git-flow.md`. Do not edit the copies in an application: the daily `Workspace` workflow runs `scripts/sync.sh --check` and fails on drift.
