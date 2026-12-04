@@ -46,6 +46,14 @@ flowchart LR
 | P2-ORD-CMS-UI09 | Orders | CMS | UI hardening: Order detail reference | [cms#01/09][cms-01-09] | yes | F12 |
 | P2-INV-BE | Inventory | Backend | Inventory list per Variant with filters, and the movement history API that cms#05/07 asks for (be-demo#51 only records movements) | [be-demo#65][be-65] |  | F10 |
 | P2-VCH-CMS | Voucher | CMS | Accept Voucher management on the real API, every call-site typed | [cms#07/05][cms-07-05] |  | F07 |
+| P2-OFR-BE-79 | Catalog | Backend | Garment type, Phom and the Gender rule on Products | [be-demo#79][be-79] |  | F24 |
+| P2-OFR-BE-80 | Catalog | Backend | Ready-to-wear and Bespoke offerings, the publish rule, optional weight and colourless images (Breaking Change) | [be-demo#80][be-80] |  | F24, F25 |
+| P2-OFR-BE-81 | Catalog | Backend | Fabrics, lapel and collar styles, each Bespoke Product's Fabric list | [be-demo#81][be-81] |  | F24, F25 |
+| P2-OFR-BE-82 | Catalog | Backend | Size charts per garment type and Gender | [be-demo#82][be-82] |  | F24, F25 |
+| P2-OFR-BE-83 | Catalog | Backend | Suits link a jacket, trousers and an optional waistcoat; the cart holds only Variants | [be-demo#83][be-83] |  | F24, F25 |
+| P2-OFR-BE-84 | Catalog | Backend | Storefront listing, search and filters for offerings | [be-demo#84][be-84] |  | F25 |
+| P2-OFR-CMS | Catalog | CMS | Product editor for garment type, Phom and offerings; Fabrics, lapel and collar styles, size charts and Suits | NEW |  | F24 |
+| P2-OFR-SF | Catalog | Storefront | Listing and PDP for offerings, size chart, Suit with a size per item added as separate Variants | NEW |  | F25 |
 
 ## Backend checklist
 
@@ -53,6 +61,7 @@ flowchart LR
 - [ ] Deliver [be-demo#53][be-53]: order list/detail with filters and RBAC, `allowedActions[]`, Staff confirm to ĐANG ĐÓNG GÓI, Staff cancel with mandatory reason, audit of before/after values.
 - [ ] Merge and publish the COD Contract Version following the [contract rule](../rules.md#contract).
 - [ ] Fix any contract compatibility issue discovered by CMS/Storefront.
+- [ ] Deliver be-demo#79–#84 (F24, F25); be-demo#80 publishes a Breaking Change Contract Version that CMS and Storefront upgrade to.
 
 ## CMS checklist
 
@@ -96,6 +105,12 @@ The journeys are defined in [critical journeys](../../testing/critical-journeys.
 [be-33]: ../../../be-demo/docs/supporting/plan/tasks/todo/33-staff-order-operations/spec.md
 [be-36]: ../../../be-demo/docs/supporting/plan/tasks/todo/36-compliance-operations-reporting/spec.md
 [be-53]: ../../../be-demo/docs/supporting/plan/tasks/todo/53-staff-cod-order-operations/spec.md
+[be-79]: ../../../be-demo/docs/supporting/plan/tasks/todo/79-garment-type-fit-gender/spec.md
+[be-80]: ../../../be-demo/docs/supporting/plan/tasks/todo/80-product-offerings-publish-rule/spec.md
+[be-81]: ../../../be-demo/docs/supporting/plan/tasks/todo/81-fabrics-and-style-options/spec.md
+[be-82]: ../../../be-demo/docs/supporting/plan/tasks/todo/82-size-charts/spec.md
+[be-83]: ../../../be-demo/docs/supporting/plan/tasks/todo/83-suits/spec.md
+[be-84]: ../../../be-demo/docs/supporting/plan/tasks/todo/84-storefront-offering-listing/spec.md
 [cms-06-09]: ../../../cms/docs/supporting/plan/tasks/done/06-cms-architecture-design/issues/09-accounts-roles.md
 [cms-06-10]: ../../../cms/docs/supporting/plan/tasks/done/06-cms-architecture-design/issues/10-vouchers.md
 [cms-06-11]: ../../../cms/docs/supporting/plan/tasks/done/06-cms-architecture-design/issues/11-orders.md
