@@ -4,7 +4,7 @@ Mỗi kịch bản trong `ecommerce-testing-handbook/08-master-checklist.md` (be
 
 - **Luật**: khớp một luật của project; kiểm ở các dòng traceability ghi trong cột Ánh xạ (`BR-*`, `T*`, `US-*`, `CMP-*` ở Backend; `CMS-*` ở CMS; `SF-*` ở Storefront).
 - **N/A**: không áp dụng cho project, kèm lý do.
-- **BA**: rủi ro thật nhưng luật chưa nói tới; cần người phân tích nghiệp vụ (BA, người viết `be-demo/docs/business/`) xác nhận trước khi viết test. Danh sách gom ở [cuối file](#khoảng-trống-cần-ba-xác-nhận).
+- **BA**: rủi ro thật nhưng luật chưa nói tới; cần người phân tích nghiệp vụ (BA, người viết `be-demo/docs/canonical/business/`) xác nhận trước khi viết test. Danh sách gom ở [cuối file](#khoảng-trống-cần-ba-xác-nhận).
 
 ## Tài khoản và phân quyền
 
@@ -204,4 +204,4 @@ Mỗi kịch bản trong `ecommerce-testing-handbook/08-master-checklist.md` (be
 
 ACCOUNTS-07 (liên kết Google), ACCOUNTS-08 (MFA Staff), ACCOUNTS-11 (đổi email), CATALOG-02 (độ sâu danh mục), CATALOG-04 (danh mục chính), CATALOG-12 (Admin sửa cùng lúc), CART-05 (Biến thể `archived` trong giỏ), INVENTORY-09 (cache Tồn kho), SHIPPING-01 (địa chỉ GHN không phục vụ), SHIPPING-06 (xác thực webhook GHN), SHIPPING-12 (đối chiếu cước), CMS-11 (file tải lên), SEARCH-03 (thứ tự phụ khi sắp xếp).
 
-Khi BA bổ sung luật: thêm vào `be-demo/docs/business/`, thêm dòng traceability, rồi đổi ô tương ứng ở đây thành mã luật.
+Khi BA bổ sung luật: thêm vào `be-demo/docs/canonical/business/`, thêm dòng traceability, rồi đổi ô tương ứng ở đây thành mã luật.

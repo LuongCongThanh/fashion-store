@@ -84,13 +84,13 @@ Rolling plan: rows marked `NEW` get a Ticket in the owning repo before Phase 4 s
 - [ ] Every Phase 5 Work Item has a Ticket.
 - [ ] Every Feature of this Phase is Feature Done ([features](../features.md)).
 
-[be-25]: ../../../be-demo/docs/plan/tasks/todo/25-mvp-commerce-end-to-end/spec.md
-[be-52]: ../../../be-demo/docs/plan/tasks/done/52-after-delivery-rules-design/spec.md
-[be-34]: ../../../be-demo/docs/plan/tasks/todo/34-returns-refunds/spec.md
-[be-35]: ../../../be-demo/docs/plan/tasks/todo/35-order-notifications/spec.md
-[be-36]: ../../../be-demo/docs/plan/tasks/todo/36-compliance-operations-reporting/spec.md
-[cms-06-13]: ../../../cms/docs/plan/tasks/done/06-cms-architecture-design/issues/13-customers.md
-[cms-06-14]: ../../../cms/docs/plan/tasks/done/06-cms-architecture-design/issues/14-settings-dashboard.md
-[cms-06-15]: ../../../cms/docs/plan/tasks/done/06-cms-architecture-design/issues/15-final-reconcile.md
-[sf-06]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/06-order-return-lifecycle/spec.md
-[cms-01-12]: ../../../cms/docs/plan/tasks/todo/01-ui-ux-hardening/issues/12-dashboard-reference.md
+[be-25]: ../../../be-demo/docs/supporting/plan/tasks/todo/25-mvp-commerce-end-to-end/spec.md
+[be-52]: ../../../be-demo/docs/supporting/plan/tasks/done/52-after-delivery-rules-design/spec.md
+[be-34]: ../../../be-demo/docs/supporting/plan/tasks/todo/34-returns-refunds/spec.md
+[be-35]: ../../../be-demo/docs/supporting/plan/tasks/todo/35-order-notifications/spec.md
+[be-36]: ../../../be-demo/docs/supporting/plan/tasks/todo/36-compliance-operations-reporting/spec.md
+[cms-06-13]: ../../../cms/docs/supporting/plan/tasks/done/06-cms-architecture-design/issues/13-customers.md
+[cms-06-14]: ../../../cms/docs/supporting/plan/tasks/done/06-cms-architecture-design/issues/14-settings-dashboard.md
+[cms-06-15]: ../../../cms/docs/supporting/plan/tasks/done/06-cms-architecture-design/issues/15-final-reconcile.md
+[sf-06]: ../../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/todo/06-order-return-lifecycle/spec.md
+[cms-01-12]: ../../../cms/docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/12-dashboard-reference.md

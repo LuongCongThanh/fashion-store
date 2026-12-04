@@ -15,7 +15,7 @@ Blocked by: 04
 
 2026-12-02, grilling với người dùng.
 
-- **Sự thật:** quy tắc sở hữu bảng nằm ở `be-demo/docs/architecture/02-modules.md` §2 (không phải ADR 0015) và tính theo **module**; bảng đó đã ghi `identity` sở hữu `users`. Theo ticket 04, cả ba nơi ghi (`auth`, `internal-account`, `access`) là feature bên trong `identity`. Tiền đề "trái quy tắc" của câu hỏi không đúng ở cấp module.
+- **Sự thật:** quy tắc sở hữu bảng nằm ở `be-demo/docs/canonical/architecture/02-modules.md` §2 (không phải ADR 0015) và tính theo **module**; bảng đó đã ghi `identity` sở hữu `users`. Theo ticket 04, cả ba nơi ghi (`auth`, `internal-account`, `access`) là feature bên trong `identity`. Tiền đề "trái quy tắc" của câu hỏi không đúng ở cấp module.
 - **Chủ sở hữu:** module `identity`. Ba feature giữ ba Persistence Port riêng; không gom về một `identity/account`, không tách bảng.
 - **Module khác:** lấy dữ liệu người dùng qua service public của `identity` (đúng §2), không truy vấn thẳng `users`.
 - **be-demo#57 thu hẹp:** một ADR xác nhận chủ sở hữu cấp module, và một luật lint hoặc test chặn code ngoài `src/modules/identity` gọi Prisma `user` hoặc SQL thô trên `users`; ngoại lệ duy nhất là `prisma/seed.ts`. Không chuyển code giữa các feature.

@@ -26,7 +26,7 @@ Audit đánh giá bộ test có bắt được lỗi thật không, không dựa
 
 ## Quy trình
 
-1. Đọc luật (`be-demo/docs/business/`), traceability của ba app, kiến trúc và ADR liên quan.
+1. Đọc luật (`be-demo/docs/canonical/business/`), traceability của ba app, kiến trúc và ADR liên quan.
 2. Lập inventory test theo app, module, tầng.
 3. Đối chiếu traceability: luật nào thiếu test, test nào không trỏ tới luật.
 4. Đọc assertion, mock, dữ liệu; tìm test yếu, trùng, sai tầng, phụ thuộc implementation.
@@ -40,7 +40,7 @@ Audit đánh giá bộ test có bắt được lỗi thật không, không dựa
 ```text
 Đóng vai kiến trúc sư chất lượng phần mềm cho một hệ thống thương mại điện tử gồm Backend
 (NestJS, Prisma, PostgreSQL), CMS (Vue) và Storefront (Next.js).
-Đọc trước: docs/testing/ của repo workspace; be-demo/docs/business/ (luật BR-*, vòng đời
+Đọc trước: docs/testing/ của repo workspace; be-demo/docs/canonical/business/ (luật BR-*, vòng đời
 đơn T1–T14, ma trận quyền); docs testing của từng app (strategy và traceability).
 Nhiệm vụ: audit toàn bộ bộ test theo docs/testing/audit.md.
 - Lập ma trận luật → kịch bản → test, đánh dấu thiếu, yếu, trùng, lỗi thời, dễ vỡ.

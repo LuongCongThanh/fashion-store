@@ -9,7 +9,7 @@ Mọi quyết định mà Foundation và exit gate của [Phase 0](../../../busi
 ## Notes
 
 - Lập ngày 2026-12-01. Map chỉ lập kế hoạch: mỗi ticket ra một quyết định, không ra code. Ticket thực thi Phase 0 (be-demo#58–#64, chuỗi cms#06 04d→10, storefront#54/#55…) nằm ngoài map, theo dõi bằng `node scripts/audit.mjs`.
-- Mỗi phiên đọc skill wayfinder; ticket grilling gọi thêm grilling và domain-modeling. Đọc `AGENTS.md` của repo bị ảnh hưởng. Domain nghiệp vụ do Backend sở hữu (`be-demo/GLOSSARY.md`, `be-demo/docs/business/`).
+- Mỗi phiên đọc skill wayfinder; ticket grilling gọi thêm grilling và domain-modeling. Đọc `AGENTS.md` của repo bị ảnh hưởng. Domain nghiệp vụ do Backend sở hữu (`be-demo/GLOSSARY.md`, `be-demo/docs/canonical/business/`).
 - Ticket dùng format của map CMS: `Type`, `Labels: wayfinder:<type>`, `Status: open|closed`, `Assignee:` (claim), `Blocked by:` theo số ticket trong `issues/`. Frontier = open, chưa claim, mọi blocker đã closed.
 - Ticket research ghi kết quả trên nhánh `research/<tên>` (đẩy lên, không mở PR) và để link trong ticket.
 - Một quyết định đổi Ticket của repo khác: sửa Ticket đó trong một PR của repo đó, link PR vào resolution.
@@ -24,7 +24,7 @@ Mọi quyết định mà Foundation và exit gate của [Phase 0](../../../busi
 
 ## Not yet specified
 
-- **Duyệt Product list reference** ([cms#01/07](../../../../cms/docs/plan/tasks/todo/01-ui-ux-hardening/issues/07-product-list-reference.md)): duyệt trên code sau Products pilot (cms#06/07), không trên nhánh `feat/product-list-reference` ngày 2026-11-09. Thành ticket prototype khi cms#06/07 merge; khi đó mới rõ phải duyệt lại toàn bộ hay chỉ phần lệch.
+- **Duyệt Product list reference** ([cms#01/07](../../../../cms/docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/07-product-list-reference.md)): duyệt trên code sau Products pilot (cms#06/07), không trên nhánh `feat/product-list-reference` ngày 2026-11-09. Thành ticket prototype khi cms#06/07 merge; khi đó mới rõ phải duyệt lại toàn bộ hay chỉ phần lệch.
 - Ticket 03 không sinh Ticket Backend mới: mọi chỗ thiếu vào Ticket đã có. Ticket 05 không đổi be-demo#30, #53: chúng lấy dữ liệu người dùng qua service của `identity`.
 
 ## Out of scope
