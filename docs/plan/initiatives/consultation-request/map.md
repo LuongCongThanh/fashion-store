@@ -32,6 +32,7 @@ Khi đó người dùng chuyển được [ticket 70 của Storefront](../../../
 
 - [Cửa hàng nhận và xử lý Yêu cầu tư vấn](issues/01-store-handling.md): Staff xử lý trên CMS (danh sách hiện đủ số điện thoại, ghi lịch sử cả khi mở danh sách) kèm email báo không chứa dữ liệu cá nhân; vòng đời Mới → Đang xử lý → Đã đóng với kết quả bắt buộc; ghi chú nội bộ chỉ thêm; không giao, không mở lại, Staff không tạo hộ; màn hình CMS thành Ticket CMS.
 - [be-demo đang chống lạm dụng endpoint công khai thế nào](issues/02-backend-throttling.md): chỉ có `@nestjs/throttler` trong bộ nhớ (20/phút theo IP toàn cục, vài route chặt hơn, một guard theo email); chưa có Redis hay CAPTCHA; docs lệch code; chưa đặt `trust proxy`.
+- [Chống spam Yêu cầu tư vấn từ Khách vãng lai](issues/03-guest-abuse.md): 3 yêu cầu/10 phút theo IP (throttler trong bộ nhớ, chặn bởi Ticket `trust proxy`); trùng số khi yêu cầu cũ còn mở thì ghi lần gửi lại, phản hồi như thành công; honeypot, không CAPTCHA; chỉ nhận số Việt Nam, chuẩn hoá `0xxxxxxxxx`.
 
 ## Not yet specified
 
