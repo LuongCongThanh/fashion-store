@@ -16,7 +16,7 @@ The plan that takes the Backend (`be-demo`), CMS (`cms`) and Storefront (`fe-eco
 |---|---|---|
 | [plan.md](plan.md) | Generated, never edited | Totals; Phase → work (Module or Feature) → what each repository does, Ticket link, status, blockers |
 | [roadmap.md](roadmap.md) | Living | Phase sequence, goal and exit gate per Phase, execution plan in waves |
-| [features.md](features.md) | Living | Status of Features F01–F23 per application, with evidence |
+| [features.md](features.md) | Living | Status of Features F01–F25 per application, with evidence |
 | [decisions.md](decisions.md) | Living | Open decisions outside the Phase 0 map, and the decision log |
 | [rules.md](rules.md) | Rule | Tracking (Phase / Work Item / Ticket, order of work, audit), definition of done, contract rule |
 | `phases/phase-0.md` … [`phase-5.md`](phases/phase-5.md) | Living, source of `plan.md` | Work breakdown (with Feature column), checklists, exit gate; Phase 0 also lists foundations, Phase 1 the catalog workflow, Phase 5 the Release Gates |

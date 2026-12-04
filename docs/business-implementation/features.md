@@ -38,5 +38,7 @@ Shared facts behind the cells (2026-12-01):
 | F21 | Revenue report, export and dashboard (US-1003, P2) | 4 | ❌ be-demo#36 | ❌ `/dashboard/*` does not exist | — | — | ❌ |
 | F22 | Approved legal and policy pages (no API) | 4 | — | — | ❌ | — | ❌ |
 | F23 | Customer keeps a wishlist | not assigned | ❌ no story, no endpoint | — | 🟡 UI on MSW | — | ❌ |
+| F24 | Staff authors Products with Ready-to-wear and Bespoke offerings, garment type and Phom, Fabrics, lapel and collar styles, size charts and Suits | 2 | ❌ be-demo#79–#83 | ❌ no Ticket | — | — | ❌ |
+| F25 | Shopper sees Ready-to-wear and Bespoke offerings (Price from, options), size charts, and buys a Suit as separate Variants | 2 | ❌ be-demo#80, #81, #83, #84 | — | ❌ no Ticket | — | ❌ |
 
 **0 of 23 Features are Feature Done.** F04 and F01 are closest.

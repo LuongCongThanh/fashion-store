@@ -1,23 +1,23 @@
 # Kế hoạch theo Phase và repo
 
-> Sinh bởi `node scripts/audit.mjs` ngày 2026-12-04: không sửa tay. Sửa bảng Work breakdown trong `phases/` (cột Feature) hoặc `features.md`, rồi chạy lại. Trạng thái lấy từ file Ticket của từng repo tại lúc sinh. Thứ tự và các đợt: [Execution plan](roadmap.md#execution-plan).
+> Sinh bởi `node scripts/audit.mjs` ngày 2026-12-05: không sửa tay. Sửa bảng Work breakdown trong `phases/` (cột Feature) hoặc `features.md`, rồi chạy lại. Trạng thái lấy từ file Ticket của từng repo tại lúc sinh. Thứ tự và các đợt: [Execution plan](roadmap.md#execution-plan).
 
-**Toàn MVP:** 56/139 việc xong (40%) · 2 đang làm · 16 bị chặn · 22 chưa có Ticket.
+**Toàn MVP:** 56/147 việc xong (38%) · 2 đang làm · 21 bị chặn · 24 chưa có Ticket.
 
 | Phase | Tiến độ | Xong | Đang làm | Todo | Bị chặn | Chưa có Ticket | Carry-over còn mở | Exit gate |
 |---|---|---|---|---|---|---|---|---|
 | [0](#phase-0) Foundation and decisions | `████████░░` 82% | 51 | 0 | 8 | 0 | 3 | 2 | 0/4 |
 | [1](#phase-1) Catalog Features | `░░░░░░░░░░` 0% | 0 | 1 | 9 | 2 | 0 | 8 | 0/6 |
-| [2](#phase-2) Catalog to COD across repositories | `█░░░░░░░░░` 8% | 2 | 0 | 18 | 6 | 0 | 2 | 0/5 |
+| [2](#phase-2) Catalog to COD across repositories | `█░░░░░░░░░` 6% | 2 | 0 | 19 | 11 | 2 | 2 | 0/5 |
 | [3](#phase-3) Online payment and GHN | `░░░░░░░░░░` 0% | 0 | 1 | 3 | 3 | 6 | 5 | 0/7 |
 | [4](#phase-4) After-sales, notifications and compliance | `██░░░░░░░░` 17% | 3 | 0 | 3 | 4 | 8 | 6 | 0/6 |
 | [5](#phase-5) Production readiness and go-live | `░░░░░░░░░░` 0% | 0 | 0 | 2 | 1 | 5 | 2 | 0/6 |
 
 | Repo | P0 | P1 | P2 | P3 | P4 | P5 | Tổng |
 |---|---|---|---|---|---|---|---|
-| Backend | 14/16 | 0/4 | 0/9 | 0/5 | 0/5 | 0/2 | 14/41 (34%) |
-| CMS | 25/27 | 0/6 | 2/7 | 0/2 | 3/9 | 0/3 | 30/54 (56%) |
-| Storefront | 7/13 | 0/1 | 0/4 | 0/4 | 0/3 | 0/2 | 7/27 (26%) |
+| Backend | 14/16 | 0/4 | 0/15 | 0/5 | 0/5 | 0/2 | 14/47 (30%) |
+| CMS | 25/27 | 0/6 | 2/8 | 0/2 | 3/9 | 0/3 | 30/55 (55%) |
+| Storefront | 7/13 | 0/1 | 0/5 | 0/4 | 0/3 | 0/2 | 7/28 (25%) |
 | Workspace | 5/6 | 0/1 | 0/6 | 0/2 | 0/1 | 0/1 | 5/17 (29%) |
 
 **Contract Version:** mới nhất `openapi-v0.9.0`; CMS pin `openapi-v0.9.0` ✅, Storefront pin `openapi-v0.9.0` ✅.
@@ -198,7 +198,7 @@
 
 ## Phase 2
 
-[Phase 2 — Catalog to COD across repositories](phases/phase-2.md): 2/26 xong · 0 đang làm · 6 bị chặn · 0 chưa có Ticket · exit gate 0/5.
+[Phase 2 — Catalog to COD across repositories](phases/phase-2.md): 2/34 xong · 0 đang làm · 11 bị chặn · 2 chưa có Ticket · exit gate 0/5.
 
 ### F05 Staff logs in, keeps the session, manages accounts and roles
 
@@ -258,7 +258,7 @@
 | Backend | 2 | Inventory `variantId`/`countId` that is not a UUID is 404 or 400, not 500 (found by be-demo#61) | [be-demo#73](../../be-demo/docs/supporting/plan/tasks/todo/73-inventory-id-uuid/spec.md) | ⚪ todo |
 | Backend | 2 | Inventory list per Variant with filters, and the movement history API that cms#05/07 asks for (be-demo#51 only records movements) | [be-demo#65](../../be-demo/docs/supporting/plan/tasks/todo/65-inventory-list-movement-history/spec.md) | 🟠 blocked (chờ 51-order-stock-movements) |
 | CMS | 2 | Restructure: Inventory | [cms#06/12](../../cms/docs/supporting/plan/tasks/done/06-cms-architecture-design/issues/12-inventory.md) | ✅ done |
-| CMS | 2 | Inventory list/filter, available quantity, adjustments and history on the real API | [cms#07/04](../../cms/docs/supporting/plan/tasks/todo/07-mvp-api-integration/issues/04-inventory.md) | 🟠 blocked (chờ 02) |
+| CMS | 2 | Inventory list/filter, available quantity, adjustments and history on the real API | [cms#07/04](../../cms/docs/supporting/plan/tasks/todo/07-mvp-api-integration/issues/04-inventory.md) | 🟠 blocked (chờ 02, be-demo#65) |
 
 ### F11 Buyer sees own orders; Guest looks an order up
 
@@ -277,6 +277,28 @@
 | CMS | 2 | Orders list/detail/history on be-demo#53; render `allowedActions[]`; confirm and cancel COD with reason | [cms#07/03](../../cms/docs/supporting/plan/tasks/todo/07-mvp-api-integration/issues/03-cod-orders.md) | 🟠 blocked (chờ 02, be-demo#53) |
 | CMS | 2 | UI hardening: Order detail reference | [cms#01/09](../../cms/docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/09-order-detail-reference.md) | ⚪ todo (ready-for-agent) |
 | Workspace | 2 | J5: Staff confirms and packs; Staff cancels another with reason | J5 | ⚪ todo (Chưa build (be-demo#53)) |
+
+### F24 Staff authors Products with Ready-to-wear and Bespoke offerings, garment type and Phom, Fabrics, lapel and collar styles, size charts and Suits
+
+| Repo | Phase | Làm gì | Ticket | Trạng thái |
+|---|---|---|---|---|
+| Backend | 2 | Garment type, Phom and the Gender rule on Products | [be-demo#79](../../be-demo/docs/supporting/plan/tasks/todo/79-garment-type-fit-gender/spec.md) | ⚪ todo |
+| Backend | 2 | Ready-to-wear and Bespoke offerings, the publish rule, optional weight and colourless images (Breaking Change) | [be-demo#80](../../be-demo/docs/supporting/plan/tasks/todo/80-product-offerings-publish-rule/spec.md) | 🟠 blocked (chờ 79-garment-type-fit-gender) |
+| Backend | 2 | Fabrics, lapel and collar styles, each Bespoke Product's Fabric list | [be-demo#81](../../be-demo/docs/supporting/plan/tasks/todo/81-fabrics-and-style-options/spec.md) | 🟠 blocked (chờ 80-product-offerings-publish-rule) |
+| Backend | 2 | Size charts per garment type and Gender | [be-demo#82](../../be-demo/docs/supporting/plan/tasks/todo/82-size-charts/spec.md) | 🟠 blocked (chờ 79-garment-type-fit-gender) |
+| Backend | 2 | Suits link a jacket, trousers and an optional waistcoat; the cart holds only Variants | [be-demo#83](../../be-demo/docs/supporting/plan/tasks/todo/83-suits/spec.md) | 🟠 blocked (chờ 80-product-offerings-publish-rule) |
+| CMS | 2 | Product editor for garment type, Phom and offerings; Fabrics, lapel and collar styles, size charts and Suits | chưa có, viết trước Phase 2 | 🔴 chưa có Ticket |
+
+### F25 Shopper sees Ready-to-wear and Bespoke offerings (Price from, options), size charts, and buys a Suit as separate Variants
+
+| Repo | Phase | Làm gì | Ticket | Trạng thái |
+|---|---|---|---|---|
+| Backend | 2 | Ready-to-wear and Bespoke offerings, the publish rule, optional weight and colourless images (Breaking Change) | [be-demo#80](../../be-demo/docs/supporting/plan/tasks/todo/80-product-offerings-publish-rule/spec.md) | 🟠 blocked (chờ 79-garment-type-fit-gender) |
+| Backend | 2 | Fabrics, lapel and collar styles, each Bespoke Product's Fabric list | [be-demo#81](../../be-demo/docs/supporting/plan/tasks/todo/81-fabrics-and-style-options/spec.md) | 🟠 blocked (chờ 80-product-offerings-publish-rule) |
+| Backend | 2 | Size charts per garment type and Gender | [be-demo#82](../../be-demo/docs/supporting/plan/tasks/todo/82-size-charts/spec.md) | 🟠 blocked (chờ 79-garment-type-fit-gender) |
+| Backend | 2 | Suits link a jacket, trousers and an optional waistcoat; the cart holds only Variants | [be-demo#83](../../be-demo/docs/supporting/plan/tasks/todo/83-suits/spec.md) | 🟠 blocked (chờ 80-product-offerings-publish-rule) |
+| Backend | 2 | Storefront listing, search and filters for offerings | [be-demo#84](../../be-demo/docs/supporting/plan/tasks/todo/84-storefront-offering-listing/spec.md) | 🟠 blocked (chờ 80-product-offerings-publish-rule) |
+| Storefront | 2 | Listing and PDP for offerings, size chart, Suit with a size per item added as separate Variants | chưa có, viết trước Phase 2 | 🔴 chưa có Ticket |
 
 ## Phase 3
 
@@ -299,7 +321,7 @@
 | Backend | 3 | Staff handover, shipment flags, completion after 7 days | [be-demo#33](../../be-demo/docs/supporting/plan/tasks/todo/33-staff-order-operations/spec.md) | 🟠 blocked (chờ 32-ghn-fulfillment, 53-staff-cod-order-operations) |
 | CMS | 3 | Handover, shipment/tracking and exception flags | chưa có, viết trước Phase 3 | 🔴 chưa có Ticket |
 | Storefront | 3 | Shipping fee, tracking and order status | chưa có, viết trước Phase 3 | 🔴 chưa có Ticket |
-| Storefront | 3 | Order status badge by locale | [storefront#04](../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/todo/04-order-status-badge-i18n/spec.md) | ⚪ todo (ready-for-agent) |
+| Storefront | 3 | Order status badge by locale | [storefront#04](../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/todo/04-order-status-badge-i18n/spec.md) | ⚪ todo (review) |
 | Workspace | 3 | J8: Staff handover → GHN stub → delivered | J8 | ⚪ todo (Chưa build (task 32)) |
 
 ### F15 Buyer cancels an order
@@ -420,20 +442,20 @@
 
 ## Cần xử lý
 
-### ❌ Ticket mở nằm ngoài kế hoạch (1)
+### ❌ Ticket mở nằm ngoài kế hoạch (5)
 
 Mọi Ticket mở phải thuộc một Phase. Thêm nó vào Work breakdown (Carry-over = yes nếu có từ trước), hoặc chuyển sang `wontfix` trong repo của nó kèm lý do.
 
 - **Backend** (0): không có
-- **CMS** (0): không có
-- **Storefront** (1): `docs/plan/tasks/todo/66-endpoint-list-route-request-functions/spec.md`
+- **CMS** (1): `docs/supporting/plan/tasks/todo/10-cms-docs-review/issues/01-reconcile-docs.md`
+- **Storefront** (4): `docs/supporting/plan/tasks/todo/66-endpoint-list-route-request-functions/spec.md`, `docs/supporting/plan/tasks/todo/70-tailoring-consultation-form/spec.md`, `docs/supporting/plan/tasks/todo/71-home-3d-model-figure/spec.md`, `docs/supporting/plan/tasks/todo/72-home-scene-overlap/spec.md`
 - **Workspace** (0): không có
 
 ### Làm vượt Phase (1)
 
 Chỉ việc đã bắt đầu trước quy tắc 2026-12-01 (be-demo#29) được giữ; việc mới phải đợi các Phase trước của cùng repo hết việc làm được.
 
-- P3-PAY-BE be-demo#29 (Phase 3) đang làm trong khi Backend còn 12 việc làm được ở Phase trước: P0-IDN-BE-57, P1-INV-BE, P1-IDN-BE-54, P1-CAT-BE-76, P1-PRC-BE-55, P2-ORD-BE-30, P2-CRT-BE-69, P2-CRT-BE-70, P2-CRT-BE-71, P2-CRT-BE-72, P2-INV-BE-73, P2-IDN-BE-74
+- P3-PAY-BE be-demo#29 (Phase 3) đang làm trong khi Backend còn 13 việc làm được ở Phase trước: P0-IDN-BE-57, P1-INV-BE, P1-IDN-BE-54, P1-CAT-BE-76, P1-PRC-BE-55, P2-ORD-BE-30, P2-CRT-BE-69, P2-CRT-BE-70, P2-CRT-BE-71, P2-CRT-BE-72, P2-INV-BE-73, P2-IDN-BE-74, P2-OFR-BE-79
 
 ### Cảnh báo (0)
 
