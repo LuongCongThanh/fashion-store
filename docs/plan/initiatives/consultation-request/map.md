@@ -30,6 +30,8 @@ Khi đó người dùng chuyển được [ticket 70 của Storefront](../../../
 
 ## Decisions so far
 
+- [be-demo đang chống lạm dụng endpoint công khai thế nào](issues/02-backend-throttling.md): chỉ có `@nestjs/throttler` trong bộ nhớ (20/phút theo IP toàn cục, vài route chặt hơn, một guard theo email); chưa có Redis hay CAPTCHA; docs lệch code; chưa đặt `trust proxy`.
+
 ## Not yet specified
 
 - **Màn hình CMS cho Staff**: phạm vi (danh sách, chi tiết, đổi trạng thái, lọc) chỉ rõ sau ticket 01. Có thể thành Ticket CMS ở ticket 06 hoặc rơi ra ngoài nếu ticket 01 chọn chỉ dùng email.
