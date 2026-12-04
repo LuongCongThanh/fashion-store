@@ -29,3 +29,4 @@ Cập nhật ngày 2026-12-02. Thứ tự giữa các repo và các đợt (wave
 | Initiative | Status |
 |---|---|
 | [Phase 0 không còn việc phải quyết](initiatives/phase-0-decisions/map.md): map Wayfinder cho các quyết định Phase 0 cần, khác với Ticket thực thi | open |
+| [Yêu cầu tư vấn May đo sẵn để làm](initiatives/consultation-request/map.md): map Wayfinder cho Yêu cầu tư vấn bản đầu (be-demo, CMS, Storefront ticket 70) | open |
