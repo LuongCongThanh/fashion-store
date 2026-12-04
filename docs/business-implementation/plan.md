@@ -1,6 +1,6 @@
 # Kế hoạch theo Phase và repo
 
-> Sinh bởi `node scripts/audit.mjs` ngày 2026-12-03: không sửa tay. Sửa bảng Work breakdown trong `phases/` (cột Feature) hoặc `features.md`, rồi chạy lại. Trạng thái lấy từ file Ticket của từng repo tại lúc sinh. Thứ tự và các đợt: [Execution plan](roadmap.md#execution-plan).
+> Sinh bởi `node scripts/audit.mjs` ngày 2026-12-04: không sửa tay. Sửa bảng Work breakdown trong `phases/` (cột Feature) hoặc `features.md`, rồi chạy lại. Trạng thái lấy từ file Ticket của từng repo tại lúc sinh. Thứ tự và các đợt: [Execution plan](roadmap.md#execution-plan).
 
 **Toàn MVP:** 56/139 việc xong (40%) · 2 đang làm · 16 bị chặn · 22 chưa có Ticket.
 
@@ -125,7 +125,7 @@
 
 | Repo | Làm gì | Ticket | Trạng thái |
 |---|---|---|---|
-| CMS | List what the CMS needs from the Tier 1 API contract | [cms#05/07](../../cms/docs/plan/tasks/todo/05-three-repo-restructure/issues/07-tier1-contract-needs.md) | ✅ done (resolved) |
+| CMS | List what the CMS needs from the Tier 1 API contract | [cms#05/07](../../cms/docs/plan/tasks/done/05-three-repo-restructure/issues/07-tier1-contract-needs.md) | ✅ done (resolved) |
 
 ### E2E
 
