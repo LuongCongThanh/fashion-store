@@ -44,6 +44,16 @@ _Avoid_: task (when meaning the whole folder), card
 A larger body of work that is broken into several Tickets or issues, led by one map of the whole.
 _Avoid_: wayfinding, plans, epic
 
+## Documentation
+
+**Canonical docs**:
+The rules people and agents must follow when writing code and building features in a repository. Only source and config outrank them.
+_Avoid_: final docs, main docs, official docs
+
+**Supporting docs**:
+Plans, research, reports and history that inform the work but are never a basis for code.
+_Avoid_: extra docs, secondary docs, notes
+
 ## Release
 
 **Phase**:

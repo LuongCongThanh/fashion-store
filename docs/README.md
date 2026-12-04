@@ -1,10 +1,10 @@
 # Workspace documentation
 
-The layout follows the [documentation folder standard](../shared/agents/docs-structure.md) ([ADR 0004](adr/0004-one-docs-folder-standard.md)).
+The layout follows the [documentation folder standard](../shared/agents/docs-structure.md) ([ADR 0004](adr/0004-one-docs-folder-standard.md), [ADR 0007](adr/0007-canonical-and-supporting-docs.md)).
 
 | Folder | Holds |
 |---|---|
-| [adr/](adr/) | Decisions that shape the workspace: polyrepo, contract versioning, full-stack E2E, this standard, one Git flow |
+| [adr/](adr/) | Decisions that shape the workspace: polyrepo, contract versioning, full-stack E2E, this standard, one Git flow, canonical and supporting docs |
 | [testing/](testing/README.md) | The testing strategy shared by the three applications |
 | [plan/](plan/README.md) | Tickets for work inside this repository: the `e2e/` suite and workspace tooling |
 | [business-implementation/](business-implementation/README.md) | Cross-repository business implementation status, release roadmap and phase checklists |
