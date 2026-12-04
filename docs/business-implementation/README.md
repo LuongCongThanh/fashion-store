@@ -16,6 +16,7 @@ The plan that takes the Backend (`be-demo`), CMS (`cms`) and Storefront (`fe-eco
 |---|---|---|
 | [plan.md](plan.md) | Generated, never edited | Totals; Phase → work (Module or Feature) → what each repository does, Ticket link, status, blockers |
 | [roadmap.md](roadmap.md) | Living | Phase sequence, goal and exit gate per Phase, execution plan in waves |
+| [product-offerings-update-proposal.md](product-offerings-update-proposal.md) | Draft proposal | Proposed product-offer scope; not an approved Phase, Work Item, or Ticket |
 | [features.md](features.md) | Living | Status of Features F01–F23 per application, with evidence |
 | [decisions.md](decisions.md) | Living | Open decisions outside the Phase 0 map, and the decision log |
 | [rules.md](rules.md) | Rule | Tracking (Phase / Work Item / Ticket, order of work, audit), definition of done, contract rule |
