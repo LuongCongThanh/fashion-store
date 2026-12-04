@@ -54,9 +54,9 @@ Phase 0 decisions (Tier 1 contract gaps, `users` table owner, Release Gate perso
 | 2026-12-01 | Consumers pin the latest Contract Version when their Ticket starts (`openapi-v0.8.0` today, straight from `v0.7.0`); plans name no fixed number. A dependency update that changes `openapi.json` fails CI (be-demo#68) ([decision](../plan/initiatives/phase-0-decisions/issues/01-consumer-contract-pin.md)) | yes |
 | 2026-12-02 | Dependabot version updates run once a month, one grouped PR per ecosystem for minor and patch updates, from one shared config ([ADR 0006](../adr/0006-dependabot-security-first.md)) | yes |
 
-[be-52]: ../../be-demo/docs/plan/tasks/done/52-after-delivery-rules-design/spec.md
-[be-53]: ../../be-demo/docs/plan/tasks/todo/53-staff-cod-order-operations/spec.md
-[be-65]: ../../be-demo/docs/plan/tasks/todo/65-inventory-list-movement-history/spec.md
-[cms-05-07]: ../../cms/docs/plan/tasks/done/05-three-repo-restructure/issues/07-tier1-contract-needs.md
-[cms-01-07]: ../../cms/docs/plan/tasks/todo/01-ui-ux-hardening/issues/07-product-list-reference.md
-[stories]: ../../be-demo/docs/business/03-user-stories.md
+[be-52]: ../../be-demo/docs/supporting/plan/tasks/done/52-after-delivery-rules-design/spec.md
+[be-53]: ../../be-demo/docs/supporting/plan/tasks/todo/53-staff-cod-order-operations/spec.md
+[be-65]: ../../be-demo/docs/supporting/plan/tasks/todo/65-inventory-list-movement-history/spec.md
+[cms-05-07]: ../../cms/docs/supporting/plan/tasks/done/05-three-repo-restructure/issues/07-tier1-contract-needs.md
+[cms-01-07]: ../../cms/docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/07-product-list-reference.md
+[stories]: ../../be-demo/docs/canonical/business/03-user-stories.md

@@ -75,8 +75,8 @@ Rolling plan: rows marked `NEW` get a Ticket in the owning repo before Phase 3 s
 - [ ] Every Phase 4 Work Item has a Ticket.
 - [ ] Every Feature of this Phase is Feature Done ([features](../features.md)).
 
-[be-29]: ../../../be-demo/docs/plan/tasks/todo/29-online-payment/spec.md
-[be-31]: ../../../be-demo/docs/plan/tasks/todo/31-buyer-cancellation/spec.md
-[be-32]: ../../../be-demo/docs/plan/tasks/todo/32-ghn-fulfillment/spec.md
-[be-33]: ../../../be-demo/docs/plan/tasks/todo/33-staff-order-operations/spec.md
-[sf-04]: ../../../fe-ecommerce-nike-style/docs/plan/tasks/todo/04-order-status-badge-i18n/spec.md
+[be-29]: ../../../be-demo/docs/supporting/plan/tasks/todo/29-online-payment/spec.md
+[be-31]: ../../../be-demo/docs/supporting/plan/tasks/todo/31-buyer-cancellation/spec.md
+[be-32]: ../../../be-demo/docs/supporting/plan/tasks/todo/32-ghn-fulfillment/spec.md
+[be-33]: ../../../be-demo/docs/supporting/plan/tasks/todo/33-staff-order-operations/spec.md
+[sf-04]: ../../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/todo/04-order-status-badge-i18n/spec.md
