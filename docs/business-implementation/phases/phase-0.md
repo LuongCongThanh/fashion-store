@@ -161,7 +161,7 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 - [ ] No consumer implementation assumes an unpublished OpenAPI contract.
 - [ ] Every Phase 1 and Phase 2 Work Item has a Ticket (no `NEW` left in those Phases).
 
-[cms-05-07]: ../../../cms/docs/plan/tasks/todo/05-three-repo-restructure/issues/07-tier1-contract-needs.md
+[cms-05-07]: ../../../cms/docs/plan/tasks/done/05-three-repo-restructure/issues/07-tier1-contract-needs.md
 [cms-01-07]: ../../../cms/docs/plan/tasks/todo/01-ui-ux-hardening/issues/07-product-list-reference.md
 [cms-01-01]: ../../../cms/docs/plan/tasks/todo/01-ui-ux-hardening/issues/01-reconcile-inventory-baseline.md
 [cms-01-02]: ../../../cms/docs/plan/tasks/todo/01-ui-ux-hardening/issues/02-shared-formatters.md

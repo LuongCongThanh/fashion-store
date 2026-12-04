@@ -57,6 +57,6 @@ Phase 0 decisions (Tier 1 contract gaps, `users` table owner, Release Gate perso
 [be-52]: ../../be-demo/docs/plan/tasks/done/52-after-delivery-rules-design/spec.md
 [be-53]: ../../be-demo/docs/plan/tasks/todo/53-staff-cod-order-operations/spec.md
 [be-65]: ../../be-demo/docs/plan/tasks/todo/65-inventory-list-movement-history/spec.md
-[cms-05-07]: ../../cms/docs/plan/tasks/todo/05-three-repo-restructure/issues/07-tier1-contract-needs.md
+[cms-05-07]: ../../cms/docs/plan/tasks/done/05-three-repo-restructure/issues/07-tier1-contract-needs.md
 [cms-01-07]: ../../cms/docs/plan/tasks/todo/01-ui-ux-hardening/issues/07-product-list-reference.md
 [stories]: ../../be-demo/docs/business/03-user-stories.md
