@@ -30,11 +30,11 @@ Khi đó người dùng chuyển được [ticket 70 của Storefront](../../../
 
 ## Decisions so far
 
+- [Cửa hàng nhận và xử lý Yêu cầu tư vấn](issues/01-store-handling.md): Staff xử lý trên CMS (danh sách hiện đủ số điện thoại, ghi lịch sử cả khi mở danh sách) kèm email báo không chứa dữ liệu cá nhân; vòng đời Mới → Đang xử lý → Đã đóng với kết quả bắt buộc; ghi chú nội bộ chỉ thêm; không giao, không mở lại, Staff không tạo hộ; màn hình CMS thành Ticket CMS.
 - [be-demo đang chống lạm dụng endpoint công khai thế nào](issues/02-backend-throttling.md): chỉ có `@nestjs/throttler` trong bộ nhớ (20/phút theo IP toàn cục, vài route chặt hơn, một guard theo email); chưa có Redis hay CAPTCHA; docs lệch code; chưa đặt `trust proxy`.
 
 ## Not yet specified
 
-- **Màn hình CMS cho Staff**: phạm vi (danh sách, chi tiết, đổi trạng thái, lọc) chỉ rõ sau ticket 01. Có thể thành Ticket CMS ở ticket 06 hoặc rơi ra ngoài nếu ticket 01 chọn chỉ dùng email.
 - **API Contract và Breaking Change**: thêm endpoint mới nhiều khả năng là bản minor không phá. Xác nhận khi viết Ticket ở ticket 06, theo `shared/agents/workspace.md`.
 
 ## Out of scope
