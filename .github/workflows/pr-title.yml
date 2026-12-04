@@ -53,5 +53,6 @@ jobs:
           PR: ${{ github.event.pull_request.number }}
           REPO: ${{ github.repository }}
         run: |
-          gh pr diff "$PR" --repo "$REPO" --name-only > "$RUNNER_TEMP/pr-files.txt"
+          # The files API pages up to 3000 files; `gh pr diff` refuses a PR over 300.
+          gh api --paginate "repos/$REPO/pulls/$PR/files?per_page=100" --jq '.[].filename' > "$RUNNER_TEMP/pr-files.txt"
           node .fashion-store/shared/git/git-policy.mjs changes "$RUNNER_TEMP/pr-files.txt" "$TITLE"
