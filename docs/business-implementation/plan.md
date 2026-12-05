@@ -442,13 +442,13 @@
 
 ## Cần xử lý
 
-### ❌ Ticket mở nằm ngoài kế hoạch (5)
+### ❌ Ticket mở nằm ngoài kế hoạch (4)
 
 Mọi Ticket mở phải thuộc một Phase. Thêm nó vào Work breakdown (Carry-over = yes nếu có từ trước), hoặc chuyển sang `wontfix` trong repo của nó kèm lý do.
 
 - **Backend** (0): không có
 - **CMS** (1): `docs/supporting/plan/tasks/todo/10-cms-docs-review/issues/01-reconcile-docs.md`
-- **Storefront** (4): `docs/supporting/plan/tasks/todo/66-endpoint-list-route-request-functions/spec.md`, `docs/supporting/plan/tasks/todo/70-tailoring-consultation-form/spec.md`, `docs/supporting/plan/tasks/todo/71-home-3d-model-figure/spec.md`, `docs/supporting/plan/tasks/todo/72-home-scene-overlap/spec.md`
+- **Storefront** (3): `docs/supporting/plan/tasks/todo/66-endpoint-list-route-request-functions/spec.md`, `docs/supporting/plan/tasks/todo/70-tailoring-consultation-form/spec.md`, `docs/supporting/plan/tasks/todo/71-home-3d-model-figure/spec.md`
 - **Workspace** (0): không có
 
 ### Làm vượt Phase (1)
