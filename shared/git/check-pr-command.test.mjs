@@ -6,7 +6,7 @@ import { resolve } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { checkPrCommand, shellWords } from './check-pr-command.mjs';
+import { checkPrCommand, mergesPullRequest, shellWords } from './check-pr-command.mjs';
 
 const template = readFileSync(fileURLToPath(new URL('./github/pull_request_template.md', import.meta.url)), 'utf8');
 const goodBody = template
@@ -68,4 +68,29 @@ test('the hook exits 2 with the problems on stderr and 0 for other commands', ()
   assert.equal(blocked.status, 2);
   assert.match(blocked.stderr, /--body-file/);
   assert.equal(run('git status').status, 0);
+});
+
+test('a PR merge is recognised however it is written', () => {
+  assert.equal(mergesPullRequest('gh pr merge 229 --squash --delete-branch'), true);
+  assert.equal(mergesPullRequest('cd fe && gh pr merge 229 --squash 2>&1 | tail -3'), true);
+  assert.equal(mergesPullRequest('gh -R owner/repo pr merge 7 --squash'), true);
+  assert.equal(mergesPullRequest('gh api -X PUT repos/owner/repo/pulls/7/merge -f merge_method=squash'), true);
+});
+
+test('other gh and git commands are not a PR merge', () => {
+  assert.equal(mergesPullRequest('gh pr view 7 && gh pr checks 7'), false);
+  assert.equal(mergesPullRequest('git merge origin/dev'), false);
+  assert.equal(mergesPullRequest('git commit -m "gh pr merge later"'), false);
+  assert.equal(mergesPullRequest('gh api repos/owner/repo/pulls/7'), false);
+});
+
+test('the hook asks the user before a PR merge', () => {
+  const hook = fileURLToPath(new URL('./check-pr-command.mjs', import.meta.url));
+  const merge = spawnSync(process.execPath, [hook], {
+    input: JSON.stringify({ tool_input: { command: 'gh pr merge 7 --squash' }, cwd: process.cwd() }),
+    encoding: 'utf8',
+  });
+
+  assert.equal(merge.status, 0);
+  assert.equal(JSON.parse(merge.stdout).hookSpecificOutput.permissionDecision, 'ask');
 });
