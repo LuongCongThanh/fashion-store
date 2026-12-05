@@ -29,6 +29,8 @@ if [[ -n "${SYNC_BRANCH:-}" ]]; then
   SWITCH=-c
 fi
 MESSAGE='chore(config): sync shared workspace guidance and skills'
+# skills CLI used to install the shared skills; bump it deliberately, its defaults have changed before.
+SKILLS_CLI_VERSION=1.10.1
 
 OPEN_PR=0
 repos=()
@@ -130,7 +132,9 @@ for repo in "${repos[@]}"; do
   if [[ "${SKIP_SKILLS:-0}" != 1 ]]; then
     for line in "${skills[@]}"; do
       read -r source skill <<<"$line"
-      (cd "$dir" && npx --yes skills add "$source" --skill "$skill" --agent claude-code codex --yes >/dev/null)
+      # Pinned, and --copy: the repositories commit real skill folders. A symlink in place of a
+      # tracked folder also breaks the lint-staged backup (`git stash`) in the sync commit.
+      (cd "$dir" && npx --yes "skills@$SKILLS_CLI_VERSION" add "$source" --skill "$skill" --agent claude-code codex --copy --yes >/dev/null)
       echo "   skill $skill"
     done
   fi
