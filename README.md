@@ -22,6 +22,8 @@ scripts/bootstrap.sh   # cài công cụ, clone 3 repo, cài dependency, tạo f
 
 Sau khi cài, chạy `node scripts/doctor.mjs`: nó kiểm công cụ và phiên bản, Node của từng repo, đăng nhập `gh`, trạng thái 3 repo, PostgreSQL, Redis và Mailpit (trên Windows thêm `core.symlinks` và Developer Mode). Mỗi dòng `FAIL` có kèm lệnh sửa. Script chỉ đọc, không sửa gì trên máy.
 
+Các lệnh `mani` bên dưới được gọi qua `mise exec` để dùng đúng phiên bản đã pin, kể cả khi shell chưa được cấu hình tự động kích hoạt mise.
+
 ### PostgreSQL
 
 Chạy một lần để tạo user và database khớp với `DATABASE_URL` mặc định trong `be-demo/.env`:
@@ -38,11 +40,11 @@ Sau đó chạy migration của Backend theo README của `be-demo`.
 | Việc | Lệnh |
 |---|---|
 | Chạy tất cả (Redis, Mailpit, 3 app) | `mprocs` |
-| Xem trạng thái git cả 3 repo | `mani run status --all` |
-| Kéo code mới | `mani run pull --all` |
-| Chuyển cả 3 repo về `dev` | `mani run dev --all` |
-| Cài dependency cả 3 repo (npm hoặc pnpm tùy repo) | `mani run install --all` |
-| Kiểm tra lỗ hổng dependency | `mani run audit --all` |
+| Xem trạng thái git cả 3 repo | `mise exec -- mani run status --all` |
+| Kéo code mới | `mise exec -- mani run pull --all` |
+| Chuyển cả 3 repo về `dev` | `mise exec -- mani run dev --all` |
+| Cài dependency cả 3 repo (npm hoặc pnpm tùy repo) | `mise exec -- mani run install --all` |
+| Kiểm tra lỗ hổng dependency | `mise exec -- mani run audit --all` |
 | Đẩy skill và hướng dẫn chung xuống 3 repo | `scripts/sync.sh` |
 | Kiểm máy dev khi có gì đó không chạy | `node scripts/doctor.mjs` |
 | Chạy bộ E2E full-stack (dừng `mprocs` trước) | `cd e2e && npx playwright test` ([hướng dẫn](e2e/README.md)) |

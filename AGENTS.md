@@ -25,8 +25,8 @@ This is the coordination repository for three separate application repositories.
 
 ## Working across repositories
 
-- `mani run status --all`, `mani run pull --all`, `mani run dev --all`, `mani run install --all`, `mani run audit --all` (see `mani.yaml`).
-- Before a change that touches more than one application, check every affected repository is clean (`mani run status --all`), and give each one its own branch and PR.
+- `mise exec -- mani run status --all`, `mise exec -- mani run pull --all`, `mise exec -- mani run dev --all`, `mise exec -- mani run install --all`, `mise exec -- mani run audit --all` (see `mani.yaml`).
+- Before a change that touches more than one application, check every affected repository is clean (`mise exec -- mani run status --all`), and give each one its own branch and PR.
 - The API Contract flow (Contract Versions, Breaking Changes, merge order for a feature that spans the Backend and a consumer) is in [shared/agents/workspace.md](shared/agents/workspace.md). Follow it exactly.
 
 ## Testing
