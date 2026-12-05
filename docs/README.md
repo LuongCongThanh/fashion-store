@@ -8,7 +8,7 @@ The layout follows the [documentation folder standard](../shared/agents/docs-str
 | [testing/](testing/README.md) | The testing strategy shared by the three applications |
 | [plan/](plan/README.md) | Tickets for work inside this repository: the `e2e/` suite and workspace tooling |
 | [business-implementation/](business-implementation/README.md) | Cross-repository business implementation status, release roadmap and phase checklists |
-| [research/](research/) | Learning material, such as the architect roadmaps |
+| [research/](research/) | Learning material, such as the architect roadmaps; [danh mục kỹ năng agent](research/agent-skills-inventory.md) ghi lại tình trạng và cách sử dụng |
 
 ## Khác biệt của repo này
 
