@@ -16,7 +16,7 @@ Khi đó người dùng chuyển được [ticket 70 của Storefront](../../../
 ## Notes
 
 - Lập ngày 2026-12-04, sau khi [kế hoạch trang chủ 3D atelier](../../../../fe-ecommerce-nike-style/docs/supporting/plan/atelier-home-3d.md) xong ticket 69. Ticket 70 chờ endpoint này; ticket 71 chờ model Bộ vest, nằm ngoài map.
-- Nguồn nghiệp vụ: [nghiên cứu may bộ vest](../../../../fe-ecommerce-nike-style/docs/supporting/research/suit-tailoring-domain.md) (bảng "Quyết định đã chốt" và mục 7), [đề xuất Backend](../../../../be-demo/docs/supporting/plan/roadmap.md) (D10 và mục 3), [`06-compliance.md`](../../../../be-demo/docs/canonical/business/06-compliance.md).
+- Nguồn nghiệp vụ: [nghiên cứu may bộ vest](../../../../fe-ecommerce-nike-style/docs/supporting/research/atelier/tailoring-domain.md) (bảng "Quyết định đã chốt" và mục 7), [đề xuất Backend](../../../../be-demo/docs/supporting/plan/roadmap.md) (D10 và mục 3), [`06-compliance.md`](../../../../be-demo/docs/canonical/business/06-compliance.md).
 - Domain do Backend sở hữu (`be-demo/GLOSSARY.md`, `be-demo/docs/canonical/business/`). Mỗi phiên đọc skill wayfinder; ticket grilling gọi thêm grilling và domain-modeling. Đọc `AGENTS.md` của repo bị ảnh hưởng.
 - Ticket dùng format của [map Phase 0](../phase-0-decisions/map.md): `Type`, `Labels: wayfinder:<type>`, `Status: open|closed`, `Assignee:` (claim), `Blocked by:` theo số ticket trong `issues/`. Frontier = open, chưa claim, mọi blocker đã closed. Ticket research ghi kết quả trên nhánh `research/<tên>` (đẩy lên, không mở PR).
 - Cho phép thực thi: ticket 06 ghi quyết định vào docs của be-demo và viết Ticket, qua PR của từng repo. Đây là một phần của đích, không phải code.
