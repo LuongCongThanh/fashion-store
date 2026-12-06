@@ -114,10 +114,18 @@ export function movedCandidates(file) {
   return candidates;
 }
 
-// A link breaks when a Ticket moves between todo/, done/ and wontfix/. Find it in its new folder.
+// A folder Ticket `NN-slug/spec.md` that became the one-file Ticket `NN-slug.md` (ADR 0008).
+export function oneFileCandidate(file) {
+  const m = file.match(/^(.*)[\\/]spec\.md$/);
+  return m ? `${m[1]}.md` : null;
+}
+
+// A link breaks when a Ticket moves between todo/, done/ and wontfix/, or becomes one file. Find it.
 export function locate(file, exists = existsSync) {
   if (exists(file)) return { file, stale: false };
-  const moved = movedCandidates(file).find((f) => exists(f));
+  const one = oneFileCandidate(file);
+  const candidates = [...movedCandidates(file), ...(one ? [one, ...movedCandidates(one)] : [])];
+  const moved = candidates.find((f) => exists(f));
   return moved ? { file: moved, stale: true } : null;
 }
 
@@ -132,7 +140,7 @@ export function planDir(repoRoot, exists = existsSync) {
   return exists(moved) ? moved : join(repoRoot, 'docs/plan');
 }
 
-// Resolves one blocker name to a Ticket file: "28-cod-checkout" (a Ticket folder) or "06" (a sibling issue).
+// Resolves one blocker name to a Ticket file: "28-cod-checkout" (a one-file Ticket or a Ticket folder) or "06" (a sibling issue).
 export function resolveBlocker(ticketFile, name) {
   const dir = dirname(ticketFile);
   // Same-folder blocker: a number with an optional letter suffix (5, 07, 04c).
@@ -145,6 +153,8 @@ export function resolveBlocker(ticketFile, name) {
   const tasks = tasksRoot(ticketFile);
   if (!tasks) return null;
   for (const folder of ['todo', 'done', 'wontfix']) {
+    const one = join(tasks, folder, `${name}.md`);
+    if (existsSync(one)) return one;
     const spec = join(tasks, folder, name, 'spec.md');
     if (existsSync(spec)) return spec;
   }
@@ -177,6 +187,8 @@ export function buildReport({ root, date, git = runGit }) {
       if (!existsSync(base)) continue;
       const ticket = readdirSync(base).find((f) => f.startsWith(`${m[2].padStart(2, '0')}-`));
       if (!ticket) continue;
+      // One-file Ticket (ADR 0008): no issues to look into.
+      if (ticket.endsWith('.md')) return m[3] ? null : ticketOf(join(base, ticket)).status === 'done';
       let file = join(base, ticket, 'spec.md');
       if (m[3]) {
         const issues = join(base, ticket, 'issues');
@@ -375,6 +387,10 @@ export function buildReport({ root, date, git = runGit }) {
     const todo = join(plan, 'tasks/todo');
     if (existsSync(todo)) {
       for (const t of readdirSync(todo)) {
+        if (/^\d+-.*\.md$/.test(t)) {
+          files.push(join(todo, t));
+          continue;
+        }
         const issues = join(todo, t, 'issues');
         const spec = join(todo, t, 'spec.md');
         // The CMS tracks status per issue; a spec there is only the effort's cover page.
