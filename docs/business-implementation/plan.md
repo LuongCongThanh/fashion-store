@@ -2,11 +2,11 @@
 
 > Sinh bởi `node scripts/audit.mjs` ngày 2026-12-07: không sửa tay. Sửa bảng Work breakdown trong `phases/` (cột Feature) hoặc `features.md`, rồi chạy lại. Trạng thái lấy từ file Ticket của từng repo tại lúc sinh. Thứ tự và các đợt: [Execution plan](roadmap.md#execution-plan).
 
-**Toàn MVP:** 63/165 việc xong (38%) · 2 đang làm · 24 bị chặn · 24 chưa có Ticket.
+**Toàn MVP:** 64/165 việc xong (39%) · 2 đang làm · 23 bị chặn · 24 chưa có Ticket.
 
 | Phase | Tiến độ | Xong | Đang làm | Todo | Bị chặn | Chưa có Ticket | Carry-over còn mở | Exit gate |
 |---|---|---|---|---|---|---|---|---|
-| [0](#phase-0) Foundation and decisions | `████████░░` 75% | 57 | 0 | 13 | 3 | 3 | 2 | 0/4 |
+| [0](#phase-0) Foundation and decisions | `████████░░` 76% | 58 | 0 | 13 | 2 | 3 | 2 | 0/4 |
 | [1](#phase-1) Catalog Features | `░░░░░░░░░░` 0% | 0 | 1 | 9 | 2 | 0 | 8 | 0/6 |
 | [2](#phase-2) Catalog to COD across repositories | `█░░░░░░░░░` 5% | 2 | 0 | 22 | 11 | 2 | 2 | 0/5 |
 | [3](#phase-3) Online payment and GHN | `█░░░░░░░░░` 7% | 1 | 1 | 3 | 3 | 6 | 4 | 0/7 |
@@ -16,7 +16,7 @@
 | Repo | P0 | P1 | P2 | P3 | P4 | P5 | Tổng |
 |---|---|---|---|---|---|---|---|
 | Backend | 15/20 | 0/4 | 0/18 | 0/6 | 0/5 | 0/2 | 15/55 (27%) |
-| CMS | 29/33 | 0/6 | 2/8 | 0/2 | 3/9 | 0/3 | 34/61 (56%) |
+| CMS | 30/33 | 0/6 | 2/8 | 0/2 | 3/9 | 0/3 | 35/61 (57%) |
 | Storefront | 7/14 | 0/1 | 0/5 | 1/4 | 0/3 | 0/2 | 8/29 (28%) |
 | Workspace | 6/9 | 0/1 | 0/6 | 0/2 | 0/1 | 0/1 | 6/20 (30%) |
 
@@ -24,7 +24,7 @@
 
 ## Phase 0
 
-[Phase 0 — Foundation and decisions](phases/phase-0.md): 57/76 xong · 0 đang làm · 3 bị chặn · 3 chưa có Ticket · exit gate 0/4.
+[Phase 0 — Foundation and decisions](phases/phase-0.md): 58/76 xong · 0 đang làm · 2 bị chặn · 3 chưa có Ticket · exit gate 0/4.
 
 ### Contract
 
@@ -73,7 +73,7 @@
 | CMS | Root files in Vietnamese; hooks described as they run | [cms#11/03](../../cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/03-root-files-vietnamese.md) | ✅ done |
 | CMS | Ticket status and index headers | [cms#11/04](../../cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/04-tracker-status-and-headers.md) | ✅ done |
 | CMS | Tests for the 7 mappers without a spec (ADR 0005) | [cms#11/05](../../cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/05-mapper-tests.md) | ⚪ todo (needs-triage) |
-| CMS | Decide the open umbrella issue of cms#10 | [cms#11/06](../../cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/06-close-docs-review-umbrella.md) | 🟠 blocked (chờ — (cần người quyết) (?)) |
+| CMS | Decide the open umbrella issue of cms#10 | [cms#11/06](../../cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/06-close-docs-review-umbrella.md) | ✅ done |
 | CMS | Same as P0-FND-BE-CIGROUP for the CMS CI | chưa có, viết trước Phase 0 | 🔴 chưa có Ticket |
 | Storefront | Pin the latest Contract Version; one `/api/v1` client: auth header, one refresh on 401, cookie, per-request SSR session | [storefront#54](../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/done/54-api-client-foundation/spec.md) | ✅ done |
 | Storefront | No MSW in a production build; Playwright project on a real Backend | [storefront#55](../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/done/55-mock-boundary-real-backend-e2e/spec.md) | ✅ done |
@@ -158,7 +158,7 @@
 | CMS | 0 | Restructure: Categories and options | [cms#06/08](../../cms/docs/supporting/plan/tasks/done/06-cms-architecture-design/issues/08-categories-options.md) | ✅ done |
 | CMS | 1 | Accept the CMS catalog workflow on the real API, every call-site typed | [cms#07/01](../../cms/docs/supporting/plan/tasks/todo/07-mvp-api-integration/issues/01-catalog-acceptance.md) | ⚪ todo (needs-triage) |
 | CMS | 1 | Category handoff acceptance across the three repositories | [category-e2e/06](../../cms/docs/supporting/plan/initiatives/category-end-to-end/issues/06-handoff-acceptance.md) | ⚪ todo (open) |
-| Backend | 2 | Audit log for every back-office write: Catalog, Voucher, Sale Price, Inventory (ADR 0005; found by be-demo#85) | [be-demo#89](../../be-demo/docs/supporting/plan/tasks/todo/89-back-office-audit-logs/spec.md) | ⚪ todo |
+| Backend | 2 | Audit log for every back-office write: Catalog, Voucher, Sale Price; Inventory movements already count as its audit (ADR 0005; found by be-demo#85) | [be-demo#89](../../be-demo/docs/supporting/plan/tasks/todo/89-back-office-audit-logs/spec.md) | ⚪ todo |
 
 ### F02 Staff authors a Product: Variants, sizes/colours, images, `draft` → `active` → `archived`
 
@@ -168,7 +168,7 @@
 | CMS | 0 | Restructure: Products pilot | [cms#06/07](../../cms/docs/supporting/plan/tasks/done/06-cms-architecture-design/issues/07-products-pilot.md) | ✅ done |
 | Backend | 1 | Each colour keeps its own primary image: drop the old one-primary-per-Product index (found by be-demo#64) | [be-demo#76](../../be-demo/docs/supporting/plan/tasks/todo/76-drop-one-primary-per-product-index/spec.md) | ⚪ todo |
 | CMS | 1 | Accept the CMS catalog workflow on the real API, every call-site typed | [cms#07/01](../../cms/docs/supporting/plan/tasks/todo/07-mvp-api-integration/issues/01-catalog-acceptance.md) | ⚪ todo (needs-triage) |
-| Backend | 2 | Audit log for every back-office write: Catalog, Voucher, Sale Price, Inventory (ADR 0005; found by be-demo#85) | [be-demo#89](../../be-demo/docs/supporting/plan/tasks/todo/89-back-office-audit-logs/spec.md) | ⚪ todo |
+| Backend | 2 | Audit log for every back-office write: Catalog, Voucher, Sale Price; Inventory movements already count as its audit (ADR 0005; found by be-demo#85) | [be-demo#89](../../be-demo/docs/supporting/plan/tasks/todo/89-back-office-audit-logs/spec.md) | ⚪ todo |
 
 ### F03 Staff schedules Sale Prices
 
@@ -178,7 +178,7 @@
 | CMS | 0 | Restructure: Products pilot | [cms#06/07](../../cms/docs/supporting/plan/tasks/done/06-cms-architecture-design/issues/07-products-pilot.md) | ✅ done |
 | Backend | 1 | Lock Variants in id order when editing Sale Prices (deadlock) | [be-demo#55](../../be-demo/docs/supporting/plan/tasks/todo/55-ordered-variant-locks/spec.md) | ⚪ todo |
 | Storefront | 1 | Accept the SSR catalog routes (storefront#45–48) against the catalog workflow | [storefront#49](../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/todo/49-catalog-real-api-acceptance/spec.md) | ⚪ todo |
-| Backend | 2 | Audit log for every back-office write: Catalog, Voucher, Sale Price, Inventory (ADR 0005; found by be-demo#85) | [be-demo#89](../../be-demo/docs/supporting/plan/tasks/todo/89-back-office-audit-logs/spec.md) | ⚪ todo |
+| Backend | 2 | Audit log for every back-office write: Catalog, Voucher, Sale Price; Inventory movements already count as its audit (ADR 0005; found by be-demo#85) | [be-demo#89](../../be-demo/docs/supporting/plan/tasks/todo/89-back-office-audit-logs/spec.md) | ⚪ todo |
 
 ### F04 Shopper browses Home, Category, search and PDP
 
@@ -242,7 +242,7 @@
 |---|---|---|---|---|
 | Backend | 0 | e2e: Sale Price and Voucher admin | [be-demo#60](../../be-demo/docs/supporting/plan/tasks/done/60-sale-price-voucher-e2e/spec.md) | ✅ done |
 | CMS | 0 | Restructure: Vouchers (API already in v0.7.1) | [cms#06/10](../../cms/docs/supporting/plan/tasks/done/06-cms-architecture-design/issues/10-vouchers.md) | ✅ done |
-| Backend | 2 | Audit log for every back-office write: Catalog, Voucher, Sale Price, Inventory (ADR 0005; found by be-demo#85) | [be-demo#89](../../be-demo/docs/supporting/plan/tasks/todo/89-back-office-audit-logs/spec.md) | ⚪ todo |
+| Backend | 2 | Audit log for every back-office write: Catalog, Voucher, Sale Price; Inventory movements already count as its audit (ADR 0005; found by be-demo#85) | [be-demo#89](../../be-demo/docs/supporting/plan/tasks/todo/89-back-office-audit-logs/spec.md) | ⚪ todo |
 | CMS | 2 | Accept Voucher management on the real API, every call-site typed | [cms#07/05](../../cms/docs/supporting/plan/tasks/todo/07-mvp-api-integration/issues/05-voucher-acceptance.md) | 🟠 blocked (chờ 02) |
 
 ### F08 Shopper keeps a cart: Guest cookie, merge on login, availability
@@ -465,12 +465,12 @@
 
 ## Cần xử lý
 
-### ❌ Ticket mở nằm ngoài kế hoạch (6)
+### ❌ Ticket mở nằm ngoài kế hoạch (5)
 
 Mọi Ticket mở phải thuộc một Phase. Thêm nó vào Work breakdown (Carry-over = yes nếu có từ trước), hoặc chuyển sang `wontfix` trong repo của nó kèm lý do.
 
 - **Backend** (0): không có
-- **CMS** (1): `docs/supporting/plan/tasks/todo/10-cms-docs-review/issues/01-reconcile-docs.md`
+- **CMS** (0): không có
 - **Storefront** (5): `docs/supporting/plan/tasks/todo/70-tailoring-consultation-form/spec.md`, `docs/supporting/plan/tasks/todo/71-home-3d-model-figure/spec.md`, `docs/supporting/plan/tasks/todo/75-pdp-3d-designer-fabric/spec.md`, `docs/supporting/plan/tasks/todo/77-listing-scroll-scene/spec.md`, `docs/supporting/plan/tasks/todo/78-ktx2-size-budget/spec.md`
 - **Workspace** (0): không có
 

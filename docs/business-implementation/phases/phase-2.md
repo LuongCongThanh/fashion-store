@@ -28,7 +28,7 @@ flowchart LR
 | P2-INV-BE-73 | Inventory | Backend | Inventory `variantId`/`countId` that is not a UUID is 404 or 400, not 500 (found by be-demo#61) | [be-demo#73][be-73] |  | F10 |
 | P2-IDN-BE-74 | Identity | Backend | A `/me` `addressId` that is not a UUID is 404 or 400, not 500 (found by be-demo#62) | [be-demo#74][be-74] |  | F06 |
 | P2-ORD-BE-53 | Orders | Backend | Staff COD orders: list/detail, `allowedActions[]`, confirm to ĐANG ĐÓNG GÓI, cancel with reason, audit | [be-demo#53][be-53] |  | F12 |
-| P2-AUD-BE-89 | Audit | Backend | Audit log for every back-office write: Catalog, Voucher, Sale Price, Inventory (ADR 0005; found by be-demo#85) | [be-demo#89][be-89] |  | F01, F02, F03, F07 |
+| P2-AUD-BE-89 | Audit | Backend | Audit log for every back-office write: Catalog, Voucher, Sale Price; Inventory movements already count as its audit (ADR 0005; found by be-demo#85) | [be-demo#89][be-89] |  | F01, F02, F03, F07 |
 | P2-CRT-BE-90 | Cart | Backend | Store a hash of the guest cart `sessionId`, not the raw value (found by be-demo#85) | [be-demo#90][be-90] |  | F08 |
 | P2-ORD-BE-91 | Orders | Backend | A duplicate order number is generated again instead of failing the order (found by be-demo#85) | [be-demo#91][be-91] |  | F09 |
 | P2-IDN-CMS | Identity | CMS | Verify login, session refresh and Staff/Admin permissions on the real API | [cms#07/02][cms-07-02] |  | F05 |
