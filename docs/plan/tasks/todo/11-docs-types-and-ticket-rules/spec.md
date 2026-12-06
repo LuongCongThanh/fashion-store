@@ -1,5 +1,5 @@
 ---
-status: todo
+status: in-progress
 pr:
 blocked-by:
   - 07-docs-normalization
@@ -35,6 +35,6 @@ Work Item `P0-DOC-CONS-RULES` trong [Phase 0](../../../../business-implementatio
 
 ## Tiêu chí hoàn tất
 
-- [ ] Ba file trên khớp ADR 0008; không còn nhắc `plan.md`, `report.md`, `issues/` như luật hiện hành, trừ mục thời kỳ chuyển.
-- [ ] `node scripts/check-docs.mjs` qua.
+- [x] Ba file trên khớp ADR 0008; không còn nhắc `plan.md`, `report.md`, `issues/` như luật hiện hành, trừ mục thời kỳ chuyển.
+- [x] `node scripts/check-docs.mjs` qua.
 - [ ] Sau khi merge, người dùng chạy (hoặc cho phép chạy) `bash scripts/sync.sh --pr`.
