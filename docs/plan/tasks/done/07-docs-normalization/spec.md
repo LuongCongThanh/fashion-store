@@ -1,6 +1,6 @@
 ---
-status: in-progress
-pr:
+status: done
+pr: #72
 blocked-by: []
 ---
 

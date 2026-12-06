@@ -12,7 +12,7 @@ Quy ước giống Backend: thư mục `tasks/{todo,done,wontfix}/NN-<slug>/spec
 | 04 | [Tài liệu agent dùng chung: Ticket, PR, job CI](tasks/done/04-shared-agent-docs/spec.md) | done |
 | 05 | [`docs:check` cho workspace chạy được ở máy local](tasks/done/05-workspace-docs-check/spec.md) | done |
 | 06 | [`scripts/doctor` kiểm môi trường máy dev](tasks/done/06-doctor/spec.md) | done |
-| 07 | [Chuẩn hoá tài liệu workspace và khuôn ADR chung](tasks/todo/07-docs-normalization/spec.md) | in-progress |
+| 07 | [Chuẩn hoá tài liệu workspace và khuôn ADR chung](tasks/done/07-docs-normalization/spec.md) | done |
 | 08 | [Dời `docs/` của workspace sang `canonical/` và `supporting/`](tasks/todo/08-docs-canonical-supporting-move/spec.md) | todo |
 
 ## Thứ tự thực hiện

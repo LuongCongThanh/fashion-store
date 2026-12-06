@@ -2,11 +2,11 @@
 
 > Sinh bởi `node scripts/audit.mjs` ngày 2026-12-07: không sửa tay. Sửa bảng Work breakdown trong `phases/` (cột Feature) hoặc `features.md`, rồi chạy lại. Trạng thái lấy từ file Ticket của từng repo tại lúc sinh. Thứ tự và các đợt: [Execution plan](roadmap.md#execution-plan).
 
-**Toàn MVP:** 57/157 việc xong (36%) · 9 đang làm · 22 bị chặn · 24 chưa có Ticket.
+**Toàn MVP:** 58/157 việc xong (37%) · 8 đang làm · 21 bị chặn · 24 chưa có Ticket.
 
 | Phase | Tiến độ | Xong | Đang làm | Todo | Bị chặn | Chưa có Ticket | Carry-over còn mở | Exit gate |
 |---|---|---|---|---|---|---|---|---|
-| [0](#phase-0) Foundation and decisions | `███████░░░` 71% | 51 | 7 | 10 | 1 | 3 | 2 | 0/4 |
+| [0](#phase-0) Foundation and decisions | `███████░░░` 72% | 52 | 6 | 11 | 0 | 3 | 2 | 0/4 |
 | [1](#phase-1) Catalog Features | `░░░░░░░░░░` 0% | 0 | 1 | 9 | 2 | 0 | 8 | 0/6 |
 | [2](#phase-2) Catalog to COD across repositories | `█░░░░░░░░░` 6% | 2 | 0 | 19 | 11 | 2 | 2 | 0/5 |
 | [3](#phase-3) Online payment and GHN | `█░░░░░░░░░` 8% | 1 | 1 | 2 | 3 | 6 | 4 | 0/7 |
@@ -18,13 +18,13 @@
 | Backend | 14/19 | 0/4 | 0/15 | 0/5 | 0/5 | 0/2 | 14/50 (28%) |
 | CMS | 25/31 | 0/6 | 2/8 | 0/2 | 3/9 | 0/3 | 30/59 (51%) |
 | Storefront | 7/14 | 0/1 | 0/5 | 1/4 | 0/3 | 0/2 | 8/29 (28%) |
-| Workspace | 5/8 | 0/1 | 0/6 | 0/2 | 0/1 | 0/1 | 5/19 (26%) |
+| Workspace | 6/8 | 0/1 | 0/6 | 0/2 | 0/1 | 0/1 | 6/19 (32%) |
 
 **Contract Version:** mới nhất `openapi-v0.9.0`; CMS pin `openapi-v0.9.0` ✅, Storefront pin `openapi-v0.9.0` ✅.
 
 ## Phase 0
 
-[Phase 0 — Foundation and decisions](phases/phase-0.md): 51/72 xong · 7 đang làm · 1 bị chặn · 3 chưa có Ticket · exit gate 0/4.
+[Phase 0 — Foundation and decisions](phases/phase-0.md): 52/72 xong · 6 đang làm · 0 bị chặn · 3 chưa có Ticket · exit gate 0/4.
 
 ### Contract
 
@@ -92,8 +92,8 @@
 | Workspace | Shared Ticket conventions, PR draft and stacked-PR rules, CI job table | [workspace#04](../plan/tasks/done/04-shared-agent-docs/spec.md) | ✅ done |
 | Workspace | Local `docs:check` for the workspace | [workspace#05](../plan/tasks/done/05-workspace-docs-check/spec.md) | ✅ done |
 | Workspace | `scripts/doctor` checks the developer machine | [workspace#06](../plan/tasks/done/06-doctor/spec.md) | ✅ done |
-| Workspace | Shared ADR format (frontmatter `status`, `date`, `implementation`); workspace docs match the repo; private data out of public docs | [workspace#07](../plan/tasks/todo/07-docs-normalization/spec.md) | 🔵 doing (in-progress) |
-| Workspace | Move the workspace `docs/` to `canonical/` and `supporting/` (ADR 0007) | [workspace#08](../plan/tasks/todo/08-docs-canonical-supporting-move/spec.md) | 🟠 blocked (chờ 07-docs-normalization) |
+| Workspace | Shared ADR format (frontmatter `status`, `date`, `implementation`); workspace docs match the repo; private data out of public docs | [workspace#07](../plan/tasks/done/07-docs-normalization/spec.md) | ✅ done |
+| Workspace | Move the workspace `docs/` to `canonical/` and `supporting/` (ADR 0007) | [workspace#08](../plan/tasks/todo/08-docs-canonical-supporting-move/spec.md) | ⚪ todo |
 
 ### Checkout
 
