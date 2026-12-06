@@ -235,7 +235,7 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 [ws-06]: ../../plan/tasks/done/06-doctor/spec.md
 [ws-07]: ../../plan/tasks/done/07-docs-normalization/spec.md
 [ws-08]: ../../plan/tasks/todo/08-docs-canonical-supporting-move/spec.md
-[be-85]: ../../../be-demo/docs/supporting/plan/tasks/todo/85-docs-normalization/spec.md
+[be-85]: ../../../be-demo/docs/supporting/plan/tasks/done/85-docs-normalization/spec.md
 [be-86]: ../../../be-demo/docs/supporting/plan/tasks/todo/86-clock-port/spec.md
 [be-87]: ../../../be-demo/docs/supporting/plan/tasks/todo/87-checkout-locks-and-closes-cart/spec.md
 [cms-11-01]: ../../../cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/01-adr-format.md

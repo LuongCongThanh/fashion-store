@@ -2,11 +2,11 @@
 
 > Sinh bởi `node scripts/audit.mjs` ngày 2026-12-07: không sửa tay. Sửa bảng Work breakdown trong `phases/` (cột Feature) hoặc `features.md`, rồi chạy lại. Trạng thái lấy từ file Ticket của từng repo tại lúc sinh. Thứ tự và các đợt: [Execution plan](roadmap.md#execution-plan).
 
-**Toàn MVP:** 62/159 việc xong (39%) · 3 đang làm · 23 bị chặn · 24 chưa có Ticket.
+**Toàn MVP:** 63/159 việc xong (40%) · 2 đang làm · 23 bị chặn · 24 chưa có Ticket.
 
 | Phase | Tiến độ | Xong | Đang làm | Todo | Bị chặn | Chưa có Ticket | Carry-over còn mở | Exit gate |
 |---|---|---|---|---|---|---|---|---|
-| [0](#phase-0) Foundation and decisions | `████████░░` 76% | 56 | 1 | 12 | 2 | 3 | 2 | 0/4 |
+| [0](#phase-0) Foundation and decisions | `████████░░` 77% | 57 | 0 | 12 | 2 | 3 | 2 | 0/4 |
 | [1](#phase-1) Catalog Features | `░░░░░░░░░░` 0% | 0 | 1 | 9 | 2 | 0 | 8 | 0/6 |
 | [2](#phase-2) Catalog to COD across repositories | `█░░░░░░░░░` 6% | 2 | 0 | 19 | 11 | 2 | 2 | 0/5 |
 | [3](#phase-3) Online payment and GHN | `█░░░░░░░░░` 8% | 1 | 1 | 2 | 3 | 6 | 4 | 0/7 |
@@ -15,7 +15,7 @@
 
 | Repo | P0 | P1 | P2 | P3 | P4 | P5 | Tổng |
 |---|---|---|---|---|---|---|---|
-| Backend | 14/19 | 0/4 | 0/15 | 0/5 | 0/5 | 0/2 | 14/50 (28%) |
+| Backend | 15/19 | 0/4 | 0/15 | 0/5 | 0/5 | 0/2 | 15/50 (30%) |
 | CMS | 29/33 | 0/6 | 2/8 | 0/2 | 3/9 | 0/3 | 34/61 (56%) |
 | Storefront | 7/14 | 0/1 | 0/5 | 1/4 | 0/3 | 0/2 | 8/29 (28%) |
 | Workspace | 6/8 | 0/1 | 0/6 | 0/2 | 0/1 | 0/1 | 6/19 (32%) |
@@ -24,7 +24,7 @@
 
 ## Phase 0
 
-[Phase 0 — Foundation and decisions](phases/phase-0.md): 56/74 xong · 1 đang làm · 2 bị chặn · 3 chưa có Ticket · exit gate 0/4.
+[Phase 0 — Foundation and decisions](phases/phase-0.md): 57/74 xong · 0 đang làm · 2 bị chặn · 3 chưa có Ticket · exit gate 0/4.
 
 ### Contract
 
@@ -49,7 +49,7 @@
 | Backend | Decide and enforce the owner of the `users` table (cho F05) | [be-demo#57](../../be-demo/docs/supporting/plan/tasks/todo/57-users-table-ownership/spec.md) | ⚪ todo |
 | Backend | `agents:check` and its pre-commit hook pass on a Windows checkout without symlinks; Windows CI job | [be-demo#67](../../be-demo/docs/supporting/plan/tasks/done/67-agents-check-windows/spec.md) | ✅ done |
 | Backend | `npm test` passes on Windows (oxlint spawn, hook path), so pushes from Windows need no `--no-verify` | [be-demo#78](../../be-demo/docs/supporting/plan/tasks/done/78-windows-unit-tests/spec.md) | ✅ done |
-| Backend | ADRs in the shared format with implementation status; canonical docs that contradict the code fixed or marked not implemented | [be-demo#85](../../be-demo/docs/supporting/plan/tasks/todo/85-docs-normalization/spec.md) | 🔵 doing (in-progress) (chờ — (khuôn ADR ở workspace#07 (?), PR này làm theo khuôn đó (?), merge theo thứ tự nào cũng được) (?)) |
+| Backend | ADRs in the shared format with implementation status; canonical docs that contradict the code fixed or marked not implemented | [be-demo#85](../../be-demo/docs/supporting/plan/tasks/done/85-docs-normalization/spec.md) | ✅ done |
 | Backend | `Clock` port for time-based rules (ADR 0016) | [be-demo#86](../../be-demo/docs/supporting/plan/tasks/todo/86-clock-port/spec.md) | ⚪ todo |
 | Backend | CI runs only the checks a PR's change group needs (`git-policy.mjs group`), via a changes job and per-job `if`, so required checks still report; scripts the build or tests call count as code | chưa có, viết trước Phase 0 | 🔴 chưa có Ticket |
 | CMS | Restructure: inventory and baseline | [cms#06/01](../../cms/docs/supporting/plan/tasks/done/06-cms-architecture-design/issues/01-inventory-baseline.md) | ✅ done |
