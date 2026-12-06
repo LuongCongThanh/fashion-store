@@ -36,7 +36,7 @@ Feature F23 (wishlist) has no Phase yet ([decisions](decisions.md#open)).
 
 ## Execution plan
 
-Updated 2026-12-02. The order in which work runs across the four repositories. Each repository keeps its own order, with links to every Ticket, in its `docs/plan/README.md` ("Thứ tự thực hiện"); this section shows the waves and the points where one repository waits for another. Status lives only in each Ticket and in the [audit](rules.md#audit).
+Updated 2026-12-02. The order in which work runs across the four repositories. Each repository keeps its own order, with links to every Ticket, in its `docs/supporting/plan/README.md` ("Thứ tự thực hiện"); this section shows the waves and the points where one repository waits for another. Status lives only in each Ticket and in the [audit](rules.md#audit).
 
 Rules behind the order: [order of work](rules.md#order-of-work). Decisions Phase 0 still needs: the [Phase 0 decisions map](../plan/initiatives/phase-0-decisions/map.md).
 

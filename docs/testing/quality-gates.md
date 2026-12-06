@@ -13,12 +13,12 @@ E2E full-stack bắt đầu ở nightly. Khi bộ này đã ổn định, ngư�
 
 ## Job CI theo repo
 
-Đối chiếu ngày 2026-12-02 với `.github/workflows/*.yml` và cấu hình bảo vệ branch. "Bắt buộc" là check bắt buộc của branch PR nhắm vào: `dev` ở ba app, `main` ở workspace. Mọi app còn có `pr-title / conventional-title` và `pr-body / template-sections` (bắt buộc), gọi workflow dùng chung của workspace. Ở `main` của ba app, hai check này vẫn mang tên cũ `conventional-title` và `template-sections`.
+Đối chiếu ngày 2026-12-02 với `.github/workflows/*.yml` và cấu hình bảo vệ branch. "Bắt buộc" là check bắt buộc của branch PR nhắm vào: `dev` ở ba app, `main` ở workspace. Mọi app còn có `pr-title / conventional-title` và `pr-body / template-sections` (bắt buộc), gọi workflow dùng chung của workspace. Ở `main` của ba app, hai check này vẫn mang tên cũ `conventional-title` và `template-sections`. Workflow `pr-metadata.yml` (job `triage`, gán người mở PR; không bắt buộc) cũng được `scripts/sync.sh` chép từ workspace sang ba app.
 
 | Repo | Job | Lệnh chính | Bắt buộc | Workflow |
 |---|---|---|---|---|
 | Workspace | `conventional-title` | Kiểm tiêu đề PR | Có | `.github/workflows/pr-title.yml` |
-| Workspace | `cross-repo` | `scripts/sync.sh --check`, `node scripts/audit.mjs --strict`, test `git-policy`, `node scripts/check-docs.mjs` (link và anchor) | Không: chờ nó xanh rồi mới merge | `.github/workflows/workspace.yml` |
+| Workspace | `cross-repo` | `scripts/sync.sh --check`, `node scripts/audit.mjs --strict`, test `git-policy`, `node scripts/check-docs.mjs` (link và anchor) | Không: không chạy trên PR (so với `dev` của ba app); chạy sau khi merge vào `main`, hằng ngày và khi chạy tay | `.github/workflows/workspace.yml` |
 | Workspace | `script-tests` (ubuntu, windows) | `node --test "scripts/*.test.mjs"`, `node scripts/doctor.mjs` chạy hết trên từng nền tảng | Không: chờ nó xanh rồi mới merge | `.github/workflows/workspace.yml` |
 | Workspace | `journeys` (workflow `E2E`) | `npx playwright test` trong `e2e/`, ba app build production trên `dev` | Không: nightly, và chạy trên PR đổi `e2e/` | `.github/workflows/e2e.yml` |
 | Backend | `agent-config` | `npm run agents:test`, `agents:check`, `git-policy:test` | Có | `be-demo/.github/workflows/ci.yml` |

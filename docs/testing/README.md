@@ -1,6 +1,6 @@
 # Chiến lược kiểm thử Fashion Store
 
-Trạng thái: **thiết kế đã duyệt, chưa triển khai** (2026-11-28). Tài liệu này là luật chung cho Backend, CMS và Storefront. Phần riêng của từng ứng dụng nằm trong repo của ứng dụng đó (xem [Bản đồ tài liệu](#bản-đồ-tài-liệu)).
+Trạng thái: **đang triển khai** (cập nhật 2026-12-07): bộ E2E full-stack đã có trong `e2e/` và chạy J0 hằng đêm; các phần còn lại theo Roadmap bên dưới. Tài liệu này là luật chung cho Backend, CMS và Storefront. Phần riêng của từng ứng dụng nằm trong repo của ứng dụng đó (xem [Bản đồ tài liệu](#bản-đồ-tài-liệu)).
 
 Nguồn: hai bộ handbook `ecommerce-testing-handbook/` và `testing-quality-extension/` trong `be-demo/docs/supporting/research/software-architect-ecommerce/`, áp vào luật nghiệp vụ thật của project (`be-demo/docs/canonical/business/`). Handbook chỉ là checklist gợi ý; nguồn yêu cầu là luật của project.
 
@@ -68,7 +68,7 @@ Nguồn: hai bộ handbook `ecommerce-testing-handbook/` và `testing-quality-ex
 | Kịch bản handbook → luật, N/A, khoảng trống  | [handbook-mapping.md](handbook-mapping.md)                                       |
 | Backend: tầng test, công cụ, traceability    | `be-demo/docs/canonical/testing/strategy.md`, `traceability.md`                            |
 | CMS: tầng test, công cụ, traceability        | `cms/docs/canonical/testing/strategy.md`, `traceability.md`                 |
-| Storefront: tầng test, công cụ, traceability | `fe-ecommerce-nike-style/docs/storefront/testing/strategy.md`, `traceability.md` |
+| Storefront: tầng test, công cụ, traceability | `fe-ecommerce-nike-style/docs/canonical/testing/strategy.md`, `traceability.md` |
 
 ## Roadmap
 
@@ -77,5 +77,5 @@ Chưa có ticket; tạo ticket là bước sau khi người dùng yêu cầu.
 1. **Backend, theo chuỗi migrate Hexagonal.** Test của mỗi module viết ngay sau khi module đó migrate xong; thứ tự module và việc đưa `Clock` port vào nằm ở `be-demo/docs/canonical/testing/strategy.md`.
 2. **Tính năng chưa build** (task 29 thanh toán online, 32 GHN, 33 Staff xử lý đơn, 34 Đổi trả và Hoàn tiền, 35 email báo đơn, 36 vận hành và báo cáo): spec của task trỏ tới các dòng traceability tương ứng; task chỉ done khi mọi dòng P0 của nó có test PASS.
 3. **CMS và Storefront**: không chờ Backend. Bổ sung theo traceability của từng app, ưu tiên P0 (phân quyền, checkout, giỏ).
-4. **E2E full-stack**: dựng runner trong repo workspace theo [ADR 0003](../adr/0003-full-stack-e2e-in-workspace.md) (Playwright, DB `fashion_store_e2e`, stub provider), chạy J0 và J7 trước; J1–J4 khi Storefront nối giỏ và checkout với API thật; J5, J6, J8, J9 khi tính năng tương ứng merge.
+4. **E2E full-stack**: runner đã dựng xong ([workspace#01](../plan/tasks/done/01-full-stack-e2e-suite/spec.md)), J0 chạy hằng đêm. Ban đầu: dựng runner trong repo workspace theo [ADR 0003](../adr/0003-full-stack-e2e-in-workspace.md) (Playwright, DB `fashion_store_e2e`, stub provider), chạy J0 và J7 trước; J1–J4 khi Storefront nối giỏ và checkout với API thật; J5, J6, J8, J9 khi tính năng tương ứng merge.
 5. **Audit đầu tiên** theo [audit.md](audit.md) sau khi bước 1 xong cho module inventory và voucher, để có điểm gốc.

@@ -1,6 +1,6 @@
 # Plan của workspace
 
-Chỉ chứa Ticket cho việc nằm trong chính repo này, cùng Initiative điều phối quyết định liên repo (bảng cuối trang): bộ E2E full-stack trong `e2e/` ([ADR 0003](../adr/0003-full-stack-e2e-in-workspace.md)) và công cụ của workspace. Việc của từng ứng dụng nằm trong `docs/plan/` của ứng dụng đó. Kế hoạch release liên repo nằm ở [business-implementation](../business-implementation/README.md).
+Chỉ chứa Ticket cho việc nằm trong chính repo này, cùng Initiative điều phối quyết định liên repo (bảng cuối trang): bộ E2E full-stack trong `e2e/` ([ADR 0003](../adr/0003-full-stack-e2e-in-workspace.md)) và công cụ của workspace. Việc của từng ứng dụng nằm trong `docs/supporting/plan/` của ứng dụng đó. Kế hoạch release liên repo nằm ở [business-implementation](../business-implementation/README.md).
 
 Quy ước giống Backend: thư mục `tasks/{todo,done,wontfix}/NN-<slug>/spec.md`, frontmatter `status`, `pr`, `blocked-by`; phụ thuộc sang repo khác ghi ở dòng `Cross-repo blocked by:`.
 
@@ -12,6 +12,8 @@ Quy ước giống Backend: thư mục `tasks/{todo,done,wontfix}/NN-<slug>/spec
 | 04 | [Tài liệu agent dùng chung: Ticket, PR, job CI](tasks/done/04-shared-agent-docs/spec.md) | done |
 | 05 | [`docs:check` cho workspace chạy được ở máy local](tasks/done/05-workspace-docs-check/spec.md) | done |
 | 06 | [`scripts/doctor` kiểm môi trường máy dev](tasks/done/06-doctor/spec.md) | done |
+| 07 | [Chuẩn hoá tài liệu workspace và khuôn ADR chung](tasks/todo/07-docs-normalization/spec.md) | in-progress |
+| 08 | [Dời `docs/` của workspace sang `canonical/` và `supporting/`](tasks/todo/08-docs-canonical-supporting-move/spec.md) | todo |
 
 ## Thứ tự thực hiện
 

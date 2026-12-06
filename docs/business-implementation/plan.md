@@ -1,30 +1,30 @@
 # Kế hoạch theo Phase và repo
 
-> Sinh bởi `node scripts/audit.mjs` ngày 2026-12-05: không sửa tay. Sửa bảng Work breakdown trong `phases/` (cột Feature) hoặc `features.md`, rồi chạy lại. Trạng thái lấy từ file Ticket của từng repo tại lúc sinh. Thứ tự và các đợt: [Execution plan](roadmap.md#execution-plan).
+> Sinh bởi `node scripts/audit.mjs` ngày 2026-12-07: không sửa tay. Sửa bảng Work breakdown trong `phases/` (cột Feature) hoặc `features.md`, rồi chạy lại. Trạng thái lấy từ file Ticket của từng repo tại lúc sinh. Thứ tự và các đợt: [Execution plan](roadmap.md#execution-plan).
 
-**Toàn MVP:** 56/147 việc xong (38%) · 2 đang làm · 21 bị chặn · 24 chưa có Ticket.
+**Toàn MVP:** 57/157 việc xong (36%) · 9 đang làm · 22 bị chặn · 24 chưa có Ticket.
 
 | Phase | Tiến độ | Xong | Đang làm | Todo | Bị chặn | Chưa có Ticket | Carry-over còn mở | Exit gate |
 |---|---|---|---|---|---|---|---|---|
-| [0](#phase-0) Foundation and decisions | `████████░░` 82% | 51 | 0 | 8 | 0 | 3 | 2 | 0/4 |
+| [0](#phase-0) Foundation and decisions | `███████░░░` 71% | 51 | 7 | 10 | 1 | 3 | 2 | 0/4 |
 | [1](#phase-1) Catalog Features | `░░░░░░░░░░` 0% | 0 | 1 | 9 | 2 | 0 | 8 | 0/6 |
 | [2](#phase-2) Catalog to COD across repositories | `█░░░░░░░░░` 6% | 2 | 0 | 19 | 11 | 2 | 2 | 0/5 |
-| [3](#phase-3) Online payment and GHN | `░░░░░░░░░░` 0% | 0 | 1 | 3 | 3 | 6 | 5 | 0/7 |
+| [3](#phase-3) Online payment and GHN | `█░░░░░░░░░` 8% | 1 | 1 | 2 | 3 | 6 | 4 | 0/7 |
 | [4](#phase-4) After-sales, notifications and compliance | `██░░░░░░░░` 17% | 3 | 0 | 3 | 4 | 8 | 6 | 0/6 |
 | [5](#phase-5) Production readiness and go-live | `░░░░░░░░░░` 0% | 0 | 0 | 2 | 1 | 5 | 2 | 0/6 |
 
 | Repo | P0 | P1 | P2 | P3 | P4 | P5 | Tổng |
 |---|---|---|---|---|---|---|---|
-| Backend | 14/16 | 0/4 | 0/15 | 0/5 | 0/5 | 0/2 | 14/47 (30%) |
-| CMS | 25/27 | 0/6 | 2/8 | 0/2 | 3/9 | 0/3 | 30/55 (55%) |
-| Storefront | 7/13 | 0/1 | 0/5 | 0/4 | 0/3 | 0/2 | 7/28 (25%) |
-| Workspace | 5/6 | 0/1 | 0/6 | 0/2 | 0/1 | 0/1 | 5/17 (29%) |
+| Backend | 14/19 | 0/4 | 0/15 | 0/5 | 0/5 | 0/2 | 14/50 (28%) |
+| CMS | 25/31 | 0/6 | 2/8 | 0/2 | 3/9 | 0/3 | 30/59 (51%) |
+| Storefront | 7/14 | 0/1 | 0/5 | 1/4 | 0/3 | 0/2 | 8/29 (28%) |
+| Workspace | 5/8 | 0/1 | 0/6 | 0/2 | 0/1 | 0/1 | 5/19 (26%) |
 
 **Contract Version:** mới nhất `openapi-v0.9.0`; CMS pin `openapi-v0.9.0` ✅, Storefront pin `openapi-v0.9.0` ✅.
 
 ## Phase 0
 
-[Phase 0 — Foundation and decisions](phases/phase-0.md): 51/62 xong · 0 đang làm · 0 bị chặn · 3 chưa có Ticket · exit gate 0/4.
+[Phase 0 — Foundation and decisions](phases/phase-0.md): 51/72 xong · 7 đang làm · 1 bị chặn · 3 chưa có Ticket · exit gate 0/4.
 
 ### Contract
 
@@ -49,6 +49,8 @@
 | Backend | Decide and enforce the owner of the `users` table (cho F05) | [be-demo#57](../../be-demo/docs/supporting/plan/tasks/todo/57-users-table-ownership/spec.md) | ⚪ todo |
 | Backend | `agents:check` and its pre-commit hook pass on a Windows checkout without symlinks; Windows CI job | [be-demo#67](../../be-demo/docs/supporting/plan/tasks/done/67-agents-check-windows/spec.md) | ✅ done |
 | Backend | `npm test` passes on Windows (oxlint spawn, hook path), so pushes from Windows need no `--no-verify` | [be-demo#78](../../be-demo/docs/supporting/plan/tasks/done/78-windows-unit-tests/spec.md) | ✅ done |
+| Backend | ADRs in the shared format with implementation status; canonical docs that contradict the code fixed or marked not implemented | [be-demo#85](../../be-demo/docs/supporting/plan/tasks/todo/85-docs-normalization/spec.md) | 🔵 doing (in-progress) (chờ — (khuôn ADR ở workspace#07 (?), PR này làm theo khuôn đó (?), merge theo thứ tự nào cũng được) (?)) |
+| Backend | `Clock` port for time-based rules (ADR 0016) | [be-demo#86](../../be-demo/docs/supporting/plan/tasks/todo/86-clock-port/spec.md) | ⚪ todo |
 | Backend | CI runs only the checks a PR's change group needs (`git-policy.mjs group`), via a changes job and per-job `if`, so required checks still report; scripts the build or tests call count as code | chưa có, viết trước Phase 0 | 🔴 chưa có Ticket |
 | CMS | Restructure: inventory and baseline | [cms#06/01](../../cms/docs/supporting/plan/tasks/done/06-cms-architecture-design/issues/01-inventory-baseline.md) | ✅ done |
 | CMS | Restructure: naming and boundaries | [cms#06/02](../../cms/docs/supporting/plan/tasks/done/06-cms-architecture-design/issues/02-naming-boundaries.md) | ✅ done |
@@ -66,6 +68,10 @@
 | CMS | UI hardening: shared formatters | [cms#01/02](../../cms/docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/02-shared-formatters.md) | ✅ done |
 | CMS | Stabilise slow tests that hit the 5 s timeout (`eslint.config.spec.ts`, `ProductListView.spec.ts`) | [cms#08/04](../../cms/docs/supporting/plan/tasks/done/08-phase-0-foundation/issues/04-test-timeouts.md) | ✅ done |
 | CMS | Guide to run the CMS locally and check the UI with a real login; Playwright MCP output in the repo | [cms#08/05](../../cms/docs/supporting/plan/tasks/done/08-phase-0-foundation/issues/05-local-ui-check-guide.md) | ✅ done |
+| CMS | ADRs in the shared format | [cms#11/01](../../cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/01-adr-format.md) | 🔵 doing (in-progress) |
+| CMS | Canonical docs match the code | [cms#11/02](../../cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/02-canonical-matches-code.md) | 🔵 doing (in-progress) |
+| CMS | Root files in Vietnamese; hooks described as they run | [cms#11/03](../../cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/03-root-files-vietnamese.md) | 🔵 doing (in-progress) |
+| CMS | Ticket status and index headers | [cms#11/04](../../cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/04-tracker-status-and-headers.md) | 🔵 doing (in-progress) |
 | CMS | Same as P0-FND-BE-CIGROUP for the CMS CI | chưa có, viết trước Phase 0 | 🔴 chưa có Ticket |
 | Storefront | Pin the latest Contract Version; one `/api/v1` client: auth header, one refresh on 401, cookie, per-request SSR session | [storefront#54](../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/done/54-api-client-foundation/spec.md) | ✅ done |
 | Storefront | No MSW in a production build; Playwright project on a real Backend | [storefront#55](../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/done/55-mock-boundary-real-backend-e2e/spec.md) | ✅ done |
@@ -79,18 +85,22 @@
 | Storefront | Git tests strip the `GIT_*` variables a hook sets, so a push from a worktree neither fails nor writes into the real repository | [storefront#63](../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/todo/63-git-tests-ignore-hook-env/spec.md) | ⚪ todo |
 | Storefront | Screen code of the `(auth)` routes in one group-level `(auth)/_lib`; `src/modules/auth` keeps the session, store and service; before 50 | [storefront#64](../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/done/64-auth-route-group-lib/spec.md) | ✅ done |
 | Storefront | Backend code placed by who uses it (ADR 0004): `src/shared/api/` for what several routes use, route `_lib` for one route, MSW in `src/testing/msw/`; no `src/integrations` or `src/layouts`; before 50–53 | [storefront#65](../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/done/65-backend-code-shared-or-module/spec.md) | ✅ done |
+| Storefront | ADRs in the shared format; root files and canonical docs no longer point at removed folders | [storefront#79](../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/todo/79-docs-normalization/spec.md) | 🔵 doing (in-progress) (chờ — (khuôn ADR ở workspace#07 (?), merge theo thứ tự nào cũng được) (?)) |
 | Storefront | Same as P0-FND-BE-CIGROUP for the Storefront CI (tooling group runs `lint:tooling`, `test:tooling`, scripts typecheck) | chưa có, viết trước Phase 0 | 🔴 chưa có Ticket |
 | Workspace | Tests for `scripts/audit.mjs`, on Linux and Windows | [workspace#02](../plan/tasks/done/02-audit-tests/spec.md) | ✅ done |
 | Workspace | Open sync PRs when `shared/` changes; one source for required checks; alert on red scheduled runs | [workspace#03](../plan/tasks/todo/03-shared-sync-automation/spec.md) | ⚪ todo (ready-for-agent) |
 | Workspace | Shared Ticket conventions, PR draft and stacked-PR rules, CI job table | [workspace#04](../plan/tasks/done/04-shared-agent-docs/spec.md) | ✅ done |
 | Workspace | Local `docs:check` for the workspace | [workspace#05](../plan/tasks/done/05-workspace-docs-check/spec.md) | ✅ done |
 | Workspace | `scripts/doctor` checks the developer machine | [workspace#06](../plan/tasks/done/06-doctor/spec.md) | ✅ done |
+| Workspace | Shared ADR format (frontmatter `status`, `date`, `implementation`); workspace docs match the repo; private data out of public docs | [workspace#07](../plan/tasks/todo/07-docs-normalization/spec.md) | 🔵 doing (in-progress) |
+| Workspace | Move the workspace `docs/` to `canonical/` and `supporting/` (ADR 0007) | [workspace#08](../plan/tasks/todo/08-docs-canonical-supporting-move/spec.md) | 🟠 blocked (chờ 07-docs-normalization) |
 
 ### Checkout
 
 | Repo | Làm gì | Ticket | Trạng thái |
 |---|---|---|---|
 | Backend | The quote fingerprint leaves stock out, so one order does not make every other open quote stale (found by be-demo#63) (cho F09) | [be-demo#75](../../be-demo/docs/supporting/plan/tasks/done/75-quote-fingerprint-without-stock/spec.md) | ✅ done |
+| Backend | Checkout locks the cart and sets `CHECKED_OUT` after the order (ADR 0009; found by be-demo#85) (cho F09) | [be-demo#87](../../be-demo/docs/supporting/plan/tasks/todo/87-checkout-locks-and-closes-cart/spec.md) | ⚪ todo |
 
 ### Returns
 
@@ -245,6 +255,7 @@
 | Repo | Phase | Làm gì | Ticket | Trạng thái |
 |---|---|---|---|---|
 | Backend | 0 | The quote fingerprint leaves stock out, so one order does not make every other open quote stale (found by be-demo#63) | [be-demo#75](../../be-demo/docs/supporting/plan/tasks/done/75-quote-fingerprint-without-stock/spec.md) | ✅ done |
+| Backend | 0 | Checkout locks the cart and sets `CHECKED_OUT` after the order (ADR 0009; found by be-demo#85) | [be-demo#87](../../be-demo/docs/supporting/plan/tasks/todo/87-checkout-locks-and-closes-cart/spec.md) | ⚪ todo |
 | Backend | 1 | Record stock movements when an order takes stock | [be-demo#51](../../be-demo/docs/supporting/plan/tasks/todo/51-order-stock-movements/spec.md) | ⚪ todo |
 | Storefront | 2 | Quote, Voucher, consent/invoice data and idempotent COD placement | [storefront#52](../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/todo/52-cod-checkout-real-api/spec.md) | ⚪ todo |
 | Workspace | 2 | J1: Guest cart → quote → COD (double submit) | J1 | ⚪ todo (Chờ Storefront nối API) |
@@ -302,7 +313,7 @@
 
 ## Phase 3
 
-[Phase 3 — Online payment and GHN](phases/phase-3.md): 0/13 xong · 1 đang làm · 3 bị chặn · 6 chưa có Ticket · exit gate 0/7.
+[Phase 3 — Online payment and GHN](phases/phase-3.md): 1/13 xong · 1 đang làm · 3 bị chặn · 6 chưa có Ticket · exit gate 0/7.
 
 ### F13 Buyer pays online (VNPay/MoMo), retries, Backend reconciles
 
@@ -321,7 +332,7 @@
 | Backend | 3 | Staff handover, shipment flags, completion after 7 days | [be-demo#33](../../be-demo/docs/supporting/plan/tasks/todo/33-staff-order-operations/spec.md) | 🟠 blocked (chờ 32-ghn-fulfillment, 53-staff-cod-order-operations) |
 | CMS | 3 | Handover, shipment/tracking and exception flags | chưa có, viết trước Phase 3 | 🔴 chưa có Ticket |
 | Storefront | 3 | Shipping fee, tracking and order status | chưa có, viết trước Phase 3 | 🔴 chưa có Ticket |
-| Storefront | 3 | Order status badge by locale | [storefront#04](../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/todo/04-order-status-badge-i18n/spec.md) | ⚪ todo (review) |
+| Storefront | 3 | Order status badge by locale | [storefront#04](../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/done/04-order-status-badge-i18n/spec.md) | ✅ done |
 | Workspace | 3 | J8: Staff handover → GHN stub → delivered | J8 | ⚪ todo (Chưa build (task 32)) |
 
 ### F15 Buyer cancels an order
@@ -442,20 +453,20 @@
 
 ## Cần xử lý
 
-### ❌ Ticket mở nằm ngoài kế hoạch (4)
+### ❌ Ticket mở nằm ngoài kế hoạch (6)
 
 Mọi Ticket mở phải thuộc một Phase. Thêm nó vào Work breakdown (Carry-over = yes nếu có từ trước), hoặc chuyển sang `wontfix` trong repo của nó kèm lý do.
 
 - **Backend** (0): không có
 - **CMS** (1): `docs/supporting/plan/tasks/todo/10-cms-docs-review/issues/01-reconcile-docs.md`
-- **Storefront** (3): `docs/supporting/plan/tasks/todo/66-endpoint-list-route-request-functions/spec.md`, `docs/supporting/plan/tasks/todo/70-tailoring-consultation-form/spec.md`, `docs/supporting/plan/tasks/todo/71-home-3d-model-figure/spec.md`
+- **Storefront** (5): `docs/supporting/plan/tasks/todo/70-tailoring-consultation-form/spec.md`, `docs/supporting/plan/tasks/todo/71-home-3d-model-figure/spec.md`, `docs/supporting/plan/tasks/todo/75-pdp-3d-designer-fabric/spec.md`, `docs/supporting/plan/tasks/todo/77-listing-scroll-scene/spec.md`, `docs/supporting/plan/tasks/todo/78-ktx2-size-budget/spec.md`
 - **Workspace** (0): không có
 
 ### Làm vượt Phase (1)
 
 Chỉ việc đã bắt đầu trước quy tắc 2026-12-01 (be-demo#29) được giữ; việc mới phải đợi các Phase trước của cùng repo hết việc làm được.
 
-- P3-PAY-BE be-demo#29 (Phase 3) đang làm trong khi Backend còn 13 việc làm được ở Phase trước: P0-IDN-BE-57, P1-INV-BE, P1-IDN-BE-54, P1-CAT-BE-76, P1-PRC-BE-55, P2-ORD-BE-30, P2-CRT-BE-69, P2-CRT-BE-70, P2-CRT-BE-71, P2-CRT-BE-72, P2-INV-BE-73, P2-IDN-BE-74, P2-OFR-BE-79
+- P3-PAY-BE be-demo#29 (Phase 3) đang làm trong khi Backend còn 15 việc làm được ở Phase trước: P0-IDN-BE-57, P0-CLK-BE, P0-CHK-BE-87, P1-INV-BE, P1-IDN-BE-54, P1-CAT-BE-76, P1-PRC-BE-55, P2-ORD-BE-30, P2-CRT-BE-69, P2-CRT-BE-70, P2-CRT-BE-71, P2-CRT-BE-72, P2-INV-BE-73, P2-IDN-BE-74, P2-OFR-BE-79
 
 ### Cảnh báo (0)
 

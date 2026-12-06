@@ -79,4 +79,4 @@ Rolling plan: rows marked `NEW` get a Ticket in the owning repo before Phase 3 s
 [be-31]: ../../../be-demo/docs/supporting/plan/tasks/todo/31-buyer-cancellation/spec.md
 [be-32]: ../../../be-demo/docs/supporting/plan/tasks/todo/32-ghn-fulfillment/spec.md
 [be-33]: ../../../be-demo/docs/supporting/plan/tasks/todo/33-staff-order-operations/spec.md
-[sf-04]: ../../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/todo/04-order-status-badge-i18n/spec.md
+[sf-04]: ../../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/done/04-order-status-badge-i18n/spec.md

@@ -10,7 +10,7 @@ How the plan is kept, and what "done" means. Terms are defined in the [glossary]
 |---|---|---|
 | Phase | `phases/phase-N.md` | Goal, Work breakdown, checklists, exit gate |
 | Work Item | A row of a Phase's **Work breakdown** | One module × one repository, pointing at one Ticket, a journey (`J0`–`J9`), `CONTRACT` or `NEW`; its Feature column names the Features it serves |
-| Ticket | The owning repository's `docs/plan/` | Requirement, acceptance criteria, status |
+| Ticket | The owning repository's `docs/supporting/plan/` (workspace: `docs/plan/`) | Requirement, acceptance criteria, status |
 
 - The Work breakdown is the only place that maps a Ticket to a Phase. Ticket files are not edited for it.
 - `CONTRACT`: done when the contract on the Backend's `dev` equals the latest published Contract Version.
