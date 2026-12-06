@@ -100,6 +100,8 @@ What counts as a foundation, and the two exceptions to "foundation first" (be-de
 | P0-DOC-CMS-02 | Foundation | CMS | Canonical docs match the code | [cms#11/02][cms-11-02] |  | — |
 | P0-DOC-CMS-03 | Foundation | CMS | Root files in Vietnamese; hooks described as they run | [cms#11/03][cms-11-03] |  | — |
 | P0-DOC-CMS-04 | Foundation | CMS | Ticket status and index headers | [cms#11/04][cms-11-04] |  | — |
+| P0-DOC-CMS-05 | Foundation | CMS | Tests for the 7 mappers without a spec (ADR 0005) | [cms#11/05][cms-11-05] |  | — |
+| P0-DOC-CMS-06 | Foundation | CMS | Decide the open umbrella issue of cms#10 | [cms#11/06][cms-11-06] |  | — |
 | P0-DOC-SF | Foundation | Storefront | ADRs in the shared format; root files and canonical docs no longer point at removed folders | [storefront#79][sf-79] |  | — |
 | P0-FND-BE-CIGROUP | Foundation | Backend | CI runs only the checks a PR's change group needs (`git-policy.mjs group`), via a changes job and per-job `if`, so required checks still report; scripts the build or tests call count as code | NEW |  | — |
 | P0-FND-CMS-CIGROUP | Foundation | CMS | Same as P0-FND-BE-CIGROUP for the CMS CI | NEW |  | — |
@@ -240,4 +242,6 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 [cms-11-02]: ../../../cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/02-canonical-matches-code.md
 [cms-11-03]: ../../../cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/03-root-files-vietnamese.md
 [cms-11-04]: ../../../cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/04-tracker-status-and-headers.md
+[cms-11-05]: ../../../cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/05-mapper-tests.md
+[cms-11-06]: ../../../cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/06-close-docs-review-umbrella.md
 [sf-79]: ../../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/todo/79-docs-normalization/spec.md

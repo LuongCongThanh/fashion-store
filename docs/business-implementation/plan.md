@@ -2,11 +2,11 @@
 
 > Sinh bởi `node scripts/audit.mjs` ngày 2026-12-07: không sửa tay. Sửa bảng Work breakdown trong `phases/` (cột Feature) hoặc `features.md`, rồi chạy lại. Trạng thái lấy từ file Ticket của từng repo tại lúc sinh. Thứ tự và các đợt: [Execution plan](roadmap.md#execution-plan).
 
-**Toàn MVP:** 58/157 việc xong (37%) · 8 đang làm · 21 bị chặn · 24 chưa có Ticket.
+**Toàn MVP:** 62/159 việc xong (39%) · 3 đang làm · 23 bị chặn · 24 chưa có Ticket.
 
 | Phase | Tiến độ | Xong | Đang làm | Todo | Bị chặn | Chưa có Ticket | Carry-over còn mở | Exit gate |
 |---|---|---|---|---|---|---|---|---|
-| [0](#phase-0) Foundation and decisions | `███████░░░` 72% | 52 | 6 | 11 | 0 | 3 | 2 | 0/4 |
+| [0](#phase-0) Foundation and decisions | `████████░░` 76% | 56 | 1 | 12 | 2 | 3 | 2 | 0/4 |
 | [1](#phase-1) Catalog Features | `░░░░░░░░░░` 0% | 0 | 1 | 9 | 2 | 0 | 8 | 0/6 |
 | [2](#phase-2) Catalog to COD across repositories | `█░░░░░░░░░` 6% | 2 | 0 | 19 | 11 | 2 | 2 | 0/5 |
 | [3](#phase-3) Online payment and GHN | `█░░░░░░░░░` 8% | 1 | 1 | 2 | 3 | 6 | 4 | 0/7 |
@@ -16,7 +16,7 @@
 | Repo | P0 | P1 | P2 | P3 | P4 | P5 | Tổng |
 |---|---|---|---|---|---|---|---|
 | Backend | 14/19 | 0/4 | 0/15 | 0/5 | 0/5 | 0/2 | 14/50 (28%) |
-| CMS | 25/31 | 0/6 | 2/8 | 0/2 | 3/9 | 0/3 | 30/59 (51%) |
+| CMS | 29/33 | 0/6 | 2/8 | 0/2 | 3/9 | 0/3 | 34/61 (56%) |
 | Storefront | 7/14 | 0/1 | 0/5 | 1/4 | 0/3 | 0/2 | 8/29 (28%) |
 | Workspace | 6/8 | 0/1 | 0/6 | 0/2 | 0/1 | 0/1 | 6/19 (32%) |
 
@@ -24,7 +24,7 @@
 
 ## Phase 0
 
-[Phase 0 — Foundation and decisions](phases/phase-0.md): 52/72 xong · 6 đang làm · 0 bị chặn · 3 chưa có Ticket · exit gate 0/4.
+[Phase 0 — Foundation and decisions](phases/phase-0.md): 56/74 xong · 1 đang làm · 2 bị chặn · 3 chưa có Ticket · exit gate 0/4.
 
 ### Contract
 
@@ -68,10 +68,12 @@
 | CMS | UI hardening: shared formatters | [cms#01/02](../../cms/docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/02-shared-formatters.md) | ✅ done |
 | CMS | Stabilise slow tests that hit the 5 s timeout (`eslint.config.spec.ts`, `ProductListView.spec.ts`) | [cms#08/04](../../cms/docs/supporting/plan/tasks/done/08-phase-0-foundation/issues/04-test-timeouts.md) | ✅ done |
 | CMS | Guide to run the CMS locally and check the UI with a real login; Playwright MCP output in the repo | [cms#08/05](../../cms/docs/supporting/plan/tasks/done/08-phase-0-foundation/issues/05-local-ui-check-guide.md) | ✅ done |
-| CMS | ADRs in the shared format | [cms#11/01](../../cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/01-adr-format.md) | 🔵 doing (in-progress) |
-| CMS | Canonical docs match the code | [cms#11/02](../../cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/02-canonical-matches-code.md) | 🔵 doing (in-progress) |
-| CMS | Root files in Vietnamese; hooks described as they run | [cms#11/03](../../cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/03-root-files-vietnamese.md) | 🔵 doing (in-progress) |
-| CMS | Ticket status and index headers | [cms#11/04](../../cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/04-tracker-status-and-headers.md) | 🔵 doing (in-progress) |
+| CMS | ADRs in the shared format | [cms#11/01](../../cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/01-adr-format.md) | ✅ done |
+| CMS | Canonical docs match the code | [cms#11/02](../../cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/02-canonical-matches-code.md) | ✅ done |
+| CMS | Root files in Vietnamese; hooks described as they run | [cms#11/03](../../cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/03-root-files-vietnamese.md) | ✅ done |
+| CMS | Ticket status and index headers | [cms#11/04](../../cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/04-tracker-status-and-headers.md) | ✅ done |
+| CMS | Tests for the 7 mappers without a spec (ADR 0005) | [cms#11/05](../../cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/05-mapper-tests.md) | ⚪ todo (needs-triage) |
+| CMS | Decide the open umbrella issue of cms#10 | [cms#11/06](../../cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/06-close-docs-review-umbrella.md) | 🟠 blocked (chờ — (cần người quyết) (?)) |
 | CMS | Same as P0-FND-BE-CIGROUP for the CMS CI | chưa có, viết trước Phase 0 | 🔴 chưa có Ticket |
 | Storefront | Pin the latest Contract Version; one `/api/v1` client: auth header, one refresh on 401, cookie, per-request SSR session | [storefront#54](../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/done/54-api-client-foundation/spec.md) | ✅ done |
 | Storefront | No MSW in a production build; Playwright project on a real Backend | [storefront#55](../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/done/55-mock-boundary-real-backend-e2e/spec.md) | ✅ done |
@@ -85,7 +87,7 @@
 | Storefront | Git tests strip the `GIT_*` variables a hook sets, so a push from a worktree neither fails nor writes into the real repository | [storefront#63](../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/todo/63-git-tests-ignore-hook-env/spec.md) | ⚪ todo |
 | Storefront | Screen code of the `(auth)` routes in one group-level `(auth)/_lib`; `src/modules/auth` keeps the session, store and service; before 50 | [storefront#64](../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/done/64-auth-route-group-lib/spec.md) | ✅ done |
 | Storefront | Backend code placed by who uses it (ADR 0004): `src/shared/api/` for what several routes use, route `_lib` for one route, MSW in `src/testing/msw/`; no `src/integrations` or `src/layouts`; before 50–53 | [storefront#65](../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/done/65-backend-code-shared-or-module/spec.md) | ✅ done |
-| Storefront | ADRs in the shared format; root files and canonical docs no longer point at removed folders | [storefront#79](../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/todo/79-docs-normalization/spec.md) | 🔵 doing (in-progress) (chờ — (khuôn ADR ở workspace#07 (?), merge theo thứ tự nào cũng được) (?)) |
+| Storefront | ADRs in the shared format; root files and canonical docs no longer point at removed folders | [storefront#79](../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/todo/79-docs-normalization/spec.md) | 🟠 blocked (chờ — (khuôn ADR ở workspace#07 (?), merge theo thứ tự nào cũng được) (?)) |
 | Storefront | Same as P0-FND-BE-CIGROUP for the Storefront CI (tooling group runs `lint:tooling`, `test:tooling`, scripts typecheck) | chưa có, viết trước Phase 0 | 🔴 chưa có Ticket |
 | Workspace | Tests for `scripts/audit.mjs`, on Linux and Windows | [workspace#02](../plan/tasks/done/02-audit-tests/spec.md) | ✅ done |
 | Workspace | Open sync PRs when `shared/` changes; one source for required checks; alert on red scheduled runs | [workspace#03](../plan/tasks/todo/03-shared-sync-automation/spec.md) | ⚪ todo (ready-for-agent) |
