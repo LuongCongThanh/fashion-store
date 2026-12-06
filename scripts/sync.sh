@@ -14,7 +14,7 @@
 # installs the skills in shared/skills.txt, copies every file in shared/agents/
 # (workspace.md, docs-structure.md, git-flow.md) to docs/agents/, copies the Git
 # tooling in shared/git/ (hooks, commitlint, policy, PR template, PR workflows, Dependabot
-# config) and commits. A file named <name>.<repository>.<extension> beside a shared file
+# config), lists the copies and the shared skill folders in .prettierignore, and commits. A file named <name>.<repository>.<extension> beside a shared file
 # replaces it for that repository only.
 # SKIP_SKILLS=1 skips the skill installation. SYNC_BRANCH=<name> commits on that branch
 # instead and stops if it already exists, so a named branch is never overwritten.
@@ -82,6 +82,22 @@ copy_shared_files() {
   fi
   for pair in "${SHARED_FILES[@]}"; do
     grep -qxF "${pair#*:}" "$dir/.prettierignore" || echo "${pair#*:}" >>"$dir/.prettierignore"
+  done
+}
+
+# The shared skills are external: their skills-lock.json hash is of the upstream bytes, so the
+# repository's Prettier must not touch them or their mirrors (Storefront ADR 0002).
+ignore_shared_skills() {
+  local dir=$1 line skill folder marker='# Skills from the fashion-store workspace (shared/skills.txt): keep identical to upstream.'
+  touch "$dir/.prettierignore"
+  if ! grep -qxF "$marker" "$dir/.prettierignore"; then
+    { echo; echo "$marker"; } >>"$dir/.prettierignore"
+  fi
+  for line in "${skills[@]}"; do
+    read -r _ skill <<<"$line"
+    for folder in .agents/skills .claude/skills .github/skills; do
+      grep -qxF "$folder/$skill/" "$dir/.prettierignore" || echo "$folder/$skill/" >>"$dir/.prettierignore"
+    done
   done
 }
 
@@ -156,6 +172,7 @@ for repo in "${repos[@]}"; do
 
   # One Git flow for every repository (workspace ADR 0005).
   copy_shared_files "$dir"
+  ignore_shared_skills "$dir"
   # The shared pre-commit hook runs this script, so the sync commit itself passes the hooks.
   (cd "$dir" && node -e "
     const fs = require('fs');
