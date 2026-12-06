@@ -3,7 +3,7 @@ status: accepted
 date: 2026-11-29
 implementation: done
 supersedes: []
-superseded-by: [0007]
+superseded-by: [0007, 0008]
 ---
 
 # One `docs/` folder standard for every repository
@@ -14,7 +14,7 @@ The Backend, CMS and Storefront grew their `docs/` folders separately, so the sa
 
 ## Quyết định
 
-We fixed one layout, written in `shared/agents/docs-structure.md` and synced into each repository's `docs/agents/`. Every repository uses the same folder names and the same Ticket file set. Each repository's `docs/README.md` lists what only it has. ~~Content and its language stay as each repository wrote them.~~ Thay bởi ADR 0007 (2026-12-04): lời văn tài liệu viết tiếng Việt. ADR 0007 cũng thay phần cây thư mục.
+We fixed one layout, written in `shared/agents/docs-structure.md` and synced into each repository's `docs/agents/`. Every repository uses the same folder names and the same Ticket file set. (Ghi chú 2026-12-07: bộ file Ticket thay bởi ADR 0008: mỗi Ticket là một file.) Each repository's `docs/README.md` lists what only it has. ~~Content and its language stay as each repository wrote them.~~ Thay bởi ADR 0007 (2026-12-04): lời văn tài liệu viết tiếng Việt. ADR 0007 cũng thay phần cây thư mục.
 
 ## Các phương án đã cân nhắc
 
@@ -25,5 +25,5 @@ We fixed one layout, written in `shared/agents/docs-structure.md` and synced int
 ## Hệ quả
 
 - Moving the documents breaks links in old GitHub issues and PRs. Links inside the repositories are fixed in the same PR, and no redirect files are left behind.
-- A Ticket's `spec.md` is the source of its status in every repository.
+- A Ticket's `spec.md` is the source of its status in every repository. (Ghi chú 2026-12-07: thay bởi ADR 0008: file Ticket là nguồn trạng thái.)
 - Only the Storefront checks its docs automatically today (`docs:check`). A check for the other repositories is separate work. (Ghi chú 2026-12-07: CMS có `docs:check`, workspace có `scripts/check-docs.mjs`.)
