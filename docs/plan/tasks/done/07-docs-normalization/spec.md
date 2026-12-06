@@ -32,10 +32,12 @@ Work Item `P0-DOC-WS` trong [Phase 0](../../../../business-implementation/phases
 5. `docs/README.md`: thêm bảng hai nhóm và mục lục đủ; ghi ở "Khác biệt của repo này" rằng `docs/` chưa dời cây mới và trỏ tới workspace#08.
 6. Làm sạch dữ liệu riêng: bỏ path máy khỏi inventory và retro, gộp `skills-tong-hop.md` vào `research/agent-skills-inventory.md`, bỏ hồ sơ cá nhân khỏi repo. Git history vẫn giữ bản cũ; ghi điều đó trong PR.
 7. Viết workspace#08 (dời `docs/` sang cây mới), trạng thái `todo`.
+8. Dịch các file gốc `AGENTS.md`, `GLOSSARY.md` và `e2e/README.md` sang tiếng Việt (thuật ngữ giữ tên tiếng Anh). Viết workspace#10 cho việc dịch `docs/business-implementation/`, làm sau workspace#08.
 
 ## Ngoài phạm vi
 
 - Không dịch lời văn ADR 0001–0006.
+- Không dịch retro và report có ngày (`research/retros/`, `business-implementation/reports/`): đó là bản ghi lịch sử, giữ như ADR cũ.
 - Không thêm kiểm tra ADR vào `check-docs.mjs` (đó là PR `feat` riêng).
 - Không tự chạy `scripts/sync.sh --pr`; người dùng chạy sau khi PR merge.
 
@@ -47,3 +49,4 @@ Work Item `P0-DOC-WS` trong [Phase 0](../../../../business-implementation/phases
 - [ ] `node scripts/audit.mjs --strict` qua. Chưa đạt: 6 Ticket mở có từ trước nằm ngoài kế hoạch (cms#10/01, storefront#70, 71, 75, 77, 78); Ticket này không thêm lỗi mới. Xử lý ở Ticket của từng repo.
 - [x] `grep -rn "/Users/\|~/\.claude\|~/\.cursor" docs/` không còn kết quả.
 - [x] workspace#08 có trong `docs/plan/README.md` và Phase 0.
+- [x] `AGENTS.md`, `GLOSSARY.md`, `e2e/README.md` viết tiếng Việt; workspace#10 có trong `docs/plan/README.md` và Phase 0.

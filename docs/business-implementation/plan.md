@@ -2,29 +2,29 @@
 
 > Sinh bởi `node scripts/audit.mjs` ngày 2026-12-07: không sửa tay. Sửa bảng Work breakdown trong `phases/` (cột Feature) hoặc `features.md`, rồi chạy lại. Trạng thái lấy từ file Ticket của từng repo tại lúc sinh. Thứ tự và các đợt: [Execution plan](roadmap.md#execution-plan).
 
-**Toàn MVP:** 63/159 việc xong (40%) · 2 đang làm · 23 bị chặn · 24 chưa có Ticket.
+**Toàn MVP:** 63/165 việc xong (38%) · 2 đang làm · 24 bị chặn · 24 chưa có Ticket.
 
 | Phase | Tiến độ | Xong | Đang làm | Todo | Bị chặn | Chưa có Ticket | Carry-over còn mở | Exit gate |
 |---|---|---|---|---|---|---|---|---|
-| [0](#phase-0) Foundation and decisions | `████████░░` 77% | 57 | 0 | 12 | 2 | 3 | 2 | 0/4 |
+| [0](#phase-0) Foundation and decisions | `████████░░` 75% | 57 | 0 | 13 | 3 | 3 | 2 | 0/4 |
 | [1](#phase-1) Catalog Features | `░░░░░░░░░░` 0% | 0 | 1 | 9 | 2 | 0 | 8 | 0/6 |
-| [2](#phase-2) Catalog to COD across repositories | `█░░░░░░░░░` 6% | 2 | 0 | 19 | 11 | 2 | 2 | 0/5 |
-| [3](#phase-3) Online payment and GHN | `█░░░░░░░░░` 8% | 1 | 1 | 2 | 3 | 6 | 4 | 0/7 |
+| [2](#phase-2) Catalog to COD across repositories | `█░░░░░░░░░` 5% | 2 | 0 | 22 | 11 | 2 | 2 | 0/5 |
+| [3](#phase-3) Online payment and GHN | `█░░░░░░░░░` 7% | 1 | 1 | 3 | 3 | 6 | 4 | 0/7 |
 | [4](#phase-4) After-sales, notifications and compliance | `██░░░░░░░░` 17% | 3 | 0 | 3 | 4 | 8 | 6 | 0/6 |
 | [5](#phase-5) Production readiness and go-live | `░░░░░░░░░░` 0% | 0 | 0 | 2 | 1 | 5 | 2 | 0/6 |
 
 | Repo | P0 | P1 | P2 | P3 | P4 | P5 | Tổng |
 |---|---|---|---|---|---|---|---|
-| Backend | 15/19 | 0/4 | 0/15 | 0/5 | 0/5 | 0/2 | 15/50 (30%) |
+| Backend | 15/20 | 0/4 | 0/18 | 0/6 | 0/5 | 0/2 | 15/55 (27%) |
 | CMS | 29/33 | 0/6 | 2/8 | 0/2 | 3/9 | 0/3 | 34/61 (56%) |
 | Storefront | 7/14 | 0/1 | 0/5 | 1/4 | 0/3 | 0/2 | 8/29 (28%) |
-| Workspace | 6/8 | 0/1 | 0/6 | 0/2 | 0/1 | 0/1 | 6/19 (32%) |
+| Workspace | 6/9 | 0/1 | 0/6 | 0/2 | 0/1 | 0/1 | 6/20 (30%) |
 
 **Contract Version:** mới nhất `openapi-v0.9.0`; CMS pin `openapi-v0.9.0` ✅, Storefront pin `openapi-v0.9.0` ✅.
 
 ## Phase 0
 
-[Phase 0 — Foundation and decisions](phases/phase-0.md): 57/74 xong · 0 đang làm · 2 bị chặn · 3 chưa có Ticket · exit gate 0/4.
+[Phase 0 — Foundation and decisions](phases/phase-0.md): 57/76 xong · 0 đang làm · 3 bị chặn · 3 chưa có Ticket · exit gate 0/4.
 
 ### Contract
 
@@ -96,6 +96,7 @@
 | Workspace | `scripts/doctor` checks the developer machine | [workspace#06](../plan/tasks/done/06-doctor/spec.md) | ✅ done |
 | Workspace | Shared ADR format (frontmatter `status`, `date`, `implementation`); workspace docs match the repo; private data out of public docs | [workspace#07](../plan/tasks/done/07-docs-normalization/spec.md) | ✅ done |
 | Workspace | Move the workspace `docs/` to `canonical/` and `supporting/` (ADR 0007) | [workspace#08](../plan/tasks/todo/08-docs-canonical-supporting-move/spec.md) | ⚪ todo |
+| Workspace | Translate `docs/business-implementation/` to Vietnamese (ADR 0007 language rule) | [workspace#10](../plan/tasks/todo/10-business-implementation-vietnamese/spec.md) | 🟠 blocked (chờ 08-docs-canonical-supporting-move) |
 
 ### Checkout
 
@@ -103,6 +104,7 @@
 |---|---|---|---|
 | Backend | The quote fingerprint leaves stock out, so one order does not make every other open quote stale (found by be-demo#63) (cho F09) | [be-demo#75](../../be-demo/docs/supporting/plan/tasks/done/75-quote-fingerprint-without-stock/spec.md) | ✅ done |
 | Backend | Checkout locks the cart and sets `CHECKED_OUT` after the order (ADR 0009; found by be-demo#85) (cho F09) | [be-demo#87](../../be-demo/docs/supporting/plan/tasks/todo/87-checkout-locks-and-closes-cart/spec.md) | ⚪ todo |
+| Backend | Drop the unused `PaymentModule` import from `CheckoutModule` (found by be-demo#85; `wontfix` if be-demo#29 part 02 starts first) (cho F09) | [be-demo#92](../../be-demo/docs/supporting/plan/tasks/todo/92-checkout-drop-payment-import/spec.md) | ⚪ todo |
 
 ### Returns
 
@@ -156,6 +158,7 @@
 | CMS | 0 | Restructure: Categories and options | [cms#06/08](../../cms/docs/supporting/plan/tasks/done/06-cms-architecture-design/issues/08-categories-options.md) | ✅ done |
 | CMS | 1 | Accept the CMS catalog workflow on the real API, every call-site typed | [cms#07/01](../../cms/docs/supporting/plan/tasks/todo/07-mvp-api-integration/issues/01-catalog-acceptance.md) | ⚪ todo (needs-triage) |
 | CMS | 1 | Category handoff acceptance across the three repositories | [category-e2e/06](../../cms/docs/supporting/plan/initiatives/category-end-to-end/issues/06-handoff-acceptance.md) | ⚪ todo (open) |
+| Backend | 2 | Audit log for every back-office write: Catalog, Voucher, Sale Price, Inventory (ADR 0005; found by be-demo#85) | [be-demo#89](../../be-demo/docs/supporting/plan/tasks/todo/89-back-office-audit-logs/spec.md) | ⚪ todo |
 
 ### F02 Staff authors a Product: Variants, sizes/colours, images, `draft` → `active` → `archived`
 
@@ -165,6 +168,7 @@
 | CMS | 0 | Restructure: Products pilot | [cms#06/07](../../cms/docs/supporting/plan/tasks/done/06-cms-architecture-design/issues/07-products-pilot.md) | ✅ done |
 | Backend | 1 | Each colour keeps its own primary image: drop the old one-primary-per-Product index (found by be-demo#64) | [be-demo#76](../../be-demo/docs/supporting/plan/tasks/todo/76-drop-one-primary-per-product-index/spec.md) | ⚪ todo |
 | CMS | 1 | Accept the CMS catalog workflow on the real API, every call-site typed | [cms#07/01](../../cms/docs/supporting/plan/tasks/todo/07-mvp-api-integration/issues/01-catalog-acceptance.md) | ⚪ todo (needs-triage) |
+| Backend | 2 | Audit log for every back-office write: Catalog, Voucher, Sale Price, Inventory (ADR 0005; found by be-demo#85) | [be-demo#89](../../be-demo/docs/supporting/plan/tasks/todo/89-back-office-audit-logs/spec.md) | ⚪ todo |
 
 ### F03 Staff schedules Sale Prices
 
@@ -174,6 +178,7 @@
 | CMS | 0 | Restructure: Products pilot | [cms#06/07](../../cms/docs/supporting/plan/tasks/done/06-cms-architecture-design/issues/07-products-pilot.md) | ✅ done |
 | Backend | 1 | Lock Variants in id order when editing Sale Prices (deadlock) | [be-demo#55](../../be-demo/docs/supporting/plan/tasks/todo/55-ordered-variant-locks/spec.md) | ⚪ todo |
 | Storefront | 1 | Accept the SSR catalog routes (storefront#45–48) against the catalog workflow | [storefront#49](../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/todo/49-catalog-real-api-acceptance/spec.md) | ⚪ todo |
+| Backend | 2 | Audit log for every back-office write: Catalog, Voucher, Sale Price, Inventory (ADR 0005; found by be-demo#85) | [be-demo#89](../../be-demo/docs/supporting/plan/tasks/todo/89-back-office-audit-logs/spec.md) | ⚪ todo |
 
 ### F04 Shopper browses Home, Category, search and PDP
 
@@ -210,7 +215,7 @@
 
 ## Phase 2
 
-[Phase 2 — Catalog to COD across repositories](phases/phase-2.md): 2/34 xong · 0 đang làm · 11 bị chặn · 2 chưa có Ticket · exit gate 0/5.
+[Phase 2 — Catalog to COD across repositories](phases/phase-2.md): 2/37 xong · 0 đang làm · 11 bị chặn · 2 chưa có Ticket · exit gate 0/5.
 
 ### F05 Staff logs in, keeps the session, manages accounts and roles
 
@@ -237,6 +242,7 @@
 |---|---|---|---|---|
 | Backend | 0 | e2e: Sale Price and Voucher admin | [be-demo#60](../../be-demo/docs/supporting/plan/tasks/done/60-sale-price-voucher-e2e/spec.md) | ✅ done |
 | CMS | 0 | Restructure: Vouchers (API already in v0.7.1) | [cms#06/10](../../cms/docs/supporting/plan/tasks/done/06-cms-architecture-design/issues/10-vouchers.md) | ✅ done |
+| Backend | 2 | Audit log for every back-office write: Catalog, Voucher, Sale Price, Inventory (ADR 0005; found by be-demo#85) | [be-demo#89](../../be-demo/docs/supporting/plan/tasks/todo/89-back-office-audit-logs/spec.md) | ⚪ todo |
 | CMS | 2 | Accept Voucher management on the real API, every call-site typed | [cms#07/05](../../cms/docs/supporting/plan/tasks/todo/07-mvp-api-integration/issues/05-voucher-acceptance.md) | 🟠 blocked (chờ 02) |
 
 ### F08 Shopper keeps a cart: Guest cookie, merge on login, availability
@@ -249,6 +255,7 @@
 | Backend | 2 | The cart refuses a Variant whose Product is not `ACTIVE` (found by be-demo#59) | [be-demo#70](../../be-demo/docs/supporting/plan/tasks/todo/70-cart-rejects-inactive-product/spec.md) | ⚪ todo |
 | Backend | 2 | An expired guest cart session gives a new empty cart, not 409 (found by be-demo#59) | [be-demo#71](../../be-demo/docs/supporting/plan/tasks/todo/71-expired-guest-cart-session/spec.md) | ⚪ todo |
 | Backend | 2 | A cart `itemId` that is not a UUID is 404 or 400, not 500 (found by be-demo#59) | [be-demo#72](../../be-demo/docs/supporting/plan/tasks/todo/72-cart-item-id-uuid/spec.md) | ⚪ todo |
+| Backend | 2 | Store a hash of the guest cart `sessionId`, not the raw value (found by be-demo#85) | [be-demo#90](../../be-demo/docs/supporting/plan/tasks/todo/90-hash-guest-cart-session/spec.md) | ⚪ todo |
 | Storefront | 2 | Server cart, Guest cookie, login merge, Add to Cart by Backend availability | [storefront#51](../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/todo/51-server-cart/spec.md) | ⚪ todo |
 | Workspace | 2 | J4: Guest cart merges on login | J4 | ⚪ todo (Chờ Storefront nối API) |
 
@@ -258,7 +265,9 @@
 |---|---|---|---|---|
 | Backend | 0 | The quote fingerprint leaves stock out, so one order does not make every other open quote stale (found by be-demo#63) | [be-demo#75](../../be-demo/docs/supporting/plan/tasks/done/75-quote-fingerprint-without-stock/spec.md) | ✅ done |
 | Backend | 0 | Checkout locks the cart and sets `CHECKED_OUT` after the order (ADR 0009; found by be-demo#85) | [be-demo#87](../../be-demo/docs/supporting/plan/tasks/todo/87-checkout-locks-and-closes-cart/spec.md) | ⚪ todo |
+| Backend | 0 | Drop the unused `PaymentModule` import from `CheckoutModule` (found by be-demo#85; `wontfix` if be-demo#29 part 02 starts first) | [be-demo#92](../../be-demo/docs/supporting/plan/tasks/todo/92-checkout-drop-payment-import/spec.md) | ⚪ todo |
 | Backend | 1 | Record stock movements when an order takes stock | [be-demo#51](../../be-demo/docs/supporting/plan/tasks/todo/51-order-stock-movements/spec.md) | ⚪ todo |
+| Backend | 2 | A duplicate order number is generated again instead of failing the order (found by be-demo#85) | [be-demo#91](../../be-demo/docs/supporting/plan/tasks/todo/91-retry-order-number-conflict/spec.md) | ⚪ todo |
 | Storefront | 2 | Quote, Voucher, consent/invoice data and idempotent COD placement | [storefront#52](../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/todo/52-cod-checkout-real-api/spec.md) | ⚪ todo |
 | Workspace | 2 | J1: Guest cart → quote → COD (double submit) | J1 | ⚪ todo (Chờ Storefront nối API) |
 | Workspace | 2 | J2: price or stock changes between quote and order | J2 | ⚪ todo (Chờ Storefront nối API) |
@@ -315,13 +324,14 @@
 
 ## Phase 3
 
-[Phase 3 — Online payment and GHN](phases/phase-3.md): 1/13 xong · 1 đang làm · 3 bị chặn · 6 chưa có Ticket · exit gate 0/7.
+[Phase 3 — Online payment and GHN](phases/phase-3.md): 1/14 xong · 1 đang làm · 3 bị chặn · 6 chưa có Ticket · exit gate 0/7.
 
 ### F13 Buyer pays online (VNPay/MoMo), retries, Backend reconciles
 
 | Repo | Phase | Làm gì | Ticket | Trạng thái |
 |---|---|---|---|---|
 | Backend | 3 | VNPay/MoMo attempts, retries, authenticated IPN, reconciliation | [be-demo#29](../../be-demo/docs/supporting/plan/tasks/todo/29-online-payment/spec.md) | 🔵 doing (in-progress) |
+| Backend | 3 | Reservation rows (`inventory_reservations`) per ADR 0003; drop the `reserved_quantity` counter (before be-demo#29 part 02) | [be-demo#88](../../be-demo/docs/supporting/plan/tasks/todo/88-inventory-reservation-rows/spec.md) | ⚪ todo |
 | CMS | 3 | Payment/COD details and reconciliation state | chưa có, viết trước Phase 3 | 🔴 chưa có Ticket |
 | Storefront | 3 | VNPay/MoMo create/return UX; read payment state from Backend | chưa có, viết trước Phase 3 | 🔴 chưa có Ticket |
 | Workspace | 3 | J6: VNPay fails → retry with MoMo → duplicate IPN | J6 | ⚪ todo (Chưa build (task 29)) |
@@ -468,7 +478,7 @@ Mọi Ticket mở phải thuộc một Phase. Thêm nó vào Work breakdown (Car
 
 Chỉ việc đã bắt đầu trước quy tắc 2026-12-01 (be-demo#29) được giữ; việc mới phải đợi các Phase trước của cùng repo hết việc làm được.
 
-- P3-PAY-BE be-demo#29 (Phase 3) đang làm trong khi Backend còn 15 việc làm được ở Phase trước: P0-IDN-BE-57, P0-CLK-BE, P0-CHK-BE-87, P1-INV-BE, P1-IDN-BE-54, P1-CAT-BE-76, P1-PRC-BE-55, P2-ORD-BE-30, P2-CRT-BE-69, P2-CRT-BE-70, P2-CRT-BE-71, P2-CRT-BE-72, P2-INV-BE-73, P2-IDN-BE-74, P2-OFR-BE-79
+- P3-PAY-BE be-demo#29 (Phase 3) đang làm trong khi Backend còn 19 việc làm được ở Phase trước: P0-IDN-BE-57, P0-CLK-BE, P0-CHK-BE-87, P0-CHK-BE-92, P1-INV-BE, P1-IDN-BE-54, P1-CAT-BE-76, P1-PRC-BE-55, P2-ORD-BE-30, P2-CRT-BE-69, P2-CRT-BE-70, P2-CRT-BE-71, P2-CRT-BE-72, P2-INV-BE-73, P2-IDN-BE-74, P2-AUD-BE-89, P2-CRT-BE-90, P2-ORD-BE-91, P2-OFR-BE-79
 
 ### Cảnh báo (0)
 

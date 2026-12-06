@@ -93,9 +93,11 @@ What counts as a foundation, and the two exceptions to "foundation first" (be-de
 | P0-FND-WS-DOCTOR | Foundation | Workspace | `scripts/doctor` checks the developer machine | [workspace#06][ws-06] |  | — |
 | P0-DOC-WS | Foundation | Workspace | Shared ADR format (frontmatter `status`, `date`, `implementation`); workspace docs match the repo; private data out of public docs | [workspace#07][ws-07] |  | — |
 | P0-DOC-WS-MOVE | Foundation | Workspace | Move the workspace `docs/` to `canonical/` and `supporting/` (ADR 0007) | [workspace#08][ws-08] |  | — |
+| P0-DOC-WS-LANG | Foundation | Workspace | Translate `docs/business-implementation/` to Vietnamese (ADR 0007 language rule) | [workspace#10][ws-10] |  | — |
 | P0-DOC-BE | Foundation | Backend | ADRs in the shared format with implementation status; canonical docs that contradict the code fixed or marked not implemented | [be-demo#85][be-85] |  | — |
 | P0-CLK-BE | Foundation | Backend | `Clock` port for time-based rules (ADR 0016) | [be-demo#86][be-86] |  | — |
 | P0-CHK-BE-87 | Checkout | Backend | Checkout locks the cart and sets `CHECKED_OUT` after the order (ADR 0009; found by be-demo#85) | [be-demo#87][be-87] |  | F09 |
+| P0-CHK-BE-92 | Checkout | Backend | Drop the unused `PaymentModule` import from `CheckoutModule` (found by be-demo#85; `wontfix` if be-demo#29 part 02 starts first) | [be-demo#92][be-92] |  | F09 |
 | P0-DOC-CMS-01 | Foundation | CMS | ADRs in the shared format | [cms#11/01][cms-11-01] |  | — |
 | P0-DOC-CMS-02 | Foundation | CMS | Canonical docs match the code | [cms#11/02][cms-11-02] |  | — |
 | P0-DOC-CMS-03 | Foundation | CMS | Root files in Vietnamese; hooks described as they run | [cms#11/03][cms-11-03] |  | — |
@@ -235,9 +237,11 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 [ws-06]: ../../plan/tasks/done/06-doctor/spec.md
 [ws-07]: ../../plan/tasks/done/07-docs-normalization/spec.md
 [ws-08]: ../../plan/tasks/todo/08-docs-canonical-supporting-move/spec.md
+[ws-10]: ../../plan/tasks/todo/10-business-implementation-vietnamese/spec.md
 [be-85]: ../../../be-demo/docs/supporting/plan/tasks/done/85-docs-normalization/spec.md
 [be-86]: ../../../be-demo/docs/supporting/plan/tasks/todo/86-clock-port/spec.md
 [be-87]: ../../../be-demo/docs/supporting/plan/tasks/todo/87-checkout-locks-and-closes-cart/spec.md
+[be-92]: ../../../be-demo/docs/supporting/plan/tasks/todo/92-checkout-drop-payment-import/spec.md
 [cms-11-01]: ../../../cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/01-adr-format.md
 [cms-11-02]: ../../../cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/02-canonical-matches-code.md
 [cms-11-03]: ../../../cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/03-root-files-vietnamese.md
