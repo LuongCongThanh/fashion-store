@@ -14,7 +14,7 @@ Quy ước giống Backend: thư mục `tasks/{todo,done,wontfix}/NN-<slug>/spec
 | 06 | [`scripts/doctor` kiểm môi trường máy dev](tasks/done/06-doctor/spec.md) | done |
 | 07 | [Chuẩn hoá tài liệu workspace và khuôn ADR chung](tasks/done/07-docs-normalization/spec.md) | done |
 | 08 | [Dời `docs/` của workspace sang `canonical/` và `supporting/`](tasks/todo/08-docs-canonical-supporting-move/spec.md) | todo |
-| 09 | [`sync.sh` thêm skill dùng chung vào `.prettierignore` của mọi repo](tasks/todo/09-prettierignore-shared-skills/spec.md) | in-progress |
+| 09 | [`sync.sh` thêm skill dùng chung vào `.prettierignore` của mọi repo](tasks/done/09-prettierignore-shared-skills/spec.md) | done |
 | 10 | [Dịch `docs/business-implementation/` sang tiếng Việt](tasks/todo/10-business-implementation-vietnamese/spec.md) | todo |
 
 ## Thứ tự thực hiện
