@@ -2,7 +2,7 @@
 
 > **Tài liệu bổ trợ**: chỉ tham khảo, không phải luật.
 
-Effort cms#01 chuyển về workspace ở workspace#24: spec, tài liệu kèm và issue còn mở ở [69-ui-ux-hardening](../../../../../../../docs/supporting/plan/tasks/todo/69-ui-ux-hardening.md). Thư mục này giữ các issue đã xong, để Phase và lịch sử còn trỏ được tới chúng.
+Effort cms#01 chuyển về workspace ở workspace#24: spec, tài liệu kèm và issue còn mở ở [69-ui-ux-hardening](../../../../../../../../docs/supporting/plan/tasks/todo/69-ui-ux-hardening.md). Thư mục này giữ các issue đã xong, để Phase và lịch sử còn trỏ được tới chúng.
 
 - [01-reconcile-inventory-baseline](issues/01-reconcile-inventory-baseline.md)
 - [02-shared-formatters](issues/02-shared-formatters.md)

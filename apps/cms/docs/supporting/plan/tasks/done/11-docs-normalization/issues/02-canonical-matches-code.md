@@ -8,7 +8,7 @@ Status: done
 
 - [x] `architecture/app-capabilities.md`: chỉ giữ những gì đã có (`buildNavigation`, `useUnsavedGuard`, dev tools). Chuyển phần chưa có sang `docs/supporting/research/`, ghi rõ là đề xuất. Sửa dòng "Navigation" ở `conventions/README.md:24`.
 - [x] `architecture/http-session.md:17,41,42`: mô tả đúng `createXxxApi(http)` cùng `useXxxApi()`; bỏ câu slice 07–14 đã cũ; sửa tên file `runtime.spec.ts`.
-- [x] Luật test mapper (ADR 0005:16, `data-flow.md:29,44`): giữ luật, ghi rõ hiện mới có `auth.mapper.spec.ts`, và mở issue bổ sung test. Đã mở [issue 05](../../../../../../../../docs/supporting/plan/tasks/todo/86-mapper-tests.md).
+- [x] Luật test mapper (ADR 0005:16, `data-flow.md:29,44`): giữ luật, ghi rõ hiện mới có `auth.mapper.spec.ts`, và mở issue bổ sung test. Đã mở [issue 05](../../../../../../../../../docs/supporting/plan/tasks/todo/86-mapper-tests.md).
 - [x] `module-boundaries.md:44`: bỏ ý component sanitize DOMPurify, hoặc ghi rõ "chưa có, `v-html` bị cấm".
 - [x] `project-structure.md:21`: PWA nằm ở `src/pwa`.
 - [x] `testing/strategy.md:3,29`, `traceability.md:3,5`: sửa path sang workspace `docs/testing/` và `be-demo/docs/canonical/business/`; bỏ câu lặp; dùng tên file hiện tại.
