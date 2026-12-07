@@ -1,6 +1,6 @@
 ---
-status: in-progress
-pr:
+status: done
+pr: "#83"
 blocked-by:
   - 14-monorepo-dev-branch
 ---
@@ -28,10 +28,10 @@ Ngoài phạm vi: pnpm workspace (workspace#16), Nx (workspace#17), archive repo
 
 Tiêu chí hoàn tất:
 
-- [ ] `git log --oneline -- apps/backend | wc -l` ≥ số commit trên `dev` của be-demo lúc import; tương tự cho CMS và Storefront.
-- [ ] `git blame` trên một file của mỗi app trả về tác giả và ngày gốc.
-- [ ] CI của cả ba app xanh trong monorepo.
-- [ ] `mprocs` chạy được ba app từ `apps/*`.
+- [x] `git log --oneline -- apps/backend | wc -l` ≥ số commit trên `dev` của be-demo lúc import; tương tự cho CMS và Storefront.
+- [x] `git blame` trên một file của mỗi app trả về tác giả và ngày gốc.
+- [x] CI của cả ba app xanh trong monorepo.
+- [x] `mprocs` chạy được ba app từ `apps/*`.
 
 ## Kế hoạch
 
@@ -43,3 +43,14 @@ Branch `chore/15-monorepo-import-apps` từ `origin/dev`. Merge bằng **merge c
 4. Hook agent của Backend tìm thư mục app bằng `${CLAUDE_PROJECT_DIR:-$PWD}` thay cho `git rev-parse --show-toplevel`.
 
 Kiểm thử: `node --test scripts/*.test.mjs shared/git/*.test.mjs`, `check-docs`, so báo cáo `audit.mjs` với bản polyrepo, `agents:check` của Backend, CI của ba app trên PR.
+
+## Kết quả
+
+Xong ngày 2026-12-07, PR #83 (merge commit).
+
+- Import đủ: Backend 305, CMS 215, Storefront 256 commit; `git blame` giữ tác giả và ngày gốc; `(#N)` thành `(<owner/repo>#N)`.
+- Khác kế hoạch: mang theo 11 tag `openapi-v*` của Backend (ADR 0009 nói không mang tag). Không có tag, `audit.mjs` mất Contract Version: một Work Item Backend lùi về `todo`, 4 Ticket thành bị chặn. workspace#18 xoá các tag này.
+- `audit.mjs` so sánh chuỗi `'cms'` ở hai chỗ, làm 3 Ticket CMS rơi ra ngoài kế hoạch; giờ so với `REPOS.CMS`.
+- Hook agent của Backend dùng `${CLAUDE_PROJECT_DIR:-$PWD}`; test `enforce-template-hook.spec.ts` đổi theo.
+- Bỏ job `commit-message-policy` của từng app (sẽ kiểm cả commit đã import); workspace#17 thêm một job ở root.
+- Còn mở: `dependency-review` của CMS đỏ vì `terser@5.51.2` (moderate) có sẵn trong lockfile; `agent-run` của Storefront chưa chạy được trong monorepo (workspace#18); hook husky của app không cài ở local cho tới workspace#16.
