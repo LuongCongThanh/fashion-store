@@ -1,19 +1,8 @@
-# Each app this commit touches runs its own checks from its folder. lint-staged then runs once from
-# the root: it applies each app's own lint-staged config to that app's staged files (ADR 0009).
-apps=$(git diff --cached --name-only | sed -n 's#^\(apps/[^/]*\)/.*#\1#p' | sort -u)
-
-for app in $apps; do
-  [ -f "$app/package.json" ] || continue
-  echo "pre-commit: $app"
-  (
-    # git gives the hook GIT_DIR (and GIT_INDEX_FILE) without GIT_WORK_TREE, so from the app folder
-    # git would take that folder as the worktree top and print root-relative paths; agents:check
-    # reads `git ls-files` relative to the app. The app checks read the working tree, not the index.
-    unset GIT_DIR GIT_INDEX_FILE
-    cd "$app" || exit 1
-    has() { node -e "process.exit(require('./package.json').scripts?.['$1'] ? 0 : 1)"; }
-    if has agents:check; then pnpm run agents:check || exit 1; fi
-  ) || exit 1
-done
+# The agent skills and hooks are copies of one source (scripts/skills.mjs, workspace#111); check them when the commit
+# touches any. lint-staged then runs once from the root: it applies each app's own lint-staged config to that app's
+# staged files (ADR 0009).
+if git diff --cached --name-only | grep -qE '(^|/)(\.agents/skills|\.claude/skills|\.github/skills|\.claude/hooks|\.codex/hooks)/|(^|/)skills-lock\.json$'; then
+  node scripts/skills.mjs check || exit 1
+fi
 
 pnpm exec lint-staged

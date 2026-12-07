@@ -13,7 +13,7 @@ Riêng Storefront:
 
 ## CI
 
-`.github/workflows/ci.yml` chạy trên mọi PR và khi push vào `main`/`dev`, gồm các job: Commit message policy, Documentation, Lint & format, OpenAPI contract, Typecheck, Unit tests, Tooling tests (Windows), Unit coverage, Production build, Production browser (Chromium). Build dùng URL placeholder công khai khai báo trong workflow; không cần credential production. Job OpenAPI contract cần truy cập nguồn contract đã pin. `pr-title.yml` kiểm tiêu đề PR; `pr-body.yml` kiểm các mục của template và AI attribution.
+CI là `ci.yml` và `pr.yml` ở `.github/workflows/` của root monorepo. `ci.yml` chỉ chạy job của Storefront khi code của nó bị ảnh hưởng: lint, typecheck, unit và tooling test, coverage, build (job `Affected`), `docs:check` và format (`Docs and format`), `test:tooling` trên Windows (`Windows`), build production rồi browser test (`Storefront production browser (Chromium)`). Build dùng URL placeholder công khai khai báo trong workflow; không cần credential production. `pr.yml` kiểm tiêu đề, commit và body PR. Danh sách job: [quality gates](../../docs/canonical/testing/quality-gates.md#job-ci).
 
 ## Quy trình làm việc
 

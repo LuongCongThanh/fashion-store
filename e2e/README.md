@@ -36,4 +36,4 @@ Khi test lỗi: `test-results/` giữ trace, video và ảnh chụp màn hình; 
 - `support/env.ts`: cổng, URL, Admin đã seed và biến môi trường của Backend.
 - `support/test.ts`: hàm `test` của bộ test, đính kèm log ứng dụng vào test bị lỗi.
 
-CI: `.github/workflows/e2e.yml` chạy hằng đêm trên nhánh `dev` của ba ứng dụng, và trên PR có đổi `e2e/`.
+CI: job `Full-stack journeys` của `.github/workflows/ci.yml` chạy hằng đêm, và trên PR có đổi code của một app hoặc `e2e/` (workspace#111).

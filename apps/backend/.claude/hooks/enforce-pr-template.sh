@@ -5,7 +5,7 @@
 #
 # Why: GitHub only pre-fills the template in the web UI. `gh pr create --body/--fill` bypasses it,
 # so PRs created by agents silently skipped the template and the pre-PR checks.
-# Keep REQUIRED in sync with .github/workflows/pr-body.yml and the template headings.
+# Keep REQUIRED in sync with scripts/git-policy.mjs (the PR body job of .github/workflows/pr.yml) and the template headings.
 
 HOOK_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd -- "$HOOK_DIR/../.." && pwd)"

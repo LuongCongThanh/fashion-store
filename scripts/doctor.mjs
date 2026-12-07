@@ -87,12 +87,11 @@ export function checkRepo(repo, { present, branch, porcelain }) {
   return changes ? warn(check, `${where}, ${changes} file chưa commit`) : ok(check, `${where}, sạch`);
 }
 
-// Windows: without symlinks the Backend's agent links are plain files and its pre-commit `agents:check` fails.
+// Windows: without symlinks an app's skill links in `.claude/skills` are plain files, so Claude Code misses those skills.
 export function checkSymlinks(repo, value) {
   const check = `core.symlinks của ${repo}`;
   if (value?.trim() === 'true') return ok(check, 'true');
-  const hook = repo === 'apps/backend' ? 'hook pre-commit `agents:check` của Backend sẽ fail' : 'link trong repo sẽ thành file thường';
-  return fail(check, `${value?.trim() || 'chưa đặt'}: ${hook}`, `git -C ${repo} config core.symlinks true && git -C ${repo} checkout -- .`);
+  return fail(check, `${value?.trim() || 'chưa đặt'}: link skill trong repo sẽ thành file thường`, `git -C ${repo} config core.symlinks true && git -C ${repo} checkout -- .`);
 }
 
 // Windows: Developer Mode lets git create symlinks without admin rights. `output` is from `reg query`.
@@ -101,7 +100,7 @@ export function checkDeveloperMode(output) {
   if (output && /AllowDevelopmentWithoutDevLicense\s+REG_DWORD\s+0x1\b/i.test(output)) return ok(check, 'bật');
   return fail(
     check,
-    'tắt: git không tạo được symlink, hook pre-commit `agents:check` của Backend sẽ fail',
+    'tắt: git không tạo được symlink, link skill trong repo sẽ thành file thường',
     'Settings > System > For developers > Developer Mode: On',
   );
 }

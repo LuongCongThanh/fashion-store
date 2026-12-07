@@ -1,0 +1,129 @@
+# The pull request itself (ADR 0005, workspace#111): its title, its commits, its body, and its assignee and type
+# label. The squash commit takes the title, so the title follows the same commitlint rules as every commit.
+# The commit types live once, in scripts/git-policy.mjs (COMMIT_TYPES), which commitlint and the label read.
+name: PR
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  title:
+    name: PR title and commits
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile --filter fashion-store
+      # Conventional Commits, a known type and scope, no AI tool names or attribution. Dependabot's titles use the
+      # `deps` scope, so they are checked for AI attribution only.
+      - name: Title
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          printf '%s\n' "$TITLE" > "$RUNNER_TEMP/pr-title.txt"
+          if [ "$AUTHOR" = 'dependabot[bot]' ]; then
+            node scripts/git-policy.mjs commit "$RUNNER_TEMP/pr-title.txt"
+          else
+            pnpm exec commitlint --verbose < "$RUNNER_TEMP/pr-title.txt"
+          fi
+      - name: A docs or test PR changes only what its type promises
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ github.event.pull_request.title }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          # The files API pages up to 3000 files; `gh pr diff` refuses a PR over 300.
+          gh api --paginate "repos/$REPO/pulls/$PR/files?per_page=100" --jq '.[].filename' > "$RUNNER_TEMP/pr-files.txt"
+          node scripts/git-policy.mjs changes "$RUNNER_TEMP/pr-files.txt" "$TITLE"
+      - name: Commits
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: pnpm exec commitlint --from "$BASE_SHA" --to "$HEAD_SHA" --verbose
+
+  body:
+    name: PR body
+    # Dependabot does not fill the PR template.
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: scripts
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Body follows .github/pull_request_template.md and its Type matches the title
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          printf '%s' "$BODY" > "$RUNNER_TEMP/pr-body.md"
+          node scripts/git-policy.mjs pr "$RUNNER_TEMP/pr-body.md" "$TITLE"
+
+  # Assigns the author and adds the `type:<type>` label. Not a required check.
+  triage:
+    name: PR triage
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.type == 'User'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: scripts
+      - name: Assign the author if no one is assigned
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          path="repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER"
+          count=$(gh api "$path" --jq '.assignees | length')
+          if [[ "$count" == 0 ]]; then
+            gh api --method POST "$path/assignees" -f "assignees[]=$PR_AUTHOR"
+          fi
+      - name: Add the Conventional Commit type label
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs';
+          import { execFileSync } from 'node:child_process';
+          import { COMMIT_TYPES, commitTypeOf } from './scripts/git-policy.mjs';
+
+          const { pull_request: pr, repository } = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
+          const path = `repos/${repository.full_name}/issues/${pr.number}`;
+          const api = (...args) => execFileSync('gh', ['api', ...args], { encoding: 'utf8' });
+          const current = JSON.parse(api(path));
+          const type = commitTypeOf(current.title);
+          if (COMMIT_TYPES.includes(type)) {
+            const label = `type:${type}`;
+            if (!current.labels.some(({ name }) => name === label)) api('--method', 'POST', `${path}/labels`, '-f', `labels[]=${label}`);
+          }
+          JS
