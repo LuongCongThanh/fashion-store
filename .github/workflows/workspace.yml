@@ -33,34 +33,19 @@ jobs:
           node scripts/doctor.mjs | tee "$RUNNER_TEMP/doctor.txt" || true
           grep -E '^[0-9]+ OK · [0-9]+ WARN · [0-9]+ FAIL$' "$RUNNER_TEMP/doctor.txt"
 
-  # Compares with the applications' dev branches, so it does not run on pull requests: a PR that
-  # changes shared/ may merge before or after the Sync PRs (scripts/sync.sh --pr).
+  # The applications live in apps/ (ADR 0009). Still off pull requests: `audit.mjs --strict` lists
+  # open Tickets outside the plan that predate the monorepo. The shared-file sync check is gone:
+  # the copies in apps/ are dropped with shared/ in workspace#18.
   cross-repo:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/checkout@v7
         with:
-          repository: LuongCongThanh/be-demo
-          ref: dev
-          path: be-demo
-          fetch-depth: 0
-      - uses: actions/checkout@v7
-        with:
-          repository: LuongCongThanh/fashion-store-cms
-          ref: dev
-          path: cms
-      - uses: actions/checkout@v7
-        with:
-          repository: LuongCongThanh/fe-ecommerce-nike-style
-          ref: dev
-          path: fe-ecommerce-nike-style
+          fetch-depth: 0 # audit.mjs reads the Backend's openapi-v* tags and origin/dev
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - name: Shared files are in sync in every repository
-        run: bash scripts/sync.sh --check
       - name: Every open Ticket belongs to a Phase
         run: node scripts/audit.mjs --stdout --strict > "$RUNNER_TEMP/audit.md"
       - name: Policy tests

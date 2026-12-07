@@ -4,14 +4,14 @@
 //   node scripts/check-docs.mjs     exit 1 and list each broken link
 //
 // Files: README.md, GLOSSARY.md, AGENTS.md and docs/**/*.md. Links inside code fences and inline code are skipped.
-// A link into an application folder (../be-demo/…) is checked only when that folder is on this machine.
+// A link into apps/ is checked only when that folder is on this machine (a sparse checkout may leave it out).
 // Anchors follow GitHub's rules: lower case, punctuation dropped, Vietnamese letters kept, duplicates numbered.
 
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const APP_FOLDERS = ['be-demo', 'cms', 'fe-ecommerce-nike-style'];
+const APP_FOLDERS = ['apps'];
 const ROOT_FILES = ['README.md', 'GLOSSARY.md', 'AGENTS.md'];
 
 // Replaces code fences and inline code with spaces, keeping line numbers.

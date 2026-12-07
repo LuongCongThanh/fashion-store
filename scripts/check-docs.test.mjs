@@ -59,7 +59,7 @@ describe('checkDocs on a fake workspace', () => {
   before(() => {
     root = mkdtempSync(join(tmpdir(), 'check-docs-'));
     write('README.md', '# Workspace\n\n## Hằng ngày\n\n[plan](docs/plan.md#thứ-tự-thực-hiện)\n[self](#hằng-ngày)\n[web](https://example.com/x)\n');
-    write('GLOSSARY.md', '# Glossary\n\n[Backend docs](be-demo/docs/README.md)\n');
+    write('GLOSSARY.md', '# Glossary\n\n[Backend docs](apps/backend/docs/README.md)\n');
     write('docs/plan.md', '# Plan\n\n## Thứ tự thực hiện\n\n[folder](adr/)\n[encoded](adr/0001%20x.md)\n');
     write('docs/adr/0001 x.md', '# ADR\n');
     write('notes/ignored.md', '[gone](nowhere.md)\n');
@@ -86,14 +86,14 @@ describe('checkDocs on a fake workspace', () => {
   });
 
   test('links into an app folder are checked once the folder exists', () => {
-    mkdirSync(join(root, 'be-demo'));
+    mkdirSync(join(root, 'apps'));
     try {
       assert.deepEqual(
         checkDocs(root).map((p) => p.target),
-        ['be-demo/docs/README.md'],
+        ['apps/backend/docs/README.md'],
       );
     } finally {
-      rmSync(join(root, 'be-demo'), { recursive: true });
+      rmSync(join(root, 'apps'), { recursive: true });
     }
   });
 });

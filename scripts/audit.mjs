@@ -16,13 +16,13 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const REPOS = {
-  Backend: 'be-demo',
-  CMS: 'cms',
-  Storefront: 'fe-ecommerce-nike-style',
+  Backend: 'apps/backend',
+  CMS: 'apps/cms',
+  Storefront: 'apps/storefront',
   Workspace: '.',
 };
 // How a `Cross-repo blocked by:` line names a Ticket in each repository.
-const PREFIX = { 'be-demo': 'be-demo', storefront: 'fe-ecommerce-nike-style', cms: 'cms', workspace: '.' };
+const PREFIX = { 'be-demo': 'apps/backend', storefront: 'apps/storefront', cms: 'apps/cms', workspace: '.' };
 const REPO_ORDER = ['Backend', 'CMS', 'Storefront', 'Workspace'];
 
 // ---------- reading Tickets ----------
@@ -204,7 +204,7 @@ export function buildReport({ root, date, git = runGit }) {
   function tags() {
     if (!tagCache) {
       try {
-        tagCache = git(['-C', join(ROOT, 'be-demo'), 'tag', '-l', 'openapi-v*', '--sort=-v:refname'])
+        tagCache = git(['-C', join(ROOT, 'apps/backend'), 'tag', '-l', 'openapi-v*', '--sort=-v:refname'])
           .split('\n')
           .map((t) => t.trim())
           .filter(Boolean);
@@ -220,7 +220,7 @@ export function buildReport({ root, date, git = runGit }) {
   function contractPublished() {
     const show = (ref) => {
       try {
-        return git(['-C', join(ROOT, 'be-demo'), 'show', `${ref}:docs/openapi/openapi.json`]);
+        return git(['-C', join(ROOT, 'apps/backend'), 'show', `${ref}:./docs/openapi/openapi.json`]);
       } catch {
         return null;
       }
@@ -393,13 +393,13 @@ export function buildReport({ root, date, git = runGit }) {
         const issues = join(todo, t, 'issues');
         const spec = join(todo, t, 'spec.md');
         // The CMS tracks status per issue; a spec there is only the effort's cover page.
-        if (repoDir === 'cms' && existsSync(issues)) {
+        if (repoDir === REPOS.CMS && existsSync(issues)) {
           for (const f of readdirSync(issues)) if (/^\d+-.*\.md$/.test(f)) files.push(join(issues, f));
         } else if (existsSync(spec)) files.push(spec);
       }
     }
     const initiatives = join(plan, 'initiatives');
-    if (repoDir === 'cms' && existsSync(initiatives)) {
+    if (repoDir === REPOS.CMS && existsSync(initiatives)) {
       for (const i of readdirSync(initiatives)) {
         const issues = join(initiatives, i, 'issues');
         if (!existsSync(issues)) continue;
@@ -429,8 +429,8 @@ export function buildReport({ root, date, git = runGit }) {
     };
     return {
       latest,
-      CMS: pin('cms/.env.development'),
-      Storefront: pin('fe-ecommerce-nike-style/scripts/gen-api.mjs'),
+      CMS: pin('apps/cms/.env.development'),
+      Storefront: pin('apps/storefront/scripts/gen-api.mjs'),
     };
   }
   const versions = contract();

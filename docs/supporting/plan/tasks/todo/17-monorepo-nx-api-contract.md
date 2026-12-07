@@ -20,7 +20,7 @@ Phạm vi:
 - `e2e/` thành Nx project `e2e` với `implicitDependencies` tới ba app.
 - CI chạy `nx affected -t lint typecheck test build e2e` so với `origin/dev`. Required check ở mức job nên vẫn báo trạng thái khi project không bị ảnh hưởng.
 - `oasdiff` chạy trong PR như một check cảnh báo Breaking Change, không chặn merge.
-- Scope commitlint: `backend`, `cms`, `storefront`, `api-contract`, `e2e`, `repo`, `docs`.
+- Scope commitlint: `backend`, `cms`, `storefront`, `api-contract`, `e2e`, `repo`, `docs`. Một job `commit-message-policy` ở root (kiểm cả AI attribution) thay cho job của từng app mà workspace#15 đã bỏ, chỉ kiểm commit mới của PR.
 
 Tiêu chí hoàn tất:
 

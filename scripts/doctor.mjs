@@ -12,7 +12,7 @@ import { createConnection } from 'node:net';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-export const APPS = ['be-demo', 'cms', 'fe-ecommerce-nike-style'];
+export const APPS = ['apps/backend', 'apps/cms', 'apps/storefront'];
 const ACTIVATE = 'mise install, rồi bật mise trong shell: https://mise.jdx.dev/getting-started.html#activate-mise';
 
 const ok = (check, message) => ({ check, level: 'OK', message });
@@ -91,7 +91,7 @@ export function checkRepo(repo, { cloned, branch, porcelain }) {
 export function checkSymlinks(repo, value) {
   const check = `core.symlinks của ${repo}`;
   if (value?.trim() === 'true') return ok(check, 'true');
-  const hook = repo === 'be-demo' ? 'hook pre-commit `agents:check` của Backend sẽ fail' : 'link trong repo sẽ thành file thường';
+  const hook = repo === 'apps/backend' ? 'hook pre-commit `agents:check` của Backend sẽ fail' : 'link trong repo sẽ thành file thường';
   return fail(check, `${value?.trim() || 'chưa đặt'}: ${hook}`, `git -C ${repo} config core.symlinks true && git -C ${repo} checkout -- .`);
 }
 
@@ -190,7 +190,7 @@ async function main() {
     );
   }
 
-  const pg = postgresPort(read('be-demo/.env') ?? read('be-demo/.env.example'));
+  const pg = postgresPort(read('apps/backend/.env') ?? read('apps/backend/.env.example'));
   results.push(checkPort('PostgreSQL', pg, await portOpen(pg), true));
   results.push(checkPort('Redis', 6379, await portOpen(6379), false));
   results.push(checkPort('Mailpit', 1025, await portOpen(1025), false));

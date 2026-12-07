@@ -2,7 +2,7 @@
 
 > **Tài liệu bổ trợ**: chỉ tham khảo, không phải luật. Luật ở [tài liệu chính thống](../../README.md).
 
-The plan that takes the Backend (`be-demo`), CMS (`cms`) and Storefront (`fe-ecommerce-nike-style`) from today to a production release of the MVP. Business source of truth: [`be-demo/docs/canonical/business/`](../../../be-demo/docs/canonical/business/).
+The plan that takes the Backend (`be-demo`), CMS (`cms`) and Storefront (`fe-ecommerce-nike-style`) from today to a production release of the MVP. Business source of truth: [`be-demo/docs/canonical/business/`](../../../apps/backend/docs/canonical/business/).
 
 ## Read in this order
 

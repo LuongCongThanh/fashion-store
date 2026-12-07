@@ -1,0 +1,128 @@
+# CMS CI, moved from its own repository (ADR 0009, workspace#15). Runs only when apps/cms/ changes.
+name: CI CMS
+
+on:
+  pull_request:
+    paths:
+      - 'apps/cms/**'
+      - '.github/workflows/ci-cms.yml'
+  push:
+    branches: [dev, main]
+    paths:
+      - 'apps/cms/**'
+      - '.github/workflows/ci-cms.yml'
+
+defaults:
+  run:
+    working-directory: apps/cms
+
+concurrency:
+  group: ci-cms-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: apps/cms/.nvmrc
+          cache: npm
+          cache-dependency-path: apps/cms/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run docs:check
+
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: apps/cms/.nvmrc
+          cache: npm
+          cache-dependency-path: apps/cms/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: apps/cms/.nvmrc
+          cache: npm
+          cache-dependency-path: apps/cms/package-lock.json
+      - run: npm ci
+      - run: npm run test:coverage
+
+  # api.generated.ts phải khớp hợp đồng OpenAPI của tag pin trong .env.development (OPENAPI_URL).
+  openapi-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: apps/cms/.nvmrc
+          cache: npm
+          cache-dependency-path: apps/cms/package-lock.json
+      - run: npm ci
+      - run: npm run gen:api
+      - run: git diff --exit-code src/shared/api/generated/api.generated.ts
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: apps/cms/.nvmrc
+          cache: npm
+          cache-dependency-path: apps/cms/package-lock.json
+      - run: npm ci
+      - run: npm run build
+
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: apps/cms/.nvmrc
+          cache: npm
+          cache-dependency-path: apps/cms/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+
+  # Tìm file/export/dependency thừa — báo cáo, không chặn merge (§S.2).
+  knip:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: apps/cms/.nvmrc
+          cache: npm
+          cache-dependency-path: apps/cms/package-lock.json
+      - run: npm ci
+      - run: npm run knip
+
+  # Chặn PR thêm dependency có lỗ hổng từ mức moderate; lỗ hổng sẵn có do Dependabot alerts báo.
+  # Pin SHA vì tag của action có thể bị force-push (xem vụ trivy-action 03/2026).
+  dependency-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: moderate
+          comment-summary-in-pr: on-failure

@@ -88,6 +88,6 @@ Every gate names one person (First Last) and a date. As of 2026-12-01 no person 
 | Business/Operations | Business and policy content, Ministry of Industry and Trade website notification | Phase 5 starts | _unassigned_ | — |
 | Engineering/Release | AWS, secrets, deploy/migration/rollback, backup/restore, monitoring, email/workers, E2E and approved load/correctness thresholds | Go-live | _unassigned_ | — |
 
-[cms-01-14]: ../../../../cms/docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/14-motion-policy.md
-[cms-01-15]: ../../../../cms/docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/15-command-palette.md
-[sf-57]: ../../../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/todo/57-major-dependency-upgrades/spec.md
+[cms-01-14]: ../../../../apps/cms/docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/14-motion-policy.md
+[cms-01-15]: ../../../../apps/cms/docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/15-command-palette.md
+[sf-57]: ../../../../apps/storefront/docs/supporting/plan/tasks/todo/57-major-dependency-upgrades/spec.md

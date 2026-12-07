@@ -1,12 +1,13 @@
 {
   "folders": [
     { "name": "workspace", "path": "." },
-    { "name": "backend", "path": "be-demo" },
-    { "name": "cms", "path": "cms" },
-    { "name": "storefront", "path": "fe-ecommerce-nike-style" }
+    { "name": "backend", "path": "apps/backend" },
+    { "name": "cms", "path": "apps/cms" },
+    { "name": "storefront", "path": "apps/storefront" }
   ],
   "settings": {
     "files.exclude": {
+      "apps": true,
       "be-demo": true,
       "cms": true,
       "fe-ecommerce-nike-style": true

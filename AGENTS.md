@@ -1,16 +1,16 @@
 # Workspace Fashion Store: hướng dẫn cho agent
 
-Đây là repo điều phối cho ba repo ứng dụng riêng. Đọc [GLOSSARY.md](GLOSSARY.md) để biết các tên dùng ở đây, và [docs/canonical/adr/](docs/canonical/adr/) để biết vì sao workspace có hình dạng này.
+Đây là monorepo của ba ứng dụng (ADR 0009). Chuyển đổi đang làm dở: workspace#16–18 đổi sang pnpm workspace, Nx, rồi bỏ tooling của polyrepo; tới lúc đó, phần dưới còn nói tới `shared/` và sync là của polyrepo cũ. Đọc [GLOSSARY.md](GLOSSARY.md) để biết các tên dùng ở đây, và [docs/canonical/adr/](docs/canonical/adr/) để biết vì sao workspace có hình dạng này.
 
 ## Bố cục
 
-| Ứng dụng | Thư mục (git repo riêng) | Stack | Package manager | Cổng local |
+| Ứng dụng | Thư mục | Stack | Package manager | Cổng local |
 |---|---|---|---|---|
-| Backend | `be-demo/` | NestJS, Prisma, PostgreSQL, Redis | npm | 8080 |
-| CMS | `cms/` | Vue, Vite, Nuxt UI | npm | 3001 |
-| Storefront | `fe-ecommerce-nike-style/` | Next.js | pnpm | 3000 |
+| Backend | `apps/backend/` | NestJS, Prisma, PostgreSQL, Redis | npm | 8080 |
+| CMS | `apps/cms/` | Vue, Vite, Nuxt UI | npm | 3001 |
+| Storefront | `apps/storefront/` | Next.js | pnpm | 3000 |
 
-- Repo này không bao giờ chứa code ứng dụng. Ba thư mục trên bị ignore ở đây. Một ngoại lệ: bộ E2E full-stack trong `e2e/` (ADR 0003), chỉ điều khiển các ứng dụng đang chạy qua HTTP và trình duyệt. Commit thay đổi của ứng dụng trong chính repo của ứng dụng đó.
+- Code của ba ứng dụng nằm trong `apps/`, kèm lịch sử từ repo cũ (đã đóng băng, sẽ archive ở workspace#18). Bộ E2E full-stack ở `e2e/` (ADR 0003). Mỗi ứng dụng vẫn dùng package manager của nó cho tới workspace#16.
 - Từ kế hoạch tới một Ticket done (trạng thái theo từng repo, ai được làm gì, 12 bước): [shared/agents/ticket-flow.md](shared/agents/ticket-flow.md).
 - Mỗi repo ứng dụng có `AGENTS.md` / `CLAUDE.md` riêng. Git flow, luật commit và PR template giống nhau ở mọi repo (ADR 0005). **Khi làm việc trong thư mục của một ứng dụng, luật của ứng dụng đó thắng file này.**
 - Mọi PR của ứng dụng nhắm vào `dev` và merge bằng squash; phát hành đi `dev → main` bằng merge commit. Toàn bộ flow ở [shared/agents/git-flow.md](shared/agents/git-flow.md).
@@ -20,7 +20,7 @@
 
 - `mise install`: các công cụ đã pin (Node, pnpm, mani, mprocs). Mỗi ứng dụng vẫn dùng `.nvmrc` riêng.
 - `mprocs`: khởi động Redis và Mailpit (`docker compose`) cùng cả ba ứng dụng.
-- PostgreSQL chạy trực tiếp trên máy, không chạy trong Docker. Không bật `be-demo/docker-compose.yml` cùng lúc với compose file của workspace: cả hai đều chiếm Redis ở cổng 6379.
+- PostgreSQL chạy trực tiếp trên máy, không chạy trong Docker. Không bật `apps/backend/docker-compose.yml` cùng lúc với compose file của workspace: cả hai đều chiếm Redis ở cổng 6379.
 - Mailpit hiện mọi email Backend gửi: http://localhost:8025.
 
 ## Làm việc trên nhiều repo

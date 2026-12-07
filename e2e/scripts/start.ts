@@ -49,7 +49,7 @@ const build = process.env.E2E_SKIP_BUILD !== '1';
 
 switch (app) {
   case 'backend': {
-    const cwd = join(WORKSPACE, 'be-demo');
+    const cwd = join(WORKSPACE, 'apps/backend');
     const env = backendEnv();
     if (process.env.E2E_SKIP_INFRA !== '1') step(WORKSPACE, 'docker', ['compose', 'up', '-d', '--wait', 'redis', 'mailpit']);
     step(cwd, 'npm', ['run', 'prisma:generate'], env);
@@ -63,7 +63,7 @@ switch (app) {
     break;
   }
   case 'storefront': {
-    const cwd = join(WORKSPACE, 'fe-ecommerce-nike-style');
+    const cwd = join(WORKSPACE, 'apps/storefront');
     const env = {
       NODE_ENV: 'production',
       NEXT_PUBLIC_SITE_URL: STOREFRONT_URL,
@@ -75,7 +75,7 @@ switch (app) {
     break;
   }
   case 'cms': {
-    const cwd = join(WORKSPACE, 'cms');
+    const cwd = join(WORKSPACE, 'apps/cms');
     if (build) step(cwd, 'npm', ['run', 'build']);
     serve(cwd, 'npx', ['vite', 'preview', '--port', String(PORTS.cms), '--strictPort'], {});
     break;

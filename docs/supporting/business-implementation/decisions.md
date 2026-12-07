@@ -56,9 +56,9 @@ Phase 0 decisions (Tier 1 contract gaps, `users` table owner, Release Gate perso
 | 2026-12-05 | Products sold Ready-to-wear, Bespoke or both (be-demo ADR 0019, 0020) join Phase 2 as F24 (Staff authoring) and F25 (Shopper); the Bespoke consultation request stays in its own map | yes |
 | 2026-12-07 | Identity follows be-demo ADR 0022: two fixed Roles, activation link and Staff Invitation, no login lockout, back office locks Customers. New Work Items in Phase 2: be-demo#94–101, cms#12–16, storefront#81–82; be-demo#54 is `wontfix` | yes |
 
-[be-52]: ../../../be-demo/docs/supporting/plan/tasks/done/52-after-delivery-rules-design/spec.md
-[be-53]: ../../../be-demo/docs/supporting/plan/tasks/todo/53-staff-cod-order-operations/spec.md
-[be-65]: ../../../be-demo/docs/supporting/plan/tasks/todo/65-inventory-list-movement-history/spec.md
-[cms-05-07]: ../../../cms/docs/supporting/plan/tasks/done/05-three-repo-restructure/issues/07-tier1-contract-needs.md
-[cms-01-07]: ../../../cms/docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/07-product-list-reference.md
-[stories]: ../../../be-demo/docs/canonical/business/03-user-stories.md
+[be-52]: ../../../apps/backend/docs/supporting/plan/tasks/done/52-after-delivery-rules-design/spec.md
+[be-53]: ../../../apps/backend/docs/supporting/plan/tasks/todo/53-staff-cod-order-operations/spec.md
+[be-65]: ../../../apps/backend/docs/supporting/plan/tasks/todo/65-inventory-list-movement-history/spec.md
+[cms-05-07]: ../../../apps/cms/docs/supporting/plan/tasks/done/05-three-repo-restructure/issues/07-tier1-contract-needs.md
+[cms-01-07]: ../../../apps/cms/docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/07-product-list-reference.md
+[stories]: ../../../apps/backend/docs/canonical/business/03-user-stories.md

@@ -1,0 +1,50 @@
+import type { RouteRecordRaw } from 'vue-router'
+
+import { internalAccountRoutes } from '@modules/accounts/accounts.routes'
+import { authRoutes } from '@modules/auth/auth.routes'
+import { categoryRoutes } from '@modules/categories/categories.routes'
+import { colorRoutes } from '@modules/colors/colors.routes'
+import { customerRoutes } from '@modules/customers/customers.routes'
+// Nơi DUY NHẤT gộp <Feature>.routes.ts và import views/ (§B.3).
+import { dashboardRoutes } from '@modules/dashboard/dashboard.routes'
+import { inventoryRoutes } from '@modules/inventory/inventory.routes'
+import { orderRoutes } from '@modules/orders/orders.routes'
+import { productRoutes } from '@modules/products/products.routes'
+import { roleRoutes } from '@modules/roles/roles.routes'
+import { settingsRoutes } from '@modules/settings/settings.routes'
+import { sizeRoutes } from '@modules/sizes/sizes.routes'
+import { voucherRoutes } from '@modules/vouchers/vouchers.routes'
+
+export const routes: RouteRecordRaw[] = [
+  {
+    path: '/',
+    component: () => import('@layouts/DashboardLayout.vue'),
+    meta: { requiresAuth: true },
+    children: [
+      ...dashboardRoutes,
+      ...productRoutes,
+      ...categoryRoutes,
+      ...sizeRoutes,
+      ...colorRoutes,
+      ...voucherRoutes,
+      ...orderRoutes,
+      ...inventoryRoutes,
+      ...customerRoutes,
+      ...internalAccountRoutes,
+      ...roleRoutes,
+      ...settingsRoutes,
+      { path: '403', name: 'forbidden', component: () => import('@app/views/ForbiddenView.vue') },
+    ],
+  },
+  // Sau DashboardLayout: cả hai cùng path '/', '/' phải khớp vào dashboard.
+  {
+    path: '/',
+    component: () => import('@layouts/AuthLayout.vue'),
+    children: authRoutes,
+  },
+  {
+    path: '/:pathMatch(.*)*',
+    name: 'not-found',
+    component: () => import('@app/views/NotFoundView.vue'),
+  },
+]

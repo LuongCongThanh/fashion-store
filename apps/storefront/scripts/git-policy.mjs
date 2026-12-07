@@ -1,0 +1,234 @@
+// Synced from the fashion-store workspace (shared/git/). Edit it there, not here.
+import { realpathSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+
+const AI_AGENT_NAMES =
+  '(claude|copilot|codex|chatgpt|openai|gpt|gemini|cursor|windsurf|cline|aider|devin|codeium|cody|tabnine|opencode|roo|continue|augment|replit|ai|agent|bot)';
+const AI_TOOL_NAME = new RegExp(
+  '\\b(claude|copilot|codex|chatgpt|openai|gpt|gemini|cursor|windsurf|cline|aider|devin|codeium|cody|tabnine|opencode|roo|continue|augment|replit)\\b',
+  'i',
+);
+const AI_ATTRIBUTION = new RegExp(
+  `((co-authored-by|assisted-by|reviewed-by|generated-by):\\s*.*\\b${AI_AGENT_NAMES}\\b|generated\\s+(with|by)\\s+.*\\b${AI_AGENT_NAMES}\\b|ai-generated|noreply@anthropic\\.com)`,
+  'i',
+);
+
+const REQUIRED_PR_SECTIONS = [
+  '# Pull Request',
+  '## 1. Type',
+  '## 2. Summary',
+  '## 3. Input / Output',
+  '### Input',
+  '### Output',
+  '## 4. Changes',
+  '## 5. Verification',
+];
+
+// The Conventional Commits types of docs/agents/git-flow.md section 4. commitlint reads this list;
+// .github/workflows/pr-title.yml and pr-metadata.yml in the workspace keep their own copy.
+export const COMMIT_TYPES = [
+  'feat',
+  'fix',
+  'refactor',
+  'perf',
+  'security',
+  'chore',
+  'docs',
+  'test',
+  'architecture',
+  'style',
+  'ci',
+  'build',
+  'revert',
+];
+const PR_TYPE_LINE = new RegExp(`^- \\[[xX]\\] (${COMMIT_TYPES.join('|')})$`);
+
+// `feat(cart)!: add guest cart` -> `feat`
+export function commitTypeOf(title) {
+  return /^(\w+)(?:\([^)]*\))?!?:/.exec(title ?? '')?.[1];
+}
+
+export function validateCommitMessage(message) {
+  const errors = [];
+  if (AI_ATTRIBUTION.test(message ?? '') || AI_TOOL_NAME.test(message ?? '')) {
+    errors.push('Commit message không được chứa AI/tool/agent attribution');
+  }
+  return { valid: errors.length === 0, errors };
+}
+
+// Commit do Dependabot tạo (kể cả sau khi squash-merge vào `dev`): header `bump`
+// với scope deps và trailer ký tên của Dependabot. Body chứa release notes của
+// bên thứ ba nên có thể vượt độ dài dòng hoặc nhắc tên công cụ AI.
+const DEPENDABOT_HEADER = /^(chore|ci)\(deps(-dev)?\): bump /;
+const DEPENDABOT_SIGNOFF = /^Signed-off-by: dependabot\[bot\] <support@github\.com>$/m;
+
+export function isDependabotCommit(message) {
+  const normalized = (message ?? '').replace(/\r/g, '');
+  return DEPENDABOT_HEADER.test(normalized) && DEPENDABOT_SIGNOFF.test(normalized);
+}
+
+// With `title`, the ticked Type must be the title's type, because the PR label follows the title.
+// A PR of these types may keep only sections 1, 2 and 5 of the template (docs/agents/git-flow.md section 6).
+export const SHORT_BODY_TYPES = ['chore', 'docs', 'ci', 'test', 'style', 'build', 'revert'];
+const SHORT_BODY_SECTIONS = ['# Pull Request', '## 1. Type', '## 2. Summary', '## 5. Verification'];
+
+export function validatePullRequestBody(body, { title } = {}) {
+  const errors = [];
+  const normalized = (body ?? '').replace(/\r/g, '');
+
+  const ticked = normalized
+    .split('\n')
+    .map((line) => PR_TYPE_LINE.exec(line)?.[1])
+    .filter(Boolean);
+  // Without a title the ticked box decides; with one, a mismatch is reported below anyway.
+  const type = title !== undefined ? commitTypeOf(title) : ticked.length === 1 ? ticked[0] : undefined;
+  const required = SHORT_BODY_TYPES.includes(type) ? SHORT_BODY_SECTIONS : REQUIRED_PR_SECTIONS;
+
+  for (const section of required) {
+    if (!normalized.includes(section)) {
+      errors.push(`Missing required section: ${section}`);
+    }
+  }
+
+  if (ticked.length !== 1) {
+    errors.push(`Tick exactly one PR Type checkbox (found ${ticked.length})`);
+  } else if (title !== undefined && ticked[0] !== commitTypeOf(title)) {
+    errors.push(`PR Type checkbox "${ticked[0]}" must match the title type "${commitTypeOf(title) ?? '(none)'}"`);
+  }
+
+  const verificationStart = normalized.indexOf('## 5. Verification');
+  if (verificationStart === -1) {
+    errors.push('Missing PR verification section');
+  } else {
+    const nextSectionStart = normalized.indexOf('\n## 6.', verificationStart);
+    const text =
+      nextSectionStart === -1
+        ? normalized.slice(verificationStart)
+        : normalized.slice(verificationStart, nextSectionStart);
+    if (!/^- \[[xX]\] Code review: .+/m.test(text)) {
+      errors.push('Record the code-review outcome under ## 5. Verification');
+    }
+    if (/Code review:.*(chưa chạy|không chạy|bỏ qua|skip(ped)?|not run|pending)/i.test(text)) {
+      errors.push('Code review outcome says review was skipped or not run');
+    }
+  }
+
+  if (AI_ATTRIBUTION.test(normalized)) {
+    errors.push('PR body không được chứa AI/tool/agent attribution');
+  }
+
+  return { valid: errors.length === 0, errors };
+}
+
+async function readStdin() {
+  let data = '';
+  for await (const chunk of process.stdin) data += chunk;
+  return data;
+}
+
+// Change groups (docs/agents/git-flow.md section 9), lightest first. A change belongs to the
+// heaviest group among its files; a heavier group runs more checks.
+export const CHANGE_GROUPS = ['docs', 'ci', 'test', 'tooling', 'code'];
+const TOOLING_PATH = /^(scripts|\.claude|\.husky|\.agents|\.codex)\//;
+const TEST_FILE = /(^|\/)(e2e|test)\/|\.(test|spec)\.[cm]?[jt]sx?$/;
+
+export function changeGroupOf(file) {
+  const path = file.replace(/\\/g, '/');
+  if (/\.mdx?$/i.test(path)) return 'docs';
+  if (path.startsWith('.github/')) return 'ci';
+  if (TOOLING_PATH.test(path)) return 'tooling';
+  if (TEST_FILE.test(path)) return 'test';
+  return 'code';
+}
+
+/** The heaviest group among the changed files; no files counts as docs. */
+export function changeGroup(files) {
+  return files.reduce((heaviest, file) => {
+    const group = changeGroupOf(file);
+    return CHANGE_GROUPS.indexOf(group) > CHANGE_GROUPS.indexOf(heaviest) ? group : heaviest;
+  }, 'docs');
+}
+
+// The PR types whose title promises which files change: a `docs` PR changes docs only, a `test` PR tests (and docs).
+const TYPE_ALLOWED_GROUPS = { docs: ['docs'], test: ['docs', 'test'] };
+
+export function validateTypeMatchesChanges(title, files) {
+  const type = commitTypeOf(title);
+  const allowed = TYPE_ALLOWED_GROUPS[type];
+  const errors = [];
+  if (allowed) {
+    // A test file counts as a test wherever it lives, so a tooling spec under scripts/ fits a `test` PR.
+    const isTestFile = (file) => TEST_FILE.test(file.replace(/\\/g, '/'));
+    const outside = files.filter(
+      (file) => !allowed.includes(changeGroupOf(file)) && !(allowed.includes('test') && isTestFile(file)),
+    );
+    if (outside.length > 0) {
+      errors.push(`A "${type}" PR may change only ${allowed.join(' and ')} files; pick another type for: ${outside.slice(0, 5).join(', ')}`);
+    }
+  }
+  return { valid: errors.length === 0, errors };
+}
+
+const fileList = (text) =>
+  text
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+async function main() {
+  const [kind, file, title] = process.argv.slice(2);
+  if (!kind || !file) {
+    console.error('Usage: node scripts/git-policy.mjs <pr|commit|group|changes> <file|-> [PR title]');
+    console.error('  group: print the change group of a file list; changes: check the title type against it');
+    process.exit(2);
+  }
+
+  let content;
+  try {
+    // `-` reads stdin, so wrappers such as scripts/check-pr-body.sh can pipe a body in.
+    content = file === '-' ? await readStdin() : await readFile(file, 'utf8');
+  } catch (error) {
+    console.error(`Could not read ${file}: ${error.message}`);
+    process.exit(2);
+  }
+
+  if (kind === 'group') {
+    console.log(changeGroup(fileList(content)));
+    return;
+  }
+
+  const result =
+    kind === 'pr'
+      ? validatePullRequestBody(content, { title })
+      : kind === 'commit'
+        ? validateCommitMessage(content)
+        : kind === 'changes'
+          ? validateTypeMatchesChanges(title ?? '', fileList(content))
+          : null;
+
+  if (!result) {
+    console.error(`Unknown policy kind: ${kind}`);
+    process.exit(2);
+  }
+  if (!result.valid) {
+    for (const error of result.errors) console.error(`Blocked: ${error}`);
+    process.exit(1);
+  }
+}
+
+// Run the CLI only when this file is the entry point, wherever it lives: scripts/ in an
+// application, shared/git/ in the workspace and in CI. Compare real paths so Windows
+// separators and short (8.3) names do not hide the match.
+function isEntryPoint() {
+  if (!process.argv[1]) return false;
+  try {
+    return realpathSync.native(process.argv[1]) === realpathSync.native(fileURLToPath(import.meta.url));
+  } catch {
+    return false;
+  }
+}
+
+if (isEntryPoint()) {
+  await main();
+}

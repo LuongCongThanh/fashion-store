@@ -1,0 +1,168 @@
+{
+  "opening": {
+    "eyebrow": "Atelier may đo",
+    "title": "Bộ vest May đo, cắt riêng theo số đo của bạn.",
+    "subtitle": "Thợ của cửa hàng đo, cắt rập riêng và chỉnh qua từng lần thử. Cần đồ mặc ngay, bạn chọn trong Hàng có sẵn.",
+    "exploreTailoring": "Khám phá may đo",
+    "shopReadyToWear": "Mua hàng có sẵn",
+    "imageAlt": "Người đàn ông mặc bộ vest ba món đứng trong ánh sáng ấm"
+  },
+  "fabrics": {
+    "eyebrow": "Vải & màu",
+    "title": "Chọn vải và màu cùng thợ, trước khi cắt.",
+    "description": "Ở buổi tư vấn, bạn xem tận tay các cuộn vải đang có, so màu dưới ánh sáng thật và chọn chất liệu hợp với dịp mặc. Thợ gợi ý vải theo phom và mùa bạn mặc.",
+    "imageAlt": "Những cuộn vải nhiều màu và rập may trong xưởng may",
+    "detailImageAlt": "Cận cảnh mặt vải dệt",
+    "swatchesLabel": "Màu minh họa",
+    "swatchesNote": "Màu minh họa, chưa đối chiếu mẫu vải thật.",
+    "swatches": {
+      "black": "Đen",
+      "navy": "Xanh navy",
+      "charcoal": "Xám than",
+      "grey": "Xám vừa",
+      "beige": "Be",
+      "brown": "Nâu",
+      "olive": "Olive"
+    }
+  },
+  "styles": {
+    "eyebrow": "Phong cách",
+    "title": "Ba phong cách cửa hàng tuyển chọn.",
+    "subtitle": "Mỗi phong cách là một định hướng, không phải một mẫu cố định: phom, màu và vải vẫn chọn theo bạn.",
+    "cta": "Tư vấn phong cách này",
+    "items": {
+      "vintage": {
+        "title": "Vintage",
+        "description": "Bộ ba món có gile, ve rộng vừa, vải hoa văn trầm. Hợp tiệc cưới và những dịp trang trọng.",
+        "imageAlt": "Người đàn ông lớn tuổi mặc bộ vest ba món phong cách cổ điển"
+      },
+      "modern": {
+        "title": "Hiện đại",
+        "description": "Đường cắt gọn, màu trơn tối, ít chi tiết. Mặc đi làm và dự sự kiện đều hợp.",
+        "imageAlt": "Người đàn ông mặc bộ vest đen ngồi trên ghế"
+      },
+      "youthful": {
+        "title": "Trẻ trung",
+        "description": "Màu sáng hơn, phom thoải mái, dễ phối với sơ mi và quần âu có sẵn.",
+        "imageAlt": "Người đàn ông mặc bộ vest màu be"
+      }
+    }
+  },
+  "process": {
+    "eyebrow": "Quy trình may đo",
+    "title": "Từ buổi tư vấn tới ngày nhận Bộ vest.",
+    "subtitle": "Thời gian may do cửa hàng báo khi tư vấn, tùy vải và số lần thử.",
+    "imageAlt": "Thợ may đang cắt vải trên bàn",
+    "steps": {
+      "consult": {
+        "title": "Tư vấn",
+        "description": "Trao đổi về dịp mặc, Phong cách, phom, vải và màu.",
+        "imageAlt": "Thợ may và khách xem bảng mẫu vải"
+      },
+      "measure": {
+        "title": "Đo",
+        "description": "Thợ của cửa hàng lấy số đo để cắt rập riêng cho bạn.",
+        "imageAlt": "Thợ may đo vai khách bằng thước dây"
+      },
+      "basteFitting": {
+        "title": "Thử nháp",
+        "description": "Lần thử đầu với món mới khâu lược, thợ chỉnh theo dáng người.",
+        "imageAlt": "Thợ may chỉnh áo trên người khách"
+      },
+      "finalFitting": {
+        "title": "Thử hoàn thiện",
+        "description": "Lần thử khi món gần xong, chỉnh những chi tiết cuối.",
+        "imageAlt": "Người đàn ông cài khuy áo vest"
+      },
+      "delivery": {
+        "title": "Giao",
+        "description": "Nhận Bộ vest. Cửa hàng chỉnh miễn phí trong 30 ngày sau khi giao.",
+        "imageAlt": "Áo gile treo trên móc"
+      }
+    },
+    "progressLabel": "Bước {current} trên {total}"
+  },
+  "readyToWear": {
+    "eyebrow": "Hàng có sẵn",
+    "title": "Mặc được ngay: quần âu, áo sơ mi và hơn thế.",
+    "subtitle": "Chọn màu và size có sẵn, đặt mua trực tiếp.",
+    "viewAll": "Xem tất cả sản phẩm",
+    "imageAlt": "Quần âu và trang phục có sẵn trong cửa hàng",
+    "categories": {
+      "title": "Danh mục",
+      "emptyTitle": "Danh mục đang được cập nhật",
+      "emptyDescription": "Hãy xem toàn bộ sản phẩm trong khi cửa hàng hoàn thiện các danh mục."
+    },
+    "newArrivals": {
+      "title": "Hàng mới về",
+      "emptyTitle": "Chưa có sản phẩm mới",
+      "emptyDescription": "Hãy xem toàn bộ sản phẩm để tìm món phù hợp.",
+      "previous": "Sản phẩm trước",
+      "next": "Sản phẩm sau"
+    }
+  },
+  "contact": {
+    "eyebrow": "Liên hệ",
+    "title": "Đặt lịch tư vấn may đo.",
+    "subtitle": "Liên hệ cửa hàng để hẹn buổi tư vấn và đo.",
+    "imageAlt": "Thợ may cầm bảng mẫu vải kẻ ô",
+    "pendingTitle": "Thông tin liên hệ đang chờ cửa hàng cung cấp",
+    "pendingDescription": "Số điện thoại, địa chỉ và giờ mở cửa sẽ được cập nhật tại đây.",
+    "fields": {
+      "phone": "Điện thoại",
+      "address": "Địa chỉ",
+      "hours": "Giờ mở cửa"
+    },
+    "pendingValue": "Chờ cửa hàng cung cấp"
+  },
+  "newsletter": {
+    "title": "Nhận tin từ atelier",
+    "subtitle": "Tin về vải mới, Phong cách và Hàng có sẵn vừa về.",
+    "submit": "Đăng ký nhận tin",
+    "emailLabel": "Địa chỉ email",
+    "placeholder": "email@cuaban.com",
+    "invalidEmail": "Vui lòng nhập một địa chỉ email hợp lệ.",
+    "successTitle": "Đăng ký thành công!",
+    "successDescription": "Cảm ơn bạn đã đăng ký nhận tin."
+  },
+  "suitStyles": {
+    "eyebrow": "Kiểu vest",
+    "title": "Chọn kiểu cắt cùng thợ.",
+    "subtitle": "Chọn kiểu cắt trước, rồi chọn vải, màu và phom cùng thợ.",
+    "photoNote": "Ảnh chỉ minh họa, chờ ảnh thật của cửa hàng.",
+    "pendingDescription": "Các kiểu vest sẽ hiện ở đây sau khi thợ của cửa hàng xác nhận may được từng kiểu.",
+    "pendingImageAlt": "Thợ may đang cắt vải trên bàn",
+    "cta": "Xem quy trình may đo",
+    "previous": "Kiểu trước",
+    "next": "Kiểu sau",
+    "carouselLabel": "Các kiểu vest",
+    "slideLabel": "{index} / {total}",
+    "items": {
+      "classic": {
+        "title": "Cổ điển",
+        "feature": "Một hàng 2 khuy, ve chữ K, vai có form vừa, hai xẻ sau. Kiểu mặc định.",
+        "imageAlt": "Người đàn ông mặc bộ vest đen một hàng khuy"
+      },
+      "italian": {
+        "title": "Vest Ý",
+        "feature": "Vai mềm tự nhiên, eo chiết rõ, ve rộng hơn; nhẹ và ôm dáng.",
+        "imageAlt": "Người đàn ông mặc bộ vest màu be"
+      },
+      "doubleBreasted": {
+        "title": "Hai hàng khuy",
+        "feature": "Sáu khuy, ve nhọn; trang trọng, hợp tiệc cưới và sự kiện.",
+        "imageAlt": "Người đàn ông mặc vest hai hàng khuy xanh navy, đeo cà vạt đỏ"
+      },
+      "mandarin": {
+        "title": "Cổ trụ",
+        "feature": "Cổ đứng, không ve, một hàng khuy; lịch sự mà không cần cà vạt.",
+        "imageAlt": "Vest cổ trụ màu xám nhạt, cổ đứng, không ve, một hàng năm khuy"
+      },
+      "long": {
+        "title": "Vest dài",
+        "feature": "Thân dài tới giữa đùi, vẫn có ve, mặc cùng quần âu.",
+        "imageAlt": "Người đàn ông mặc áo khoác dài màu đen"
+      }
+    }
+  }
+}

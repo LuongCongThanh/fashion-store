@@ -1,4 +1,4 @@
-# Full-stack journeys (e2e/, ADR 0003) against the `dev` branches of the three applications, side by side.
+# Full-stack journeys (e2e/, ADR 0003) against the three applications in apps/ (ADR 0009).
 name: E2E
 
 on:
@@ -41,21 +41,6 @@ jobs:
       E2E_DATABASE_URL: postgresql://nestjs_demo:nestjs_demo@localhost:5432/fashion_store_e2e
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/checkout@v7
-        with:
-          repository: LuongCongThanh/be-demo
-          ref: dev
-          path: be-demo
-      - uses: actions/checkout@v7
-        with:
-          repository: LuongCongThanh/fashion-store-cms
-          ref: dev
-          path: cms
-      - uses: actions/checkout@v7
-        with:
-          repository: LuongCongThanh/fe-ecommerce-nike-style
-          ref: dev
-          path: fe-ecommerce-nike-style
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -63,9 +48,9 @@ jobs:
         run: corepack enable
       - name: Install the applications and the suite
         run: |
-          (cd be-demo && npm ci)
-          (cd cms && npm ci)
-          (cd fe-ecommerce-nike-style && pnpm install --frozen-lockfile)
+          (cd apps/backend && npm ci)
+          (cd apps/cms && npm ci)
+          (cd apps/storefront && pnpm install --frozen-lockfile)
           (cd e2e && npm ci && npx playwright install --with-deps chromium)
       - name: Run the journeys
         working-directory: e2e

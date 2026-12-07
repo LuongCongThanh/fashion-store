@@ -1,0 +1,57 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run typecheck)",
+      "Bash(npm run lint)",
+      "Bash(npm run test)",
+      "mcp__claude_ai_Figma__get_screenshot"
+    ],
+    "ask": ["Bash(gh pr merge:*)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-$PWD}/.claude/hooks/protect-files.sh\""
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "ROOT=${CLAUDE_PROJECT_DIR:-$PWD}; [ -d \"$ROOT/.claude/hooks\" ] || { echo 'Blocked: open apps/backend as the workspace so its hooks can load.' >&2; exit 2; }; bash \"$ROOT/.claude/hooks/enforce-git-workflow.sh\""
+          },
+          {
+            "type": "command",
+            "command": "ROOT=${CLAUDE_PROJECT_DIR:-$PWD}; [ -d \"$ROOT/.claude/hooks\" ] || { echo 'Blocked: open apps/backend as the workspace so its hooks can load.' >&2; exit 2; }; bash \"$ROOT/.claude/hooks/enforce-pr-template.sh\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-$PWD}/.claude/hooks/check-swagger-completeness.sh\""
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "ROOT=${CLAUDE_PROJECT_DIR:-$PWD}; [ -d \"$ROOT/.claude/hooks\" ] || { echo 'Blocked: open apps/backend as the workspace so its hooks can load.' >&2; exit 2; }; bash \"$ROOT/.claude/hooks/after-pr-create.sh\""
+          }
+        ]
+      }
+    ]
+  }
+}

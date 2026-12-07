@@ -1,0 +1,52 @@
+@import './preset.css';
+@import './login.css';
+
+/* Storefront login shares mechanics from login.css and uses the surface-inverse palette. */
+
+/*
+ * Home scroll scene (ADR 0006). The scene layer lives inside `main`; `main` gets a stacking context
+ * so the layer's `z-index: -1` paints above the page background and below every section's content.
+ * Once the first frame is painted (`on`), the scene sections become see-through; the opening image
+ * stays visible in front of the cloth. Without the attribute the page is the plain DOM page. The values
+ * are `HOME_SCENE_STATE` in `home/_lib/components/scene/HomeScene.tsx`.
+ */
+html[data-home-scene] main {
+  position: relative;
+  z-index: 1;
+}
+
+/*
+ * The layer starts under the sticky header (`--header-height`, shared with `shared/components/Header.tsx`),
+ * so the cloth never paints behind it. The cloth shader fades the cloth in below the layer top
+ * (`TOP_FADE_CSS_PX` in `home/_lib/components/scene/clothMaterial.ts`), so the cut is not a hard line.
+ */
+.home-scene-layer {
+  position: fixed;
+  inset: var(--header-height) 0 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+html[data-home-scene='on'] #opening {
+  background-color: transparent;
+}
+
+html[data-home-scene='on'] #fabrics,
+html[data-home-scene='on'] #styles {
+  background-color: color-mix(in oklab, var(--color-background) 60%, transparent);
+}
+
+html[data-home-scene='on'] #tailoring-process {
+  background-color: color-mix(in oklab, var(--color-surface-inverse) 72%, transparent);
+}
+
+/*
+ * The pinned tailoring process shows the current step's photo across the right column, so the column is
+ * full without the scene. With the scene on, the photo becomes a corner card and the column shows the
+ * cloth acting out the step (`SectionTailoringProcess.tsx`).
+ */
+html[data-home-scene='on'] .process-step-photo {
+  inset: auto 0 0 auto;
+  width: 40%;
+  aspect-ratio: 3 / 4;
+}

@@ -1,14 +1,14 @@
 # Fashion Store workspace
 
-Repo điều phối cho 3 ứng dụng của Fashion Store. Repo không chứa code ứng dụng, chỉ giữ phiên bản công cụ, cách chạy local, hướng dẫn cho agent, skill dùng chung và bộ E2E full-stack trong `e2e/`.
+Monorepo của 3 ứng dụng Fashion Store (ADR 0009), cùng phiên bản công cụ, cách chạy local, hướng dẫn cho agent và bộ E2E full-stack trong `e2e/`.
 
-| Ứng dụng | Thư mục | Repo | Cổng local |
+| Ứng dụng | Thư mục | Repo cũ (chỉ đọc) | Cổng local |
 |---|---|---|---|
-| Backend | `be-demo/` | [be-demo](https://github.com/LuongCongThanh/be-demo) | 8080 |
-| CMS | `cms/` | [fashion-store-cms](https://github.com/LuongCongThanh/fashion-store-cms) | 3001 |
-| Storefront | `fe-ecommerce-nike-style/` | [fe-ecommerce-nike-style](https://github.com/LuongCongThanh/fe-ecommerce-nike-style) | 3000 |
+| Backend | `apps/backend/` | [be-demo](https://github.com/LuongCongThanh/be-demo) | 8080 |
+| CMS | `apps/cms/` | [fashion-store-cms](https://github.com/LuongCongThanh/fashion-store-cms) | 3001 |
+| Storefront | `apps/storefront/` | [fe-ecommerce-nike-style](https://github.com/LuongCongThanh/fe-ecommerce-nike-style) | 3000 |
 
-Mỗi thư mục là một repo git riêng. Lý do tổ chức như vậy nằm trong [docs/canonical/adr/](docs/canonical/adr/).
+Lịch sử của từng ứng dụng được giữ trong `apps/`; số PR cũ trong commit message trỏ về repo cũ. Lý do tổ chức như vậy nằm trong [docs/canonical/adr/](docs/canonical/adr/).
 
 ## Cài đặt lần đầu
 
@@ -19,17 +19,17 @@ Cần có: [mise](https://mise.jdx.dev/getting-started.html), Docker, PostgreSQL
    ```bash
    git clone https://github.com/LuongCongThanh/fashion-store.git
    cd fashion-store
-   scripts/bootstrap.sh   # cài công cụ, clone 3 repo, cài dependency, tạo file env
+   scripts/bootstrap.sh   # cài công cụ, tạo file env, cài dependency của 3 app
    ```
 
-2. Tạo user và database khớp với `DATABASE_URL` mặc định trong `be-demo/.env` (mật khẩu `nestjs_demo`):
+2. Tạo user và database khớp với `DATABASE_URL` mặc định trong `apps/backend/.env` (mật khẩu `nestjs_demo`):
 
    ```bash
    sudo -u postgres createuser --createdb --pwprompt nestjs_demo
    sudo -u postgres createdb --owner nestjs_demo nestjs_demo
    ```
 
-3. Chạy migration của Backend theo README của `be-demo`.
+3. Chạy migration của Backend theo README của `apps/backend`.
 4. Chạy `node scripts/doctor.mjs`. Script chỉ đọc, kiểm công cụ, Node từng repo, đăng nhập `gh`, PostgreSQL, Redis và Mailpit. Mỗi dòng `FAIL` kèm lệnh sửa.
 
 ## Hằng ngày
@@ -50,7 +50,7 @@ Lệnh `mani` chạy qua `mise exec` để dùng đúng phiên bản đã pin.
 | Mở cả 3 repo trong VS Code | `code fashion-store.code-workspace` |
 
 - Mailpit hiện mọi email Backend gửi: http://localhost:8025.
-- PostgreSQL chạy trên máy, không chạy trong Docker. Không chạy `be-demo/docker-compose.yml` cùng lúc với workspace: cả hai cùng dùng cổng Redis 6379.
+- PostgreSQL chạy trên máy, không chạy trong Docker. Không chạy `apps/backend/docker-compose.yml` cùng lúc với workspace: cả hai cùng dùng cổng Redis 6379.
 
 ## Agent
 

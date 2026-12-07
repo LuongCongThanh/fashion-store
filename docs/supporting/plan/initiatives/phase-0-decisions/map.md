@@ -24,7 +24,7 @@ Mọi quyết định mà Foundation và exit gate của [Phase 0](../../../busi
 
 ## Not yet specified
 
-- **Duyệt Product list reference** ([cms#01/07](../../../../../cms/docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/07-product-list-reference.md)): duyệt trên code sau Products pilot (cms#06/07), không trên nhánh `feat/product-list-reference` ngày 2026-11-09. Thành ticket prototype khi cms#06/07 merge; khi đó mới rõ phải duyệt lại toàn bộ hay chỉ phần lệch.
+- **Duyệt Product list reference** ([cms#01/07](../../../../../apps/cms/docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/07-product-list-reference.md)): duyệt trên code sau Products pilot (cms#06/07), không trên nhánh `feat/product-list-reference` ngày 2026-11-09. Thành ticket prototype khi cms#06/07 merge; khi đó mới rõ phải duyệt lại toàn bộ hay chỉ phần lệch.
 - Ticket 03 không sinh Ticket Backend mới: mọi chỗ thiếu vào Ticket đã có. Ticket 05 không đổi be-demo#30, #53: chúng lấy dữ liệu người dùng qua service của `identity`.
 
 ## Out of scope

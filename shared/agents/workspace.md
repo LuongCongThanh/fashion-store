@@ -20,7 +20,7 @@ Ba ứng dụng gặp nhau ở một điểm: **API Contract**, tài liệu Open
 
 ## Tính năng cần cả Backend và CMS hoặc Storefront
 
-1. Làm local với contract chưa phát hành: đặt `OPENAPI_URL=../be-demo/docs/openapi/openapi.json` trước khi chạy `gen:api`.
+1. Làm local với contract chưa phát hành: đặt `OPENAPI_URL=../apps/backend/docs/openapi/openapi.json` trước khi chạy `gen:api`.
 2. Merge PR Backend vào `dev`. CI tag và phát hành Contract Version mới.
 3. Chờ PR `chore/contract-openapi-v*` mà `contract-bump.yml` mở ở CMS hoặc Storefront (hằng ngày, hoặc ở lần push kế tiếp lên `dev` của repo đó) rồi merge. Bump patch tự merge khi CI xanh; bump minor có nhãn `breaking-contract` và cần bạn sửa trên nhánh đó trước.
 4. Rebase PR tính năng lên đó và chỉ merge sau bước này. CI sinh lại kiểu từ version đã pin và báo lỗi nếu PR vẫn dựa vào contract local.
