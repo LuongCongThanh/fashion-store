@@ -1,4 +1,4 @@
-# The three application repositories live beside this one but are not part of it (docs/canonical/adr/0001).
+# Checkouts of the old application repositories, from before ADR 0009 moved them into apps/.
 /be-demo/
 /cms/
 /fe-ecommerce-nike-style/

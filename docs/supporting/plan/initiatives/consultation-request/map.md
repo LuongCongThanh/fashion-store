@@ -11,12 +11,12 @@ Yêu cầu tư vấn bản đầu đi trọn vòng, từ lúc Người mua gửi
 - Work Item đã nằm trong một Phase;
 - Ticket be-demo (và CMS nếu cần) đã viết ở `todo`.
 
-Khi đó người dùng chuyển được [ticket 70 của Storefront](../../../../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/todo/70-tailoring-consultation-form/spec.md) sang `ready-for-agent` ngay khi Contract Version có endpoint được phát hành. Map dừng trước bước code.
+Khi đó người dùng chuyển được [ticket 70 của Storefront](../../../../../apps/storefront/docs/supporting/plan/tasks/todo/70-tailoring-consultation-form/spec.md) sang `ready-for-agent` ngay khi Contract Version có endpoint được phát hành. Map dừng trước bước code.
 
 ## Notes
 
-- Lập ngày 2026-12-04, sau khi [kế hoạch trang chủ 3D atelier](../../../../../fe-ecommerce-nike-style/docs/supporting/plan/initiatives/atelier-home-3d/map.md) xong ticket 69. Ticket 70 chờ endpoint này; ticket 71 chờ model Bộ vest, nằm ngoài map.
-- Nguồn nghiệp vụ: [nghiên cứu may bộ vest](../../../../../fe-ecommerce-nike-style/docs/supporting/research/atelier/tailoring-domain.md) (bảng "Quyết định đã chốt" và mục 7), [đề xuất Backend](../../../../../be-demo/docs/supporting/plan/roadmap.md) (D10 và mục 3), [`06-compliance.md`](../../../../../be-demo/docs/canonical/business/06-compliance.md).
+- Lập ngày 2026-12-04, sau khi [kế hoạch trang chủ 3D atelier](../../../../../apps/storefront/docs/supporting/plan/initiatives/atelier-home-3d/map.md) xong ticket 69. Ticket 70 chờ endpoint này; ticket 71 chờ model Bộ vest, nằm ngoài map.
+- Nguồn nghiệp vụ: [nghiên cứu may bộ vest](../../../../../apps/storefront/docs/supporting/research/atelier/tailoring-domain.md) (bảng "Quyết định đã chốt" và mục 7), [đề xuất Backend](../../../../../apps/backend/docs/supporting/plan/roadmap.md) (D10 và mục 3), [`06-compliance.md`](../../../../../apps/backend/docs/canonical/business/06-compliance.md).
 - Domain do Backend sở hữu (`be-demo/GLOSSARY.md`, `be-demo/docs/canonical/business/`). Mỗi phiên đọc skill wayfinder; ticket grilling gọi thêm grilling và domain-modeling. Đọc `AGENTS.md` của repo bị ảnh hưởng.
 - Ticket dùng format của [map Phase 0](../phase-0-decisions/map.md): `Type`, `Labels: wayfinder:<type>`, `Status: open|closed`, `Assignee:` (claim), `Blocked by:` theo số ticket trong `issues/`. Frontier = open, chưa claim, mọi blocker đã closed. Ticket research ghi kết quả vào `research/` của initiative này.
 - Cho phép thực thi: ticket 06 ghi quyết định vào docs của be-demo và viết Ticket, qua PR của từng repo. Đây là một phần của đích, không phải code.
@@ -40,6 +40,6 @@ Khi đó người dùng chuyển được [ticket 70 của Storefront](../../../
 
 ## Out of scope
 
-- Danh mục May đo: Phương thức bán, Vải, Kiểu ve, mẫu, "Giá từ", Bộ vest, Bảng số đo, sửa BR-CAT (phần còn lại của [đề xuất Backend](../../../../../be-demo/docs/supporting/plan/roadmap.md)). Đây là một map khác.
+- Danh mục May đo: Phương thức bán, Vải, Kiểu ve, mẫu, "Giá từ", Bộ vest, Bảng số đo, sửa BR-CAT (phần còn lại của [đề xuất Backend](../../../../../apps/backend/docs/supporting/plan/roadmap.md)). Đây là một map khác.
 - Lưu Số đo, lần thử, tiến độ đơn May đo, đặt cọc và thanh toán May đo trên web.
 - Người mẫu 3D (Storefront ticket 71) và giao diện form (Storefront ticket 70, đã có spec).

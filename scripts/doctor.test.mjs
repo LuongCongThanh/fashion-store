@@ -94,10 +94,10 @@ describe('repositories', () => {
 
 describe('Windows', () => {
   test('core.symlinks=false names the Backend hook that fails and the fix', () => {
-    const r = checkSymlinks('be-demo', 'false\n');
+    const r = checkSymlinks('apps/backend', 'false\n');
     assert.equal(r.level, 'FAIL');
     assert.match(r.message, /false: hook pre-commit `agents:check` của Backend sẽ fail/);
-    assert.match(r.fix, /git -C be-demo config core.symlinks true/);
+    assert.match(r.fix, /git -C apps\/backend config core.symlinks true/);
     assert.equal(checkSymlinks('cms', null).level, 'FAIL');
     assert.equal(checkSymlinks('cms', 'true\n').level, 'OK');
   });

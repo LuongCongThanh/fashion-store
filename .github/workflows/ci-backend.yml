@@ -1,12 +1,23 @@
-name: CI
+# Backend CI, moved from its own repository (ADR 0009, workspace#15). Runs only when apps/backend/ changes.
+name: CI Backend
 
 on:
   pull_request:
+    paths:
+      - 'apps/backend/**'
+      - '.github/workflows/ci-backend.yml'
   push:
     branches: [dev, main]
+    paths:
+      - 'apps/backend/**'
+      - '.github/workflows/ci-backend.yml'
+
+defaults:
+  run:
+    working-directory: apps/backend
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-backend-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -19,8 +30,9 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version-file: .nvmrc
+          node-version-file: apps/backend/.nvmrc
           cache: npm
+          cache-dependency-path: apps/backend/package-lock.json
       - run: npm ci
       - run: npm run agents:test
       - run: npm run agents:check
@@ -35,34 +47,12 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version-file: .nvmrc
+          node-version-file: apps/backend/.nvmrc
       - run: node --test scripts/sync-agent-configs.test.mjs
       - run: npm run agents:check
       # Task 78: the specs that spawn tools or resolve paths, the ones that broke only on Windows.
       - run: npm ci
       - run: npx vitest run scripts/oxlint-boundaries/boundaries.spec.ts scripts/hooks/hook-parity.spec.ts
-
-  commit-message-policy:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - name: Check commit messages for AI attribution
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-        run: |
-          if [[ -z "$BASE_SHA" || "$BASE_SHA" =~ ^0+$ ]]; then
-            git show -s --format=%B "$HEAD_SHA" | npx --no -- commitlint
-          else
-            npx --no -- commitlint --from "$BASE_SHA" --to "$HEAD_SHA"
-          fi
 
   lint:
     runs-on: ubuntu-latest
@@ -70,8 +60,9 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version-file: .nvmrc
+          node-version-file: apps/backend/.nvmrc
           cache: npm
+          cache-dependency-path: apps/backend/package-lock.json
       - run: npm ci
       - run: npm run lint
       - run: npm run lint:boundaries:check
@@ -82,8 +73,9 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version-file: .nvmrc
+          node-version-file: apps/backend/.nvmrc
           cache: npm
+          cache-dependency-path: apps/backend/package-lock.json
       - run: npm ci
       - run: npm run prisma:generate
       - run: npm run typecheck
@@ -94,8 +86,9 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version-file: .nvmrc
+          node-version-file: apps/backend/.nvmrc
           cache: npm
+          cache-dependency-path: apps/backend/package-lock.json
       - run: npm ci
       - run: npm run prisma:generate
       - run: npm run test:cov
@@ -135,8 +128,9 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version-file: .nvmrc
+          node-version-file: apps/backend/.nvmrc
           cache: npm
+          cache-dependency-path: apps/backend/package-lock.json
       - run: npm ci
       - run: npm run prisma:generate
       - run: npx prisma migrate deploy --config prisma7.config.ts
@@ -157,8 +151,9 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version-file: .nvmrc
+          node-version-file: apps/backend/.nvmrc
           cache: npm
+          cache-dependency-path: apps/backend/package-lock.json
       - run: npm ci
       - run: npm run prisma:generate
       # Regenerate the contract and compare it with the committed version.
@@ -177,7 +172,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
-          node-version-file: .nvmrc
+          node-version-file: apps/backend/.nvmrc
       - name: Is this a dependency update?
         id: kind
         env:
@@ -210,7 +205,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: lycheeverse/lychee-action@v2
         with:
-          args: --offline --no-progress --include-fragments './**/*.md' --exclude-path node_modules
+          args: --offline --no-progress --include-fragments './apps/backend/**/*.md' --exclude-path node_modules
           fail: true
 
   build:
@@ -220,8 +215,9 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version-file: .nvmrc
+          node-version-file: apps/backend/.nvmrc
           cache: npm
+          cache-dependency-path: apps/backend/package-lock.json
       - run: npm ci
       - run: npm run prisma:generate
       - run: npm run build

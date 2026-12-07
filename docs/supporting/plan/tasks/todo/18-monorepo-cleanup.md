@@ -15,7 +15,8 @@ Bước 4 của [ADR 0009](../../../../canonical/adr/0009-monorepo-pnpm-nx.md). 
 
 Phạm vi:
 
-- Xoá `shared/`, `scripts/sync.sh`, `mani.yaml`, `contract-bump.yml`, workflow phát hành `openapi-v*`, và check `sync.sh --check` trong workflow `Workspace`.
+- Xoá `shared/`, `scripts/sync.sh`, `mani.yaml`, `contract-bump.yml`, workflow phát hành `openapi-v*` và các tag `openapi-v*` (workspace#15 mang chúng vào để `audit.mjs` còn đọc được), cùng `apps/*/.github/` còn sót.
+- Tooling agent của từng app chạy được trong monorepo: `agent-run` của Storefront đang lấy root git làm thư mục app và đọc `.claude/agent-guard.json` ở root.
 - Viết lại cho một repo: `AGENTS.md`, `docs/agents/` (từ `shared/agents/`: `workspace.md`, `git-flow.md`, `ticket-flow.md`, `docs-structure.md`), `docs/agents/` của từng app (link lên root), mục Feature Done và các mục nói Contract Version trong `business-implementation/`.
 - Ticket: Ticket mới ở `docs/supporting/plan/tasks/` ở root với trường `apps`; Ticket chưa `done` của ba app chuyển về root với số mới và dòng `Trước đây: <repo>#NN`; một bộ trạng thái, bỏ ngoại lệ Storefront; `audit.mjs` đọc theo bố cục mới.
 - Skills cài một lần ở root. Dependabot dùng một file ở root (một entry npm cho `/`, một entry github-actions), gộp `dependabot.be-demo.yml` vào.

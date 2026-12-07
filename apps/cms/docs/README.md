@@ -38,7 +38,7 @@ Khi tài liệu nói khác nhau: source/config đúng về hành vi hiện tại
 
 Toàn bộ `src/` đã theo ADR 0001–0005.
 
-- Phiên bản dependency/scripts: [package.json](../package.json), lockfile và [CI](../.github/workflows/ci.yml).
+- Phiên bản dependency/scripts: [package.json](../package.json), lockfile và [CI](../../../.github/workflows/ci-cms.yml).
 - Thuật ngữ kỹ thuật: [GLOSSARY.md](../GLOSSARY.md); nghĩa nghiệp vụ lấy từ Backend.
 - API readiness: [trạng thái tích hợp](canonical/architecture/README.md#trạng-thái-tài-liệu-và-tích-hợp). Không dùng ví dụ prototype thay API Contract đã pin.
 

@@ -48,7 +48,7 @@ HTTP client và refresh seam có một nguồn chuẩn tại [HTTP/Session](http
 
 [`npm run gen:api`](../../../scripts/GenApi.ts) đọc `OPENAPI_URL` và sinh [`src/shared/api/generated/api.generated.ts`](../../../src/shared/api/generated/api.generated.ts). Không sửa tay; không dùng path cũ `src/types/api.generated.ts` hoặc biến `API_SWAGGER_URL`.
 
-Contract Version pin trong [cấu hình development](../../../.env.development). CI sinh lại và kiểm diff theo [workflow](../../../.github/workflows/ci.yml). Flow bump/Breaking Change/merge order theo [workspace](../../../../shared/agents/workspace.md). Generated types chỉ kiểm tĩnh, không kiểm JSON runtime; endpoint trong `lib/api/` kiểm kiểu caller qua ContractClient ([ADR 0003](../adr/0003-backend-api-boundary.md)).
+Contract Version pin trong [cấu hình development](../../../.env.development). CI sinh lại và kiểm diff theo [workflow](../../../../../.github/workflows/ci-cms.yml). Flow bump/Breaking Change/merge order theo [workspace](../../../../shared/agents/workspace.md). Generated types chỉ kiểm tĩnh, không kiểm JSON runtime; endpoint trong `lib/api/` kiểm kiểu caller qua ContractClient ([ADR 0003](../adr/0003-backend-api-boundary.md)).
 
 ### Architecture Principle
 
@@ -96,7 +96,7 @@ HTML rich text cần được xử lý an toàn ở boundary render; việc pack
 
 ### Testing
 
-Test seam, render/runtime overrides và mock boundary ở [runtime kiểm thử](../testing/runtime.md). [`ci.yml`](../../../.github/workflows/ci.yml) hiện có lint/format, typecheck, coverage, OpenAPI diff, build, Playwright E2E và knip report-only. Báo cáo cũ “hoãn E2E” chỉ mô tả phiên đó, không mô tả CI hiện tại. Đọc script/test thực tế trước khi chọn gate.
+Test seam, render/runtime overrides và mock boundary ở [runtime kiểm thử](../testing/runtime.md). [`ci.yml`](../../../../../.github/workflows/ci-cms.yml) hiện có lint/format, typecheck, coverage, OpenAPI diff, build, Playwright E2E và knip report-only. Báo cáo cũ “hoãn E2E” chỉ mô tả phiên đó, không mô tả CI hiện tại. Đọc script/test thực tế trước khi chọn gate.
 
 ### Environment
 
@@ -115,4 +115,4 @@ Route/permission hiện tại ở [navigation-flow](navigation.md). Cấu trúc 
 - `useListState` sở hữu URL state; Session xoá cache khi logout. Không có StoreScope hoặc Store ID trong query key.
 - Backend và Generated API đã tồn tại; mức độ nối API phải kiểm từng feature. Không dùng hợp đồng tạm từ prototype thay Contract Version đã pin.
 - Form/hydration và upload hiện hành được giải thích tại [Form và ảnh Sản phẩm](README.md), không dùng `/media` scaffold.
-- [CI](../../../.github/workflows/ci.yml) hiện có E2E. Báo cáo hoãn E2E trong lịch sử chỉ mô tả lần thực hiện đó; HTTP mock không chứng minh tích hợp Backend.
+- [CI](../../../../../.github/workflows/ci-cms.yml) hiện có E2E. Báo cáo hoãn E2E trong lịch sử chỉ mô tả lần thực hiện đó; HTTP mock không chứng minh tích hợp Backend.

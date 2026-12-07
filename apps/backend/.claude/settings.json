@@ -15,7 +15,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"$(git rev-parse --show-toplevel)/.claude/hooks/protect-files.sh\""
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-$PWD}/.claude/hooks/protect-files.sh\""
           }
         ]
       },
@@ -24,11 +24,11 @@
         "hooks": [
           {
             "type": "command",
-            "command": "ROOT=$(git rev-parse --show-toplevel 2>/dev/null) || { echo 'Blocked: open the repository root as the workspace so repository hooks can load.' >&2; exit 2; }; bash \"$ROOT/.claude/hooks/enforce-git-workflow.sh\""
+            "command": "ROOT=${CLAUDE_PROJECT_DIR:-$PWD}; [ -d \"$ROOT/.claude/hooks\" ] || { echo 'Blocked: open apps/backend as the workspace so its hooks can load.' >&2; exit 2; }; bash \"$ROOT/.claude/hooks/enforce-git-workflow.sh\""
           },
           {
             "type": "command",
-            "command": "ROOT=$(git rev-parse --show-toplevel 2>/dev/null) || { echo 'Blocked: open the repository root as the workspace so repository hooks can load.' >&2; exit 2; }; bash \"$ROOT/.claude/hooks/enforce-pr-template.sh\""
+            "command": "ROOT=${CLAUDE_PROJECT_DIR:-$PWD}; [ -d \"$ROOT/.claude/hooks\" ] || { echo 'Blocked: open apps/backend as the workspace so its hooks can load.' >&2; exit 2; }; bash \"$ROOT/.claude/hooks/enforce-pr-template.sh\""
           }
         ]
       }
@@ -39,7 +39,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"$(git rev-parse --show-toplevel)/.claude/hooks/check-swagger-completeness.sh\""
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-$PWD}/.claude/hooks/check-swagger-completeness.sh\""
           }
         ]
       },
@@ -48,7 +48,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "ROOT=$(git rev-parse --show-toplevel 2>/dev/null) || { echo 'Blocked: open the repository root as the workspace so repository hooks can load.' >&2; exit 2; }; bash \"$ROOT/.claude/hooks/after-pr-create.sh\""
+            "command": "ROOT=${CLAUDE_PROJECT_DIR:-$PWD}; [ -d \"$ROOT/.claude/hooks\" ] || { echo 'Blocked: open apps/backend as the workspace so its hooks can load.' >&2; exit 2; }; bash \"$ROOT/.claude/hooks/after-pr-create.sh\""
           }
         ]
       }

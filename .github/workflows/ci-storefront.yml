@@ -1,43 +1,29 @@
-name: CI
+# Storefront CI, moved from its own repository (ADR 0009, workspace#15). Runs only when apps/storefront/ changes.
+name: CI Storefront
 
 on:
   pull_request:
+    paths:
+      - 'apps/storefront/**'
+      - '.github/workflows/ci-storefront.yml'
   push:
-    branches: [main, dev]
+    branches: [dev, main]
+    paths:
+      - 'apps/storefront/**'
+      - '.github/workflows/ci-storefront.yml'
 
 permissions:
   contents: read
 
+defaults:
+  run:
+    working-directory: apps/storefront
+
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-storefront-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  commit-message-policy:
-    name: Commit message policy
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - name: Check commit messages (Conventional Commits, AI attribution)
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-        run: |
-          if [[ -z "$BASE_SHA" || "$BASE_SHA" =~ ^0+$ ]]; then
-            git show -s --format=%B "$HEAD_SHA" | pnpm exec commitlint
-          else
-            pnpm exec commitlint --from "$BASE_SHA" --to "$HEAD_SHA"
-          fi
-
   docs:
     name: Documentation
     runs-on: ubuntu-latest
@@ -45,10 +31,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: apps/storefront/package.json
       - uses: actions/setup-node@v4
         with:
-          node-version-file: .nvmrc
+          node-version-file: apps/storefront/.nvmrc
           cache: pnpm
+          cache-dependency-path: apps/storefront/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm docs:check
 
@@ -59,10 +48,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: apps/storefront/package.json
       - uses: actions/setup-node@v4
         with:
-          node-version-file: .nvmrc
+          node-version-file: apps/storefront/.nvmrc
           cache: pnpm
+          cache-dependency-path: apps/storefront/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm run lint
       - run: pnpm run lint:tooling
@@ -75,10 +67,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: apps/storefront/package.json
       - uses: actions/setup-node@v4
         with:
-          node-version-file: .nvmrc
+          node-version-file: apps/storefront/.nvmrc
           cache: pnpm
+          cache-dependency-path: apps/storefront/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       # The committed types must match the contract tag pinned in scripts/gen-api.mjs.
       - run: pnpm gen:api
@@ -91,10 +86,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: apps/storefront/package.json
       - uses: actions/setup-node@v4
         with:
-          node-version-file: .nvmrc
+          node-version-file: apps/storefront/.nvmrc
           cache: pnpm
+          cache-dependency-path: apps/storefront/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm run typecheck
 
@@ -105,10 +103,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: apps/storefront/package.json
       - uses: actions/setup-node@v4
         with:
-          node-version-file: .nvmrc
+          node-version-file: apps/storefront/.nvmrc
           cache: pnpm
+          cache-dependency-path: apps/storefront/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm run test
       - run: pnpm run test:tooling
@@ -122,10 +123,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: apps/storefront/package.json
       - uses: actions/setup-node@v4
         with:
-          node-version-file: .nvmrc
+          node-version-file: apps/storefront/.nvmrc
           cache: pnpm
+          cache-dependency-path: apps/storefront/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm run test:tooling
 
@@ -136,10 +140,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: apps/storefront/package.json
       - uses: actions/setup-node@v4
         with:
-          node-version-file: .nvmrc
+          node-version-file: apps/storefront/.nvmrc
           cache: pnpm
+          cache-dependency-path: apps/storefront/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm run test:coverage
 
@@ -155,10 +162,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: apps/storefront/package.json
       - uses: actions/setup-node@v4
         with:
-          node-version-file: .nvmrc
+          node-version-file: apps/storefront/.nvmrc
           cache: pnpm
+          cache-dependency-path: apps/storefront/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm run build
       - run: pnpm run check:no-msw
@@ -174,10 +184,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: apps/storefront/package.json
       - uses: actions/setup-node@v4
         with:
-          node-version-file: .nvmrc
+          node-version-file: apps/storefront/.nvmrc
           cache: pnpm
+          cache-dependency-path: apps/storefront/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm run build
@@ -188,6 +201,6 @@ jobs:
         with:
           name: production-playwright-results
           path: |
-            playwright-report/
-            test-results/
+            apps/storefront/playwright-report/
+            apps/storefront/test-results/
           if-no-files-found: ignore

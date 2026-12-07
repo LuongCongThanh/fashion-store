@@ -11,7 +11,7 @@ CONTRACT=docs/openapi/openapi.json
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-git show "$base:$CONTRACT" >"$work/base.json"
+git show "$base:./$CONTRACT" >"$work/base.json"
 
 if cmp -s "$work/base.json" "$CONTRACT"; then
   echo "The dependency update leaves the API Contract unchanged."

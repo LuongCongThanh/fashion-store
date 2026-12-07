@@ -23,9 +23,9 @@
 - [ ] Ghi nhớ điểm tích hợp duy nhất của workspace là API Contract, không dùng git submodule hay monorepo. [ADR 0001](../../../../canonical/adr/0001-polyrepo-with-coordination-repo.md)
 - [ ] Ghi nhớ Contract Version là tag `openapi-vX.Y.Z` trên Backend, khác URI `/api/v1` và khác `OpenAPI 3.0.0` trong document hiện tại. [ADR 0002](../../../../canonical/adr/0002-automatic-contract-versioning.md), [API Contract workflow](../../../../../shared/agents/workspace.md)
 - [ ] Chấp nhận thứ tự feature xuyên repo: Backend → release Contract Version → bump PR ở CMS/Storefront → rebase feature PR consumer → merge. [API Contract workflow](../../../../../shared/agents/workspace.md)
-- [ ] Backend dùng NestJS, Prisma và PostgreSQL; CMS dùng Vue 3/Vite/Nuxt UI; Storefront dùng Next.js App Router. [Backend package.json](../../../../../be-demo/package.json), [CMS package.json](../../../../../cms/package.json), [Storefront package.json](../../../../../fe-ecommerce-nike-style/package.json)
+- [ ] Backend dùng NestJS, Prisma và PostgreSQL; CMS dùng Vue 3/Vite/Nuxt UI; Storefront dùng Next.js App Router. [Backend package.json](../../../../../apps/backend/package.json), [CMS package.json](../../../../../apps/cms/package.json), [Storefront package.json](../../../../../apps/storefront/package.json)
 - [ ] Redis đã xuất hiện trong workspace compose; không tự kết luận Redis đang làm cache, distributed lock hoặc source of truth cho Backend nếu source code chưa dùng nó. [docker-compose.yml](../../../../../docker-compose.yml)
-- [ ] PostgreSQL chạy native trên machine theo hướng dẫn workspace; CI Backend dùng PostgreSQL 17 và migration/e2e riêng. [AGENTS workspace](../../../../../AGENTS.md), [Backend CI](../../../../../be-demo/.github/workflows/ci.yml)
+- [ ] PostgreSQL chạy native trên machine theo hướng dẫn workspace; CI Backend dùng PostgreSQL 17 và migration/e2e riêng. [AGENTS workspace](../../../../../AGENTS.md), [Backend CI](../../../../../.github/workflows/ci-backend.yml)
 
 ### Artifact bắt buộc ở vòng đầu
 
@@ -145,7 +145,7 @@ Dùng inventory reservation hoặc decrement stock:
 - [ ] Chứng minh migration có rollback/recovery step hoặc lý do không rollback.
 - [ ] Tách migration dài khỏi request-critical deploy nếu có.
 
-CI Backend hiện chạy drift check, migration, seed và E2E; giữ đúng gate thay vì suy ra “migration passed” từ unit test. [Backend CI](../../../../../be-demo/.github/workflows/ci.yml)
+CI Backend hiện chạy drift check, migration, seed và E2E; giữ đúng gate thay vì suy ra “migration passed” từ unit test. [Backend CI](../../../../../.github/workflows/ci-backend.yml)
 
 **Artifact:** invariant matrix, concurrency test, migration replay log, `EXPLAIN` snapshot, rollback/runbook.
 
@@ -188,7 +188,7 @@ Redis là in-memory data structure store; trước khi chọn dữ liệu vào R
 
 ## 8. Workstream E — CMS Vue và Nuxt UI
 
-CMS hiện là Vue 3 + Vite, sử dụng Nuxt UI như component library; cấu hình Vite proxy API tới Backend. Đây không phải app Nuxt framework. [CMS package.json](../../../../../cms/package.json), [CMS vite.config.ts](../../../../../cms/vite.config.ts), [Nuxt UI Vite support](https://ui.nuxt.com/docs/getting-started)
+CMS hiện là Vue 3 + Vite, sử dụng Nuxt UI như component library; cấu hình Vite proxy API tới Backend. Đây không phải app Nuxt framework. [CMS package.json](../../../../../apps/cms/package.json), [CMS vite.config.ts](../../../../../apps/cms/vite.config.ts), [Nuxt UI Vite support](https://ui.nuxt.com/docs/getting-started)
 
 ### Checklist
 
@@ -224,7 +224,7 @@ Storefront dùng Next.js App Router. Nên đọc đúng mental model: Server Com
 
 - [ ] Xác định component nào chạy server, client nào chạy browser và boundary serialization.
 - [ ] Không đưa secret hoặc internal token xuống client bundle.
-- [ ] API đi qua integration boundary hiện có; không gọi trực tiếp Backend từ nhiều feature. [Storefront AGENTS.md](../../../../../fe-ecommerce-nike-style/AGENTS.md)
+- [ ] API đi qua integration boundary hiện có; không gọi trực tiếp Backend từ nhiều feature. [Storefront AGENTS.md](../../../../../apps/storefront/AGENTS.md)
 - [ ] Ghi freshness/revalidation cho catalog, product detail, cart và order.
 - [ ] Chia loading, not found, error và redirect rõ ràng.
 - [ ] Xác định Route Handler nào là needed proxy; không tạo route handler chỉ để replicate Backend.
@@ -253,7 +253,7 @@ Chọn một luồng product detail hoặc cart:
 - [ ] Contract là description published của Backend API; Contract Version là snapshot pinned mà consumer dùng. [GLOSSARY.md](../../../../../GLOSSARY.md)
 - [ ] URI `/api/v1` không phải semver Contract Version. [ADR 0002](../../../../canonical/adr/0002-automatic-contract-versioning.md)
 - [ ] Không hand-edit generated API types ở CMS/Storefront.
-- [ ] Local change dùng `OPENAPI_URL=../be-demo/docs/openapi/openapi.json` trước `gen:api`. [Shared workspace workflow](../../../../../shared/agents/workspace.md)
+- [ ] Local change dùng `OPENAPI_URL=../apps/backend/docs/openapi/openapi.json` trước `gen:api`. [Shared workspace workflow](../../../../../shared/agents/workspace.md)
 - [ ] Backend PR merge vào `dev` trước, đợi contract-bump PR ở consumer, rebase feature PR consumer trên bump PR rồi merge.
 
 ### Mẫu request/response cần review
@@ -308,7 +308,7 @@ Backend release flow dùng push `dev`, compare contract bằng `oasdiff`, releas
 | Build                     | production build nếu thay runtime | build                           | Next build                      |
 | Browser smoke             | API smoke                         | critical staff action           | critical shopper action         |
 
-Backend CI hiện dựng PostgreSQL 17, chạy migration/seed/e2e và contract drift; CMS/Storefront CI có contract check riêng. [Backend CI](../../../../../be-demo/.github/workflows/ci.yml), [CMS CI](../../../../../cms/.github/workflows/ci.yml), [Storefront CI](../../../../../fe-ecommerce-nike-style/.github/workflows/ci.yml)
+Backend CI hiện dựng PostgreSQL 17, chạy migration/seed/e2e và contract drift; CMS/Storefront CI có contract check riêng. [Backend CI](../../../../../.github/workflows/ci-backend.yml), [CMS CI](../../../../../.github/workflows/ci-cms.yml), [Storefront CI](../../../../../.github/workflows/ci-storefront.yml)
 
 ### CI design checklist
 
@@ -543,14 +543,14 @@ Không tự cấp Level 3: yêu cầu ít nhất ba artifact có review và ba f
 - [ADR 0001](../../../../canonical/adr/0001-polyrepo-with-coordination-repo.md)
 - [ADR 0002](../../../../canonical/adr/0002-automatic-contract-versioning.md)
 - [Shared API Contract workflow](../../../../../shared/agents/workspace.md)
-- [Backend package.json](../../../../../be-demo/package.json)
-- [Backend CI](../../../../../be-demo/.github/workflows/ci.yml)
-- [CMS package.json](../../../../../cms/package.json)
-- [CMS vite.config.ts](../../../../../cms/vite.config.ts)
-- [CMS CI](../../../../../cms/.github/workflows/ci.yml)
-- [Storefront package.json](../../../../../fe-ecommerce-nike-style/package.json)
-- [Storefront agent rules](../../../../../fe-ecommerce-nike-style/AGENTS.md)
-- [Storefront CI](../../../../../fe-ecommerce-nike-style/.github/workflows/ci.yml)
+- [Backend package.json](../../../../../apps/backend/package.json)
+- [Backend CI](../../../../../.github/workflows/ci-backend.yml)
+- [CMS package.json](../../../../../apps/cms/package.json)
+- [CMS vite.config.ts](../../../../../apps/cms/vite.config.ts)
+- [CMS CI](../../../../../.github/workflows/ci-cms.yml)
+- [Storefront package.json](../../../../../apps/storefront/package.json)
+- [Storefront agent rules](../../../../../apps/storefront/AGENTS.md)
+- [Storefront CI](../../../../../.github/workflows/ci-storefront.yml)
 - [Workspace compose](../../../../../docker-compose.yml)
 
 ## 18. Lưu ý validation

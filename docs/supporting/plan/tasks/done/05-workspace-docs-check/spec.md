@@ -16,7 +16,7 @@ Link tài liệu workspace chỉ được kiểm bằng lychee trên CI (`worksp
 
 ## Cách làm
 
-- `scripts/check-docs.mjs` (Node, không dependency ngoài): kiểm mọi link tương đối và anchor trong `README.md`, `GLOSSARY.md`, `AGENTS.md`, `docs/**/*.md`. Bỏ qua link trong code fence và inline code. Link trỏ vào thư mục repo app (`../be-demo/…`) chỉ kiểm khi thư mục đó có trên máy.
+- `scripts/check-docs.mjs` (Node, không dependency ngoài): kiểm mọi link tương đối và anchor trong `README.md`, `GLOSSARY.md`, `AGENTS.md`, `docs/**/*.md`. Bỏ qua link trong code fence và inline code. Link trỏ vào thư mục repo app (`../apps/backend/…`) chỉ kiểm khi thư mục đó có trên máy.
 - Anchor tính theo cách GitHub sinh (chữ thường, bỏ dấu câu, giữ chữ có dấu tiếng Việt, đánh số heading trùng).
 - Test `scripts/check-docs.test.mjs` (`node --test`).
 - `mani.yaml`: không cần (chỉ cho workspace). README mục "Hằng ngày": dòng `node scripts/check-docs.mjs`.

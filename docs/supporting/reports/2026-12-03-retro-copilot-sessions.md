@@ -57,10 +57,10 @@ Toàn MVP: **51/136 việc xong (38%)**, 2 đang làm, 18 bị chặn, 19 chưa 
 ### Việc cần quyết định hoặc xử lý trước
 
 1. **Foundation và quyết định còn mở**
-   - Backend [#57 — owner bảng `users`](../../../be-demo/docs/supporting/plan/tasks/todo/57-users-table-ownership/spec.md): còn `todo`.
-   - CMS [#01/07 — duyệt Product list reference](../../../cms/docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/07-product-list-reference.md): `ready-for-human`; Products pilot đã xong.
+   - Backend [#57 — owner bảng `users`](../../../apps/backend/docs/supporting/plan/tasks/todo/57-users-table-ownership/spec.md): còn `todo`.
+   - CMS [#01/07 — duyệt Product list reference](../../../apps/cms/docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/07-product-list-reference.md): `ready-for-human`; Products pilot đã xong.
    - Workspace [#03 — tự mở PR sync và quản lý required checks](../plan/tasks/todo/03-shared-sync-automation/spec.md): `ready-for-agent`.
-   - Storefront còn các Ticket Foundation #58, #60–#63: test timeout/abort, catalog listing dùng chung, mutation toast i18n, JSON-LD tìm kiếm và cô lập Git test. Xem [Storefront plan](../../../fe-ecommerce-nike-style/docs/supporting/plan/README.md).
+   - Storefront còn các Ticket Foundation #58, #60–#63: test timeout/abort, catalog listing dùng chung, mutation toast i18n, JSON-LD tìm kiếm và cô lập Git test. Xem [Storefront plan](../../../apps/storefront/docs/supporting/plan/README.md).
 
 2. **Đưa catalog từ bản dựng sang nghiệm thu API thật**
    - CMS #07/01 chưa triage; category handoff `category-e2e/06` vẫn mở.
@@ -79,7 +79,7 @@ Toàn MVP: **51/136 việc xong (38%)**, 2 đang làm, 18 bị chặn, 19 chưa 
 
 ### Sai lệch cần dọn trong kế hoạch
 
-- Storefront [#66 — Endpoint list và request functions](../../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/done/66-endpoint-list-route-request-functions/spec.md) đang ở trạng thái `review`, nhưng audit đánh dấu là **Ticket mở nằm ngoài Work breakdown/Phase**. Cần đưa vào Phase phù hợp hoặc quyết định khác theo quy trình tracker.
+- Storefront [#66 — Endpoint list và request functions](../../../apps/storefront/docs/supporting/plan/tasks/done/66-endpoint-list-route-request-functions/spec.md) đang ở trạng thái `review`, nhưng audit đánh dấu là **Ticket mở nằm ngoài Work breakdown/Phase**. Cần đưa vào Phase phù hợp hoặc quyết định khác theo quy trình tracker.
 - Audit trực tiếp mới nhất báo **51/136** việc hoàn tất, trong khi file sinh đang có trong repo ghi **50/136**. Cần chạy lại generator và cập nhật snapshot; không sửa tay [plan.md](../business-implementation/plan.md).
 - Phase 0 có 0/4 exit checks được đánh dấu. Đây là trạng thái checklist, không phải mâu thuẫn với tỷ lệ 86%: [Phase 0](../business-implementation/phases/phase-0.md) còn một checklist Backend chưa đạt về ghi ADR/enforce owner bảng `users`, và map quyết định vẫn còn mở.
 

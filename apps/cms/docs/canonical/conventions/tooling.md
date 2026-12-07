@@ -39,7 +39,7 @@ Lý do chọn stack và đánh đổi: [stack](../architecture/README.md) và [f
 
 ## DevDependencies
 
-Đọc `devDependencies` và `scripts` trong [package.json](../../../package.json); CI dùng [workflow](../../../.github/workflows/ci.yml). Không giữ bảng bản sao dễ lệch khi nâng toolchain.
+Đọc `devDependencies` và `scripts` trong [package.json](../../../package.json); CI dùng [workflow](../../../../../.github/workflows/ci-cms.yml). Không giữ bảng bản sao dễ lệch khi nâng toolchain.
 
 ## Lib bổ trợ — cân nhắc, chưa cài
 
