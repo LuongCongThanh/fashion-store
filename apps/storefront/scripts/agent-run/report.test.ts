@@ -42,7 +42,7 @@ describe('reportStop', () => {
     const { root, spec } = repo();
     notified.length = 0;
     reportStop({ repoRoot: root, taskName: '03-x', worktree: null, now: when, notify }, new Stop(7, 'sửa gate rồi chạy lại'));
-    expect(readFileSync(spec, 'utf8')).toContain('status: blocked');
+    expect(readFileSync(spec, 'utf8')).toContain('status: todo');
     expect(readFileSync(join(root, '.agent-run/AGENT-INBOX.md'), 'utf8')).toContain('| 03-x | 7 | sửa gate rồi chạy lại |');
     expect(notified).toHaveLength(1);
   });
@@ -59,17 +59,19 @@ describe('reportStop', () => {
     reportStop({ repoRoot: root, taskName: null, worktree: null, now: when, notify }, new Stop(1, 'đặt một task ready-for-agent'));
     expect(readFileSync(join(root, '.agent-run/AGENT-INBOX.md'), 'utf8')).toContain('| - | 1 |');
   });
-  it('after 2 resumes a needs-info/blocked stop becomes ready-for-human (D43)', () => {
+  it('after 2 resumes a stop hands the task to a human: status todo, the inbox says so (D43)', () => {
     const { root, spec, wt } = repo();
     updateState(wt, (s) => (s.resumeCount = 2));
     reportStop({ repoRoot: root, taskName: '03-x', worktree: wt, now: when, notify }, new Stop(7, 'x'));
-    expect(readFileSync(spec, 'utf8')).toContain('status: ready-for-human');
+    expect(readFileSync(spec, 'utf8')).toContain('status: todo');
+    expect(readFileSync(join(root, '.agent-run/AGENT-INBOX.md'), 'utf8')).toContain('người làm tiếp task này');
   });
-  it('situation 15 is exempt from ready-for-human', () => {
+  it('situation 15 is exempt from the hand-off', () => {
     const { root, spec, wt } = repo();
     updateState(wt, (s) => (s.resumeCount = 2));
     reportStop({ repoRoot: root, taskName: '03-x', worktree: wt, now: when, notify }, new Stop(15, 'retro-turns'));
-    expect(readFileSync(spec, 'utf8')).toContain('status: needs-info');
+    expect(readFileSync(spec, 'utf8')).toContain('status: todo');
+    expect(readFileSync(join(root, '.agent-run/AGENT-INBOX.md'), 'utf8')).not.toContain('người làm tiếp task này');
   });
   it('records the last stop in state.json', () => {
     const { root, wt } = repo();
@@ -82,9 +84,9 @@ describe('reportStop', () => {
 describe('setTaskStatus', () => {
   it('edits the main checkout spec', () => {
     const { root, spec } = repo();
-    setTaskStatus(root, '03-x', 'review', { pr: '#9' });
+    setTaskStatus(root, '03-x', 'in-progress', { pr: '#9' });
     const t = readFileSync(spec, 'utf8');
-    expect(t).toContain('status: review');
+    expect(t).toContain('status: in-progress');
     expect(t).toContain('pr: #9');
   });
 });

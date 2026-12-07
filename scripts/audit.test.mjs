@@ -22,6 +22,8 @@ import {
   splitList,
   planDir,
   tasksRoot,
+  ticketProblems,
+  ticketRepo,
 } from './audit.mjs';
 
 // ---------- fake workspace ----------
@@ -432,5 +434,37 @@ describe('one-file Tickets', () => {
     assert.equal(oneFileCandidate('C:\\ws\\tasks\\todo\\88-rows\\spec.md'), 'C:\\ws\\tasks\\todo\\88-rows.md');
     assert.equal(oneFileCandidate('/ws/tasks/todo/88-rows/spec.md'), '/ws/tasks/todo/88-rows.md');
     assert.equal(oneFileCandidate('/ws/tasks/todo/88-rows.md'), null);
+  });
+});
+
+// ---------- workspace Tickets (workspace#22) ----------
+
+describe('workspace Tickets name their apps and use one status set', () => {
+  test('ticketRepo counts a Ticket for its first app, else the workspace', () => {
+    assert.equal(ticketRepo('---\nstatus: todo\napps: [cms, backend]\n---\n'), 'CMS');
+    assert.equal(ticketRepo('---\nstatus: todo\napps:\n  - storefront\n---\n'), 'Storefront');
+    assert.equal(ticketRepo('---\nstatus: todo\n---\n'), 'Workspace');
+  });
+
+  test('ticketProblems rejects an old status, a status outside its folder and an unknown app', () => {
+    assert.deepEqual(ticketProblems('x/tasks/todo/30-a.md', '---\nstatus: ready-for-agent\napps: [backend]\n---\n'), []);
+    assert.match(ticketProblems('x/tasks/todo/30-a.md', '---\nstatus: review\n---\n').join(), /status `review` does not belong in tasks\/todo\//);
+    assert.match(ticketProblems('x/tasks/done/30-a.md', '---\nstatus: in-progress\n---\n').join(), /does not belong in tasks\/done\//);
+    assert.match(ticketProblems('x/tasks/todo/30-a.md', '---\nstatus: todo\napps: [admin]\n---\n').join(), /unknown app `admin`/);
+  });
+
+  test('the report lists an unplaced workspace Ticket under its app and counts bad Tickets', () => {
+    const files = [
+      write('docs/supporting/plan/tasks/todo/40-root-cms.md', '---\nstatus: todo\napps: [cms]\n---\n\n# Root CMS\n'),
+      write('docs/supporting/plan/tasks/done/41-bad.md', '---\nstatus: in-progress\n---\n\n# Bad\n'),
+    ];
+    try {
+      const { report, badTicketCount } = run();
+      assert.match(report, /\*\*CMS\*\* \(\d+\): .*`docs\/supporting\/plan\/tasks\/todo\/40-root-cms\.md`/);
+      assert.equal(badTicketCount, 1);
+      assert.match(report, /`docs\/supporting\/plan\/tasks\/done\/41-bad\.md`: status `in-progress`/);
+    } finally {
+      files.forEach((file) => rmSync(file));
+    }
   });
 });

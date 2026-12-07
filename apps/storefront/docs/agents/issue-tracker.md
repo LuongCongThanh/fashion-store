@@ -41,24 +41,21 @@ Không xoá artifact khi task còn có thể resume, còn PR mở, còn là bloc
 
 ## Vòng đời delivery
 
-`todo → ready-for-agent → in-progress → review → done`. Khi dừng giữa chừng, task có thể ở `needs-info`, `blocked` hoặc `ready-for-human`.
+`todo → ready-for-agent → in-progress → done | wontfix`, một bộ trạng thái cho mọi Ticket của workspace (workspace#22).
 
-| Status          | Ai đặt | Nghĩa                                  |
-| --------------- | ------ | -------------------------------------- |
-| todo            | Người  | Cần làm rõ hoặc triage                 |
-| ready-for-agent | Người  | Spec đủ rõ, mọi blocker đã done        |
-| in-progress     | Agent  | Agent hoặc runner đang làm             |
-| needs-info      | Script | Chờ câu trả lời, quyền hoặc quyết định |
-| blocked         | Script | Phụ thuộc hoặc lỗi cần xử lý           |
-| ready-for-human | Script | Dừng sau hai lần resume theo runtime   |
-| review          | Agent  | PR đã mở vào `dev`, chưa merge         |
-| done            | Agent  | PR đã merge                            |
+| Status          | Ai đặt        | Nghĩa                                                                  |
+| --------------- | ------------- | ---------------------------------------------------------------------- |
+| todo            | Người, script | Cần làm rõ, triage, hoặc runner đã dừng (lý do ở inbox)                |
+| ready-for-agent | Người         | Spec đủ rõ, mọi blocker đã done                                        |
+| in-progress     | Agent         | Agent hoặc runner đang làm, kể cả khi PR đã mở vào `dev` và chưa merge |
+| done            | Agent         | PR đã merge                                                            |
+| wontfix         | Người         | Quyết định không làm                                                   |
 
-Chỉ người chuyển `todo` sang `ready-for-agent`. Agent nhận task tự đặt `in-progress`, rồi `review` khi mở PR, rồi `done` sau khi PR đã merge, và cập nhật chỉ mục cùng lượt. Script hiện chỉ sửa spec và marker, nên chỉ mục có thể chậm hơn spec. Runner chọn task `ready-for-agent` theo thứ tự thư mục, khi mọi `blocked-by` đã `done`; marker PR có thể khiến runner coi một task `ready-for-agent` là `review` để không chạy trùng.
+Chỉ người chuyển `todo` sang `ready-for-agent`. Agent nhận task tự đặt `in-progress` (giữ nguyên khi mở PR), rồi `done` sau khi PR đã merge, và cập nhật chỉ mục cùng lượt. Script hiện chỉ sửa spec và marker, nên chỉ mục có thể chậm hơn spec. Runner chọn task `ready-for-agent` theo thứ tự thư mục, khi mọi `blocked-by` đã `done`; marker PR khiến runner coi một task `ready-for-agent` là `in-progress` để không chạy trùng. Runner đọc cả Ticket một file ở `docs/supporting/plan/tasks/` của root workspace có `apps` gồm `storefront`; Ticket của app khác chỉ dùng để xét `blocked-by`.
 
 ### Đóng ticket sau khi merge
 
-Storefront đặt `done` sau khi PR đã merge, không đóng ticket trong chính PR như bước 9 của [ticket-flow](ticket-flow.md) (người dùng chốt ngày 2026-12-06). Trong lúc PR mở, ticket ở `review`.
+Storefront đặt `done` sau khi PR đã merge, không đóng ticket trong chính PR như bước 9 của [ticket-flow](ticket-flow.md) (người dùng chốt ngày 2026-12-06). Trong lúc PR mở, ticket ở `in-progress`.
 
 Sau khi PR merge, mở một PR docs nhỏ vào `dev` (branch `docs/close-<NN>-<slug>`, có thể gộp nhiều ticket):
 
@@ -67,16 +64,16 @@ Sau khi PR merge, mở một PR docs nhỏ vào `dev` (branch `docs/close-<NN>-<
 3. Điền `Ngày merge` trong `report.md` theo ngày merge trên GitHub.
 4. Chuyển dòng của ticket từ bảng todo sang bảng done trong [chỉ mục plan](../supporting/plan/README.md).
 
-`pnpm docs:check` báo lỗi khi `status` không khớp thư mục hoặc khi ticket không có link trong chỉ mục. Lỗi này không bắt được ticket còn `review` dù PR đã merge; kiểm bằng `gh pr view <pr> --json state` trước khi bắt đầu việc mới.
+`pnpm docs:check` báo lỗi khi `status` không khớp thư mục hoặc khi ticket không có link trong chỉ mục. Lỗi này không bắt được ticket còn `in-progress` dù PR đã merge; kiểm bằng `gh pr view <pr> --json state` trước khi bắt đầu việc mới.
 
 ## Triage role mapping
 
 | Role của skill  | Status storefront                                                                                          |
 | --------------- | ---------------------------------------------------------------------------------------------------------- |
 | needs-triage    | todo                                                                                                       |
-| needs-info      | needs-info                                                                                                 |
+| needs-info      | todo (ghi câu hỏi vào Ticket)                                                                              |
 | ready-for-agent | ready-for-agent                                                                                            |
-| ready-for-human | ready-for-human                                                                                            |
+| ready-for-human | todo (ghi việc người cần làm vào Ticket)                                                                   |
 | wontfix         | Không có status riêng; ghi quyết định với người và dời cả thư mục sang `wontfix/`, giữ artifact và blocker |
 
 Label không thay cho status delivery. Wayfinder có label riêng (mục dưới). Khi một skill nói publish hoặc fetch ticket, dùng thư mục và spec cục bộ cùng quyền trạng thái ở trên, không dùng `gh issue`.

@@ -9,7 +9,8 @@ import { isTaskKind, parseFrontmatter } from './agent-run/spec';
 import { TASK_DIRECTORIES } from './agent-run/tasks';
 import { ticketEntry } from './agent-run/ticket-file';
 
-const TASK_STATUSES = new Set(['todo', 'ready-for-agent', 'in-progress', 'needs-info', 'blocked', 'ready-for-human', 'review', 'done']);
+// One status set for every Ticket (workspace#22).
+const TASK_STATUSES = new Set(['todo', 'ready-for-agent', 'in-progress', 'done', 'wontfix']);
 const REMOVED_DOCS = [
   'docs/FRONTEND-GUIDE.md',
   'docs/SKILL-USAGE-GUIDE.md',

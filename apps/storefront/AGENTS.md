@@ -66,7 +66,7 @@ pnpm build
 - Chọn một công cụ cho từng bước. Khi đổi công cụ, tiếp tục từ `spec.md`, `plan.md`, diff hiện tại và `report.md` nếu đã có. Dùng `handoff.md` nếu lần chạy trước để lại. Kiểm tra lại bước nào đã hoàn thành trước khi làm tiếp.
 
 - Task chưa hoàn tất nằm trong file Markdown cục bộ `docs/supporting/plan/tasks/todo/<NN>-<tên>/spec.md`, không dùng GitHub Issues. Task hoàn tất ở `docs/supporting/plan/tasks/done/`, ticket đã quyết định bỏ ở `docs/supporting/plan/tasks/wontfix/`. Schema, vòng đời, quyền status và ngoại lệ Wayfinder: `docs/agents/issue-tracker.md`; index điều hướng: `docs/supporting/plan/README.md`; vận hành: `docs/agents/runner.md`.
-- Chỉ nhận task có `status: ready-for-agent` và mọi `blocked-by` đã `done`. Agent nhận task tự chuyển status của task đó `in-progress` → `review` khi mở PR → `done` sau khi PR đã merge (bằng một PR docs nhỏ, theo [tracker](docs/agents/issue-tracker.md#đóng-ticket-sau-khi-merge)), và cập nhật index cùng lượt. Không tự chuyển task `todo` sang `ready-for-agent`.
+- Chỉ nhận task có `status: ready-for-agent` và mọi `blocked-by` đã `done`. Agent nhận task tự chuyển status của task đó `in-progress` (giữ nguyên khi mở PR) → `done` sau khi PR đã merge (bằng một PR docs nhỏ, theo [tracker](docs/agents/issue-tracker.md#đóng-ticket-sau-khi-merge)), và cập nhật index cùng lượt. Không tự chuyển task `todo` sang `ready-for-agent`.
 - Tạo branch từ `dev` theo `<type>/<NN>-<slug>` (hoặc `<type>/<slug>`; slug nói rõ tính năng); dùng Conventional Commits.
 - Feature/fix target `dev`; `main` chỉ nhận release PR từ `dev`.
 - Không ghi tên AI tool/model/agent/assistant hoặc AI attribution trong commit, PR, review hay comment; hook và CI enforce các tên phổ biến.

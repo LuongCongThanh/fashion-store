@@ -23,6 +23,28 @@ const REPOS = {
 // How a `Cross-repo blocked by:` line names a Ticket in each repository.
 const PREFIX = { 'be-demo': 'apps/backend', storefront: 'apps/storefront', cms: 'apps/cms', workspace: '.' };
 const REPO_ORDER = ['Backend', 'CMS', 'Storefront', 'Workspace'];
+// The `apps` a workspace Ticket names (workspace#22), and the one status set every Ticket uses.
+const APP_REPO = { backend: 'Backend', cms: 'CMS', storefront: 'Storefront' };
+export const TICKET_STATUSES = { todo: ['todo', 'ready-for-agent', 'in-progress'], done: ['done'], wontfix: ['wontfix'] };
+
+/** Problems of one workspace one-file Ticket: a status outside the set or its folder, an unknown app. */
+export function ticketProblems(file, text) {
+  const fm = frontmatter(text) ?? {};
+  const folder = folderStatus(file);
+  const status = typeof fm.status === 'string' ? fm.status : '';
+  const problems = [];
+  if (!TICKET_STATUSES[folder].includes(status)) problems.push(`status \`${status || '(none)'}\` does not belong in tasks/${folder}/ (${TICKET_STATUSES[folder].join(', ')})`);
+  const apps = Array.isArray(fm.apps) ? fm.apps : splitList(String(fm.apps ?? '').replace(/^\[|\]$/g, ''));
+  for (const app of apps) if (!APP_REPO[app]) problems.push(`unknown app \`${app}\` in apps (${Object.keys(APP_REPO).join(', ')})`);
+  return problems;
+}
+
+/** The repository a workspace Ticket counts for: its first app, else the workspace. */
+export function ticketRepo(text) {
+  const fm = frontmatter(text) ?? {};
+  const apps = Array.isArray(fm.apps) ? fm.apps : splitList(String(fm.apps ?? '').replace(/^\[|\]$/g, ''));
+  return APP_REPO[apps[0]] ?? 'Workspace';
+}
 
 // ---------- reading Tickets ----------
 
@@ -380,7 +402,24 @@ export function buildReport({ root, date }) {
       warnings.push(`Không thấy thư mục ${dir}/: số liệu ${repo} không đầy đủ.`);
       continue;
     }
-    unplaced[repo] = openTicketFiles(dir).filter((f) => !referenced.has(f));
+    unplaced[repo] ??= [];
+    for (const file of openTicketFiles(dir).filter((f) => !referenced.has(f))) {
+      // A workspace Ticket counts for the app its `apps` names first (workspace#22).
+      const owner = dir === REPOS.Workspace ? ticketRepo(readFileSync(file, 'utf8')) : repo;
+      (unplaced[owner] ??= []).push(file);
+    }
+  }
+
+  // Every workspace one-file Ticket uses the one status set and names known apps.
+  const badTickets = [];
+  const tasks = join(planDir(ROOT), 'tasks');
+  for (const state of Object.keys(TICKET_STATUSES)) {
+    const dir = join(tasks, state);
+    if (!existsSync(dir)) continue;
+    for (const name of readdirSync(dir).filter((n) => /^\d+-.*\.md$/.test(n))) {
+      const file = join(dir, name);
+      for (const problem of ticketProblems(file, readFileSync(file, 'utf8'))) badTickets.push(`\`${relative(ROOT, file).replaceAll('\\', '/')}\`: ${problem}`);
+    }
   }
 
 
@@ -497,9 +536,21 @@ export function buildReport({ root, date }) {
   w();
   w('Mọi Ticket mở phải thuộc một Phase. Thêm nó vào Work breakdown (Carry-over = yes nếu có từ trước), hoặc chuyển sang `wontfix` trong repo của nó kèm lý do.');
   w();
-  for (const [repo, files] of Object.entries(unplaced)) {
-    w(`- **${repo}** (${files.length}): ${files.length ? files.map((f) => `\`${relative(join(ROOT, REPOS[repo]), f).replaceAll('\\', '/')}\``).join(', ') : 'không có'}`);
+  const shown = (repo, f) => {
+    const inRepo = relative(join(ROOT, REPOS[repo]), f);
+    return (inRepo.startsWith('..') ? relative(ROOT, f) : inRepo).replaceAll('\\', '/');
+  };
+  for (const repo of REPO_ORDER.filter((r) => unplaced[r])) {
+    const files = unplaced[repo];
+    w(`- **${repo}** (${files.length}): ${files.length ? files.map((f) => `\`${shown(repo, f)}\``).join(', ') : 'không có'}`);
   }
+  w();
+  w(`### ❌ Ticket sai trạng thái hoặc app (${badTickets.length})`);
+  w();
+  w('Ticket ở `docs/supporting/plan/tasks/` dùng một bộ trạng thái (`todo`, `ready-for-agent`, `in-progress` trong `todo/`; `done`; `wontfix`) và `apps` chỉ gồm `backend`, `cms`, `storefront`.');
+  w();
+  for (const line of badTickets) w(`- ${line}`);
+  if (!badTickets.length) w('Không có.');
   w();
   // Finish what is open first: a repository starts a later Phase only when nothing startable is left in earlier ones.
   const ahead = [];
@@ -520,7 +571,7 @@ export function buildReport({ root, date }) {
   for (const m of warnings) w(`- ${m}`);
   if (!warnings.length) w('Không có.');
 
-  return { report: `${out.join('\n')}\n`, unplacedCount, total };
+  return { report: `${out.join('\n')}\n`, unplacedCount, badTicketCount: badTickets.length, total };
 }
 
 // ---------- command line ----------
@@ -536,7 +587,7 @@ function main(args) {
     option('--date') ??
     `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
   const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-  const { report, unplacedCount, total } = buildReport({ root, date });
+  const { report, unplacedCount, badTicketCount, total } = buildReport({ root, date });
 
   if (flag('--stdout')) {
     process.stdout.write(report);
@@ -544,6 +595,10 @@ function main(args) {
     const planFile = join(root, 'docs/supporting/business-implementation/plan.md');
     writeFileSync(planFile, report);
     console.log(`Đã ghi ${relative(root, planFile)}: ${total.done}/${total.total} việc xong (${total.pct}%).`);
+  }
+  if (flag('--strict') && badTicketCount > 0) {
+    console.error(`${badTicketCount} Ticket(s) have a status or app outside the set; see "Ticket sai trạng thái hoặc app".`);
+    process.exit(1);
   }
   if (flag('--strict') && unplacedCount > 0) {
     console.error(`${unplacedCount} open Ticket(s) sit outside the plan; see "Ticket mở nằm ngoài kế hoạch".`);

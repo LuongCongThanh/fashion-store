@@ -163,7 +163,7 @@ export async function runAgent(deps: Deps, cfg: Config): Promise<RunOutcome> {
     const url = await runTask(deps, cfg, track);
     if (track.task) {
       recordTaskPr(cfg.repoRoot, track.task, url);
-      setTaskStatus(cfg.repoRoot, track.task, 'review');
+      setTaskStatus(cfg.repoRoot, track.task, 'in-progress');
     }
     deps.notify(`agent-run: ${track.task} xong`, `PR đã mở: ${url}`);
     deps.log(`PR: ${url}`);

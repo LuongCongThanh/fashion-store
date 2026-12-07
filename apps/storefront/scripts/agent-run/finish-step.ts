@@ -105,7 +105,7 @@ async function commitOnce(ctx: RunContext): Promise<string> {
   }
 
   if (ctx.task.oneFile) copyResultsIntoTicket(ctx);
-  syncSpec(ctx, 'review');
+  syncSpec(ctx, 'in-progress');
   rmSync(join(ctx.taskDir, HANDOFF_FILE), { force: true }); // written by an earlier stop; obsolete once the run completes
   const message = pickCommitMessage(readState(ctx.worktree).commitMessage, { kind: ctx.task.kind, taskName: ctx.task.name, title: '' });
   const [subject = '', ...rest] = message.split('\n');

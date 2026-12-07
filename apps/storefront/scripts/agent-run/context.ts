@@ -1,12 +1,12 @@
 /** Run context shared by the steps, and `callClaude`: the one place that budgets turns and classifies failures. */
-import { existsSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 import type { AgentPhase, ClaudeRequest, ClaudeResponse } from './claude';
 import type { Config, Deps } from './deps';
 import type { TaskPaths } from './prompts';
 import type { ApprovedList } from './types';
-import type { Task } from './tasks';
+import { agentTicketPath, type Task } from './tasks';
 import { SITUATION, Stop } from './situations';
 import { findRepeatedBlock, readState, updateState } from './state';
 
@@ -30,14 +30,25 @@ export function checkStopFile(cfg: Config): void {
     throw new Stop(SITUATION.stopFile, 'Đã thấy .agent-stop. Xóa file rồi chạy lại agent-run để chạy tiếp.');
 }
 
-export const taskPaths = (ctx: RunContext): TaskPaths => ({ dir: ctx.taskDir, ticket: ctx.task.specPath, oneFile: ctx.task.oneFile === true });
+export const taskPaths = (ctx: RunContext): TaskPaths => ({
+  dir: ctx.taskDir,
+  ticket: agentTicketPath(ctx.task, ctx.taskDir),
+  oneFile: ctx.task.oneFile === true,
+});
+
+/** A workspace Ticket lives outside the app checkout: agents read a copy, refreshed so it carries the runner's latest writes. */
+export function refreshTicketCopy(ctx: RunContext): void {
+  if (!ctx.task.rootTicket) return;
+  mkdirSync(ctx.taskDir, { recursive: true });
+  copyFileSync(ctx.task.specPath, agentTicketPath(ctx.task, ctx.taskDir));
+}
 
 export function agentEnv(ctx: RunContext, phase: AgentPhase): Record<string, string> {
   return {
     AGENT_RUN: '1',
     AGENT_PHASE: phase,
     AGENT_TASK_DIR: ctx.taskDir,
-    AGENT_TASK_FILE: ctx.task.specPath,
+    AGENT_TASK_FILE: agentTicketPath(ctx.task, ctx.taskDir),
     AGENT_APPROVED: JSON.stringify({ paths: ctx.approved.paths, commands: ctx.approved.commands }),
   };
 }
@@ -79,6 +90,7 @@ export async function callClaude(ctx: RunContext, opts: CallOptions): Promise<Cl
     if (maxTurns < (opts.schema ? 2 : 1)) throw budgetStop(ctx, stage);
   } else maxTurns = opts.budget;
 
+  refreshTicketCopy(ctx);
   const req: ClaudeRequest = {
     cwd: ctx.worktree,
     prompt: opts.prompt,

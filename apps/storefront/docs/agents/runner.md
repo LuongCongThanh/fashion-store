@@ -72,11 +72,13 @@ Adapter và preflight của Codex khác hook của Claude; chỉ nói một prov
 
 Khi runner dừng, đọc inbox và spec. Lỗi trước khi bắt đầu không đổi spec. Sau khi đã bắt đầu:
 
-| Nguyên nhân                                                   | Status            |
-| ------------------------------------------------------------- | ----------------- |
-| Cần thông tin, cần quyền, bundle vượt ngưỡng, retro hết lượt  | `needs-info`      |
-| Gate, ngân sách, provider, mạng hoặc push lỗi                 | `blocked`         |
-| Vẫn dừng sau hai lần resume (trừ dừng khẩn và retro hết lượt) | `ready-for-human` |
+| Nguyên nhân                                                   | Status | Inbox                                    |
+| ------------------------------------------------------------- | ------ | ---------------------------------------- |
+| Cần thông tin, cần quyền, bundle vượt ngưỡng, retro hết lượt  | `todo` | Câu hỏi hoặc quyền cần cấp               |
+| Gate, ngân sách, provider, mạng hoặc push lỗi                 | `todo` | Lỗi và cách chạy lại                     |
+| Vẫn dừng sau hai lần resume (trừ dừng khẩn và retro hết lượt) | `todo` | Thêm câu: người làm tiếp, không chạy lại |
+
+Mọi lần dừng đưa task về `todo` (một bộ trạng thái, workspace#22); muốn chạy tiếp thì người đặt lại `ready-for-agent`.
 
 Chi tiết từng tình huống ở `scripts/agent-run/situations.ts`; không sửa state theo phỏng đoán.
 

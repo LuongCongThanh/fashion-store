@@ -41,9 +41,9 @@ describe('happy path (D39: script commits once, pushes, opens PR into dev, never
     expect(at('git push -u origin feature/01-demo')).toBeGreaterThan(at('git commit'));
     expect(at('gh pr create --base dev --head feature/01-demo')).toBeGreaterThan(at('git push'));
     expect(c.some((x) => /\bmerge\b/.test(x) && !x.includes('merge-base'))).toBe(false);
-    expect(spec(w)).toMatch(/status: review/);
+    expect(spec(w)).toMatch(/status: in-progress/);
     expect(readFileSync(join(w.repo, '.agent-run/prs/01-demo'), 'utf8')).toContain(PR_URL);
-    expect(readFileSync(join(wt, 'docs/supporting/plan/tasks/todo/01-demo/spec.md'), 'utf8')).toContain('status: review');
+    expect(readFileSync(join(wt, 'docs/supporting/plan/tasks/todo/01-demo/spec.md'), 'utf8')).toContain('status: in-progress');
     expect(w.notices.some((n) => n.includes(PR_URL))).toBe(true);
   });
 
@@ -62,7 +62,7 @@ describe('happy path (D39: script commits once, pushes, opens PR into dev, never
       calls.findIndex((call) => call.startsWith('gh pr create')),
     );
     expect(w.claudeCalls.filter(({ role }) => role === 'planner').map(({ req }) => req.cwd)).toEqual([w.wt('01-demo'), w.wt('01-demo')]);
-    expect(spec(w, '02-next')).toContain('status: review');
+    expect(spec(w, '02-next')).toContain('status: in-progress');
   });
 
   it('keeps another task ready when the workspace is occupied by unfinished work', async () => {
@@ -95,7 +95,7 @@ describe('happy path (D39: script commits once, pushes, opens PR into dev, never
     w.script.implementer = () => reply({ result: 'need_info', reason: 'Missing decision' });
     expect(await runAgent(w.deps, w.cfg)).toMatchObject({ kind: 'stopped', situation: 5 });
     const specPath = join(w.repo, 'docs/supporting/plan/tasks/todo/01-demo/spec.md');
-    writeFileSync(specPath, spec(w).replace('status: needs-info', 'status: ready-for-agent'));
+    writeFileSync(specPath, spec(w).replace('status: todo', 'status: ready-for-agent'));
     updateState(w.wt('01-demo'), (state) => {
       delete state.provider;
     });
@@ -149,7 +149,7 @@ describe('selection (situations 1, 2)', () => {
   });
   it('2: skips a task whose blocker is not done and runs the next, without telling the human', async () => {
     const w = makeWorld({
-      tasks: { '01-a': '---\nstatus: review\n---\n', '02-b': TASK_SPEC('blocked-by: [01-a]'), '03-c': TASK_SPEC('') },
+      tasks: { '01-a': '---\nstatus: in-progress\n---\n', '02-b': TASK_SPEC('blocked-by: [01-a]'), '03-c': TASK_SPEC('') },
     });
     const out = await runAgent(w.deps, w.cfg);
     expect(out).toMatchObject({ kind: 'pr', task: '03-c' });
@@ -164,7 +164,7 @@ describe('before the agent starts (situations 3, 4, 13)', () => {
     const w = makeWorld({ handlers: [on('pnpm exec tsx scripts/verify-gates.ts', { code: 1, stdout: '{"gates":[]}' })] });
     const out = await runAgent(w.deps, w.cfg);
     expect(out).toMatchObject({ kind: 'stopped', situation: 3 });
-    expect(spec(w)).toContain('status: blocked');
+    expect(spec(w)).toContain('status: todo');
     expect(w.claudeCalls).toHaveLength(0);
   });
   it('3: dev server port busy for a ui task -> blocked, server never counted as stopped twice', async () => {
@@ -211,7 +211,7 @@ describe('agent asks or is denied (situations 5, 6)', () => {
     w.script.planner = () => reply({ result: 'need_info', reason: 'unclear', questions: ['Giá có VAT không?', 'Tối đa mấy ảnh?'] });
     const out = await runAgent(w.deps, w.cfg);
     expect(out).toMatchObject({ kind: 'stopped', situation: 5 });
-    expect(spec(w)).toContain('status: needs-info');
+    expect(spec(w)).toContain('status: todo');
     expect(spec(w)).toMatch(/## Câu hỏi cho người duyệt \(planner, 2026-11-16 09:30\)\n\n- Giá có VAT không\?\n- Tối đa mấy ảnh\?/);
     expect(roles(w)).toEqual(['planner']);
   });
@@ -219,7 +219,7 @@ describe('agent asks or is denied (situations 5, 6)', () => {
     const w = makeWorld();
     w.script.planner = () => reply({ result: 'blocked', reason: 'needs_approval: package.json' });
     expect(await runAgent(w.deps, w.cfg)).toMatchObject({ situation: 6 });
-    expect(spec(w)).toContain('status: needs-info');
+    expect(spec(w)).toContain('status: todo');
   });
   it('6: implementer needs_approval lists what it asked for', async () => {
     const w = makeWorld();
@@ -252,7 +252,7 @@ describe('fix loop (situations 7, 14; D19)', () => {
     const out = await runAgent(w.deps, w.cfg);
     expect(out).toMatchObject({ kind: 'stopped', situation: 7 });
     expect(w.claudeCalls.filter((c) => c.role === 'implementer')).toHaveLength(4); // 1 build + 3 fixes
-    expect(spec(w)).toContain('status: blocked');
+    expect(spec(w)).toContain('status: todo');
     expect(roles(w)).not.toContain('reviewer');
   });
   it('the fix counter is shared with the Stop hook: 2 hook blocks leave only 1 fix', async () => {
@@ -277,7 +277,7 @@ describe('fix loop (situations 7, 14; D19)', () => {
     const out = await runAgent(w.deps, w.cfg);
     expect(out).toMatchObject({ kind: 'stopped', situation: 14 });
     expect(out.kind === 'stopped' && out.action).toContain('/ +30.0%');
-    expect(spec(w)).toContain('status: needs-info');
+    expect(spec(w)).toContain('status: todo');
     expect(w.claudeCalls.filter((c) => c.role === 'implementer')).toHaveLength(1);
   });
   it('passes --kind to verify-gates', async () => {
@@ -416,7 +416,7 @@ describe('limits and failures (situations 8, 9, 10, 11)', () => {
     w.script.implementer = () => reply(undefined, { kind: 'max_turns', numTurns: 38, detail: 'max' });
     const out = await runAgent(w.deps, w.cfg);
     expect(out).toMatchObject({ kind: 'stopped', situation: 8 });
-    expect(spec(w)).toContain('status: blocked');
+    expect(spec(w)).toContain('status: todo');
     expect(readState(w.wt('01-demo')).turnsUsed).toBe(41);
   });
   it('8: no turns left before a call -> stop without calling claude', async () => {
@@ -437,7 +437,7 @@ describe('limits and failures (situations 8, 9, 10, 11)', () => {
     };
     const out = await runAgent(w.deps, w.cfg);
     expect(out).toMatchObject({ situation: 9 });
-    expect(spec(w)).toContain('status: needs-info');
+    expect(spec(w)).toContain('status: todo');
   });
   it('10: .agent-stop before start -> stop with no notification and no inbox line', async () => {
     const w = makeWorld();
@@ -495,7 +495,7 @@ describe('PR creation (situation 12)', () => {
     const out = await runAgent(w.deps, w.cfg);
     expect(out).toMatchObject({ situation: 12 });
     expect(w.runner.calls.some((c) => c.startsWith('git push'))).toBe(false);
-    expect(spec(w)).toContain('status: blocked');
+    expect(spec(w)).toContain('status: todo');
   });
   it('a forbidden word in the body fails validation even when the script passes', async () => {
     const w = makeWorld();
@@ -521,7 +521,7 @@ describe('retro (situation 15, D26, D43 exception)', () => {
     expect(roles(w).slice(-2)).toEqual(['retro', 'retro-need']);
     expect(w.claudeCalls.at(-1)?.req.resume).toBe('impl-1');
     expect(out.kind === 'stopped' && out.action).toContain('retro task 01-demo cần thêm 4 lượt');
-    expect(spec(w)).toContain('status: needs-info');
+    expect(spec(w)).toContain('status: todo');
     expect(inbox(w)).toContain('| 01-demo | 15 |');
     const state = readState(w.wt('01-demo'));
     expect(state.stage).toBe('retro-wait');
@@ -536,7 +536,7 @@ describe('retro (situation 15, D26, D43 exception)', () => {
     const specFile = join(w.repo, 'docs/supporting/plan/tasks/todo/01-demo/spec.md');
     writeFileSync(
       specFile,
-      readFileSync(specFile, 'utf8').replace('status: needs-info', 'status: ready-for-agent').replace('---\n\n#', 'retro-turns: 4\n---\n\n#'),
+      readFileSync(specFile, 'utf8').replace('status: todo', 'status: ready-for-agent').replace('---\n\n#', 'retro-turns: 4\n---\n\n#'),
     );
     const before = w.claudeCalls.length;
     const out = await runAgent(w.deps, w.cfg);
@@ -551,7 +551,7 @@ describe('retro (situation 15, D26, D43 exception)', () => {
     w.script.retro = () => reply(undefined, { kind: 'max_turns', numTurns: 6 });
     await runAgent(w.deps, w.cfg);
     const specFile = join(w.repo, 'docs/supporting/plan/tasks/todo/01-demo/spec.md');
-    writeFileSync(specFile, readFileSync(specFile, 'utf8').replace('status: needs-info', 'status: ready-for-agent'));
+    writeFileSync(specFile, readFileSync(specFile, 'utf8').replace('status: todo', 'status: ready-for-agent'));
     const before = w.claudeCalls.length;
     expect(await runAgent(w.deps, w.cfg)).toMatchObject({ situation: 15 });
     expect(w.claudeCalls.length).toBe(before);
@@ -565,10 +565,7 @@ describe('resume (D43)', () => {
   };
   const reready = (w: World, extra = '') => {
     const f = join(w.repo, 'docs/supporting/plan/tasks/todo/01-demo/spec.md');
-    writeFileSync(
-      f,
-      readFileSync(f, 'utf8').replace('status: needs-info', 'status: ready-for-agent').replace('kind: logic', `kind: logic\n${extra}`),
-    );
+    writeFileSync(f, readFileSync(f, 'utf8').replace('status: todo', 'status: ready-for-agent').replace('kind: logic', `kind: logic\n${extra}`));
   };
 
   it('runs on the old worktree with a NEW implementer session, fresh 40 turns, resumeCount 1, plan.md kept, new approved list', async () => {
@@ -599,16 +596,17 @@ describe('resume (D43)', () => {
     reready(w, 'approved:\n  files: [package.json]');
     expect((await runAgent(w.deps, w.cfg)).kind).toBe('pr');
   });
-  it('a stop on the 2nd resume becomes ready-for-human', async () => {
+  it('a stop on the 2nd resume hands the task to a human', async () => {
     const w = makeWorld();
     w.script.implementer = () => reply({ result: 'blocked', reason: 'needs_approval', requested: { paths: ['a'], commands: [] } });
     await runAgent(w.deps, w.cfg); // fresh
     reready(w);
     await runAgent(w.deps, w.cfg); // resume 1
-    expect(spec(w)).toContain('status: needs-info');
+    expect(spec(w)).toContain('status: todo');
     reready(w);
     await runAgent(w.deps, w.cfg); // resume 2
-    expect(spec(w)).toContain('status: ready-for-human');
+    expect(spec(w)).toContain('status: todo');
+    expect(readFileSync(join(w.repo, '.agent-run/AGENT-INBOX.md'), 'utf8')).toContain('người làm tiếp task này');
     expect(readState(w.wt('01-demo')).resumeCount).toBe(2);
   });
   it('resume after a .agent-stop stop does not count as a resume', async () => {
@@ -623,7 +621,7 @@ describe('resume (D43)', () => {
   });
 });
 
-const reready = (w: World, status = 'blocked') => {
+const reready = (w: World, status = 'todo') => {
   const f = join(w.repo, 'docs/supporting/plan/tasks/todo/01-demo/spec.md');
   writeFileSync(f, readFileSync(f, 'utf8').replace(`status: ${status}`, 'status: ready-for-agent'));
 };
@@ -696,7 +694,7 @@ describe('handoff on situations 7 and 8 (skill table)', () => {
     };
     const out = await runAgent(w.deps, w.cfg);
     expect(out).toMatchObject({ kind: 'stopped', situation: 7 });
-    expect(spec(w)).toContain('status: blocked');
+    expect(spec(w)).toContain('status: todo');
     expect(w.logs.join('\n')).toContain('handoff exploded');
   });
   it('no handoff for other situations, and none without an implementer session', async () => {
@@ -813,7 +811,7 @@ describe('one-file Ticket (workspace ADR 0008)', () => {
 
     expect(roles(w)).toEqual(['planner', 'implementer', 'reviewer', 'retro', 'pr-body']);
     const text = ticket(w);
-    expect(text.startsWith(ONE_FILE_TICKET('').replace('status: ready-for-agent', 'status: review'))).toBe(true);
+    expect(text.startsWith(ONE_FILE_TICKET('').replace('status: ready-for-agent', 'status: in-progress'))).toBe(true);
     expect(text).toContain('\n## Kế hoạch\n\n### Plan\n\n## Kết quả\n\n### Báo cáo\n\n#### Đã làm\n\nXong.\n\n### Số đo\n\n#### Token\n');
     expect(existsSync(join(w.repo, 'docs/supporting/plan/tasks/todo/01-demo'))).toBe(false);
     expect(w.runner.calls.some((c) => c.startsWith('git switch --no-overwrite-ignore -c feature/01-demo'))).toBe(true);
@@ -878,7 +876,54 @@ describe('one-file Ticket (workspace ADR 0008)', () => {
 
     expect(await runAgent(w.deps, w.cfg)).toMatchObject({ situation: 5 });
 
-    expect(ticket(w)).toContain('status: needs-info');
+    expect(ticket(w)).toContain('status: todo');
     expect(ticket(w)).toContain('- Giá có VAT không?');
+  });
+});
+
+describe('workspace Ticket (workspace#22)', () => {
+  const ROOT_TICKET = '../../docs/supporting/plan/tasks/todo/30-root-demo.md';
+  const rootTicket = (w: World) => readFileSync(join(w.repo, ROOT_TICKET), 'utf8');
+
+  it('runs a workspace Ticket for the Storefront and gives agents a refreshed copy inside the app checkout', async () => {
+    const w = makeWorld({
+      tasks: {},
+      rootTasks: {
+        '29-backend-first.md': ONE_FILE_TICKET('apps: [backend]').replace('status: ready-for-agent', 'status: done'),
+        '30-root-demo.md': ONE_FILE_TICKET('apps: [storefront]\nblocked-by: [29-backend-first]'),
+        '31-cms-only.md': ONE_FILE_TICKET('apps: [cms]'),
+      },
+    });
+    let copied = '';
+    w.script.implementer = (req) => {
+      copied = readFileSync(req.env.AGENT_TASK_FILE as string, 'utf8');
+      writeFileSync(join(req.env.AGENT_TASK_DIR as string, 'report.md'), '# Báo cáo\n\nXong.\n');
+    };
+
+    expect(await runAgent(w.deps, w.cfg)).toEqual({ kind: 'pr', task: '30-root-demo', url: PR_URL });
+
+    const workDir = join(w.repo, '.agent-run/30-root-demo');
+    for (const { req } of w.claudeCalls.filter((c) => c.role !== 'pr-body')) {
+      expect(req.env).toMatchObject({ AGENT_TASK_DIR: workDir, AGENT_TASK_FILE: join(workDir, 'ticket.md') });
+    }
+    // The copy the implementer read already carried the plan the runner wrote after the planner.
+    expect(copied).toContain('## Kế hoạch');
+    expect(rootTicket(w)).toMatch(/^status: in-progress$/m);
+    expect(rootTicket(w)).toContain('## Kết quả\n\n### Báo cáo');
+    expect(readFileSync(join(w.repo, '../../docs/supporting/plan/tasks/todo/31-cms-only.md'), 'utf8')).toMatch(/^status: ready-for-agent$/m);
+  });
+
+  it('never runs a workspace Ticket for another app, and waits on a workspace blocker that is not done', async () => {
+    const w = makeWorld({
+      tasks: {},
+      rootTasks: {
+        '29-backend-first.md': ONE_FILE_TICKET('apps: [backend]'),
+        '30-root-demo.md': ONE_FILE_TICKET('apps:\n  - storefront\n  - backend\nblocked-by: [29-backend-first]'),
+      },
+    });
+
+    expect(await runAgent(w.deps, w.cfg)).toMatchObject({ kind: 'stopped', situation: 1 });
+    expect(w.logs).toContain('situation 2: skip 30-root-demo, waiting for 29-backend-first');
+    expect(w.claudeCalls).toHaveLength(0);
   });
 });

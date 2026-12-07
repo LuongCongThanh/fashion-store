@@ -110,7 +110,8 @@ What counts as a foundation, and the two exceptions to "foundation first" (be-de
 | P0-MONO-GIT | Foundation | Workspace | Shared Git tooling (policy, PR checks, Dependabot) at the root; sync removed (ADR 0009 step 4) | [workspace#19][ws-19] |  | — |
 | P0-MONO-CONTRACT | Foundation | Workspace | Contract Version workflows and scripts removed; leftover app `.github` files merged into the root (ADR 0009 step 4) | [workspace#20][ws-20] |  | — |
 | P0-MONO-SKILLS | Foundation | Workspace | Shared skills installed once at the root; app agent tooling works in the monorepo (ADR 0009 step 4) | [workspace#21][ws-21] |  | — |
-| P0-MONO-TICKETS | Foundation | Workspace | Open app Tickets moved to the root with new numbers and one status set (ADR 0009 step 4) | [workspace#22][ws-22] |  | — |
+| P0-MONO-TICKETS | Foundation | Workspace | Every tool reads workspace Tickets by their `apps`, with one status set (ADR 0009 step 4) | [workspace#22][ws-22] |  | — |
+| P0-MONO-TICKET-MOVE | Foundation | Workspace | Open app Tickets moved to the root with new numbers (ADR 0009 step 4) | [workspace#24][ws-24] |  | — |
 | P0-MONO-FLOWS | Foundation | Workspace | Agent flows, AGENTS.md, GLOSSARY and ADR notes rewritten for one repo; `shared/` removed (ADR 0009 step 4) | [workspace#23][ws-23] |  | — |
 | P0-DOC-BE | Foundation | Backend | ADRs in the shared format with implementation status; canonical docs that contradict the code fixed or marked not implemented | [be-demo#85][be-85] |  | — |
 | P0-CLK-BE | Foundation | Backend | `Clock` port for time-based rules (ADR 0016) | [be-demo#86][be-86] |  | — |
@@ -268,8 +269,9 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 [ws-19]: ../../plan/tasks/done/19-root-git-tooling.md
 [ws-20]: ../../plan/tasks/done/20-remove-contract-version.md
 [ws-21]: ../../plan/tasks/done/21-root-skills.md
-[ws-22]: ../../plan/tasks/todo/22-root-tickets.md
+[ws-22]: ../../plan/tasks/done/22-root-tickets.md
 [ws-23]: ../../plan/tasks/todo/23-one-repo-flows.md
+[ws-24]: ../../plan/tasks/todo/24-move-app-tickets.md
 [be-85]: ../../../../apps/backend/docs/supporting/plan/tasks/done/85-docs-normalization/spec.md
 [be-86]: ../../../../apps/backend/docs/supporting/plan/tasks/todo/86-clock-port/spec.md
 [be-87]: ../../../../apps/backend/docs/supporting/plan/tasks/todo/87-checkout-locks-and-closes-cart/spec.md
@@ -280,4 +282,4 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 [cms-11-04]: ../../../../apps/cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/04-tracker-status-and-headers.md
 [cms-11-05]: ../../../../apps/cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/05-mapper-tests.md
 [cms-11-06]: ../../../../apps/cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/06-close-docs-review-umbrella.md
-[sf-79]: ../../../../apps/storefront/docs/supporting/plan/tasks/todo/79-docs-normalization/spec.md
+[sf-79]: ../../../../apps/storefront/docs/supporting/plan/tasks/done/79-docs-normalization/spec.md
