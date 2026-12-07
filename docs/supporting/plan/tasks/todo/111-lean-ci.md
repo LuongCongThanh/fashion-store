@@ -33,7 +33,7 @@ Tiêu chí hoàn tất:
 
 ## Kế hoạch
 
-Branch `ci/111-lean-ci`, đặt trên `chore/24-move-app-tickets` (PR #95) vì nó có `check-docs.mjs` và số Ticket mới. Rebase lên `dev` sau khi #95 merge.
+Branch `chore/111-lean-ci` từ `origin/dev` (sau khi PR #95 của Ticket 24 merge).
 
 1. `scripts/ci-changes.mjs` cùng test của nó: từ file thay đổi in ra job cần chạy.
 2. `ci.yml` và `pr.yml` mới; xoá tám workflow cũ.
