@@ -1,6 +1,6 @@
 # Workspace Fashion Store: hướng dẫn cho agent
 
-Đây là monorepo của ba ứng dụng (ADR 0009). Chuyển đổi đang làm dở: workspace#16–18 đổi sang pnpm workspace, Nx, rồi bỏ tooling của polyrepo; tới lúc đó, phần dưới còn nói tới `shared/` và sync là của polyrepo cũ. Đọc [GLOSSARY.md](GLOSSARY.md) để biết các tên dùng ở đây, và [docs/canonical/adr/](docs/canonical/adr/) để biết vì sao workspace có hình dạng này.
+Đây là monorepo của ba ứng dụng (ADR 0009). Chuyển đổi đang làm dở: workspace#17–18 thêm Nx, rồi bỏ tooling của polyrepo; tới lúc đó, phần dưới còn nói tới `shared/` và sync là của polyrepo cũ. Đọc [GLOSSARY.md](GLOSSARY.md) để biết các tên dùng ở đây, và [docs/canonical/adr/](docs/canonical/adr/) để biết vì sao workspace có hình dạng này.
 
 ## Bố cục
 

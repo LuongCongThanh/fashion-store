@@ -45,7 +45,7 @@ Ngày 2026-12-07 người dùng chọn chuyển sang monorepo. Chưa có app nà
 
 ## Trạng thái triển khai
 
-Đã xong bước 0. Ticket theo dõi: [workspace#14](../../supporting/plan/tasks/done/14-monorepo-dev-branch.md), [workspace#15](../../supporting/plan/tasks/done/15-monorepo-import-apps.md), [workspace#16](../../supporting/plan/tasks/todo/16-monorepo-pnpm-workspace.md), [workspace#17](../../supporting/plan/tasks/todo/17-monorepo-nx-api-contract.md), [workspace#18](../../supporting/plan/tasks/todo/18-monorepo-cleanup.md). Mỗi bước là một PR, và repo vẫn chạy được nếu dừng sau bất kỳ bước nào:
+Đã xong bước 0–2. Ticket theo dõi: [workspace#14](../../supporting/plan/tasks/done/14-monorepo-dev-branch.md), [workspace#15](../../supporting/plan/tasks/done/15-monorepo-import-apps.md), [workspace#16](../../supporting/plan/tasks/done/16-monorepo-pnpm-workspace.md), [workspace#17](../../supporting/plan/tasks/todo/17-monorepo-nx-api-contract.md), [workspace#18](../../supporting/plan/tasks/todo/18-monorepo-cleanup.md). Mỗi bước là một PR, và repo vẫn chạy được nếu dừng sau bất kỳ bước nào:
 
 0. Workspace: tạo `dev` từ `main` và đặt làm default branch; merge, retarget hoặc xoá các branch đang treo; đóng CMS #179.
 1. Gộp lịch sử ba app vào `apps/*`, vẫn dùng npm, CI xanh.
