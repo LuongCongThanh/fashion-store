@@ -1,6 +1,6 @@
 ---
-status: in-progress
-pr:
+status: done
+pr: "#89"
 blocked-by:
   - 17-monorepo-nx-api-contract
 ---
@@ -31,3 +31,9 @@ Tiêu chí hoàn tất:
 3. Xoá bản chép trong `apps/*` (`scripts/git-policy*`, `scripts/check-pr-*`, `commitlint.config.mjs`, `.husky/`, PR template, `dependabot.yml`), script `git-policy:test` và `prepare` cùng devDependency husky/commitlint của app; hook PR của Backend, `.claude/settings.json` của CMS và Storefront trỏ lên root.
 4. Một `.github/dependabot.yml` ở root: npm và github-actions cho `/`, Docker cho `apps/backend`, Compose cho `/` và `apps/backend`.
 5. Xoá `scripts/sync.sh`, `shared/skills.txt`, phần còn lại của `shared/git/`; sửa các câu nói về sync trong `AGENTS.md`, README, `CONTRIBUTING.md` và `git-flow.md`.
+
+## Kết quả
+
+- PR #89. Ba tiêu chí đạt: không file nào ngoài `docs` còn nhắc `shared/git` hay `sync.sh`; commitlint chặn AI attribution và `check-pr-command.mjs` chặn body sai (exit 2); `node --test "scripts/*.test.mjs"` 98/98.
+- Tìm thêm: `pr-body.yml` chỉ có `workflow_call`, nên body PR của monorepo chưa được kiểm trên CI; giờ chạy trên `pull_request`.
+- PR template đã về root ở Ticket này (Ticket 20 chỉ còn CODEOWNERS, issue template, copilot-instructions).

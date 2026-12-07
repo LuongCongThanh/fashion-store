@@ -265,7 +265,7 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 [ws-16]: ../../plan/tasks/done/16-monorepo-pnpm-workspace.md
 [ws-17]: ../../plan/tasks/done/17-monorepo-nx-api-contract.md
 [ws-18]: ../../plan/tasks/todo/18-monorepo-cleanup.md
-[ws-19]: ../../plan/tasks/todo/19-root-git-tooling.md
+[ws-19]: ../../plan/tasks/done/19-root-git-tooling.md
 [ws-20]: ../../plan/tasks/todo/20-remove-contract-version.md
 [ws-21]: ../../plan/tasks/todo/21-root-skills.md
 [ws-22]: ../../plan/tasks/todo/22-root-tickets.md
