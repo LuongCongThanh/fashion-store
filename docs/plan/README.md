@@ -2,7 +2,7 @@
 
 Chỉ chứa Ticket cho việc nằm trong chính repo này, cùng Initiative điều phối quyết định liên repo (bảng cuối trang): bộ E2E full-stack trong `e2e/` ([ADR 0003](../adr/0003-full-stack-e2e-in-workspace.md)) và công cụ của workspace. Việc của từng ứng dụng nằm trong `docs/supporting/plan/` của ứng dụng đó. Kế hoạch release liên repo nằm ở [business-implementation](../business-implementation/README.md).
 
-Quy ước giống Backend: thư mục `tasks/{todo,done,wontfix}/NN-<slug>/spec.md`, frontmatter `status`, `pr`, `blocked-by`; phụ thuộc sang repo khác ghi ở dòng `Cross-repo blocked by:`.
+Quy ước theo [ADR 0008](../adr/0008-document-types-and-one-file-tickets.md): mỗi Ticket là một file `tasks/{todo,done,wontfix}/NN-<slug>.md`, frontmatter `status`, `pr`, `blocked-by`; phụ thuộc sang repo khác ghi ở dòng `Cross-repo blocked by:`. Ticket hiện có vẫn là thư mục `NN-<slug>/spec.md` cho tới workspace#13.
 
 | # | Ticket | Status |
 |---|---|---|
@@ -16,7 +16,7 @@ Quy ước giống Backend: thư mục `tasks/{todo,done,wontfix}/NN-<slug>/spec
 | 08 | [Dời `docs/` của workspace sang `canonical/` và `supporting/`](tasks/todo/08-docs-canonical-supporting-move/spec.md) | todo |
 | 09 | [`sync.sh` thêm skill dùng chung vào `.prettierignore` của mọi repo](tasks/done/09-prettierignore-shared-skills/spec.md) | done |
 | 10 | [Dịch `docs/business-implementation/` sang tiếng Việt](tasks/todo/10-business-implementation-vietnamese/spec.md) | todo |
-| 11 | [Viết lại luật tài liệu chung theo ADR 0008](tasks/todo/11-docs-types-and-ticket-rules/spec.md) | todo |
+| 11 | [Viết lại luật tài liệu chung theo ADR 0008](tasks/done/11-docs-types-and-ticket-rules/spec.md) | done |
 | 12 | [`audit.mjs` đọc Ticket một file, và script chuyển Ticket cùng archive](tasks/todo/12-one-file-ticket-tooling/spec.md) | todo |
 | 13 | [Workspace chuyển sang Ticket một file và bỏ kiểu thư mục khỏi `audit.mjs`](tasks/todo/13-workspace-one-file-tickets/spec.md) | todo |
 

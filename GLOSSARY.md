@@ -37,8 +37,8 @@ _Avoid_: shared-sync PR, sync branch
 ## Planning
 
 **Ticket**:
-Một đơn vị việc có số. Trạng thái đi `todo` → `ready-for-agent` → `in-progress` → `done`, hoặc dừng ở `wontfix`. Chỉ người mới được chuyển sang `ready-for-agent`, và Ticket chỉ `done` khi PR của nó đã merge. `spec.md` của Ticket là nguồn gốc của trạng thái đó.
-_Avoid_: task (khi muốn nói cả thư mục), card
+Một đơn vị việc có số. Trạng thái đi `todo` → `ready-for-agent` → `in-progress` → `done`, hoặc dừng ở `wontfix`. Chỉ người mới được chuyển sang `ready-for-agent`, và Ticket chỉ `done` khi PR của nó đã merge. Mỗi Ticket là một file `NN-slug.md`, và file đó là nguồn gốc của trạng thái (ADR 0008).
+_Avoid_: task, card, issue (khi muốn nói một Ticket)
 
 **Initiative**:
 Một khối việc lớn được chia thành nhiều Ticket hoặc issue, dẫn dắt bằng một map của toàn khối.

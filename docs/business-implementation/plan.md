@@ -2,11 +2,11 @@
 
 > Sinh bởi `node scripts/audit.mjs` ngày 2026-12-07: không sửa tay. Sửa bảng Work breakdown trong `phases/` (cột Feature) hoặc `features.md`, rồi chạy lại. Trạng thái lấy từ file Ticket của từng repo tại lúc sinh. Thứ tự và các đợt: [Execution plan](roadmap.md#execution-plan).
 
-**Toàn MVP:** 65/173 việc xong (38%) · 2 đang làm · 25 bị chặn · 28 chưa có Ticket.
+**Toàn MVP:** 66/173 việc xong (38%) · 2 đang làm · 24 bị chặn · 28 chưa có Ticket.
 
 | Phase | Tiến độ | Xong | Đang làm | Todo | Bị chặn | Chưa có Ticket | Carry-over còn mở | Exit gate |
 |---|---|---|---|---|---|---|---|---|
-| [0](#phase-0) Foundation and decisions | `███████░░░` 70% | 59 | 0 | 14 | 4 | 7 | 2 | 0/4 |
+| [0](#phase-0) Foundation and decisions | `███████░░░` 71% | 60 | 0 | 14 | 3 | 7 | 2 | 0/4 |
 | [1](#phase-1) Catalog Features | `░░░░░░░░░░` 0% | 0 | 1 | 9 | 2 | 0 | 8 | 0/6 |
 | [2](#phase-2) Catalog to COD across repositories | `█░░░░░░░░░` 5% | 2 | 0 | 22 | 11 | 2 | 2 | 0/5 |
 | [3](#phase-3) Online payment and GHN | `█░░░░░░░░░` 7% | 1 | 1 | 3 | 3 | 6 | 4 | 0/7 |
@@ -18,13 +18,13 @@
 | Backend | 15/21 | 0/4 | 0/18 | 0/6 | 0/5 | 0/2 | 15/56 (27%) |
 | CMS | 30/34 | 0/6 | 2/8 | 0/2 | 3/9 | 0/3 | 35/62 (56%) |
 | Storefront | 7/16 | 0/1 | 0/5 | 1/4 | 0/3 | 0/2 | 8/31 (26%) |
-| Workspace | 7/13 | 0/1 | 0/6 | 0/2 | 0/1 | 0/1 | 7/24 (29%) |
+| Workspace | 8/13 | 0/1 | 0/6 | 0/2 | 0/1 | 0/1 | 8/24 (33%) |
 
 **Contract Version:** mới nhất `openapi-v0.9.0`; CMS pin `openapi-v0.9.0` ✅, Storefront pin `openapi-v0.9.0` ✅.
 
 ## Phase 0
 
-[Phase 0 — Foundation and decisions](phases/phase-0.md): 59/84 xong · 0 đang làm · 4 bị chặn · 7 chưa có Ticket · exit gate 0/4.
+[Phase 0 — Foundation and decisions](phases/phase-0.md): 60/84 xong · 0 đang làm · 3 bị chặn · 7 chưa có Ticket · exit gate 0/4.
 
 ### Contract
 
@@ -102,8 +102,8 @@
 | Workspace | Shared ADR format (frontmatter `status`, `date`, `implementation`); workspace docs match the repo; private data out of public docs | [workspace#07](../plan/tasks/done/07-docs-normalization/spec.md) | ✅ done |
 | Workspace | Move the workspace `docs/` to `canonical/` and `supporting/` (ADR 0007) | [workspace#08](../plan/tasks/todo/08-docs-canonical-supporting-move/spec.md) | ⚪ todo |
 | Workspace | Translate `docs/business-implementation/` to Vietnamese (ADR 0007 language rule) | [workspace#10](../plan/tasks/todo/10-business-implementation-vietnamese/spec.md) | 🟠 blocked (chờ 08-docs-canonical-supporting-move) |
-| Workspace | Shared docs rules per ADR 0008: six document types, one-file Tickets, no archive in the tree | [workspace#11](../plan/tasks/todo/11-docs-types-and-ticket-rules/spec.md) | ⚪ todo |
-| Workspace | `audit.mjs` reads one-file Tickets; script to migrate Tickets and archives (ADR 0008) | [workspace#12](../plan/tasks/todo/12-one-file-ticket-tooling/spec.md) | 🟠 blocked (chờ 11-docs-types-and-ticket-rules) |
+| Workspace | Shared docs rules per ADR 0008: six document types, one-file Tickets, no archive in the tree | [workspace#11](../plan/tasks/done/11-docs-types-and-ticket-rules/spec.md) | ✅ done |
+| Workspace | `audit.mjs` reads one-file Tickets; script to migrate Tickets and archives (ADR 0008) | [workspace#12](../plan/tasks/todo/12-one-file-ticket-tooling/spec.md) | ⚪ todo |
 | Workspace | Workspace Tickets to one file; Phase links updated; folder Tickets dropped from `audit.mjs` (ADR 0008) | [workspace#13](../plan/tasks/todo/13-workspace-one-file-tickets/spec.md) | 🟠 blocked (chờ 12-one-file-ticket-tooling, 08-docs-canonical-supporting-move) |
 
 ### Checkout
