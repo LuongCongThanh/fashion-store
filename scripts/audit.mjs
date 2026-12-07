@@ -551,7 +551,7 @@ export function buildReport({ root, date, git = runGit }) {
   w('Mọi Ticket mở phải thuộc một Phase. Thêm nó vào Work breakdown (Carry-over = yes nếu có từ trước), hoặc chuyển sang `wontfix` trong repo của nó kèm lý do.');
   w();
   for (const [repo, files] of Object.entries(unplaced)) {
-    w(`- **${repo}** (${files.length}): ${files.length ? files.map((f) => `\`${relative(join(ROOT, REPOS[repo]), f)}\``).join(', ') : 'không có'}`);
+    w(`- **${repo}** (${files.length}): ${files.length ? files.map((f) => `\`${relative(join(ROOT, REPOS[repo]), f).replaceAll('\\', '/')}\``).join(', ') : 'không có'}`);
   }
   w();
   // Finish what is open first: a repository starts a later Phase only when nothing startable is left in earlier ones.
