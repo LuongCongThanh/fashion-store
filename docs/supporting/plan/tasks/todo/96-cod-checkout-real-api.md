@@ -16,8 +16,6 @@ allow-test-changes: false
 
 Trước đây: storefront#52.
 
-Cross-repo blocked by: openapi-v0.7.1
-
 ## Yêu cầu
 
 Branch: `feature/52-cod-checkout-real-api`

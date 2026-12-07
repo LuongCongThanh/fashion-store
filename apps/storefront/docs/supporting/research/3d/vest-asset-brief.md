@@ -47,7 +47,7 @@ Brief chưa gửi được khi còn thiếu các mục này:
 | `waistcoat-regular.glb`      | Gile phom Vừa                   |                                                     |
 | `jacket-<style>-regular.glb` | Áo vest một Kiểu vest, phom Vừa | Ví dụ `jacket-classic-regular.glb`                  |
 
-Tên file, mesh và material là tiếng Anh, chữ thường, theo [chuẩn ngôn ngữ](../../../agents/docs-structure.md#ngôn-ngữ) (identifier tiếng Anh). Mã dùng trong tên:
+Tên file, mesh và material là tiếng Anh, chữ thường, theo [chuẩn ngôn ngữ](../../../../../../docs/agents/docs-structure.md#ngôn-ngữ) (identifier tiếng Anh). Mã dùng trong tên:
 
 | Thuật ngữ (GLOSSARY)   | Mã trong tên                                                                                             |
 | ---------------------- | -------------------------------------------------------------------------------------------------------- |

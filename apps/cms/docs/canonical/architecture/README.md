@@ -104,7 +104,7 @@ Test seam, render/runtime overrides và mock boundary ở [runtime kiểm thử]
 
 ### Development Commands
 
-Dùng scripts của [package.json](../../../package.json): `pnpm run dev`, `build`, `preview`, `lint`, `format:check`, `typecheck`, `test`, `test:coverage`, `test:e2e`, `knip`, `analyze`. Toolchain theo `.nvmrc` và lockfile; không scaffold lại repo đã có source.
+Dùng scripts của [package.json](../../../package.json): `pnpm run dev`, `build`, `preview`, `lint`, `format:check`, `typecheck`, `test`, `test:coverage`, `test:e2e`, `knip`, `analyze`. Toolchain theo `.nvmrc` ở workspace root và lockfile chung; không scaffold lại app đã có source.
 
 ## Trạng thái tài liệu và tích hợp
 

@@ -9,6 +9,7 @@ on:
       - 'apps/storefront/**'
       - '.github/workflows/ci-storefront.yml'
       - '.github/actions/setup-workspace/**'
+      - '.nvmrc'
       - 'packages/api-contract/**'
       - 'apps/backend/docs/openapi/openapi.json'
       - 'package.json'
@@ -20,6 +21,7 @@ on:
       - 'apps/storefront/**'
       - '.github/workflows/ci-storefront.yml'
       - '.github/actions/setup-workspace/**'
+      - '.nvmrc'
       - 'packages/api-contract/**'
       - 'apps/backend/docs/openapi/openapi.json'
       - 'package.json'
@@ -48,7 +50,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-workspace
         with:
-          node-version-file: apps/storefront/.nvmrc
+          node-version-file: .nvmrc
       - run: pnpm run test:tooling
 
   production-browser:
@@ -63,7 +65,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-workspace
         with:
-          node-version-file: apps/storefront/.nvmrc
+          node-version-file: .nvmrc
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm run build
       - run: pnpm run check:no-msw

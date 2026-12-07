@@ -567,7 +567,7 @@ export async function checkSharedFlows(root = REPO_ROOT, workspaceRoot = workspa
   const errors = [];
   for (const name of SHARED_FLOWS) {
     const flowPath = `docs/agents/flows/${name}.md`;
-    const flow = await readOptional(resolve(root, flowPath));
+    const flow = await readOptional(resolve(workspaceRoot, flowPath));
     if (flow === null) {
       errors.push(`Missing shared flow: ${flowPath}`);
     } else {

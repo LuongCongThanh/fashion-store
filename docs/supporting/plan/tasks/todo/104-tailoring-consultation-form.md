@@ -15,15 +15,13 @@ allow-test-changes: false
 
 Trước đây: storefront#70.
 
-Cross-repo blocked by: storefront#67
-
 ## Yêu cầu
 
-Branch: `feature/70-tailoring-consultation-form`
+Branch: `feature/104-tailoring-consultation-form`
 
 Part of: [Kế hoạch trang chủ 3D atelier](../../../../../apps/storefront/docs/supporting/plan/initiatives/atelier-home-3d/map.md).
 
-Chờ ngoài repo: endpoint nhận yêu cầu tư vấn ở `be-demo`, phát hành theo API Contract flow (`docs/agents/workspace.md`). Người dùng chỉ chuyển ticket sang `ready-for-agent` khi Contract Version có endpoint này đã phát hành. Quyết định cho endpoint đang chốt ở map [Yêu cầu tư vấn May đo sẵn để làm](https://github.com/LuongCongThanh/fashion-store/blob/main/docs/plan/initiatives/consultation-request/map.md) của workspace; ticket cuối của map sửa spec này cho khớp.
+Phụ thuộc: map [Yêu cầu tư vấn May đo sẵn để làm](../../initiatives/consultation-request/map.md) phải hoàn tất issue 06 để tạo Ticket Backend/CMS cần thiết và chốt endpoint. Chỉ chuyển Ticket này sang `ready-for-agent` sau khi endpoint có trong `apps/backend/docs/openapi/openapi.json` và type được sinh qua package `@fashion-store/api-contract`. Không tự suy đoán endpoint.
 
 ### Problem Statement
 
@@ -41,5 +39,5 @@ Ticket 67 để phần 6 của trang chủ là thông tin liên hệ tĩnh. Brie
 - [ ] Gửi thành công hiện xác nhận sau phản hồi server; lỗi validate và lỗi server hiện đúng chỗ, giữ dữ liệu đã nhập.
 - [ ] Không gửi được khi chưa tích ô đồng ý; nội dung đồng ý song ngữ.
 - [ ] Test component + MSW cho thành công, lỗi validate, lỗi server.
-- [ ] Contract Version pin khớp endpoint; `pnpm gen:api` chạy, không sửa tay `generated/openapi.ts`.
+- [ ] Dùng type từ `@fashion-store/api-contract` cho endpoint đã triển khai; không sửa tay file sinh tự động.
 - [ ] `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm format:check` xanh.

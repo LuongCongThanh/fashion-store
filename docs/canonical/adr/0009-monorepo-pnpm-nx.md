@@ -53,4 +53,6 @@ Ngày 2026-12-07 người dùng chọn chuyển sang monorepo. Chưa có app nà
 3. Thêm Nx, `packages/api-contract`, CI chạy `nx affected`, và `e2e` thành một Nx project.
 4. Dọn dẹp: bỏ `shared/`, `sync.sh`, `mani`, `contract-bump`; viết lại docs và quy trình; archive ba repo cũ.
 
+Theo quyết định của người dùng ngày 2026-12-08, việc archive các repository cũ không thuộc phạm vi triển khai hiện tại và vẫn cần người có quyền thực hiện. Vì vậy ADR giữ `implementation: partial` cho tới khi điều kiện đó được giải quyết.
+
 Khác với quyết định 2 ở bước 3 (workspace#17): target của Nx là script trong `package.json` của từng project, cache, `inputs` và `outputs` khai trong `nx.json`; chưa dùng plugin `@nx/*`. Backend chạy vitest chứ không phải jest, và với các target đã có script, plugin chỉ suy ra lại cùng lệnh dưới tên khác. Thêm plugin sau vẫn được, khi cần module boundaries hay generator. `openapi.json` có project Nx riêng (`openapi`, ở `apps/backend/docs/openapi/`), để đổi contract làm hai consumer thành affected mà đổi Backend thì không.

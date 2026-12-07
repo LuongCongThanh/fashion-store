@@ -13,9 +13,9 @@
 
 ## Agent skills
 
-### Issue tracker
+### Ticket tracker
 
-Issue và spec là file Markdown trong `docs/supporting/plan/tasks/{todo,done,wontfix}/<NN>-<feature>/`; map Wayfinder ở `docs/supporting/plan/initiatives/`. Xem `docs/agents/issue-tracker.md`.
+Ticket là file Markdown trong workspace root `docs/supporting/plan/tasks/{todo,done,wontfix}/NN-<feature>.md`; map Initiative nằm ở `docs/supporting/plan/initiatives/`. Xem [Ticket index](../../docs/supporting/plan/README.md) và [CMS issue-tracker notes](docs/agents/issue-tracker.md).
 
 ### Domain docs
 
@@ -30,12 +30,12 @@ Một context, một `GLOSSARY.md` ở gốc repo. ADR ở `docs/canonical/adr/`
 - `api-security-review` không cho gửi request tới service đang chạy, quét chủ động, hay dùng credentials. Chỉ review code phía client và contract; authorization của Backend phải kiểm ở repo Backend.
 - Chỉ dùng `.agents/skills/ship-pr/` khi người dùng yêu cầu ship một thay đổi. Ngoài ra, không commit, không push, không mở PR.
 - Không bao giờ ghi tên công cụ AI, model hay agent, hoặc AI attribution (`Co-Authored-By`, "Generated with …") vào commit, tiêu đề hay nội dung PR, review, comment; giống Backend và Storefront. Khi nhắc tới agent, viết "every agent". Hook và CI thực thi luật này ([git flow](docs/agents/git-flow.md#5-không-ghi-ai-attribution)).
-- Dùng npm script khai báo trong repo này và mẫu test/config sẵn có. Không suy lệnh hay quy ước framework từ repo bên cạnh.
+- Dùng package scripts của CMS qua pnpm workspace và mẫu test/config sẵn có. Không suy lệnh hay quy ước framework từ repo bên cạnh.
 - Ngôn ngữ: tên, code, commit và tiêu đề PR viết tiếng Anh; lời văn tài liệu, comment và nội dung PR viết tiếng Việt; mỗi thuật ngữ giữ một tên tiếng Anh theo `GLOSSARY.md` ([quy chuẩn tài liệu](docs/canonical/conventions/documentation.md)).
 
 ## Cấu hình AI và skill
 
 - Hướng dẫn chung cho cả repo nằm ở file này; `AGENTS.md` trỏ về đây. File đầu vào của từng nền tảng link tới các file này, không chép lại luật.
-- `.agents/skills/` là nguồn chuẩn của skill riêng CMS; skill bật cho Claude Code có bản mirror ở `.claude/skills/`. Skill mọi app dùng chỉ có một bản ở root workspace (`.agents/skills/`, chép sang `.claude/skills/` và `.github/skills/` bằng `node scripts/skills.mjs sync`, ghim trong `skills-lock.json` ở root); không thêm bản chép vào app. Copilot chỉ đọc skill ở `.github/skills/` của root, nên `.github/copilot-instructions.md` ở root chỉ tới skill riêng của app theo đường dẫn.
+- Skill dùng chung có nguồn ở workspace root `.agents/skills/` và mirror ở root `.claude/skills/`, `.github/skills/`. Skill riêng CMS vẫn ở `apps/cms/.agents/skills/` và có mirror chỉ khi nền tảng cần. Root Copilot instructions chỉ tới skill CMS theo đường dẫn.
 - Sửa skill ở `.agents/skills/`, rồi cập nhật các mirror đã chọn trong cùng thay đổi. Không sửa riêng một mirror. Trước khi xong, so từng mirror với skill nguồn, gồm cả file được tham chiếu.
 - Settings/hooks của Claude, settings/hooks của Codex và file riêng của Copilot giữ định dạng gốc. Giữ nguyên permission, hook và workflow đang có; không chép settings local hay đường dẫn tuyệt đối của máy giữa các nền tảng.

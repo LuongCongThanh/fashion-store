@@ -26,7 +26,7 @@ Work Item: `P2-CRT-SF` trong Phase 2 (workspace `docs/business-implementation/ph
 
 ### Problem Statement
 
-Giỏ hàng đang là state phía client qua MSW và nút Add to Cart trên PDP đang tắt. Nghiệp vụ yêu cầu giỏ lưu ở server cho cả Khách vãng lai và Khách hàng (BR-CRT-01), gộp khi đăng nhập (BR-CRT-03) và giá luôn là Giá áp dụng hiện tại (BR-CRT-04). Backend đã có `cart`, `cart/me` và `cart/merge` (be-demo task 26) nhưng chưa có trong contract đang pin.
+Giỏ hàng đang là state phía client qua MSW và nút Add to Cart trên PDP đang tắt. Nghiệp vụ yêu cầu giỏ lưu ở server cho cả Khách vãng lai và Khách hàng (BR-CRT-01), gộp khi đăng nhập (BR-CRT-03) và giá luôn là Giá áp dụng hiện tại (BR-CRT-04). Backend đã có `cart`, `cart/me` và `cart/merge` (be-demo task 26), nhưng các endpoint cần được khai trong Backend OpenAPI và generated workspace types; cập nhật Backend và Storefront cùng PR.
 
 ### Solution
 

@@ -23,26 +23,26 @@ The arrows follow each Ticket's `blocked-by`; be-demo#33 also needs be-demo#52 f
 
 ## Work breakdown
 
-Rolling plan: rows marked `NEW` get a Ticket in the owning repo before Phase 3 starts (a Phase 2 exit item).
+Rolling plan: rows marked `NEW` get a Ticket in the owning application before Phase 3 starts (a Phase 2 exit item).
 
-| ID | Module | Repo | Work | Ticket | Carry-over | Feature |
-|---|---|---|---|---|---|---|
-| P3-PAY-BE | Payment | Backend | VNPay/MoMo attempts, retries, authenticated IPN, reconciliation | [workspace#26][be-29] | yes | F13 |
-| P3-PAY-BE-CHK | Payment | Backend | Online checkout, stock hold and confirmation by IPN (part 02 of be-demo#29) | [workspace#27][ws-27] |  | F13 |
-| P3-PAY-BE-REC | Payment | Backend | Reconciliation and expiry of orders awaiting payment (part 03 of be-demo#29) | [workspace#28][ws-28] |  | F13 |
-| P3-INV-BE-88 | Inventory | Backend | Reservation rows (`inventory_reservations`) per ADR 0003; drop the `reserved_quantity` counter (before be-demo#29 part 02) | [workspace#56][be-88] |  | F13 |
-| P3-CNL-BE | Orders | Backend | Buyer cancellation by COD/online state, restore stock/Voucher | [workspace#30][be-31] | yes | F15 |
-| P3-SHP-BE | Shipping | Backend | Idempotent GHN shipment, webhook/polling, fallback fee | [workspace#31][be-32] | yes | F14 |
-| P3-ORD-BE | Orders | Backend | Staff handover, shipment flags, completion after 7 days | [workspace#32][be-33] | yes | F14 |
-| P3-DEP-BE | Deploy | Backend | Minimal AWS staging (API, PostgreSQL, Redis, mail) for E2E and later load tests | NEW |  | — |
-| P3-PAY-CMS | Payment | CMS | Payment/COD details and reconciliation state | NEW |  | F13 |
-| P3-SHP-CMS | Shipping | CMS | Handover, shipment/tracking and exception flags | NEW |  | F14 |
-| P3-PAY-SF | Payment | Storefront | VNPay/MoMo create/return UX; read payment state from Backend | NEW |  | F13 |
-| P3-SHP-SF | Shipping | Storefront | Shipping fee, tracking and order status | NEW |  | F14 |
-| P3-CNL-SF | Orders | Storefront | Buyer cancellation through Backend `allowedActions[]` | NEW |  | F15 |
-| P3-ORD-SF-04 | Orders | Storefront | Order status badge by locale | [storefront#04][sf-04] | yes | F14 |
-| P3-E2E-J6 | E2E | Workspace | J6: VNPay fails → retry with MoMo → duplicate IPN | J6 |  | F13 |
-| P3-E2E-J8 | E2E | Workspace | J8: Staff handover → GHN stub → delivered | J8 |  | F14 |
+| ID            | Module    | Repo       | Work                                                                                                                       | Ticket                 | Carry-over | Feature |
+| ------------- | --------- | ---------- | -------------------------------------------------------------------------------------------------------------------------- | ---------------------- | ---------- | ------- |
+| P3-PAY-BE     | Payment   | Backend    | VNPay/MoMo attempts, retries, authenticated IPN, reconciliation                                                            | [workspace#26][be-29]  | yes        | F13     |
+| P3-PAY-BE-CHK | Payment   | Backend    | Online checkout, stock hold and confirmation by IPN (part 02 of be-demo#29)                                                | [workspace#27][ws-27]  |            | F13     |
+| P3-PAY-BE-REC | Payment   | Backend    | Reconciliation and expiry of orders awaiting payment (part 03 of be-demo#29)                                               | [workspace#28][ws-28]  |            | F13     |
+| P3-INV-BE-88  | Inventory | Backend    | Reservation rows (`inventory_reservations`) per ADR 0003; drop the `reserved_quantity` counter (before be-demo#29 part 02) | [workspace#56][be-88]  |            | F13     |
+| P3-CNL-BE     | Orders    | Backend    | Buyer cancellation by COD/online state, restore stock/Voucher                                                              | [workspace#30][be-31]  | yes        | F15     |
+| P3-SHP-BE     | Shipping  | Backend    | Idempotent GHN shipment, webhook/polling, fallback fee                                                                     | [workspace#31][be-32]  | yes        | F14     |
+| P3-ORD-BE     | Orders    | Backend    | Staff handover, shipment flags, completion after 7 days                                                                    | [workspace#32][be-33]  | yes        | F14     |
+| P3-DEP-BE     | Deploy    | Backend    | Minimal AWS staging (API, PostgreSQL, Redis, mail) for E2E and later load tests                                            | NEW                    |            | —       |
+| P3-PAY-CMS    | Payment   | CMS        | Payment/COD details and reconciliation state                                                                               | NEW                    |            | F13     |
+| P3-SHP-CMS    | Shipping  | CMS        | Handover, shipment/tracking and exception flags                                                                            | NEW                    |            | F14     |
+| P3-PAY-SF     | Payment   | Storefront | VNPay/MoMo create/return UX; read payment state from Backend                                                               | NEW                    |            | F13     |
+| P3-SHP-SF     | Shipping  | Storefront | Shipping fee, tracking and order status                                                                                    | NEW                    |            | F14     |
+| P3-CNL-SF     | Orders    | Storefront | Buyer cancellation through Backend `allowedActions[]`                                                                      | NEW                    |            | F15     |
+| P3-ORD-SF-04  | Orders    | Storefront | Order status badge by locale                                                                                               | [storefront#04][sf-04] | yes        | F14     |
+| P3-E2E-J6     | E2E       | Workspace  | J6: VNPay fails → retry with MoMo → duplicate IPN                                                                          | J6                     |            | F13     |
+| P3-E2E-J8     | E2E       | Workspace  | J8: Staff handover → GHN stub → delivered                                                                                  | J8                     |            | F14     |
 
 ## Backend checklist
 
@@ -56,7 +56,7 @@ Rolling plan: rows marked `NEW` get a Ticket in the owning repo before Phase 3 s
 
 ## CMS checklist
 
-- [ ] Pin and generate the released Backend payment/shipping contract.
+- [ ] Update Backend OpenAPI and the shared API Contract types for payment/shipping; update consumers in the same PR.
 - [ ] Connect payment/COD details, shipment/tracking and exception flags.
 - [ ] Ensure the CMS never infers paid/delivered; show Backend state and allowed actions.
 - [ ] Test Staff/Admin permissions, refresh and provider failure states.
@@ -70,7 +70,7 @@ Rolling plan: rows marked `NEW` get a Ticket in the owning repo before Phase 3 s
 
 ## Phase exit checklist
 
-- [ ] Contract changes are published before consumer cutover ([contract rule](../rules.md#contract)).
+- [ ] Backend OpenAPI changes and affected consumer updates land together with passing workspace typechecks.
 - [ ] J6 and J8 pass; payment IPN/reconciliation, shipment callbacks, retries and exception recovery are tested.
 - [ ] CMS and Storefront display Backend-authoritative status.
 - [ ] Staff actions and Buyer cancellation obey ownership, permissions and order state.

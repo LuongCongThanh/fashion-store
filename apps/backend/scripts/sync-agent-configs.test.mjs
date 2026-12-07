@@ -220,70 +220,79 @@ test('watch refuses conflicting simultaneous edits without overwriting either', 
 });
 
 async function createFlowFixture() {
-  const root = await createTestRoot('flows');
-  const write = async (path, content) => {
-    await mkdir(dirname(join(root, path)), { recursive: true });
-    await writeFile(join(root, path), content);
+  const fixtureRoot = await createTestRoot('flows');
+  const root = join(fixtureRoot, 'apps/backend');
+  const workspaceRoot = fixtureRoot;
+  const write = async (base, path, content) => {
+    await mkdir(dirname(join(base, path)), { recursive: true });
+    await writeFile(join(base, path), content);
   };
   for (const name of ['feature', 'ship']) {
     await write(
+      workspaceRoot,
       `docs/agents/flows/${name}.md`,
       `---\nskills: [tdd]\n---\n\nFollow docs/agents/execution-workflow.md, then call \`tdd\`.\n`,
     );
-    await write(`.agents/skills/${name}/SKILL.md`, `Follow docs/agents/flows/${name}.md.\n`);
+    await write(root, `.agents/skills/${name}/SKILL.md`, `Follow docs/agents/flows/${name}.md.\n`);
   }
-  await write('.agents/skills/tdd/SKILL.md', 'tdd\n');
-  return { root, write };
+  await write(workspaceRoot, '.agents/skills/tdd/SKILL.md', 'tdd\n');
+  return {
+    fixtureRoot,
+    root,
+    workspaceRoot,
+    writeApp: (path, content) => write(root, path, content),
+    writeWorkspace: (path, content) => write(workspaceRoot, path, content),
+  };
 }
 
 test('shared flows pass when every entry skill points at its flow and named skills are vendored', async (context) => {
-  const { root } = await createFlowFixture();
-  context.after(() => rm(root, { recursive: true, force: true }));
-  assert.deepEqual(await checkSharedFlows(root), []);
+  const { fixtureRoot, root, workspaceRoot } = await createFlowFixture();
+  context.after(() => rm(fixtureRoot, { recursive: true, force: true }));
+  assert.deepEqual(await checkSharedFlows(root, workspaceRoot), []);
 });
 
 test('shared flows reject a flow that names a skill missing from .agents/skills', async (context) => {
-  const { root, write } = await createFlowFixture();
-  context.after(() => rm(root, { recursive: true, force: true }));
-  await write(
+  const { fixtureRoot, root, workspaceRoot, writeWorkspace } = await createFlowFixture();
+  context.after(() => rm(fixtureRoot, { recursive: true, force: true }));
+  await writeWorkspace(
     'docs/agents/flows/feature.md',
     '---\nskills: [tdd, grill-with-docs]\n---\n\ndocs/agents/execution-workflow.md\n',
   );
-  const errors = await checkSharedFlows(root);
+  const errors = await checkSharedFlows(root, workspaceRoot);
   assert.ok(errors.some((error) => error.includes('docs/agents/flows/feature.md names skill grill-with-docs')));
 });
 
 test('shared flows reject an entry skill that does not reference its flow', async (context) => {
-  const { root, write } = await createFlowFixture();
-  context.after(() => rm(root, { recursive: true, force: true }));
-  await write('.agents/skills/ship/SKILL.md', 'Do the shipping steps here.\n');
-  const errors = await checkSharedFlows(root);
+  const { fixtureRoot, root, workspaceRoot, writeApp } = await createFlowFixture();
+  context.after(() => rm(fixtureRoot, { recursive: true, force: true }));
+  await writeApp('.agents/skills/ship/SKILL.md', 'Do the shipping steps here.\n');
+  const errors = await checkSharedFlows(root, workspaceRoot);
   assert.ok(
     errors.some((error) => error.includes('.agents/skills/ship/SKILL.md must reference docs/agents/flows/ship.md')),
   );
 });
 
 test('shared flows reject a missing flow document', async (context) => {
-  const { root } = await createFlowFixture();
-  context.after(() => rm(root, { recursive: true, force: true }));
-  await rm(join(root, 'docs/agents/flows/ship.md'));
-  const errors = await checkSharedFlows(root);
+  const { fixtureRoot, root, workspaceRoot } = await createFlowFixture();
+  context.after(() => rm(fixtureRoot, { recursive: true, force: true }));
+  await rm(join(workspaceRoot, 'docs/agents/flows/ship.md'));
+  const errors = await checkSharedFlows(root, workspaceRoot);
   assert.ok(errors.some((error) => error.includes('Missing shared flow: docs/agents/flows/ship.md')));
 });
 
 test('shared flows reject a Claude-only command that would shadow the shared skill', async (context) => {
-  const { root, write } = await createFlowFixture();
-  context.after(() => rm(root, { recursive: true, force: true }));
-  await write('.claude/commands/feature.md', 'Claude-only feature workflow\n');
-  const errors = await checkSharedFlows(root);
+  const { fixtureRoot, root, workspaceRoot, writeApp } = await createFlowFixture();
+  context.after(() => rm(fixtureRoot, { recursive: true, force: true }));
+  await writeApp('.claude/commands/feature.md', 'Claude-only feature workflow\n');
+  const errors = await checkSharedFlows(root, workspaceRoot);
   assert.ok(errors.some((error) => error.includes('.claude/commands/feature.md')));
 });
 
 test('shared flows reject a flow without a skills frontmatter list', async (context) => {
-  const { root, write } = await createFlowFixture();
-  context.after(() => rm(root, { recursive: true, force: true }));
-  await write('docs/agents/flows/ship.md', '# Ship\n\ndocs/agents/execution-workflow.md\n');
-  const errors = await checkSharedFlows(root);
+  const { fixtureRoot, root, workspaceRoot, writeWorkspace } = await createFlowFixture();
+  context.after(() => rm(fixtureRoot, { recursive: true, force: true }));
+  await writeWorkspace('docs/agents/flows/ship.md', '# Ship\n\ndocs/agents/execution-workflow.md\n');
+  const errors = await checkSharedFlows(root, workspaceRoot);
   assert.ok(errors.some((error) => error.includes('docs/agents/flows/ship.md must declare its skills')));
 });
 

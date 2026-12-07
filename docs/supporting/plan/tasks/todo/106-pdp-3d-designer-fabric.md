@@ -15,11 +15,9 @@ allow-test-changes: false
 
 Trước đây: storefront#75.
 
-Cross-repo blocked by: storefront#74
-
 ## Yêu cầu
 
-Branch: `feature/75-pdp-3d-designer-fabric`
+Branch: `feature/106-pdp-3d-designer-fabric`
 
 Part of: [Kế hoạch 3D atelier](../../../../../apps/storefront/docs/supporting/plan/initiatives/atelier-home-3d/map.md). Chờ ngoài ticket: model Người mẫu 3D mặc Bộ vest đúng mẫu, có quyền sử dụng, dựng theo [brief ticket 74](../../../../../apps/storefront/docs/supporting/plan/tasks/done/74-vest-asset-brief/spec.md). Acceptance criteria dưới đây là bản nháp theo quyết định đã chốt; khi có model, chỉnh ngưỡng dung lượng và hiệu năng theo số đo của ticket 74 trước khi chuyển `ready-for-agent`.
 

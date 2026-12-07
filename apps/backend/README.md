@@ -6,8 +6,9 @@ Backend cho cửa hàng thời trang bán online tại Việt Nam: Danh mục & 
 
 ## Bắt đầu nhanh
 
+Tại workspace root, chọn Node theo `.nvmrc` bằng `nvm use`.
+
 ```bash
-nvm use                      # Node theo .nvmrc
 pnpm install                 # ở root repo: cài mọi app và git hooks (husky)
 cp .env.example .env         # điền giá trị (xem bảng bên dưới)
 docker compose up -d postgres redis

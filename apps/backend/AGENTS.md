@@ -11,9 +11,9 @@ Before `git commit`, `git push`, `git worktree`, or `gh pr create`, read:
 
 For Matt Pocock planning/spec/report/retro/handoff skills, follow the output format defined by the invoked skill. This repository does not maintain a shared Matt Pocock artifact template.
 
-For repository analysis, planning, implementation, documentation, Git, or GitHub tasks, follow [`docs/agents/execution-workflow.md`](docs/agents/execution-workflow.md). It is the source of truth for scope, preserving existing work, verification, and completion reports.
+For repository analysis, planning, implementation, documentation, Git, or GitHub tasks, follow the [workspace execution workflow](../../docs/agents/execution-workflow.md). It is the source of truth for scope, preserving existing work, verification, and completion reports.
 
-When using Codex, also follow [`docs/agents/workflows/codex.md`](docs/agents/workflows/codex.md). Other agents should follow their platform-specific workflow when one is configured.
+When using Codex, also follow the [Codex workflow](../../docs/agents/workflows/codex.md). Other agents should follow their platform-specific workflow when one is configured.
 
 ### Natural-language skill routing and continuation
 
@@ -26,8 +26,8 @@ Apply this routing to ordinary prompts; the user does not need to type a slash c
 - A refactor is requested → first preserve the existing behavior and classify its scope. For a clear, local refactor, use the quick execution path; use `implement` and focused tests for larger changes, adding `tdd` when behavior or regression risk warrants it. Use `grill-with-docs`/`to-spec` only when the goal or scope is genuinely unclear or consequential.
 - A bug has an unclear technical root cause → `diagnosing-bugs`.
 - A code review is requested → `code-review`, subject to the read-only policy below.
-- Implementing a feature, behavior change, or fix → the `feature` skill, which runs [`docs/agents/flows/feature.md`](docs/agents/flows/feature.md).
-- An explicitly requested PR → the `ship` skill, which runs [`docs/agents/flows/ship.md`](docs/agents/flows/ship.md). “Continue” alone never authorizes GitHub writes.
+- Implementing a feature, behavior change, or fix → the `feature` skill, which follows the [shared Feature flow](../../docs/agents/flows/feature.md).
+- An explicitly requested PR → the `ship` skill, which follows the [shared ship flow](../../docs/agents/flows/ship.md). “Continue” alone never authorizes GitHub writes.
 - NestJS modules, controllers, providers, dependency injection, guards, security, or performance → `nestjs-best-practices`.
 - Prisma CLI, schema validation/formatting, client generation, migration commands, or migration status → `prisma-cli`. Treat `prisma-database-setup` as a legacy compatibility pointer; use current CLI guidance for actual commands.
 - Prisma Client CRUD, filters, relations, transactions, or raw SQL → `prisma-client-api`.

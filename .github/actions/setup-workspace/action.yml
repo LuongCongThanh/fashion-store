@@ -2,8 +2,8 @@ name: Setup workspace
 description: Set up the pinned pnpm, Node and workspace dependencies after checkout.
 inputs:
   node-version-file:
-    description: Optional app .nvmrc; otherwise use Node 24.
-    default: ''
+    description: Workspace Node version file.
+    default: '.nvmrc'
   install:
     description: Set false for jobs that install conditionally or after dependency-free checks.
     default: 'true'
@@ -16,7 +16,6 @@ runs:
     - uses: pnpm/action-setup@v4
     - uses: actions/setup-node@v7
       with:
-        node-version: ${{ inputs.node-version-file == '' && '24' || '' }}
         node-version-file: ${{ inputs.node-version-file }}
         cache: ${{ inputs.install == 'true' && 'pnpm' || '' }}
         cache-dependency-path: pnpm-lock.yaml

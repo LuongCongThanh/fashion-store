@@ -1,7 +1,7 @@
 # `mprocs` starts the infrastructure and all three applications, one tab each.
 # Ports: Storefront 3000, CMS 3001, Backend 8080. Each repository sets its own port; the
 # Storefront reaches the Backend through its same-origin proxy (API_ORIGIN in its .env.local).
-# `mise exec` makes every app use the Node version of its own .nvmrc.
+# `mise exec` makes every app use the workspace-root Node version.
 
 procs:
   infra:

@@ -1,12 +1,12 @@
 ---
-skills: [code-review, verification-before-completion, finishing-a-development-branch]
+skills: [code-review]
 ---
 
-# Ship flow
+# Quy trình ship
 
 The single definition of the `ship` workflow for every agent (Claude Code, Codex, GitHub Copilot). Agent entrypoints (`.agents/skills/ship/SKILL.md` and its mirrors) only point here; they must not add, drop, or reorder steps. See [ADR 0014](../../canonical/adr/0014-shared-agent-flow-native-adapters.md).
 
-Follow [`docs/agents/execution-workflow.md`](../execution-workflow.md) and [`CONTRIBUTING.md`](../../../CONTRIBUTING.md).
+Follow [`docs/agents/execution-workflow.md`](../execution-workflow.md) and the [Git flow](../git-flow.md).
 
 ## Authorization
 
@@ -16,11 +16,11 @@ Stop and report, without skipping or weakening a step, whenever a step fails.
 
 ## Step 1 — Confirm the branch and account
 
-Run `git status` and check the current branch. Never ship from `main`, `master`, or `dev`; if no feature branch exists, ask for its name before creating one. Check `gh auth status` before any GitHub write and stop if the account is not the intended one.
+Run `git status` and check the current branch. Never ship from `main` or `dev`; if no feature branch exists, ask for its name before creating one. Check `gh auth status` before any GitHub write and stop if the account is not the intended one.
 
 ## Step 2 — Verify
 
-Run `pnpm run lint`, `pnpm run typecheck`, and `pnpm run test`, plus `pnpm run test:e2e` or `pnpm run build` when the change requires them. Apply `verification-before-completion`.
+Run the relevant Nx targets from the workspace root and any app-specific checks required by the change. Run the E2E target or build when the change requires them. Report only checks that actually ran.
 
 ## Step 3 — Review: `code-review`
 
@@ -36,7 +36,7 @@ First push: `git push -u origin <branch>`. Rewritten branch: `git push --force-w
 
 ## Step 6 — Create the PR
 
-Read `.github/pull_request_template.md`, `.github/workflows/pr-title.yml`, and `.github/workflows/pr-body.yml`. Copy the template to a scratch file, keep the required sections, remove inapplicable optional ones, select exactly one type, and record the Step 3 outcome under `## 5. Verification`. Then `gh pr create --base dev --title <conventional title> --body-file <file>`; never `--fill`.
+Read `.github/pull_request_template.md` and the root PR validation workflows. Copy the template to a scratch file, keep the required sections, remove inapplicable optional ones, select exactly one type, and record the Step 3 outcome under `## 5. Verification`. Then create the PR against `dev` with a body file; never use `--fill`.
 
 ## Step 7 — Watch the checks
 
@@ -44,4 +44,4 @@ Confirm GitHub returned a PR number, run `gh pr checks <number> --watch`, and re
 
 ## Step 8 — After merge
 
-When the user reports the merge (or `gh pr view --json state` returns `MERGED`) and asks for cleanup, use `finishing-a-development-branch` only to delete the local and remote branches for the squash-merge flow. Skip its worktree-removal steps unless the user asks for them (`AGENTS.md#git-worktree-policy`).
+After the user reports the merge, clean up the local and remote branch only when asked. Never remove a Git worktree unless the user asks (`AGENTS.md#git-worktree-policy`).

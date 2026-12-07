@@ -19,8 +19,8 @@ _Avoid_: fe, frontend, web, client, nike-style
 ## Integration
 
 **API Contract**:
-Bản mô tả mọi endpoint Backend cung cấp. CMS và Storefront dùng type sinh từ bản này, và luôn theo bản hiện tại trong repo chứ không pin vào một bản đã phát hành (ADR 0009).
-_Avoid_: schema, swagger, spec, Contract Version
+Bản mô tả mọi endpoint Backend cung cấp. CMS và Storefront dùng cùng API Contract hiện tại của monorepo.
+_Avoid_: schema, swagger, spec
 
 **Breaking Change**:
 Một thay đổi của API Contract có thể làm một bản build CMS hoặc Storefront đang có bị lỗi hoặc chạy sai.
@@ -49,7 +49,7 @@ _Avoid_: extra docs, secondary docs, notes
 ## Release
 
 **Phase**:
-Một giai đoạn của kế hoạch đưa MVP lên production, kết thúc bằng một cổng hoàn tất cần bằng chứng ở mọi ứng dụng mà nó chạm tới.
+Một giai đoạn trong roadmap sản phẩm, kết thúc bằng cổng hoàn tất cần bằng chứng ở mọi ứng dụng mà nó chạm tới.
 _Avoid_: milestone, sprint, stage
 
 **Work Item**:
@@ -61,7 +61,7 @@ Một năng lực nghiệp vụ mà một người dùng được từ đầu t�
 _Avoid_: module (khi muốn nói năng lực), ticket, story
 
 **Feature Done**:
-Trạng thái của một Feature khi: mọi phần của nó đã merge vào `dev`; mọi ứng dụng đưa Feature ra đều gọi Backend thật qua type sinh từ API Contract (không mock); có test qua ở Backend, ở từng ứng dụng dùng nó, và ở journey full-stack nếu có. Một Ticket chỉ làm xong phần của một ứng dụng thì không làm Feature done.
+Trạng thái của một Feature khi mọi phần cần thiết đã merge, các ứng dụng dùng API Contract hiện tại với Backend thật (không mock), và các test cần thiết ở Backend, từng ứng dụng cùng journey full-stack nếu có đều qua. Một Ticket chỉ làm xong phần của một ứng dụng thì không làm Feature done.
 _Avoid_: done (đứng riêng, khi nói về Feature), integrated, finished
 
 **Foundation Work Item**:

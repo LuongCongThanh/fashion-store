@@ -29,5 +29,5 @@ Trước đây: be-demo#94.
 
 **Tiêu chí hoàn tất.**
 
-- [ ] OpenAPI không còn 9 route Vai trò; đây là Breaking Change, Contract Version tăng minor.
+- [ ] OpenAPI không còn 9 route Vai trò; cập nhật CMS consumer cùng workspace PR để shared types và build vẫn tương thích.
 - [ ] `pnpm run lint`, `typecheck`, `test`, `test:e2e` đạt.

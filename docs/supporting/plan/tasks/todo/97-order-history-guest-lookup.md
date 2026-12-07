@@ -29,7 +29,7 @@ Lịch sử đơn và tra cứu đơn đang chạy qua MSW. be-demo task 30 đ�
 
 ### Solution
 
-Sau khi be-demo task 30 merge và có Contract Version chứa nó, pin version đó, chạy `pnpm gen:api` và chuyển module `orders` sang endpoint thật. Trạng thái và hành động của đơn lấy từ Backend.
+Phối hợp thay đổi Backend [workspace#29](29-buyer-order-access.md) và consumer trong cùng workspace PR; dùng type từ `@fashion-store/api-contract` khi chuyển module `orders` sang endpoint thật. Trạng thái và hành động của đơn lấy từ Backend.
 
 ### Acceptance criteria
 

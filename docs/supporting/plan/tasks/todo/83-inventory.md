@@ -17,7 +17,7 @@ Work Item `P2-INV-CMS`.
 
 ### Công việc
 
-Slice 06/12 đã hoàn tất. Contract hiện pin (`openapi-v0.9.0`) có API tồn kho theo Biến thể, điều chỉnh và kiểm kê, nhưng chưa có API danh sách tồn theo Biến thể hoặc lịch sử biến động; chờ Backend Ticket 65 phát hành các operation còn thiếu rồi pin Contract Version đó và nối màn hình Inventory.
+Slice 06/12 đã hoàn tất. API Contract hiện có API tồn kho theo Biến thể, điều chỉnh và kiểm kê, nhưng chưa có API danh sách tồn theo Biến thể hoặc lịch sử biến động. Chờ [Backend Ticket 40](40-inventory-list-movement-history.md) bổ sung operation còn thiếu, rồi nối màn hình Inventory bằng type sinh từ `@fashion-store/api-contract`.
 
 ### Tiêu chí hoàn tất
 
@@ -26,6 +26,6 @@ Slice 06/12 đã hoàn tất. Contract hiện pin (`openapi-v0.9.0`) có API t�
 - [ ] Kiểm kê: nhập số đếm, xác nhận, xem chênh lệch (BR-INV-12).
 - [ ] Lịch sử thay đổi tồn kho hiện loại, số lượng, đơn liên quan và người thực hiện (BR-INV-09).
 - [ ] Quyền Staff/Admin và lỗi validation hiện đúng.
-- [ ] Report ghi Contract Version, lệnh và kết quả.
+- [ ] Report ghi Backend revision, lệnh và kết quả.
 
 ### Comments

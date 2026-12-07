@@ -8,6 +8,7 @@ on:
       - 'apps/cms/**'
       - '.github/workflows/ci-cms.yml'
       - '.github/actions/setup-workspace/**'
+      - '.nvmrc'
       - 'packages/api-contract/**'
       - 'apps/backend/docs/openapi/openapi.json'
       - 'package.json'
@@ -19,6 +20,7 @@ on:
       - 'apps/cms/**'
       - '.github/workflows/ci-cms.yml'
       - '.github/actions/setup-workspace/**'
+      - '.nvmrc'
       - 'packages/api-contract/**'
       - 'apps/backend/docs/openapi/openapi.json'
       - 'package.json'
@@ -40,7 +42,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-workspace
         with:
-          node-version-file: apps/cms/.nvmrc
+          node-version-file: .nvmrc
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm run test:e2e
 
@@ -52,7 +54,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-workspace
         with:
-          node-version-file: apps/cms/.nvmrc
+          node-version-file: .nvmrc
       - run: pnpm run knip
 
   # Chặn PR thêm dependency có lỗ hổng từ mức moderate; lỗ hổng sẵn có do Dependabot alerts báo.

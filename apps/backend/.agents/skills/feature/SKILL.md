@@ -5,7 +5,7 @@ description: Use when the user asks to implement a feature, behavior change, or 
 
 # Feature
 
-Run the shared [feature flow](../../../docs/agents/flows/feature.md) (`docs/agents/flows/feature.md`) exactly as written: same steps, same order, same stop points, same Definition of Done for every agent.
+Run the shared [feature flow](../../../../../docs/agents/flows/feature.md) exactly as written: same steps, same order, same stop points, same Definition of Done for every agent.
 
 This entry skill only adapts invocation to the active agent:
 
