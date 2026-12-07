@@ -1,7 +1,7 @@
 // Tests for scripts/audit.mjs. Run: node --test "scripts/*.test.mjs"
 //
 // The tests build a fake workspace (Phase files, three application repositories, Journeys) in a temporary folder
-// and stub git, so they need neither the real repositories nor their tags.
+// so they need none of the real repositories.
 
 import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
@@ -71,7 +71,6 @@ function buildWorkspace() {
   write(`${cms}/issues/06-typed.md`, '# Typed endpoints\n\nStatus: ready-for-agent\n');
   write(`${cms}/issues/07-products.md`, '# Products pilot\n\nStatus: needs-triage\n\nBlocked by: 04c, 06\n');
   write(`${cms}/issues/08-categories.md`, '# Categories\n\nStatus: resolved — 2026-11-30\n');
-  write('apps/cms/.env.development', 'VITE_CONTRACT=openapi-v0.7.0\n');
 
   // Storefront: blocked across repositories.
   write(
@@ -86,7 +85,6 @@ function buildWorkspace() {
     'apps/storefront/docs/supporting/plan/tasks/todo/49-catalog/spec.md',
     spec({ status: 'todo', cross: 'be-demo#99', title: 'Catalog' }),
   );
-  write('apps/storefront/scripts/gen-api.mjs', "const tag = 'openapi-v0.7.1';\n");
 
   // Workspace.
   write('docs/supporting/plan/tasks/todo/01-e2e-suite/spec.md', spec({ status: 'ready-for-agent', title: 'E2E suite' }));
@@ -147,18 +145,7 @@ function buildWorkspace() {
   );
 }
 
-// git stub: the Backend has two Contract Versions; dev equals the latest one unless told otherwise.
-const gitStub =
-  ({ devContract = '{"v":"0.7.1"}' } = {}) =>
-  (args) => {
-    if (args.includes('tag')) return 'openapi-v0.7.1\nopenapi-v0.7.0\n';
-    const ref = args.at(-1).split(':')[0];
-    if (ref === 'openapi-v0.7.1') return '{"v":"0.7.1"}';
-    if (ref === 'origin/dev' && devContract !== null) return devContract;
-    throw new Error(`no ${ref}`);
-  };
-
-const run = (options = {}) => buildReport({ root, date: '2026-12-02', git: gitStub(options) });
+const run = () => buildReport({ root, date: '2026-12-02' });
 const row = (report, id) => report.split('\n').find((l) => l.includes(id)) ?? '';
 
 before(buildWorkspace);
@@ -298,8 +285,8 @@ describe('buildReport', () => {
     assert.match(row(run().report, 'Order history'), /⚪ todo \|$/);
   });
 
-  test('cross-repository blockers that are open or unpublished block', () => {
-    assert.match(row(run().report, 'Server cart'), /🟠 blocked \(chờ be-demo#51, openapi-v0\.9\.0\)/);
+  test('an open cross-repository blocker blocks; a Contract Version never does', () => {
+    assert.match(row(run().report, 'Server cart'), /🟠 blocked \(chờ be-demo#51\)/);
   });
 
   test('an unknown cross-repository blocker is marked (?)', () => {
@@ -319,18 +306,8 @@ describe('buildReport', () => {
     assert.match(report, /P0-GONE-WS: link \.\.\/\.\.\/plan\/tasks\/todo\/09-gone\/spec\.md không trỏ tới file nào/);
   });
 
-  test('CONTRACT is done when dev matches the latest tag', () => {
-    assert.match(row(run().report, 'Publish the contract'), /contract openapi-v0\.7\.1 \| ✅ done \(đã phát hành\)/);
-  });
-
-  test('CONTRACT is todo when dev has unpublished changes', () => {
-    const { report } = run({ devContract: '{"v":"next"}' });
-    assert.match(row(report, 'Publish the contract'), /⚪ todo \(dev có thay đổi chưa phát hành\)/);
-    assert.match(report, /có thay đổi contract chưa phát hành/);
-  });
-
-  test('CONTRACT is todo when the contract cannot be read', () => {
-    assert.match(row(run({ devContract: null }).report, 'Publish the contract'), /⚪ todo \(không đọc được\)/);
+  test('CONTRACT is done: every app uses the contract on dev', () => {
+    assert.match(row(run().report, 'Publish the contract'), /contract trên dev \| ✅ done \(mọi app dùng contract trên dev\)/);
   });
 
   test('a Journey counts only when e2e/ exists', () => {
@@ -392,11 +369,11 @@ describe('buildReport', () => {
     }
   });
 
-  test('totals, exit gate and Contract pins', () => {
+  test('totals and exit gate, without Contract Version pins', () => {
     const { report, total } = run();
     assert.equal(total.total, 12);
     assert.match(report, /\| \[0\]\(#phase-0\) Foundation \|.* \| 1\/2 \|$/m);
-    assert.match(report, /CMS pin `openapi-v0\.7\.0` ⚠️, Storefront pin `openapi-v0\.7\.1` ✅/);
+    assert.doesNotMatch(report, /Contract Version/);
   });
 
   test('links in the report use `/` on every platform', () => {

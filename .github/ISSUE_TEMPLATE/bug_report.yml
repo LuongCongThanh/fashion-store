@@ -1,13 +1,26 @@
 name: Báo lỗi
-description: Báo một lỗi trong CMS
+description: Báo một lỗi trong Backend, CMS hoặc Storefront
 title: 'fix: '
 labels: [bug]
 body:
   - type: dropdown
+    id: app
+    attributes:
+      label: App
+      options:
+        - backend
+        - cms
+        - storefront
+        - api-contract
+        - e2e
+        - repo
+    validations:
+      required: true
+  - type: dropdown
     id: module
     attributes:
       label: Module
-      description: Khu vực của CMS (ví dụ products, orders, auth)
+      description: Khu vực trong app (ví dụ products, orders, auth)
       options:
         - auth
         - store

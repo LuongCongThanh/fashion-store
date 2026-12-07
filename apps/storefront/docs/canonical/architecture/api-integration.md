@@ -20,8 +20,6 @@ Type của contract đến từ package [`@fashion-store/api-contract`](../../..
 
 Endpoint catalog dùng generated schemas qua `openapi-fetch` (path, query, body, response có kiểu theo `paths`); path lấy từ `ENDPOINTS.contract` trong `src/shared/api/endpoints.ts`; mapper thuần ở `products/_lib/api/catalog.mapper.ts`, model nằm cùng `CatalogApi` trong `products/_lib/api/catalog.api.ts`. Một cài đặt `createCatalogApi(client)` dùng cho cả browser (`products/_lib/api/catalog.ts`) và server (`products/_lib/server/catalog.ts`). Component dùng model, không đoán DTO từ contract mới hơn. Pin catalog không chứng minh checkout/auth đã cutover.
 
-`contract-bump.yml` và `scripts/contract-bump.sh` dùng `CONTRACT_BUMP_TOKEN` (Contents + Pull requests read/write), thiếu token thì bỏ qua. Workflow mở PR vào `dev`: patch tự squash merge khi CI xanh; minor được xử lý là breaking change và chờ sửa caller. Chỉ giữ một PR bump mở.
-
 Generated contract luôn ở `src/shared/api/generated/`. Schema Zod dùng chung nhiều route hoặc cần bởi shared client nằm trong `src/shared/api/schemas/`; schema chỉ phục vụ endpoint của một route nằm cạnh endpoint trong `_lib/schemas/` của route đó. Form schema vẫn tách riêng khỏi transport schema. Type `Product`/`Sku` của mock API (wishlist, cart, MSW fixtures) không phải schema nên nằm cùng transport cũ ở `src/shared/api/legacy/mock-product.ts` và bị xoá cùng `legacy/` ở ticket 50–53.
 
 Khi contract đổi: typecheck/focused tests → sửa caller → lint/build, trong cùng PR với thay đổi ở Backend. Thay đổi UI/domain cần quyết định trước; quy tắc Git theo [CONTRIBUTING](../../../CONTRIBUTING.md).

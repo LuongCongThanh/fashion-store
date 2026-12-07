@@ -4,8 +4,8 @@ import { pathToFileURL } from 'node:url';
 
 /**
  * Ghi hợp đồng OpenAPI ra `docs/openapi/openapi.json` (JSON ổn định, key sắp
- * xếp). File này là nguồn để phát hành theo tag `openapi-v*` (xem
- * .github/workflows/openapi-release.yml) và CI kiểm nó khớp với code.
+ * xếp). Package `@fashion-store/api-contract` sinh type cho CMS và Storefront từ file
+ * này (workspace ADR 0009), và CI kiểm nó khớp với code.
  *
  * Chạy trên bản build (`dist/`, qua `pnpm run openapi:write` = build + `node` chạy thẳng file .ts):
  * Nest DI cần `emitDecoratorMetadata` mà tsx/esbuild không phát ra (và tsx nạp trùng bản @nestjs/core).
