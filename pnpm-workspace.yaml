@@ -22,9 +22,12 @@ allowBuilds:
   unrs-resolver: false
   vue-demi: true
 
-# Security floors; they apply to every app. pnpm reads overrides only here: the npm `overrides`
+# Security overrides; they apply to every app. pnpm reads overrides only here: the npm `overrides`
 # the Backend and CMS kept in package.json moved in (deepmerge-ts, effect, multer, mysql2, the
 # @nestjs/cli and editorconfig minimatch pins, glob ^14.0.7); the rest came from the Storefront.
+# A `>=` entry is a floor. A caret entry (`^x`) also caps that package at major x for every app,
+# so raise it on purpose when an app needs the next major. A ranged key (`name@<x`) leaves
+# versions already past the fix alone.
 overrides:
   '@nestjs/cli>minimatch': '^11.0.1'
   cross-spawn@>=7.0.0 <7.1.0: '^7.1.2'
@@ -39,7 +42,7 @@ overrides:
   minimatch@>=9 <11.0.1: '^11.0.9'
   multer: '^2.3.0'
   mysql2: '^3.24.3'
-  nanoid: '>=3.3.17'
+  nanoid@<3.3.17: '^3.3.17'
   postcss: '>=8.5.23'
   serialize-javascript: '>=7.0.5'
   sharp: '>=0.35.0'
