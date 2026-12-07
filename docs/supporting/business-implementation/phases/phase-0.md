@@ -255,7 +255,7 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 [ws-11]: ../../plan/tasks/done/11-docs-types-and-ticket-rules/spec.md
 [ws-12]: ../../plan/tasks/done/12-one-file-ticket-tooling/spec.md
 [ws-13]: ../../plan/tasks/todo/13-workspace-one-file-tickets/spec.md
-[ws-14]: ../../plan/tasks/todo/14-monorepo-dev-branch.md
+[ws-14]: ../../plan/tasks/done/14-monorepo-dev-branch.md
 [ws-15]: ../../plan/tasks/todo/15-monorepo-import-apps.md
 [ws-16]: ../../plan/tasks/todo/16-monorepo-pnpm-workspace.md
 [ws-17]: ../../plan/tasks/todo/17-monorepo-nx-api-contract.md

@@ -21,7 +21,7 @@ Quy ước theo [ADR 0008](../../canonical/adr/0008-document-types-and-one-file-
 | 11 | [Viết lại luật tài liệu chung theo ADR 0008](tasks/done/11-docs-types-and-ticket-rules/spec.md) | done |
 | 12 | [`audit.mjs` đọc Ticket một file, và script chuyển Ticket cùng archive](tasks/done/12-one-file-ticket-tooling/spec.md) | done |
 | 13 | [Workspace chuyển sang Ticket một file và bỏ kiểu thư mục khỏi `audit.mjs`](tasks/todo/13-workspace-one-file-tickets/spec.md) | todo |
-| 14 | [Workspace có nhánh `dev` trước khi thành monorepo](tasks/todo/14-monorepo-dev-branch.md) | in-progress |
+| 14 | [Workspace có nhánh `dev` trước khi thành monorepo](tasks/done/14-monorepo-dev-branch.md) | done |
 | 15 | [Đưa lịch sử Backend, CMS và Storefront vào `apps/`](tasks/todo/15-monorepo-import-apps.md) | ready-for-agent |
 | 16 | [Một pnpm workspace và một lockfile cho cả ba app](tasks/todo/16-monorepo-pnpm-workspace.md) | ready-for-agent |
 | 17 | [Nx, package `api-contract` dùng chung và CI chỉ chạy phần bị ảnh hưởng](tasks/todo/17-monorepo-nx-api-contract.md) | ready-for-agent |
