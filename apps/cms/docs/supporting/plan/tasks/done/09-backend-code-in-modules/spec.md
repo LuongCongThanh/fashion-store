@@ -13,7 +13,7 @@ Status: done — ADR 0005 được duyệt ngày 03/12/2026; 5 issue xong 04/12/
 
 ## Phạm vi
 
-Chỉ di chuyển file, tách/gộp endpoint theo module sở hữu và viết lại luật ESLint. Không đổi UI, URL, payload API hay hành vi. Không mở tính năng mới, không nâng Contract Version. Làm trước [task 07](../../todo/07-mvp-api-integration/spec.md), để endpoint mới viết thẳng vào `lib/api/`.
+Chỉ di chuyển file, tách/gộp endpoint theo module sở hữu và viết lại luật ESLint. Không đổi UI, URL, payload API hay hành vi. Không mở tính năng mới, không nâng Contract Version. Làm trước [workspace#79](../../../../../../../../docs/supporting/plan/tasks/todo/79-mvp-api-integration.md), để endpoint mới viết thẳng vào `lib/api/`.
 
 ## Delivery
 

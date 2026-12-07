@@ -22,23 +22,23 @@ The CMS restructure of Products and Categories ([cms#06][cms-06] 01–08), the c
 
 | ID | Module | Repo | Work | Ticket | Carry-over | Feature |
 |---|---|---|---|---|---|---|
-| P1-INV-BE | Inventory | Backend | Record stock movements when an order takes stock | [be-demo#51][be-51] | yes | F09 |
-| P1-CAT-CMS-ACC | Catalog | CMS | Accept the CMS catalog workflow on the real API, every call-site typed | [cms#07/01][cms-07-01] |  | F01, F02 |
+| P1-INV-BE | Inventory | Backend | Record stock movements when an order takes stock | [workspace#36][be-51] | yes | F09 |
+| P1-CAT-CMS-ACC | Catalog | CMS | Accept the CMS catalog workflow on the real API, every call-site typed | [workspace#80][cms-07-01] |  | F01, F02 |
 | P1-CAT-CMS-HO | Catalog | CMS | Category handoff acceptance across the three repositories | [category-e2e/06][cat-06] | yes | F01 |
-| P1-CAT-SF | Catalog | Storefront | Accept the SSR catalog routes (storefront#45–48) against the catalog workflow | [storefront#49][sf-49] |  | F03, F04 |
+| P1-CAT-SF | Catalog | Storefront | Accept the SSR catalog routes (storefront#45–48) against the catalog workflow | [workspace#93][sf-49] |  | F03, F04 |
 | P1-E2E-J0 | E2E | Workspace | J0: browse catalog → PDP → pick colour and size | J0 |  | F04 |
-| P1-CAT-BE-76 | Catalog | Backend | Each colour keeps its own primary image: drop the old one-primary-per-Product index (found by be-demo#64) | [be-demo#76][be-76] |  | F02 |
-| P1-PRC-BE-55 | Pricing | Backend | Lock Variants in id order when editing Sale Prices (deadlock) | [be-demo#55][be-55] | yes | F03 |
-| P1-FND-CMS-UI13 | Foundation | CMS | UI hardening: quality gates (screenshot, axe, budget) | [cms#01/13][cms-01-13] | yes | — |
-| P1-CAT-CMS-UI08 | Catalog | CMS | UI hardening: roll the List archetype out | [cms#01/08][cms-01-08] | yes | — |
-| P1-CAT-CMS-UI10 | Catalog | CMS | UI hardening: Product editor reference | [cms#01/10][cms-01-10] | yes | — |
-| P1-CAT-CMS-UI11 | Catalog | CMS | UI hardening: Category tree and size × colour matrix | [cms#01/11][cms-01-11] | yes | — |
+| P1-CAT-BE-76 | Catalog | Backend | Each colour keeps its own primary image: drop the old one-primary-per-Product index (found by be-demo#64) | [workspace#47][be-76] |  | F02 |
+| P1-PRC-BE-55 | Pricing | Backend | Lock Variants in id order when editing Sale Prices (deadlock) | [workspace#38][be-55] | yes | F03 |
+| P1-FND-CMS-UI13 | Foundation | CMS | UI hardening: quality gates (screenshot, axe, budget) | [workspace#76][cms-01-13] | yes | — |
+| P1-CAT-CMS-UI08 | Catalog | CMS | UI hardening: roll the List archetype out | [workspace#71][cms-01-08] | yes | — |
+| P1-CAT-CMS-UI10 | Catalog | CMS | UI hardening: Product editor reference | [workspace#73][cms-01-10] | yes | — |
+| P1-CAT-CMS-UI11 | Catalog | CMS | UI hardening: Category tree and size × colour matrix | [workspace#74][cms-01-11] | yes | — |
 
 ## Backend checklist
 
 - [x] Verify Category/Product lifecycle APIs support `draft`, `active`, `archived` and public visibility rules (be-demo#03–05, #19–24). Evidence: `be-demo/test/storefront/catalog/products.e2e-spec.ts` and `categories.e2e-spec.ts`.
 - [x] Publish the missing Contract Version: `openapi-v0.7.1` (2026-12-01).
-- [ ] Complete [be-demo#51][be-51] stock movement on order, using the [be-demo#46][be-46] report as context.
+- [ ] Complete [workspace#36][be-51] stock movement on order, using the [be-demo#46][be-46] report as context.
 
 ## CMS checklist
 
@@ -118,11 +118,11 @@ Phase 1 proves the authoring and display items; Phase 2 adds the cart item and r
 - Storefront has real catalog reads and SSR, but no complete cross-repository acceptance evidence yet.
 - Storefront stock availability is absent from the catalog model; Backend must remain the authority for cart acceptance.
 
-[cms-07-01]: ../../../../apps/cms/docs/supporting/plan/tasks/todo/07-mvp-api-integration/issues/01-catalog-acceptance.md
-[sf-49]: ../../../../apps/storefront/docs/supporting/plan/tasks/todo/49-catalog-real-api-acceptance/spec.md
+[cms-07-01]: ../../plan/tasks/todo/80-catalog-acceptance.md
+[sf-49]: ../../plan/tasks/todo/93-catalog-real-api-acceptance.md
 [ws-01]: ../../plan/tasks/done/01-full-stack-e2e-suite/spec.md
 [adr-3]: ../../../canonical/adr/0003-full-stack-e2e-in-workspace.md
-[be-51]: ../../../../apps/backend/docs/supporting/plan/tasks/todo/51-order-stock-movements/spec.md
+[be-51]: ../../plan/tasks/todo/36-order-stock-movements.md
 [be-46]: ../../../../apps/backend/docs/supporting/plan/tasks/done/46-migrate-checkout/spec.md
 [cms-cat]: ../../../../apps/cms/docs/supporting/plan/initiatives/category-end-to-end/map.md
 [cat-06]: ../../../../apps/cms/docs/supporting/plan/initiatives/category-end-to-end/issues/06-handoff-acceptance.md
@@ -135,12 +135,12 @@ Phase 1 proves the authoring and display items; Phase 2 adds the cart item and r
 [cms-06-06]: ../../../../apps/cms/docs/supporting/plan/tasks/done/06-cms-architecture-design/issues/06-typed-endpoint-proof.md
 [cms-06-07]: ../../../../apps/cms/docs/supporting/plan/tasks/done/06-cms-architecture-design/issues/07-products-pilot.md
 [cms-06-08]: ../../../../apps/cms/docs/supporting/plan/tasks/done/06-cms-architecture-design/issues/08-categories-options.md
-[be-55]: ../../../../apps/backend/docs/supporting/plan/tasks/todo/55-ordered-variant-locks/spec.md
-[be-76]: ../../../../apps/backend/docs/supporting/plan/tasks/todo/76-drop-one-primary-per-product-index/spec.md
+[be-55]: ../../plan/tasks/todo/38-ordered-variant-locks.md
+[be-76]: ../../plan/tasks/todo/47-drop-one-primary-per-product-index.md
 [sf-33]: ../../../../apps/storefront/docs/supporting/plan/tasks/done/33-remove-admin-route-guard/spec.md
-[cms-01-01]: ../../../../apps/cms/docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/01-reconcile-inventory-baseline.md
-[cms-01-02]: ../../../../apps/cms/docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/02-shared-formatters.md
-[cms-01-08]: ../../../../apps/cms/docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/08-list-rollout.md
-[cms-01-10]: ../../../../apps/cms/docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/10-product-editor-reference.md
-[cms-01-11]: ../../../../apps/cms/docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/11-tree-matrix.md
-[cms-01-13]: ../../../../apps/cms/docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/13-quality-gates.md
+[cms-01-01]: ../../../../apps/cms/docs/supporting/plan/tasks/done/01-ui-ux-hardening/issues/01-reconcile-inventory-baseline.md
+[cms-01-02]: ../../../../apps/cms/docs/supporting/plan/tasks/done/01-ui-ux-hardening/issues/02-shared-formatters.md
+[cms-01-08]: ../../plan/tasks/todo/71-list-rollout.md
+[cms-01-10]: ../../plan/tasks/todo/73-product-editor-reference.md
+[cms-01-11]: ../../plan/tasks/todo/74-tree-matrix.md
+[cms-01-13]: ../../plan/tasks/todo/76-quality-gates.md

@@ -11,7 +11,7 @@ Yêu cầu tư vấn bản đầu đi trọn vòng, từ lúc Người mua gửi
 - Work Item đã nằm trong một Phase;
 - Ticket be-demo (và CMS nếu cần) đã viết ở `todo`.
 
-Khi đó người dùng chuyển được [ticket 70 của Storefront](../../../../../apps/storefront/docs/supporting/plan/tasks/todo/70-tailoring-consultation-form/spec.md) sang `ready-for-agent` ngay khi Contract Version có endpoint được phát hành. Map dừng trước bước code.
+Khi đó người dùng chuyển được [ticket 70 của Storefront](../../tasks/todo/104-tailoring-consultation-form.md) sang `ready-for-agent` ngay khi Contract Version có endpoint được phát hành. Map dừng trước bước code.
 
 ## Notes
 

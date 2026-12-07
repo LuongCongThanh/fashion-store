@@ -57,9 +57,9 @@ Toàn MVP: **51/136 việc xong (38%)**, 2 đang làm, 18 bị chặn, 19 chưa 
 ### Việc cần quyết định hoặc xử lý trước
 
 1. **Foundation và quyết định còn mở**
-   - Backend [#57 — owner bảng `users`](../../../apps/backend/docs/supporting/plan/tasks/todo/57-users-table-ownership/spec.md): còn `todo`.
-   - CMS [#01/07 — duyệt Product list reference](../../../apps/cms/docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/07-product-list-reference.md): `ready-for-human`; Products pilot đã xong.
-   - Workspace [#03 — tự mở PR sync và quản lý required checks](../plan/tasks/todo/03-shared-sync-automation/spec.md): `ready-for-agent`.
+   - Backend [#57 — owner bảng `users`](../plan/tasks/todo/39-users-table-ownership.md): còn `todo`.
+   - CMS [#01/07 — duyệt Product list reference](../plan/tasks/todo/70-product-list-reference.md): `ready-for-human`; Products pilot đã xong.
+   - Workspace [#03 — tự mở PR sync và quản lý required checks](../plan/tasks/wontfix/03-shared-sync-automation/spec.md): `ready-for-agent`.
    - Storefront còn các Ticket Foundation #58, #60–#63: test timeout/abort, catalog listing dùng chung, mutation toast i18n, JSON-LD tìm kiếm và cô lập Git test. Xem [Storefront plan](../../../apps/storefront/docs/supporting/plan/README.md).
 
 2. **Đưa catalog từ bản dựng sang nghiệm thu API thật**

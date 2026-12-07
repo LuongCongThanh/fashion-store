@@ -46,7 +46,7 @@ Cookie đi qua rewrite `/api/v1/*` của `next.config.ts`, nên là cookie first
 
 ## Solution
 
-Một client `/api/v1` dùng chung cho browser và server, chỉ lo transport: base URL, header auth, một lần refresh khi 401, timeout và map lỗi. Session nằm sau interface được inject. Endpoint nhận client qua tham số, không tự chọn môi trường. Catalog chuyển sang client này. Không chuyển màn hình auth, cart, checkout, orders (thuộc [50](../../todo/50-auth-session-real-api/spec.md)–[53](../../todo/53-order-history-guest-lookup/spec.md)); `fetcher.ts` và `runtime.ts` giữ nguyên cho các flow đó tới khi chúng cutover. Không đổi hành vi nhìn thấy được.
+Một client `/api/v1` dùng chung cho browser và server, chỉ lo transport: base URL, header auth, một lần refresh khi 401, timeout và map lỗi. Session nằm sau interface được inject. Endpoint nhận client qua tham số, không tự chọn môi trường. Catalog chuyển sang client này. Không chuyển màn hình auth, cart, checkout, orders (thuộc [94](../../../../../../../../docs/supporting/plan/tasks/todo/94-auth-session-real-api.md)–[97](../../../../../../../../docs/supporting/plan/tasks/todo/97-order-history-guest-lookup.md)); `fetcher.ts` và `runtime.ts` giữ nguyên cho các flow đó tới khi chúng cutover. Không đổi hành vi nhìn thấy được.
 
 ### 1. Pin contract
 
@@ -170,7 +170,7 @@ Ngoài phạm vi: `client/fetcher.ts`, `client/runtime.ts`, `AuthRuntimeProvider
 
 - Guard agent hiện mở mọi path và lệnh (`.claude/agent-guard.json`). `approved` ghi các file cấu hình, lockfile, generated và lệnh cài dependency mà ticket cần, để vẫn chạy được nếu guard siết lại.
 - Cookie `Secure` trên `http://`: trình duyệt chỉ nhận ở `localhost` (secure context). Test transport không phụ thuộc điều này; Playwright trên Backend thật dùng `localhost` ([55](../55-mock-boundary-real-backend-e2e/spec.md)).
-- SSR có session: với cookie `Path=/api/v1/auth; SameSite=Strict`, request trang không mang refresh token. Client chỉ cho phép truyền session theo request; trang cần đăng nhập render ở client hay Backend đổi cookie là quyết định của [50](../../todo/50-auth-session-real-api/spec.md).
-- Giỏ Khách vãng lai của Backend dùng header `X-Cart-Session`, không phải cookie, và header này không có trong OpenAPI. Client cho phép truyền header theo request (`params.header` hoặc `headers` của `openapi-fetch`); cách dùng thuộc [51](../../todo/51-server-cart/spec.md).
+- SSR có session: với cookie `Path=/api/v1/auth; SameSite=Strict`, request trang không mang refresh token. Client chỉ cho phép truyền session theo request; trang cần đăng nhập render ở client hay Backend đổi cookie là quyết định của [94](../../../../../../../../docs/supporting/plan/tasks/todo/94-auth-session-real-api.md).
+- Giỏ Khách vãng lai của Backend dùng header `X-Cart-Session`, không phải cookie, và header này không có trong OpenAPI. Client cho phép truyền header theo request (`params.header` hoặc `headers` của `openapi-fetch`); cách dùng thuộc [95](../../../../../../../../docs/supporting/plan/tasks/todo/95-server-cart.md).
 
 ## Comments

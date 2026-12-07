@@ -2,7 +2,7 @@
 
 **Tài liệu bổ trợ**: chỉ tham khảo, không phải luật.
 
-Đây là **đề xuất**, chuyển từ `canonical/architecture/app-capabilities.md` ngày 07/12/2026 vì chưa có trong `src/`. Chỉ thành yêu cầu khi một Ticket hoặc ADR chấp nhận. Phần đã có (Navigation, `useUnsavedGuard`, tool cho dev) ở [Navigation và tiện ích vận hành](../../canonical/architecture/app-capabilities.md). Ticket đang theo dõi command palette: [01-ui-ux-hardening issue 15](../plan/tasks/todo/01-ui-ux-hardening/issues/15-command-palette.md).
+Đây là **đề xuất**, chuyển từ `canonical/architecture/app-capabilities.md` ngày 07/12/2026 vì chưa có trong `src/`. Chỉ thành yêu cầu khi một Ticket hoặc ADR chấp nhận. Phần đã có (Navigation, `useUnsavedGuard`, tool cho dev) ở [Navigation và tiện ích vận hành](../../canonical/architecture/app-capabilities.md). Ticket đang theo dõi command palette: [01-ui-ux-hardening issue 15](../../../../../docs/supporting/plan/tasks/todo/78-command-palette.md).
 
 | Tính năng | Cách làm đề xuất | Phase dự kiến cũ | Hiện trạng `src/` |
 | --- | --- | --- | --- |

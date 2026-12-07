@@ -4,11 +4,11 @@
 
 **Chưa triển khai** (đọc là thiết kế đích, không phải hành vi hiện tại):
 
-- Giữ hàng bằng bản ghi `inventory_reservations` (§2, §2.1, §3): code dùng bộ đếm `inventory.reserved_quantity` và chưa có code nào tăng nó ([ADR 0003](../adr/0003-inventory-reservations-and-transactional-outbox.md) mục Trạng thái triển khai; [Ticket 29](../../supporting/plan/tasks/todo/29-online-payment/spec.md)).
-- Outbox (§1, §8): chưa có bảng outbox hay worker ([Ticket 35](../../supporting/plan/tasks/todo/35-order-notifications/spec.md)).
-- Checkout khoá và đóng giỏ (§4): [Ticket 87](../../supporting/plan/tasks/todo/87-checkout-locks-and-closes-cart/spec.md).
-- Cuộc đua thanh toán ↔ hết hạn (§3) và Hoàn tiền (§5): chưa có IPN, `refunds` ([Ticket 29](../../supporting/plan/tasks/todo/29-online-payment/spec.md), [Ticket 34](../../supporting/plan/tasks/todo/34-returns-refunds/spec.md)).
-- Sổ biến động khi trừ kho cho đơn (§2.1): [Ticket 51](../../supporting/plan/tasks/todo/51-order-stock-movements/spec.md).
+- Giữ hàng bằng bản ghi `inventory_reservations` (§2, §2.1, §3): code dùng bộ đếm `inventory.reserved_quantity` và chưa có code nào tăng nó ([ADR 0003](../adr/0003-inventory-reservations-and-transactional-outbox.md) mục Trạng thái triển khai; [workspace#26](../../../../../docs/supporting/plan/tasks/todo/26-online-payment.md)).
+- Outbox (§1, §8): chưa có bảng outbox hay worker ([workspace#34](../../../../../docs/supporting/plan/tasks/todo/34-order-notifications.md)).
+- Checkout khoá và đóng giỏ (§4): [workspace#55](../../../../../docs/supporting/plan/tasks/todo/55-checkout-locks-and-closes-cart.md).
+- Cuộc đua thanh toán ↔ hết hạn (§3) và Hoàn tiền (§5): chưa có IPN, `refunds` ([workspace#26](../../../../../docs/supporting/plan/tasks/todo/26-online-payment.md), [workspace#33](../../../../../docs/supporting/plan/tasks/todo/33-returns-refunds.md)).
+- Sổ biến động khi trừ kho cho đơn (§2.1): [workspace#36](../../../../../docs/supporting/plan/tasks/todo/36-order-stock-movements.md).
 
 ## 1. Nguyên tắc
 
@@ -76,7 +76,7 @@ Job huỷ đơn quá hạn (T4) cũng khoá dòng Order và chỉ huỷ khi vẫ
 ## 4. Giỏ hàng
 
 - Checkout và mọi thao tác sửa giỏ đều `SELECT ... FOR UPDATE` dòng `carts` và yêu cầu `status='active'` ([ADR 0009](../adr/0009-cart-row-lock-over-optimistic-version.md)). Checkout chuyển `active → checked_out` trong cùng transaction tạo Order, nên checkout thứ hai trên cùng giỏ (khác Idempotency-Key) thua.
-  - Hiện tại: chỉ thao tác sửa giỏ khoá `carts`. Checkout chỉ khoá dòng `checkout_quotes`, không đọc giỏ và không đặt `CHECKED_OUT` ([Ticket 87](../../supporting/plan/tasks/todo/87-checkout-locks-and-closes-cart/spec.md)). Lần đặt thứ hai trên cùng Tính thử (khác Idempotency-Key) thua nhờ unique `orders.quote_id`.
+  - Hiện tại: chỉ thao tác sửa giỏ khoá `carts`. Checkout chỉ khoá dòng `checkout_quotes`, không đọc giỏ và không đặt `CHECKED_OUT` ([workspace#55](../../../../../docs/supporting/plan/tasks/todo/55-checkout-locks-and-closes-cart.md)). Lần đặt thứ hai trên cùng Tính thử (khác Idempotency-Key) thua nhờ unique `orders.quote_id`.
 - Gộp giỏ khi đăng nhập (BR-CRT-03): khoá **cả hai** giỏ theo `id` tăng dần, cộng dồn số lượng, cắt theo `min(Số lượng bán được, 10)` (BR-CRT-05), đóng giỏ vãng lai (`merged`).
 - Ràng buộc unique `(cart_id, variant_id)`; số lượng 1..10.
 

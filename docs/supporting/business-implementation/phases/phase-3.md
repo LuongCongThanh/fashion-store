@@ -27,11 +27,13 @@ Rolling plan: rows marked `NEW` get a Ticket in the owning repo before Phase 3 s
 
 | ID | Module | Repo | Work | Ticket | Carry-over | Feature |
 |---|---|---|---|---|---|---|
-| P3-PAY-BE | Payment | Backend | VNPay/MoMo attempts, retries, authenticated IPN, reconciliation | [be-demo#29][be-29] | yes | F13 |
-| P3-INV-BE-88 | Inventory | Backend | Reservation rows (`inventory_reservations`) per ADR 0003; drop the `reserved_quantity` counter (before be-demo#29 part 02) | [be-demo#88][be-88] |  | F13 |
-| P3-CNL-BE | Orders | Backend | Buyer cancellation by COD/online state, restore stock/Voucher | [be-demo#31][be-31] | yes | F15 |
-| P3-SHP-BE | Shipping | Backend | Idempotent GHN shipment, webhook/polling, fallback fee | [be-demo#32][be-32] | yes | F14 |
-| P3-ORD-BE | Orders | Backend | Staff handover, shipment flags, completion after 7 days | [be-demo#33][be-33] | yes | F14 |
+| P3-PAY-BE | Payment | Backend | VNPay/MoMo attempts, retries, authenticated IPN, reconciliation | [workspace#26][be-29] | yes | F13 |
+| P3-PAY-BE-CHK | Payment | Backend | Online checkout, stock hold and confirmation by IPN (part 02 of be-demo#29) | [workspace#27][ws-27] |  | F13 |
+| P3-PAY-BE-REC | Payment | Backend | Reconciliation and expiry of orders awaiting payment (part 03 of be-demo#29) | [workspace#28][ws-28] |  | F13 |
+| P3-INV-BE-88 | Inventory | Backend | Reservation rows (`inventory_reservations`) per ADR 0003; drop the `reserved_quantity` counter (before be-demo#29 part 02) | [workspace#56][be-88] |  | F13 |
+| P3-CNL-BE | Orders | Backend | Buyer cancellation by COD/online state, restore stock/Voucher | [workspace#30][be-31] | yes | F15 |
+| P3-SHP-BE | Shipping | Backend | Idempotent GHN shipment, webhook/polling, fallback fee | [workspace#31][be-32] | yes | F14 |
+| P3-ORD-BE | Orders | Backend | Staff handover, shipment flags, completion after 7 days | [workspace#32][be-33] | yes | F14 |
 | P3-DEP-BE | Deploy | Backend | Minimal AWS staging (API, PostgreSQL, Redis, mail) for E2E and later load tests | NEW |  | — |
 | P3-PAY-CMS | Payment | CMS | Payment/COD details and reconciliation state | NEW |  | F13 |
 | P3-SHP-CMS | Shipping | CMS | Handover, shipment/tracking and exception flags | NEW |  | F14 |
@@ -44,11 +46,11 @@ Rolling plan: rows marked `NEW` get a Ticket in the owning repo before Phase 3 s
 
 ## Backend checklist
 
-- [ ] Complete VNPay/MoMo attempts, retries, authenticated IPN and reconciliation ([be-demo#29][be-29]).
+- [ ] Complete VNPay/MoMo attempts, retries, authenticated IPN and reconciliation ([workspace#26][be-29]).
 - [ ] Test duplicate, mismatched amount, expiry, provider timeout and late payment; Return URL alone never marks paid.
-- [ ] Implement Buyer cancellation [be-demo#31][be-31] by COD/online state; restore stock/Voucher and record refund obligation correctly.
-- [ ] Implement idempotent GHN shipment [be-demo#32][be-32]; handle unknown timeout, webhook/polling, invalid order, retries and fallback fee.
-- [ ] Implement the rest of Staff operations [be-demo#33][be-33]: handover, shipment exceptions/flags, completion after 7 days, and audit.
+- [ ] Implement Buyer cancellation [workspace#30][be-31] by COD/online state; restore stock/Voucher and record refund obligation correctly.
+- [ ] Implement idempotent GHN shipment [workspace#31][be-32]; handle unknown timeout, webhook/polling, invalid order, retries and fallback fee.
+- [ ] Implement the rest of Staff operations [workspace#32][be-33]: handover, shipment exceptions/flags, completion after 7 days, and audit.
 - [ ] Verify out-of-order/duplicate provider events are safe and recoverable.
 - [ ] Deploy to AWS staging from CI without secrets in source.
 
@@ -76,9 +78,11 @@ Rolling plan: rows marked `NEW` get a Ticket in the owning repo before Phase 3 s
 - [ ] Every Phase 4 Work Item has a Ticket.
 - [ ] Every Feature of this Phase is Feature Done ([features](../features.md)).
 
-[be-29]: ../../../../apps/backend/docs/supporting/plan/tasks/todo/29-online-payment/spec.md
-[be-31]: ../../../../apps/backend/docs/supporting/plan/tasks/todo/31-buyer-cancellation/spec.md
-[be-32]: ../../../../apps/backend/docs/supporting/plan/tasks/todo/32-ghn-fulfillment/spec.md
-[be-33]: ../../../../apps/backend/docs/supporting/plan/tasks/todo/33-staff-order-operations/spec.md
-[be-88]: ../../../../apps/backend/docs/supporting/plan/tasks/todo/88-inventory-reservation-rows/spec.md
+[be-29]: ../../plan/tasks/todo/26-online-payment.md
+[ws-27]: ../../plan/tasks/todo/27-online-checkout-settlement.md
+[ws-28]: ../../plan/tasks/todo/28-reconciliation-expiry.md
+[be-31]: ../../plan/tasks/todo/30-buyer-cancellation.md
+[be-32]: ../../plan/tasks/todo/31-ghn-fulfillment.md
+[be-33]: ../../plan/tasks/todo/32-staff-order-operations.md
+[be-88]: ../../plan/tasks/todo/56-inventory-reservation-rows.md
 [sf-04]: ../../../../apps/storefront/docs/supporting/plan/tasks/done/04-order-status-badge-i18n/spec.md

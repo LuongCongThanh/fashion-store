@@ -11,7 +11,7 @@ docs/supporting/plan/
 ├── README.md
 ├── initiatives/<slug>/     # map Wayfinder còn mở (map.md + issues/): category-end-to-end. Map đã đóng ở docs/supporting/archive/initiatives/
 └── tasks/
-    ├── todo/               # effort còn ít nhất một issue mở
+    ├── todo/               # trống: Ticket chưa xong ở tasks/todo/ của workspace (workspace#24)
     ├── done/               # mọi issue đã done, resolved hoặc superseded
     └── wontfix/            # effort đã quyết định không làm, lý do ghi trong spec
         ├── <NN>-<slug>.md  # Ticket một file (từ 12): frontmatter status/pr/blocked-by, ## Yêu cầu, ## Kết quả
@@ -23,30 +23,20 @@ docs/supporting/plan/
 
 | Thư mục                             | Số effort | Ý nghĩa                                     |
 | ----------------------------------- | --------- | ------------------------------------------- |
-| [tasks/todo/](tasks/todo)           | 3         | Còn issue mở. Cùng thư mục có Ticket một file (bảng bên dưới). |
 | [tasks/done/](tasks/done)           | 7         | Mọi issue đã đóng.                          |
 | [tasks/wontfix/](tasks/wontfix)     | 1         | Đã quyết định không làm.                    |
 | [initiatives/](initiatives)          | 1         | Map Wayfinder còn mở; `resolved` không phải merge. |
 
-## Chưa hoàn tất (`tasks/todo/`)
+## Chưa hoàn tất
 
-| Effort                                                                  | Thiết kế đích                                              | Issue còn mở                                                                                                   |
-| ----------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
-| [01-ui-ux-hardening](tasks/todo/01-ui-ux-hardening/spec.md) | [guide](tasks/todo/01-ui-ux-hardening/guide.md) | 07 `ready-for-human`; 08–13, 15 `ready-for-agent`; 14 `needs-triage`. Đã xong 01–06, 16 |
-| [07-mvp-api-integration](tasks/todo/07-mvp-api-integration/spec.md) | Kế hoạch release MVP ở workspace (`docs/business-implementation/`) | 01–05 `needs-triage`; 03 chờ issue 02 và Backend Ticket 53; 04 chờ issue 02 và Backend Ticket 65; 05 chờ issue 02 |
-| [11-docs-normalization](tasks/todo/11-docs-normalization/spec.md) | Khuôn ADR ở workspace `docs-structure.md` | 05 `needs-triage` (test mapper). Đã xong 01–04, 06 |
+Từ workspace#24, Ticket chưa xong của CMS nằm ở `docs/supporting/plan/tasks/todo/` của workspace, frontmatter có `apps: [cms]`: xem [bảng Ticket của workspace](../../../../../docs/supporting/plan/README.md). Mỗi issue còn mở thành một Ticket; issue đã xong còn một dòng trong `## Kết quả` của Ticket cha. `tasks/todo/` của CMS không còn Ticket.
 
-### Ticket một file (`tasks/todo/NN-<slug>.md`)
-
-Ticket mới viết theo khuôn một file ở ADR 0008 của workspace (`docs/canonical/adr/0008-document-types-and-one-file-tickets.md`; bản chép `docs/agents/docs-structure.md` có khuôn này từ Sync PR kế tiếp): trạng thái ở frontmatter `status`, không có thư mục `issues/`. Effort kiểu thư mục ở trên giữ nguyên tới PR chuyển Ticket của CMS.
-
-| Ticket | Nội dung | Trạng thái | Phụ thuộc |
-| --- | --- | --- | --- |
-| [12](tasks/todo/12-remove-role-screens.md) | Gỡ màn hình Vai trò tuỳ biến, dùng hai Vai trò cố định | todo | be-demo#94 |
-| [13](tasks/todo/13-set-password-page.md) | Một trang đặt mật khẩu cho Lời mời và link đặt lại | todo | be-demo#96, #97 |
-| [14](tasks/todo/14-staff-invitations.md) | Mời Quản lý shop bằng email, quản lý Lời mời | todo | 12, 13; be-demo#97 |
-| [15](tasks/todo/15-login-surface-and-profile.md) | `X-Client-Surface`, `/me`, hồ sơ và đổi mật khẩu của chính mình | todo | be-demo#99, #100 |
-| [16](tasks/todo/16-customers-view-and-lock.md) | Xem và khoá Khách hàng trên API thật | todo | be-demo#101 |
+| Trước đây | Ở workspace |
+| --- | --- |
+| Effort 01 UI/UX hardening, issue 07–15 | [69](../../../../../docs/supporting/plan/tasks/todo/69-ui-ux-hardening.md) (cha), 70–78 |
+| Effort 07 API MVP, issue 01–05 | [79](../../../../../docs/supporting/plan/tasks/todo/79-mvp-api-integration.md) (cha), 80–84 |
+| Effort 11 Docs normalization, issue 05 | [85](../../../../../docs/supporting/plan/tasks/todo/85-docs-normalization.md) (cha), 86 |
+| Ticket 12–16 | 87–91 |
 
 ## Đã hoàn tất (`tasks/done/`)
 
@@ -74,25 +64,15 @@ Xếp theo ngày hoàn tất (ngày merge PR cuối hoặc ngày giải issue cu
 | --------------------------------------------------------- | --------------------------------------------------------------------------- |
 | [category-end-to-end](initiatives/category-end-to-end/map.md) | 01–05, 07 `resolved`; 06 mở, đã hết blocker. Phía Backend đã xong ở be-demo task 24 |
 
-## Hiện hành: issue còn mở
-
-Trạng thái và blocker chuẩn nằm trong từng spec/issue; README chỉ tổng hợp chúng. Thứ tự liên repo, các Phase và điểm chờ được quản lý trong mục "Execution plan" của `docs/business-implementation/roadmap.md` ở workspace.
-
-- **01 UI/UX hardening:** 07 `ready-for-human`; 08–13, 15 `ready-for-agent`; 14 `needs-triage`. Các phụ thuộc còn mở: 08 chờ 07; 13 chờ 07, 09, 12; 14 chờ 13. Blocker còn lại của 09–12, 15 đã hoàn tất.
-- **07 API MVP:** 01–05 đều `needs-triage`. 02 viết lại theo ADR 0022 của be-demo, chờ Ticket 12–15. 03 còn chờ issue 02 và Backend Ticket 53; 04 còn chờ issue 02 và Backend Ticket 65; 05 còn chờ issue 02. Issue 01 không có blocker.
-- **Định danh theo ADR 0022 của be-demo (Ticket 12–16):** 12, 13, 15, 16 làm song song khi Contract Version tương ứng phát hành; 14 sau 12 và 13. PR bump minor của contract chỉ sửa cho build xanh (đổi path, xoá caller route đã gỡ); riêng bump chứa be-demo#94 là nơi làm Ticket 12, vì gỡ path Vai trò kéo theo gỡ màn hình Vai trò. Màn hình mới nằm ở từng Ticket.
-- **10 CMS docs review:** 01 `ready-for-agent`; 02–07 `done` (6/7 issue đã xong). Issue 01 giữ nguyên trạng thái.
-- **11 Docs normalization:** 01–04 `in-progress`; 04 còn mục chờ người quyết issue 01 của Ticket 10. 05 `needs-triage` (spec cho bảy mapper).
-
 ## Lịch sử Phase 0–5
 
 Các Phase 0–5 và thứ tự theo đợt dưới đây là lịch sử lập kế hoạch, không phải hàng đợi hiện hành. Phần lớn Foundation, migration cấu trúc và các lát cắt chuyển module đã hoàn tất; các issue đã xong vẫn ở đúng effort và vị trí, không đưa lại vào kế hoạch tương lai. Tham khảo hồ sơ hoàn tất: [Phase 0 foundation](tasks/done/08-phase-0-foundation/spec.md), [CMS architecture design](tasks/done/06-cms-architecture-design/spec.md), [three-repo restructure](tasks/done/05-three-repo-restructure/spec.md) và [Backend code in modules](tasks/done/09-backend-code-in-modules/spec.md).
 
-Thứ tự Phase ban đầu: Phase 0 (Foundation), Phase 1 (catalog/UI), Phase 2 (identity, orders, inventory, vouchers), rồi Phase 3–5. Không xem các mục hoặc quan hệ phụ thuộc trong thứ tự cũ là kế hoạch mở; dùng danh sách issue còn mở ở trên và execution plan tại workspace để xác định công việc hiện tại.
+Thứ tự Phase ban đầu: Phase 0 (Foundation), Phase 1 (catalog/UI), Phase 2 (identity, orders, inventory, vouchers), rồi Phase 3–5. Không xem các mục hoặc quan hệ phụ thuộc trong thứ tự cũ là kế hoạch mở; dùng bảng Ticket của workspace và execution plan tại workspace để xác định công việc hiện tại.
 
 ## Quy tắc cập nhật
 
-- Effort mới đặt tại `tasks/todo/<NN>-<feature-slug>/`, `NN` là số kế tiếp sau số lớn nhất ở cả `todo/`, `done/` và `wontfix/` (không dùng lại số), và thêm một dòng vào bảng **Chưa hoàn tất**.
+- Ticket mới đặt ở `docs/supporting/plan/tasks/todo/` của workspace với `apps: [cms]`, và thêm một dòng vào [bảng Ticket của workspace](../../../../../docs/supporting/plan/README.md).
 - Từ trạng thái: issue triển khai dùng nhãn triage (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`) cùng `done` và `superseded`; ticket Wayfinder dùng `claimed`/`resolved`. Không dùng từ đồng nghĩa như `completed`.
 - Khi mọi issue của effort đã `done`, `superseded` hoặc `wontfix`: `git mv` cả thư mục sang `tasks/done/`, chuyển dòng xuống cuối bảng **Đã hoàn tất** kèm ngày xong và sửa link trỏ tới nó trong cùng thay đổi.
 - Khi quyết định bỏ: ghi quyết định và lý do trong spec, đặt `Status: wontfix`, rồi chuyển cả thư mục sang `tasks/wontfix/`. Chưa rõ hoặc đang bị chặn thì vẫn ở `tasks/todo/`.

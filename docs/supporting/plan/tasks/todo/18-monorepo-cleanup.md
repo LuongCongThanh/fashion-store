@@ -22,7 +22,8 @@ Phạm vi:
 - Viết lại cho một repo: `AGENTS.md`, `docs/agents/` (từ `shared/agents/`: `workspace.md`, `git-flow.md`, `ticket-flow.md`, `docs-structure.md`), `docs/agents/` của từng app (link lên root), mục Feature Done và các mục nói Contract Version trong `business-implementation/`.
 - Ticket: Ticket mới ở `docs/supporting/plan/tasks/` ở root với trường `apps`; Ticket chưa `done` của ba app chuyển về root với số mới và dòng `Trước đây: <repo>#NN`; một bộ trạng thái, bỏ ngoại lệ Storefront; `audit.mjs` đọc theo bố cục mới.
 - Skills cài một lần ở root. Dependabot dùng một file ở root (một entry npm cho `/`, một entry github-actions), gộp `dependabot.be-demo.yml` vào.
-- Chuyển [workspace#03](03-shared-sync-automation/spec.md) sang `wontfix` vì ADR 0009 đã bỏ việc sync.
+- Chuyển [workspace#03](../wontfix/03-shared-sync-automation/spec.md) sang `wontfix` vì ADR 0009 đã bỏ việc sync (xong ở workspace#24).
+- Xếp workspace#104–108 (3D atelier của Storefront, trước là storefront#70, 71, 75, 77, 78) vào một Phase hoặc chuyển sang `wontfix`: chúng nằm ngoài kế hoạch từ trước workspace#24 nên `audit.mjs --strict` còn đỏ; người dùng quyết ngoài #24 (2026-12-08).
 - Đặt ADR 0009 `implementation: done`, thêm ghi chú vào các câu bị thay trong ADR 0005 và 0008.
 - Archive be-demo, fashion-store-cms, fe-ecommerce-nike-style (**chỉ người** làm), và thêm dòng trỏ tới monorepo vào README của mỗi repo trước khi archive.
 

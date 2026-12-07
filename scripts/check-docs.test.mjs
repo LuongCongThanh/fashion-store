@@ -30,6 +30,11 @@ describe('anchors', () => {
     const a = anchors('# Notes\n\n## Notes\n\n## Notes\n\n<a id="custom"></a>\n```\n# not a heading\n```\n');
     assert.deepEqual([...a].sort(), ['custom', 'notes', 'notes-1', 'notes-2']);
   });
+
+  test('keeps the text of inline code in a heading', () => {
+    const a = anchors('#### `carts`\n\n### 4.1. Header `X-Client-Surface`\n');
+    assert.deepEqual([...a].sort(), ['41-header-x-client-surface', 'carts']);
+  });
 });
 
 describe('links and stripCode', () => {

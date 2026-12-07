@@ -12,7 +12,7 @@
 
 ## Lệch so với spec
 
-- **KTX2 chưa đo.** Máy đo không có KTX-Software; bản 4.4.2 tải về `~/.cache/ktx-software` nhưng không được chạy. Người dùng quyết định tách việc đo KTX2 thành [ticket 78](../../todo/78-ktx2-size-budget/spec.md). Ngân sách texture trong brief hiện dựa trên số WebP.
+- **KTX2 chưa đo.** Máy đo không có KTX-Software; bản 4.4.2 tải về `~/.cache/ktx-software` nhưng không được chạy. Người dùng quyết định tách việc đo KTX2 thành [workspace#108](../../../../../../../../docs/supporting/plan/tasks/todo/108-ktx2-size-budget.md). Ngân sách texture trong brief hiện dựa trên số WebP.
 - Tiêu chí "ngân sách lấy từ số đo" đạt cho hình học (Meshopt) và texture WebP; phần KTX2 thuộc ticket 78.
 
 ## Test cũ đã chạm

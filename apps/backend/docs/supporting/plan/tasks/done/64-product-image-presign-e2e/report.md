@@ -21,9 +21,9 @@ Theo quy ước của ticket 58. Kho ảnh thay bằng `test/support/fake-image-
 
 ## Lỗi tìm thấy
 
-| Task                                                           | Tình huống                                                           | Thực tế                                                             | Đúng            |
-| -------------------------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------- | --------------- |
-| [76](../../todo/76-drop-one-primary-per-product-index/spec.md) | Sản phẩm có ảnh chính cho màu A; gắn ảnh `isPrimary: true` cho màu B | 409 "Another primary image was set for this color at the same time" | 201 (BR-CAT-05) |
+| Task                                                                                                   | Tình huống                                                           | Thực tế                                                             | Đúng            |
+| ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------- | ------------------------------------------------------------------- | --------------- |
+| [47](../../../../../../../../docs/supporting/plan/tasks/todo/47-drop-one-primary-per-product-index.md) | Sản phẩm có ảnh chính cho màu A; gắn ảnh `isPrimary: true` cho màu B | 409 "Another primary image was set for this color at the same time" | 201 (BR-CAT-05) |
 
 Nguyên nhân: index `product_images_product_id_primary_unique` (một ảnh chính cho mỗi Sản phẩm) của migration init vẫn còn bên cạnh index đúng `product_images_one_primary_per_color`. `products.e2e-spec.ts` không bắt được vì chỉ dùng một màu. CMS và Storefront hiện chỉ có được một ảnh chính cho cả Sản phẩm.
 

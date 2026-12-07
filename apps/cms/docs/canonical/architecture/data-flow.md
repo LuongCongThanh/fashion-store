@@ -26,7 +26,7 @@
 | `lib/queries/`                     | Query key, `useXxxQuery` / `useXxxMutations`, invalidate; gọi endpoint ở `lib/api/` của module sở hữu                                         | Toast thành công, điều hướng, UI; gọi `httpClient` trực tiếp                 |
 | `lib/api/<module>.pending-api.ts`  | Gọi endpoint chưa có trong API Contract qua `httpClient`; route giữ `PendingPermission`                                                        | Dùng Generated API; được component import                                    |
 | `lib/api/<entity>.api.ts`         | Request typed theo API Contract (ContractClient), export model trả về                                                                          | Biết module, UI                                                              |
-| `lib/api/<entity>.mapper.ts`      | `toModel(dto)`, `toPayload(input)` — thuần, có test (hiện mới có `auth.mapper.spec.ts`; còn thiếu ghi ở [issue 05 của Ticket 11](../../supporting/plan/tasks/todo/11-docs-normalization/issues/05-mapper-tests.md)) | Gọi HTTP, phụ thuộc Vue                                                      |
+| `lib/api/<entity>.mapper.ts`      | `toModel(dto)`, `toPayload(input)` — thuần, có test (hiện mới có `auth.mapper.spec.ts`; còn thiếu ghi ở [issue 05 của Ticket 11](../../../../../docs/supporting/plan/tasks/todo/86-mapper-tests.md)) | Gọi HTTP, phụ thuộc Vue                                                      |
 | `lib/types/`, `lib/schemas/`       | Type nội bộ nhiều consumer; Zod cho **input** form và list params                                                                              | Re-export DTO; kiểu server trả về                                            |
 
 ## Ba loại dữ liệu, ba chỗ ở
@@ -41,7 +41,7 @@
 
 - Kiểu `components['schemas'][...]` từ `api.generated.ts` **chỉ** được import trong `shared/api/**` và `modules/*/lib/api/**` ([ADR 0003](../adr/0003-backend-api-boundary.md), [ADR 0005](../adr/0005-backend-code-in-owning-module.md); ESLint ở [ranh giới module](../conventions/module-boundaries.md), `noGenerated`). Module dùng type mà endpoint export.
 - Khi DTO trùng Model: **không tạo mapper**; endpoint export model là kiểu lấy từ Contract, BE đổi field là typecheck báo lỗi ngay ở endpoint.
-- Khi lệch (đổi tên, `Date`, tiền chuỗi → `number`…): tạo `lib/api/<entity>.mapper.ts` + test; BE đổi tiếp chỉ sửa mapper, view/component không đổi. Hiện mới `auth.mapper.ts` có spec; bảy mapper còn lại theo dõi ở [issue 05 của Ticket 11](../../supporting/plan/tasks/todo/11-docs-normalization/issues/05-mapper-tests.md).
+- Khi lệch (đổi tên, `Date`, tiền chuỗi → `number`…): tạo `lib/api/<entity>.mapper.ts` + test; BE đổi tiếp chỉ sửa mapper, view/component không đổi. Hiện mới `auth.mapper.ts` có spec; bảy mapper còn lại theo dõi ở [issue 05 của Ticket 11](../../../../../docs/supporting/plan/tasks/todo/86-mapper-tests.md).
 
 ## Đọc implementation thực tế
 
