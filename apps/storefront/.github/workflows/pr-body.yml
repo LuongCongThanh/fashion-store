@@ -1,0 +1,14 @@
+# Synced from the fashion-store workspace (shared/git/github/workflows/). Edit it there, not here.
+# The check itself lives once in LuongCongThanh/fashion-store/.github/workflows/pr-body.yml (ADR 0005).
+name: PR body
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  pr-body:
+    uses: LuongCongThanh/fashion-store/.github/workflows/pr-body.yml@main

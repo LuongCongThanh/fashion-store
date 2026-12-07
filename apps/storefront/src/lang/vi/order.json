@@ -1,0 +1,22 @@
+{
+  "title": "Đơn hàng",
+  "myOrders": "Đơn hàng của tôi",
+  "orderCode": "Mã đơn",
+  "status": "Trạng thái",
+  "total": "Tổng tiền",
+  "cancel": "Huỷ đơn",
+  "success": "Đặt hàng thành công!",
+  "detail": "Chi tiết đơn hàng",
+  "loadError": "Không thể tải đơn hàng",
+  "retryHint": "Vui lòng thử lại.",
+  "statusLabels": {
+    "PENDING": "Chờ xác nhận",
+    "PROCESSING": "Đang xử lý",
+    "PACKED": "Đã đóng gói",
+    "SHIPPED": "Đang giao",
+    "DELIVERED": "Đã giao",
+    "CANCELLED": "Đã huỷ",
+    "RETURN_REQUESTED": "Yêu cầu trả hàng",
+    "RETURNED": "Đã trả hàng"
+  }
+}
