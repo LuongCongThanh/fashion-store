@@ -13,7 +13,7 @@ Trong `be-demo/src`, mọi chỗ đọc hoặc ghi Prisma `user` (bảng `users`
 
 ## Resolution
 
-2026-12-01, research. Chi tiết: [04-users-table-access.md](https://github.com/LuongCongThanh/fashion-store/blob/research/users-table-access/docs/plan/initiatives/phase-0-decisions/research/04-users-table-access.md) trên nhánh `research/users-table-access` (không merge).
+2026-12-01, research. Chi tiết: [04-users-table-access.md](../research/04-users-table-access.md).
 
 - Chỉ module `identity` chạm `users`, qua ba feature, mỗi feature một Persistence Port riêng: `auth` (`AccountRepository`, kể cả hồ sơ Khách hàng), `internal-account` (`StaffAccountRepository`, có SQL `FOR UPDATE`), `access` (`RoleRepository`, tăng `session_version`, có SQL `FOR UPDATE`). `prisma/seed.ts` gọi Prisma thẳng.
 - Cột ghi bởi nhiều feature: `session_version` (internal-account, access); `email`, `password_hash`, `phone`, `role`, `email_verified_at` (auth, internal-account khi tạo); `full_name`, `status` (auth tạo, internal-account sửa).
