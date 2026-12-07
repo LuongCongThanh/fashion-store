@@ -63,7 +63,7 @@ docs/
 
 ## Khác biệt của repo này
 
-- [`openapi/openapi.json`](openapi/openapi.json) là API Contract, nằm ngoài hai nhóm. Workflow tag Contract Version (`openapi-version.yml`) và `contract-bump` của CMS, Storefront đọc đúng đường dẫn này; không di chuyển.
+- [`openapi/openapi.json`](openapi/openapi.json) là API Contract, nằm ngoài hai nhóm. Package `packages/api-contract` của monorepo và nhiều script đọc đúng đường dẫn này; không di chuyển.
 - `canonical/business/` là nguồn ưu tiên khi mâu thuẫn với `canonical/architecture/`, `canonical/adr/` hoặc `canonical/conventions/`.
 - `canonical/architecture/` đánh số theo chủ đề (`01-`…`12-`) và có `modules/<module>.md` cho từng module.
 - `agents/` có thư mục con `flows/` (flow dùng chung `feature`, `ship`) và `workflows/` (adapter theo nền tảng); xem [ADR 0014](canonical/adr/0014-shared-agent-flow-native-adapters.md).

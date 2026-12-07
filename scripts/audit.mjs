@@ -10,7 +10,6 @@
 // The Phase files own which Work Item belongs to which Phase. Each Ticket's own file owns its status.
 // This script only reads; it never edits a Ticket.
 
-import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -160,14 +159,9 @@ export function resolveBlocker(ticketFile, name) {
   return null;
 }
 
-// Runs git and returns its stdout; throws when git fails.
-export function runGit(args) {
-  return execFileSync('git', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] });
-}
-
-// Builds the report for the workspace at `root`. `git` runs git (tests pass a stub).
+// Builds the report for the workspace at `root`.
 // Returns the Markdown report, the count of open Tickets outside the plan and the MVP totals.
-export function buildReport({ root, date, git = runGit }) {
+export function buildReport({ root, date }) {
   const ROOT = root;
   const PLAN_DIR = join(ROOT, 'docs/supporting/business-implementation');
   const PHASE_DIR = join(PLAN_DIR, 'phases');
@@ -175,8 +169,10 @@ export function buildReport({ root, date, git = runGit }) {
 
   // Resolves one cross-repository blocker: be-demo#30, storefront#51, cms#06/08, workspace#01 or openapi-v0.7.1.
   // Returns true when it is done, false when it is open, null when it cannot be found.
+  // A Contract Version (openapi-vX.Y.Z) is always done: in the monorepo every app builds against the
+  // contract on dev, which contains every version ever published (ADR 0009, workspace#20).
   function crossDone(name) {
-    if (/^openapi-v\d+\.\d+\.\d+$/.test(name)) return tags().includes(name);
+    if (/^openapi-v\d+\.\d+\.\d+$/.test(name)) return true;
     const m = name.match(/^([\w-]+)#(\d+)(?:\/(\d+))?$/);
     const dir = m && PREFIX[m[1]];
     if (!dir) return null;
@@ -198,37 +194,6 @@ export function buildReport({ root, date, git = runGit }) {
       return existsSync(file) ? ticketOf(file).status === 'done' : null;
     }
     return null;
-  }
-
-  let tagCache;
-  function tags() {
-    if (!tagCache) {
-      try {
-        tagCache = git(['-C', join(ROOT, 'apps/backend'), 'tag', '-l', 'openapi-v*', '--sort=-v:refname'])
-          .split('\n')
-          .map((t) => t.trim())
-          .filter(Boolean);
-      } catch {
-        tagCache = [];
-        warnings.push('Không đọc được tag Contract Version của Backend.');
-      }
-    }
-    return tagCache;
-  }
-
-  // True when the contract on the Backend's dev branch is the one the latest tag published.
-  function contractPublished() {
-    const show = (ref) => {
-      try {
-        return git(['-C', join(ROOT, 'apps/backend'), 'show', `${ref}:./docs/openapi/openapi.json`]);
-      } catch {
-        return null;
-      }
-    };
-    const latest = tags()[0];
-    const dev = show('origin/dev') ?? show('dev');
-    if (!latest || dev === null) return null;
-    return show(latest) === dev;
   }
 
   // ---------- reading Journeys ----------
@@ -315,12 +280,12 @@ export function buildReport({ root, date, git = runGit }) {
         item.ref = 'NEW';
         continue;
       }
+      // The contract on dev is the one every app uses (ADR 0009): nothing is left to publish.
       if (cell === 'CONTRACT') {
         item.kind = 'contract';
-        item.ref = `contract ${tags()[0] ?? '?'}`;
-        const published = contractPublished();
-        item.status = published ? 'done' : 'todo';
-        item.rawStatus = published === null ? 'không đọc được' : published ? 'đã phát hành' : 'dev có thay đổi chưa phát hành';
+        item.ref = 'contract trên dev';
+        item.status = 'done';
+        item.rawStatus = 'mọi app dùng contract trên dev';
         continue;
       }
       if (/^J\d+$/.test(cell)) {
@@ -418,22 +383,6 @@ export function buildReport({ root, date, git = runGit }) {
     unplaced[repo] = openTicketFiles(dir).filter((f) => !referenced.has(f));
   }
 
-  // Contract Versions.
-  function contract() {
-    const latest = tags()[0] ?? null;
-    if (contractPublished() === false)
-      warnings.push(`\`openapi.json\` trên nhánh dev của Backend khác bản đã tag ${latest}: có thay đổi contract chưa phát hành.`);
-    const pin = (file) => {
-      const path = join(ROOT, file);
-      return existsSync(path) ? (readFileSync(path, 'utf8').match(/openapi-v\d+\.\d+\.\d+/)?.[0] ?? null) : null;
-    };
-    return {
-      latest,
-      CMS: pin('apps/cms/.env.development'),
-      Storefront: pin('apps/storefront/scripts/gen-api.mjs'),
-    };
-  }
-  const versions = contract();
 
   // ---------- rendering ----------
 
@@ -498,8 +447,6 @@ export function buildReport({ root, date, git = runGit }) {
     w(`| ${repo} | ${cells.join(' | ')} | ${t.done}/${t.total} (${t.pct}%) |`);
   }
   w();
-  const pins = ['CMS', 'Storefront'].map((r) => `${r} pin \`${versions[r] ?? '?'}\`${versions[r] && versions[r] === versions.latest ? ' ✅' : ' ⚠️'}`);
-  w(`**Contract Version:** mới nhất \`${versions.latest ?? '?'}\`; ${pins.join(', ')}.`);
 
   const sortItems = (items) =>
     [...items].sort((a, b) => phaseOf(a) - phaseOf(b) || REPO_ORDER.indexOf(a.repo) - REPO_ORDER.indexOf(b.repo));
