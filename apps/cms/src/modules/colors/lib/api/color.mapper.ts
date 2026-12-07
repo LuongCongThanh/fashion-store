@@ -1,0 +1,9 @@
+import type { Color } from '@modules/colors/lib/api/colors.api'
+import type { components } from '@shared/api/generated/api.generated'
+
+type ColorResponseDto = components['schemas']['ColorResponseDto']
+
+/** DTO → Model (§T.3). */
+export function toColor(dto: ColorResponseDto): Color {
+  return { id: dto.id, code: dto.code, name: dto.name, hex: dto.hex, isHidden: dto.isHidden }
+}

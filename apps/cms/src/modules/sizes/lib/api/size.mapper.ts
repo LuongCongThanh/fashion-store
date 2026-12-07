@@ -1,0 +1,9 @@
+import type { Size } from '@modules/sizes/lib/api/sizes.api'
+import type { components } from '@shared/api/generated/api.generated'
+
+type SizeResponseDto = components['schemas']['SizeResponseDto']
+
+/** DTO → Model (§T.3). */
+export function toSize(dto: SizeResponseDto): Size {
+  return { id: dto.id, code: dto.code, name: dto.name, sortOrder: dto.sortOrder, isHidden: dto.isHidden }
+}
