@@ -1,0 +1,34 @@
+name: Setup workspace
+description: Set up the pinned pnpm, Node and workspace dependencies after checkout.
+inputs:
+  node-version-file:
+    description: Optional app .nvmrc; otherwise use Node 24.
+    default: ''
+  install:
+    description: Set false for jobs that install conditionally or after dependency-free checks.
+    default: 'true'
+  filter:
+    description: Optional single pnpm workspace filter.
+    default: ''
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@v4
+    - uses: actions/setup-node@v7
+      with:
+        node-version: ${{ inputs.node-version-file == '' && '24' || '' }}
+        node-version-file: ${{ inputs.node-version-file }}
+        cache: pnpm
+        cache-dependency-path: pnpm-lock.yaml
+    - name: Install workspace dependencies
+      if: inputs.install == 'true'
+      shell: bash
+      working-directory: ${{ github.workspace }}
+      env:
+        WORKSPACE_FILTER: ${{ inputs.filter }}
+      run: |
+        if [ -n "$WORKSPACE_FILTER" ]; then
+          pnpm install --frozen-lockfile --filter "$WORKSPACE_FILTER"
+        else
+          pnpm install --frozen-lockfile
+        fi

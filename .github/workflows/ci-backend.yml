@@ -8,6 +8,7 @@ on:
     paths:
       - 'apps/backend/**'
       - '.github/workflows/ci-backend.yml'
+      - '.github/actions/setup-workspace/**'
       - 'package.json'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
@@ -16,6 +17,7 @@ on:
     paths:
       - 'apps/backend/**'
       - '.github/workflows/ci-backend.yml'
+      - '.github/actions/setup-workspace/**'
       - 'package.json'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
@@ -36,13 +38,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v7
+      - uses: ./.github/actions/setup-workspace
         with:
           node-version-file: apps/backend/.nvmrc
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
-      - run: pnpm install --frozen-lockfile
       - run: pnpm run agents:test
       - run: pnpm run agents:check
 
@@ -54,10 +52,10 @@ jobs:
         working-directory: ${{ github.workspace }} # apps/backend does not exist before the checkout
         run: git config --global core.symlinks false
       - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v7
+      - uses: ./.github/actions/setup-workspace
         with:
           node-version-file: apps/backend/.nvmrc
+          install: 'false'
       - run: node --test scripts/sync-agent-configs.test.mjs
       - run: pnpm run agents:check
       # Task 78: the specs that spawn tools or resolve paths, the ones that broke only on Windows.
@@ -97,13 +95,9 @@ jobs:
       REDIS_URL: redis://localhost:6379
     steps:
       - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v7
+      - uses: ./.github/actions/setup-workspace
         with:
           node-version-file: apps/backend/.nvmrc
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
-      - run: pnpm install --frozen-lockfile
       - run: pnpm run prisma:generate
       - run: pnpm exec prisma migrate deploy --config prisma7.config.ts
       # Fail if the schema changed without a corresponding migration.
@@ -121,13 +115,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v7
+      - uses: ./.github/actions/setup-workspace
         with:
           node-version-file: apps/backend/.nvmrc
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
-      - run: pnpm install --frozen-lockfile
       - run: pnpm run prisma:generate
       # Regenerate the contract and compare it with the committed version.
       - run: pnpm run openapi:write
@@ -143,10 +133,10 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v7
+      - uses: ./.github/actions/setup-workspace
         with:
           node-version-file: apps/backend/.nvmrc
+          install: 'false'
       - name: Is this a dependency update?
         id: kind
         env:

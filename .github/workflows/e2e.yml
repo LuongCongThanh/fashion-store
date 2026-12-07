@@ -43,15 +43,10 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0 # nx affected compares with the merge base
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-      - name: Enable pnpm (the root package.json's packageManager)
-        run: corepack enable
-      - name: Install the applications and the suite
-        run: |
-          pnpm install --frozen-lockfile
-          (cd e2e && pnpm exec playwright install --with-deps chromium)
+      - uses: ./.github/actions/setup-workspace
+      - name: Install the browser
+        working-directory: e2e
+        run: pnpm exec playwright install --with-deps chromium
       - name: Run the journeys
         env:
           BASE_REF: ${{ github.base_ref }}

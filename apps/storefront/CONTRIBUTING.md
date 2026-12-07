@@ -8,7 +8,7 @@ Repo theo **một Git flow chung với Backend và CMS**: [docs/agents/git-flow.
 
 Riêng Storefront:
 
-- Hook (ở root monorepo): `pre-commit` chạy `pnpm exec lint-staged` (Prettier trên file đã stage); `pre-push` chạy `pnpm run typecheck`, bỏ qua khi branch chỉ đổi docs hoặc CI; test chạy trong CI.
+- Hook (ở root monorepo): `pre-commit` chạy `pnpm exec lint-staged` (Prettier trên file đã stage); `pre-push` chạy `node scripts/pre-push-typecheck.mjs` từ root, bỏ qua khi branch chỉ đổi docs hoặc CI; test chạy trong CI.
 - Task runner (`pnpm agent-run`) đặt tên branch theo `kind` của task: `ui` và `logic` → `feature/<NN>-<slug>`, `refactor` → `chore/<NN>-<slug>`, `docs` → `docs/<NN>-<slug>`.
 
 ## CI
