@@ -102,6 +102,11 @@ What counts as a foundation, and the two exceptions to "foundation first" (be-de
 | P0-DOC-CONS-CMS | Foundation | CMS | Turn efforts and issues into one-file Tickets with frontmatter status; delete the archive (ADR 0008) | NEW |  | — |
 | P0-DOC-CONS-SF | Foundation | Storefront | Migrate Tickets to one file each (ADR 0008) | NEW |  | — |
 | P0-DOC-CONS-WS | Foundation | Workspace | Workspace Tickets to one file; Phase links updated; folder Tickets dropped from `audit.mjs` (ADR 0008) | [workspace#13][ws-13] |  | — |
+| P0-MONO-DEV | Foundation | Workspace | Workspace gets `dev` as default branch; hanging branches resolved; CMS #179 closed (ADR 0009 step 0) | [workspace#14][ws-14] |  | — |
+| P0-MONO-IMPORT | Foundation | Workspace | Backend, CMS and Storefront histories imported into `apps/*`; CI green per app (ADR 0009 step 1) | [workspace#15][ws-15] |  | — |
+| P0-MONO-PNPM | Foundation | Workspace | One pnpm workspace and lockfile; Backend and CMS off npm (ADR 0009 step 2) | [workspace#16][ws-16] |  | — |
+| P0-MONO-NX | Foundation | Workspace | Nx, shared `packages/api-contract`, `nx affected` CI, `e2e` as an Nx project (ADR 0009 step 3) | [workspace#17][ws-17] |  | — |
+| P0-MONO-CLEANUP | Foundation | Workspace | Remove sync, mani, Contract Version tooling; flows rewritten for one repo; old repos archived (ADR 0009 step 4) | [workspace#18][ws-18] |  | — |
 | P0-DOC-BE | Foundation | Backend | ADRs in the shared format with implementation status; canonical docs that contradict the code fixed or marked not implemented | [be-demo#85][be-85] |  | — |
 | P0-CLK-BE | Foundation | Backend | `Clock` port for time-based rules (ADR 0016) | [be-demo#86][be-86] |  | — |
 | P0-CHK-BE-87 | Checkout | Backend | Checkout locks the cart and sets `CHECKED_OUT` after the order (ADR 0009; found by be-demo#85) | [be-demo#87][be-87] |  | F09 |
@@ -250,6 +255,11 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 [ws-11]: ../../plan/tasks/done/11-docs-types-and-ticket-rules/spec.md
 [ws-12]: ../../plan/tasks/done/12-one-file-ticket-tooling/spec.md
 [ws-13]: ../../plan/tasks/todo/13-workspace-one-file-tickets/spec.md
+[ws-14]: ../../plan/tasks/todo/14-monorepo-dev-branch.md
+[ws-15]: ../../plan/tasks/todo/15-monorepo-import-apps.md
+[ws-16]: ../../plan/tasks/todo/16-monorepo-pnpm-workspace.md
+[ws-17]: ../../plan/tasks/todo/17-monorepo-nx-api-contract.md
+[ws-18]: ../../plan/tasks/todo/18-monorepo-cleanup.md
 [be-85]: ../../../../be-demo/docs/supporting/plan/tasks/done/85-docs-normalization/spec.md
 [be-86]: ../../../../be-demo/docs/supporting/plan/tasks/todo/86-clock-port/spec.md
 [be-87]: ../../../../be-demo/docs/supporting/plan/tasks/todo/87-checkout-locks-and-closes-cart/spec.md
