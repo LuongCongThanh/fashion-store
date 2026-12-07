@@ -45,10 +45,12 @@ Ngày 2026-12-07 người dùng chọn chuyển sang monorepo. Chưa có app nà
 
 ## Trạng thái triển khai
 
-Đã xong bước 0–2. Ticket theo dõi: [workspace#14](../../supporting/plan/tasks/done/14-monorepo-dev-branch.md), [workspace#15](../../supporting/plan/tasks/done/15-monorepo-import-apps.md), [workspace#16](../../supporting/plan/tasks/done/16-monorepo-pnpm-workspace.md), [workspace#17](../../supporting/plan/tasks/todo/17-monorepo-nx-api-contract.md), [workspace#18](../../supporting/plan/tasks/todo/18-monorepo-cleanup.md). Mỗi bước là một PR, và repo vẫn chạy được nếu dừng sau bất kỳ bước nào:
+Đã xong bước 0–3. Ticket theo dõi: [workspace#14](../../supporting/plan/tasks/done/14-monorepo-dev-branch.md), [workspace#15](../../supporting/plan/tasks/done/15-monorepo-import-apps.md), [workspace#16](../../supporting/plan/tasks/done/16-monorepo-pnpm-workspace.md), [workspace#17](../../supporting/plan/tasks/todo/17-monorepo-nx-api-contract.md), [workspace#18](../../supporting/plan/tasks/todo/18-monorepo-cleanup.md). Mỗi bước là một PR, và repo vẫn chạy được nếu dừng sau bất kỳ bước nào:
 
 0. Workspace: tạo `dev` từ `main` và đặt làm default branch; merge, retarget hoặc xoá các branch đang treo; đóng CMS #179.
 1. Gộp lịch sử ba app vào `apps/*`, vẫn dùng npm, CI xanh.
 2. Chuyển sang pnpm workspace với một lockfile.
 3. Thêm Nx, `packages/api-contract`, CI chạy `nx affected`, và `e2e` thành một Nx project.
 4. Dọn dẹp: bỏ `shared/`, `sync.sh`, `mani`, `contract-bump`; viết lại docs và quy trình; archive ba repo cũ.
+
+Khác với quyết định 2 ở bước 3 (workspace#17): target của Nx là script trong `package.json` của từng project, cache, `inputs` và `outputs` khai trong `nx.json`; chưa dùng plugin `@nx/*`. Backend chạy vitest chứ không phải jest, và với các target đã có script, plugin chỉ suy ra lại cùng lệnh dưới tên khác. Thêm plugin sau vẫn được, khi cần module boundaries hay generator. `openapi.json` có project Nx riêng (`openapi`, ở `apps/backend/docs/openapi/`), để đổi contract làm hai consumer thành affected mà đổi Backend thì không.

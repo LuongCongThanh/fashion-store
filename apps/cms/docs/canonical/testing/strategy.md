@@ -20,7 +20,7 @@ CMS không sở hữu luật nghiệp vụ. Backend quyết định mọi quyề
 | Integration feature  | Như component, nhiều component + router + cache Vue Query thật           | Sau khi lưu thì danh sách làm mới; lọc, phân trang đồng bộ URL; request cũ không ghi đè mới     |
 | E2E giao diện        | Playwright + `e2e/MockApi.ts` (API giả theo vai trò)                     | Điều hướng, đăng nhập, menu theo vai trò, một luồng chính mỗi màn hình P1                        |
 | E2E full-stack       | Repo workspace, Backend thật                                             | J5 (Staff xử lý đơn), J7 (quyền Staff), J9 (Đổi trả → Hoàn tiền)                                 |
-| Contract             | CI `gen:api` + `git diff --exit-code` client sinh + `vue-tsc`             | CMS dùng field đã đổi hoặc bị bỏ                                                                 |
+| Contract             | `nx affected` chạy `vue-tsc` khi `openapi.json` đổi             | CMS dùng field đã đổi hoặc bị bỏ                                                                 |
 
 Chọn tầng thấp nhất còn hiệu quả: luật quyền được Backend kiểm ở API test; CMS chỉ kiểm nút hiện đúng theo danh sách quyền nhận được, bằng component test với vài tổ hợp đại diện (Admin, Staff, không quyền), không lặp đủ ma trận.
 

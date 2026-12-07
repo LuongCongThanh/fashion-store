@@ -46,9 +46,9 @@ HTTP client và refresh seam có một nguồn chuẩn tại [HTTP/Session](http
 
 ### API Contract — Swagger
 
-[`pnpm run gen:api`](../../../scripts/GenApi.ts) đọc `OPENAPI_URL` và sinh [`src/shared/api/generated/api.generated.ts`](../../../src/shared/api/generated/api.generated.ts). Không sửa tay; không dùng path cũ `src/types/api.generated.ts` hoặc biến `API_SWAGGER_URL`.
+Type của API Contract đến từ package [`@fashion-store/api-contract`](../../../../../packages/api-contract/README.md) của workspace, sinh từ `apps/backend/docs/openapi/openapi.json` (workspace ADR 0009). [`src/shared/api/generated/api.generated.ts`](../../../src/shared/api/generated/api.generated.ts) chỉ re-export package đó, để DTO vẫn đi qua một chỗ. Không sửa tay; không dùng path cũ `src/types/api.generated.ts`.
 
-Contract Version pin trong [cấu hình development](../../../.env.development). CI sinh lại và kiểm diff theo [workflow](../../../../../.github/workflows/ci-cms.yml). Flow bump/Breaking Change/merge order theo [workspace](../../../../shared/agents/workspace.md). Generated types chỉ kiểm tĩnh, không kiểm JSON runtime; endpoint trong `lib/api/` kiểm kiểu caller qua ContractClient ([ADR 0003](../adr/0003-backend-api-boundary.md)).
+Không còn pin phiên bản: PR đổi contract làm typecheck của CMS chạy lại trong chính PR đó ([workflow CI](../../../../../.github/workflows/ci.yml), `nx affected`), nên Breaking Change phải được sửa ở CMS cùng PR. Generated types chỉ kiểm tĩnh, không kiểm JSON runtime; endpoint trong `lib/api/` kiểm kiểu caller qua ContractClient ([ADR 0003](../adr/0003-backend-api-boundary.md)).
 
 ### Architecture Principle
 
@@ -100,11 +100,11 @@ Test seam, render/runtime overrides và mock boundary ở [runtime kiểm thử]
 
 ### Environment
 
-[`.env.example`](../../../.env.example) là nguồn mẫu: `VITE_API_BASE_URL=/api/v1` đi qua proxy; `OPENAPI_URL` chỉ dành cho generator. Chỉ biến `VITE_` được expose ra browser; không đặt secret Backend vào frontend env. Không sao chép tag hoặc địa chỉ môi trường từ tài liệu lịch sử.
+[`.env.example`](../../../.env.example) là nguồn mẫu: `VITE_API_BASE_URL=/api/v1` đi qua proxy; Chỉ biến `VITE_` được expose ra browser; không đặt secret Backend vào frontend env. Không sao chép tag hoặc địa chỉ môi trường từ tài liệu lịch sử.
 
 ### Development Commands
 
-Dùng scripts của [package.json](../../../package.json): `pnpm run dev`, `build`, `preview`, `lint`, `format:check`, `typecheck`, `test`, `test:coverage`, `test:e2e`, `gen:api`, `knip`, `analyze`. Toolchain theo `.nvmrc` và lockfile; không scaffold lại repo đã có source.
+Dùng scripts của [package.json](../../../package.json): `pnpm run dev`, `build`, `preview`, `lint`, `format:check`, `typecheck`, `test`, `test:coverage`, `test:e2e`, `knip`, `analyze`. Toolchain theo `.nvmrc` và lockfile; không scaffold lại repo đã có source.
 
 ## Trạng thái tài liệu và tích hợp
 

@@ -1,4 +1,6 @@
 # Full-stack journeys (e2e/, ADR 0003) against the three applications in apps/ (ADR 0009).
+# On a pull request they run when Nx counts the e2e project as affected (any app or e2e/ changed,
+# workspace#17); the job still reports when they do not. The schedule and a manual run always run them.
 name: E2E
 
 on:
@@ -6,13 +8,6 @@ on:
     - cron: '0 20 * * *' # 03:00 Vietnam time, before the daily Workspace check
   workflow_dispatch:
   pull_request:
-    paths:
-      - 'e2e/**'
-      - '.github/workflows/e2e.yml'
-      - 'docker-compose.yml'
-      - 'package.json'
-      - 'pnpm-lock.yaml'
-      - 'pnpm-workspace.yaml'
 
 permissions:
   contents: read
@@ -41,9 +36,13 @@ jobs:
           --health-retries 10
     env:
       CI: 'true'
+      NX_DAEMON: 'false'
+      NX_NO_CLOUD: 'true'
       E2E_DATABASE_URL: postgresql://nestjs_demo:nestjs_demo@localhost:5432/fashion_store_e2e
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # nx affected compares with the merge base
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -54,8 +53,16 @@ jobs:
           pnpm install --frozen-lockfile
           (cd e2e && pnpm exec playwright install --with-deps chromium)
       - name: Run the journeys
-        working-directory: e2e
-        run: pnpm exec playwright test
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = pull_request ]; then
+            base="$(scripts/nx-base.sh | cut -d= -f2-)"
+            pnpm exec nx affected -t e2e --base="$base" --head=HEAD --outputStyle=static
+          else
+            pnpm exec nx run e2e:e2e --outputStyle=static
+          fi
       - name: Keep the report, traces, videos and application logs
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4

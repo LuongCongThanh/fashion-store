@@ -7,6 +7,7 @@
     "node": ">=24"
   },
   "scripts": {
+    "e2e": "playwright test",
     "test": "playwright test",
     "test:headed": "playwright test --headed",
     "report": "playwright show-report",
@@ -16,5 +17,18 @@
     "@playwright/test": "1.65.1",
     "@types/node": "^24.0.0",
     "typescript": "^5.9.0"
+  },
+  "nx": {
+    "name": "e2e",
+    "implicitDependencies": [
+      "backend",
+      "cms",
+      "storefront"
+    ],
+    "targets": {
+      "e2e": {
+        "cache": false
+      }
+    }
   }
 }

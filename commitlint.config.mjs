@@ -1,5 +1,5 @@
 // Conventional Commits and no AI attribution for every commit in the monorepo (git-flow.md sections 4-5).
-// Scopes are added in workspace#17.
+// A scope is optional; when present it names an Nx project, or `repo` (root tooling) or `docs` (workspace#17).
 import { COMMIT_TYPES, isDependabotCommit, validateCommitMessage } from './shared/git/git-policy.mjs';
 
 export default {
@@ -9,6 +9,7 @@ export default {
   rules: {
     'type-enum': [2, 'always', COMMIT_TYPES],
     'header-max-length': [2, 'always', 100],
+    'scope-enum': [2, 'always', ['backend', 'cms', 'storefront', 'api-contract', 'e2e', 'repo', 'docs']],
     'no-ai-attribution': [2, 'always'],
   },
   plugins: [

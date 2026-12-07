@@ -88,7 +88,7 @@ Khi PR đụng nhiều vùng, chọn theo lý do chính ghi ở mục `Lý do` c
 
 Label GitHub `type:<type>` của PR theo type trong tiêu đề. Label `bug`, `enhancement`, `documentation` chỉ dùng cho Issue.
 
-`scope` không bắt buộc. Commit của Dependabot được bỏ qua.
+`scope` không bắt buộc. Nếu có, nó là một trong `backend`, `cms`, `storefront`, `api-contract`, `e2e` (project Nx), `repo` (tooling ở root) hoặc `docs`; commitlint chặn scope khác. Commit của Dependabot được bỏ qua.
 
 ## 5. Không ghi AI attribution
 

@@ -104,5 +104,59 @@
   },
   "engines": {
     "node": ">=24"
+  },
+  "nx": {
+    "name": "backend",
+    "implicitDependencies": [
+      "openapi"
+    ],
+    "targets": {
+      "prisma:generate": {
+        "cache": true,
+        "inputs": [
+          "{projectRoot}/prisma/schema/**/*",
+          "{projectRoot}/prisma7.config.ts",
+          {
+            "externalDependencies": [
+              "prisma",
+              "@prisma/client"
+            ]
+          }
+        ],
+        "outputs": [
+          "{projectRoot}/src/generated/prisma"
+        ]
+      },
+      "typecheck": {
+        "dependsOn": [
+          "^build",
+          "prisma:generate"
+        ]
+      },
+      "test": {
+        "dependsOn": [
+          "^build",
+          "prisma:generate"
+        ]
+      },
+      "test:cov": {
+        "dependsOn": [
+          "^build",
+          "prisma:generate"
+        ],
+        "outputs": [
+          "{projectRoot}/coverage"
+        ]
+      },
+      "build": {
+        "dependsOn": [
+          "^build",
+          "prisma:generate"
+        ],
+        "outputs": [
+          "{projectRoot}/dist"
+        ]
+      }
+    }
   }
 }

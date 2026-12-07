@@ -18,6 +18,7 @@ allowBuilds:
   argon2: true
   esbuild: false
   msw: false
+  nx: false
   prisma: true
   unrs-resolver: false
   vue-demi: true

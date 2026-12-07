@@ -22,7 +22,7 @@ Backend quyết định giá, Tồn kho, Voucher, quyền và trạng thái đơ
 | E2E production    | `playwright.production.config.ts`, Chromium, build production                                               | PWA, runtime, SSR của trang công khai                                                                  |
 | E2E Backend local | `playwright.real-backend.config.ts`, build production, Backend local đang chạy, MSW tắt; không chạy ở CI PR | Proxy `/api/v1` tới Backend, SSR `/vi/products` từ dữ liệu thật, refresh không cookie trả 401          |
 | E2E full-stack    | Repo workspace, Backend thật, MSW tắt                                                                       | J0–J4, J6, J7                                                                                          |
-| Contract          | CI `gen:api` + `git diff --exit-code src/shared/api/generated` + typecheck                                  | Storefront dùng field đã đổi hoặc bị bỏ                                                                |
+| Contract          | `nx affected` chạy typecheck khi `openapi.json` đổi                                                         | Storefront dùng field đã đổi hoặc bị bỏ                                                                |
 
 MSW là lớp giả HTTP cho test và cho flow chuyển tiếp chưa nối API. Handler MSW phải trả payload đúng schema sinh từ OpenAPI; khi một flow chuyển sang API thật, giữ handler cho test và thêm hành trình full-stack tương ứng.
 

@@ -106,7 +106,7 @@ Các rủi ro rename cần inventory: case-only `git mv`, aliases/tsconfig/Vite,
 DTO allowlist, mocks/dynamic imports, test setup, generator output, knip, CI và tài liệu.
 Nested `product-editor/**/api` hiện không được phép DTO theo glob `features/<domain>/api/**`;
 component boundary hiện cũng không tự bao phủ mọi nested workflow. Phải cập nhật/test rule trước khi di chuyển.
-Nguồn: [ESLint](../../../../eslint.config.ts), [generator](../../../../scripts/GenApi.ts), [Vite](../../../../vite.config.ts).
+Nguồn: [ESLint](../../../../eslint.config.ts), generator `scripts/GenApi.ts` (đã bỏ ở workspace#17), [Vite](../../../../vite.config.ts).
 Đề xuất kiểm Generated API không lệch và theo [workspace contract flow](../../../../../shared/agents/workspace.md)
 khi thay API xuyên repo; không bump contract chỉ vì rename client files.
 Giữ một PR/slice review được; không tuyên bố bundle nhanh hơn nếu chỉ đổi naming/folder.

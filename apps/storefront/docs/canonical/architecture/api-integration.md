@@ -16,7 +16,7 @@ Storefront sở hữu client, Backend sở hữu domain/transport, CMS sở hữ
 
 ## Contract pin và mapper
 
-`scripts/gen-api.mjs` pin file `openapi.json` của một release `openapi-v<version>` của `be-demo` (Contract Version mới nhất lúc bắt đầu Ticket); số phiên bản chỉ ghi trong script này. `pnpm gen:api` sinh `src/shared/api/generated/openapi.ts`; `OPENAPI_URL` cho phép thử URL/local path khác. Không sửa generated file bằng tay. CI regenerate và kiểm diff.
+Type của contract đến từ package [`@fashion-store/api-contract`](../../../../../packages/api-contract/README.md) của workspace, sinh từ `apps/backend/docs/openapi/openapi.json` của cùng commit (workspace ADR 0009). `src/shared/api/generated/openapi.ts` chỉ re-export package đó. Không còn pin phiên bản: PR đổi contract làm typecheck của Storefront chạy lại trong chính PR đó (`nx affected`), nên caller được sửa cùng PR.
 
 Endpoint catalog dùng generated schemas qua `openapi-fetch` (path, query, body, response có kiểu theo `paths`); path lấy từ `ENDPOINTS.contract` trong `src/shared/api/endpoints.ts`; mapper thuần ở `products/_lib/api/catalog.mapper.ts`, model nằm cùng `CatalogApi` trong `products/_lib/api/catalog.api.ts`. Một cài đặt `createCatalogApi(client)` dùng cho cả browser (`products/_lib/api/catalog.ts`) và server (`products/_lib/server/catalog.ts`). Component dùng model, không đoán DTO từ contract mới hơn. Pin catalog không chứng minh checkout/auth đã cutover.
 
@@ -24,7 +24,7 @@ Endpoint catalog dùng generated schemas qua `openapi-fetch` (path, query, body,
 
 Generated contract luôn ở `src/shared/api/generated/`. Schema Zod dùng chung nhiều route hoặc cần bởi shared client nằm trong `src/shared/api/schemas/`; schema chỉ phục vụ endpoint của một route nằm cạnh endpoint trong `_lib/schemas/` của route đó. Form schema vẫn tách riêng khỏi transport schema. Type `Product`/`Sku` của mock API (wishlist, cart, MSW fixtures) không phải schema nên nằm cùng transport cũ ở `src/shared/api/legacy/mock-product.ts` và bị xoá cùng `legacy/` ở ticket 50–53.
 
-Khi bump: xác minh release → cập nhật pin → gen:api → typecheck/focused tests → sửa caller → lint/build. Thay đổi UI/domain cần quyết định trước; quy tắc Git theo [CONTRIBUTING](../../../CONTRIBUTING.md).
+Khi contract đổi: typecheck/focused tests → sửa caller → lint/build, trong cùng PR với thay đổi ở Backend. Thay đổi UI/domain cần quyết định trước; quy tắc Git theo [CONTRIBUTING](../../../CONTRIBUTING.md).
 
 ## Client `/api/v1`
 
