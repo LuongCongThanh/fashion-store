@@ -19,8 +19,8 @@ Shared facts behind the cells (2026-12-01):
 | F02 | Staff authors a Product: Variants, sizes/colours, images, `draft` → `active` → `archived` | 1 | 🟡 image flow e2e (be-demo#64); a second colour's primary image is 409 (be-demo#76) | 🟡 typed endpoints and endpoint tests (cms#140, #141); acceptance on the real API is cms#07/01 | — | — | ❌ |
 | F03 | Staff schedules Sale Prices | 1 | ✅ e2e (be-demo#60); deadlock be-demo#55 open | 🟡 typed endpoint and tests (cms#140) | ✅ PDP and cards show `effectivePrice` (storefront#184) | — | ❌ |
 | F04 | Shopper browses Home, Category, search and PDP | 1 | ✅ | — | 🟡 real API and typed, but tests use a fixture harness; storefront#49 todo | J0 ❌ | ❌ |
-| F05 | Staff logs in, keeps the session, invites and manages Quản lý shop accounts, views and locks Customers | 2 | ✅ e2e for roles and assignment (be-demo#62) | 🟡 typed endpoints (cms#139, #142); unsaved account name kept on refresh (cms#142) | — | J7 ❌ | ❌ |
-| F06 | Customer registers by activation link, logs in (incl. Google), refreshes, logs out, edits profile, password and addresses | 2 | 🟡 e2e for Google, `/me`, addresses (be-demo#62); be-demo#74, #95, #96, #98–#100 open | — | ❌ MSW on old paths; no Google UI | — | ❌ |
+| F05 | Staff logs in, keeps the session, invites and manages shop manager accounts, locks Customers | 2 | 🟡 login and session e2e (be-demo#62); custom Roles and their e2e go with be-demo#94 | 🟡 typed endpoints (cms#139, #142); unsaved account name kept on refresh (cms#142) | — | J7 ❌ | ❌ |
+| F06 | Customer registers by activation link, logs in (incl. Google), refreshes, logs out, edits profile, password and addresses | 2 | 🟡 e2e for Google, `/me`, addresses (be-demo#62); old sign-up flow replaced by be-demo#96 | — | ❌ MSW on old paths; no Google UI | — | ❌ |
 | F07 | Staff manages Vouchers | 2 | ✅ Voucher CRUD e2e (be-demo#60) | 🟡 typed endpoint and tests (cms#143) | — (applied in F09) | — | ❌ |
 | F08 | Shopper keeps a cart: Guest cookie, merge on login, availability | 2 | 🟡 e2e (be-demo#59); be-demo#69–72 open | — | ❌ local store + MSW | J4 ❌ | ❌ |
 | F09 | Shopper gets a quote with a Voucher and places a COD order | 2 | 🟡 e2e incl. concurrency (be-demo#63, #204); stock movement be-demo#51 open | — | ❌ MSW; no Voucher input | J1, J2, J3 ❌ | ❌ |
@@ -34,7 +34,7 @@ Shared facts behind the cells (2026-12-01):
 | F17 | Transactional email | 4 | ❌ be-demo#35 | — | — | J1 email ❌ | ❌ |
 | F18 | Consent, erasure, PII access audit | 4 | ❌ be-demo#36 | ❌ | ❌ | — | ❌ |
 | F19 | Admin operating settings | 4 | ❌ be-demo#36 | ❌ calls `/settings/store` that does not exist | — | — | ❌ |
-| F20 | Staff views Customers | 4 | ❌ **no Ticket** | ❌ calls `/customers` that does not exist | — | — | ❌ |
+| F20 | Staff views Customers | 2 | ❌ list and detail API is be-demo#101 | ❌ calls `/customers` that does not exist; cms#16 moves it to the real API | — | — | ❌ |
 | F21 | Revenue report, export and dashboard (US-1003, P2) | 4 | ❌ be-demo#36 | ❌ `/dashboard/*` does not exist | — | — | ❌ |
 | F22 | Approved legal and policy pages (no API) | 4 | — | — | ❌ | — | ❌ |
 | F23 | Customer keeps a wishlist | not assigned | ❌ no story, no endpoint | — | 🟡 UI on MSW | — | ❌ |

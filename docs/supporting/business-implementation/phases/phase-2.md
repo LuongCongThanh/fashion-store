@@ -31,10 +31,10 @@ flowchart LR
 | P2-IDN-BE-95 | Identity | Backend | Drop login lockout and its columns | [be-demo#95][be-95] |  | F05, F06 |
 | P2-IDN-BE-96 | Identity | Backend | Activation link, one `set-password` endpoint, sign-up consent, no email enumeration (Breaking Change) | [be-demo#96][be-96] |  | F05, F06 |
 | P2-IDN-BE-97 | Identity | Backend | Invite Staff by email; resend, change email, disable and enable (Breaking Change) | [be-demo#97][be-97] |  | F05 |
-| P2-IDN-BE-98 | Identity | Backend | Google login asks for consent and activates a pending Customer | [be-demo#98][be-98] |  | F06 |
-| P2-IDN-BE-99 | Identity | Backend | `X-Client-Surface` header on login and Google login | [be-demo#99][be-99] |  | F05, F06 |
-| P2-IDN-BE-100 | Identity | Backend | `/me` for every account type and `PUT /me/password` | [be-demo#100][be-100] |  | F05, F06 |
-| P2-IDN-BE-101 | Identity | Backend | Back office views Customers and locks or unlocks them with a reason | [be-demo#101][be-101] |  | F05 |
+| P2-IDN-BE-98 | Identity | Backend | Google login asks for consent and activates a pending Customer (Breaking Change) | [be-demo#98][be-98] |  | F06 |
+| P2-IDN-BE-99 | Identity | Backend | `X-Client-Surface` header on login and Google login (Breaking Change) | [be-demo#99][be-99] |  | F05, F06 |
+| P2-IDN-BE-100 | Identity | Backend | `/me` for every account type and `PUT /me/password` (Breaking Change) | [be-demo#100][be-100] |  | F05, F06 |
+| P2-IDN-BE-101 | Identity | Backend | Back office views Customers and locks or unlocks them with a reason | [be-demo#101][be-101] |  | F05, F20 |
 | P2-ORD-BE-53 | Orders | Backend | Staff COD orders: list/detail, `allowedActions[]`, confirm to ĐANG ĐÓNG GÓI, cancel with reason, audit | [be-demo#53][be-53] |  | F12 |
 | P2-AUD-BE-89 | Audit | Backend | Audit log for every back-office write: Catalog, Voucher, Sale Price; Inventory movements already count as its audit (ADR 0005; found by be-demo#85) | [be-demo#89][be-89] |  | F01, F02, F03, F07 |
 | P2-CRT-BE-90 | Cart | Backend | Store a hash of the guest cart `sessionId`, not the raw value (found by be-demo#85) | [be-demo#90][be-90] |  | F08 |
@@ -43,15 +43,15 @@ flowchart LR
 | P2-IDN-CMS-13 | Identity | CMS | One `set-password` page for an Invitation and a reset link | [cms#13][cms-13] |  | F05 |
 | P2-IDN-CMS-14 | Identity | CMS | Invite Staff by email; Invitation status, resend, change email | [cms#14][cms-14] |  | F05 |
 | P2-IDN-CMS-15 | Identity | CMS | `X-Client-Surface: backoffice`, `/me`, profile and change password | [cms#15][cms-15] |  | F05 |
-| P2-IDN-CMS-16 | Identity | CMS | Customers list and detail on the real API; lock and unlock with a reason | [cms#16][cms-16] |  | F05 |
+| P2-IDN-CMS-16 | Identity | CMS | Customers list and detail on the real API; lock and unlock with a reason | [cms#16][cms-16] |  | F05, F20 |
 | P2-IDN-CMS | Identity | CMS | Accept login, session, Invitations and the two fixed Roles on the real API (after cms#12–15) | [cms#07/02][cms-07-02] |  | F05 |
 | P2-ORD-CMS-11 | Orders | CMS | Restructure: Orders | [cms#06/11][cms-06-11] | yes | F12 |
 | P2-ORD-CMS | Orders | CMS | Orders list/detail/history on be-demo#53; render `allowedActions[]`; confirm and cancel COD with reason | [cms#07/03][cms-07-03] |  | F12 |
 | P2-INV-CMS-12 | Inventory | CMS | Restructure: Inventory | [cms#06/12][cms-06-12] | yes | F10 |
 | P2-INV-CMS | Inventory | CMS | Inventory list/filter, available quantity, adjustments and history on the real API | [cms#07/04][cms-07-04] |  | F10 |
+| P2-IDN-SF | Identity | Storefront | Session, Google login with consent and `/me` on the real API (Customer, refresh, logout) | [storefront#50][sf-50] |  | F06 |
 | P2-IDN-SF-81 | Identity | Storefront | Sign-up by activation link, one `set-password` page, forgot password on the real API | [storefront#81][sf-81] |  | F06 |
 | P2-IDN-SF-82 | Identity | Storefront | Change password from the account page | [storefront#82][sf-82] |  | F06 |
-| P2-IDN-SF | Identity | Storefront | Session, Google login with consent and `/me` on the real API (Customer, refresh, logout) | [storefront#50][sf-50] |  | F06 |
 | P2-CRT-SF | Cart | Storefront | Server cart, Guest cookie, login merge, Add to Cart by Backend availability | [storefront#51][sf-51] |  | F08 |
 | P2-CHK-SF | Checkout | Storefront | Quote, Voucher, consent/invoice data and idempotent COD placement | [storefront#52][sf-52] |  | F09 |
 | P2-ORD-SF | Orders | Storefront | Customer order history/detail and Guest lookup | [storefront#53][sf-53] |  | F11 |
@@ -80,7 +80,7 @@ flowchart LR
 - [ ] Merge and publish the COD Contract Version following the [contract rule](../rules.md#contract).
 - [ ] Fix any contract compatibility issue discovered by CMS/Storefront.
 - [ ] Deliver be-demo#79–#84 (F24, F25); be-demo#80 publishes a Breaking Change Contract Version that CMS and Storefront upgrade to.
-- [ ] Deliver be-demo#94–#101 (identity per be-demo ADR 0022) before the CMS and Storefront identity Work Items start; #94, #96 and #97 are Breaking Changes.
+- [ ] Deliver be-demo#94–#101 (identity per be-demo ADR 0022) before the CMS and Storefront identity Work Items start.
 
 ## CMS checklist
 
@@ -159,8 +159,8 @@ The journeys are defined in [critical journeys](../../../canonical/testing/criti
 [cms-14]: ../../../../cms/docs/supporting/plan/tasks/todo/14-staff-invitations.md
 [cms-15]: ../../../../cms/docs/supporting/plan/tasks/todo/15-login-surface-and-profile.md
 [cms-16]: ../../../../cms/docs/supporting/plan/tasks/todo/16-customers-view-and-lock.md
-[sf-81]: ../../../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/todo/81-register-activation-link/spec.md
-[sf-82]: ../../../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/todo/82-change-password/spec.md
+[sf-81]: ../../../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/todo/81-register-activation-link.md
+[sf-82]: ../../../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/todo/82-change-password.md
 [be-57]: ../../../../be-demo/docs/supporting/plan/tasks/todo/57-users-table-ownership/spec.md
 [cms-01-09]: ../../../../cms/docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/09-order-detail-reference.md
 [cms-07-05]: ../../../../cms/docs/supporting/plan/tasks/todo/07-mvp-api-integration/issues/05-voucher-acceptance.md
