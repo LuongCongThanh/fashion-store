@@ -16,7 +16,7 @@ Phạm vi:
 - Xoá `openapi-version.yml`, `openapi-release.yml` của Backend, `contract-bump.yml` và `scripts/contract-bump.sh` của CMS và Storefront, `next-contract-version.sh` và script chỉ phục vụ chúng.
 - `audit.mjs` không còn đọc tag `openapi-v*`.
 - Tag và release `openapi-v*` trên GitHub được **giữ** làm lịch sử (người dùng chốt ngày 2026-12-07); chỉ bỏ tooling.
-- `apps/*/.github` còn lại (PR template và Dependabot đã về root ở workspace#19): CODEOWNERS về một bản ở root; issue template của CMS về root. `copilot-instructions.md`, `instructions/` và `skills/` là mirror cấu hình agent (Backend `agents:check` kiểm chúng) nên đi cùng [workspace#21](../todo/21-root-skills.md).
+- `apps/*/.github` còn lại (PR template và Dependabot đã về root ở workspace#19): CODEOWNERS về một bản ở root; issue template của CMS về root. `copilot-instructions.md`, `instructions/` và `skills/` là mirror cấu hình agent (Backend `agents:check` kiểm chúng) nên đi cùng [workspace#21](21-root-skills.md).
 
 Tiêu chí hoàn tất:
 
