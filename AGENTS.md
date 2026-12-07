@@ -6,11 +6,11 @@
 
 | Ứng dụng | Thư mục | Stack | Package manager | Cổng local |
 |---|---|---|---|---|
-| Backend | `apps/backend/` | NestJS, Prisma, PostgreSQL, Redis | npm | 8080 |
-| CMS | `apps/cms/` | Vue, Vite, Nuxt UI | npm | 3001 |
+| Backend | `apps/backend/` | NestJS, Prisma, PostgreSQL, Redis | pnpm | 8080 |
+| CMS | `apps/cms/` | Vue, Vite, Nuxt UI | pnpm | 3001 |
 | Storefront | `apps/storefront/` | Next.js | pnpm | 3000 |
 
-- Code của ba ứng dụng nằm trong `apps/`, kèm lịch sử từ repo cũ (đã đóng băng, sẽ archive ở workspace#18). Bộ E2E full-stack ở `e2e/` (ADR 0003). Mỗi ứng dụng vẫn dùng package manager của nó cho tới workspace#16.
+- Code của ba ứng dụng nằm trong `apps/`, kèm lịch sử từ repo cũ (đã đóng băng, sẽ archive ở workspace#18). Bộ E2E full-stack ở `e2e/` (ADR 0003). Một pnpm workspace với một lockfile ở root cho cả ba ứng dụng và `e2e/` (workspace#16): chạy `pnpm install` ở root.
 - Từ kế hoạch tới một Ticket done (trạng thái theo từng repo, ai được làm gì, 12 bước): [shared/agents/ticket-flow.md](shared/agents/ticket-flow.md).
 - Mỗi repo ứng dụng có `AGENTS.md` / `CLAUDE.md` riêng. Git flow, luật commit và PR template giống nhau ở mọi repo (ADR 0005). **Khi làm việc trong thư mục của một ứng dụng, luật của ứng dụng đó thắng file này.**
 - Mọi PR của ứng dụng nhắm vào `dev` và merge bằng squash; phát hành đi `dev → main` bằng merge commit. Toàn bộ flow ở [shared/agents/git-flow.md](shared/agents/git-flow.md).

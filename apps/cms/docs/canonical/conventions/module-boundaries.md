@@ -61,7 +61,7 @@ Ghi chú: trong flat config, block sau **thay** (không gộp) giá trị `no-re
 
 `eslint-disable` chỉ dùng cho báo nhầm từ thư viện hoặc API deprecated chưa thay được: luôn dùng dạng `-next-line` (hoặc cặp `disable`/`enable` bao một khối nhỏ), ghi rõ tên rule, và đặt comment giải thích ngay dòng trên (hoặc sau `--`).
 
-Lint có kiểm tra kiểu phải dựng cả chương trình TypeScript nên `npm run lint` mất khoảng 20s. `vite-plugin-checker` giữ chương trình này trong bộ nhớ: sau khi sửa `env.d.ts`, `tsconfig*.json` hoặc `eslint.config.ts` phải khởi động lại dev server, nếu không checker vẫn báo lỗi cũ.
+Lint có kiểm tra kiểu phải dựng cả chương trình TypeScript nên `pnpm run lint` mất khoảng 20s. `vite-plugin-checker` giữ chương trình này trong bộ nhớ: sau khi sửa `env.d.ts`, `tsconfig*.json` hoặc `eslint.config.ts` phải khởi động lại dev server, nếu không checker vẫn báo lỗi cũ.
 
 > Nguồn: [`eslint.config.spec.ts`](../../../eslint.config.spec.ts) — tài liệu không chép lại code, đọc file.
 

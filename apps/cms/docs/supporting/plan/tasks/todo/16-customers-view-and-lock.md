@@ -25,5 +25,5 @@ Cross-repo blocked by: be-demo#101
 
 **Tiêu chí hoàn tất.**
 
-- [ ] `npm run lint`, `typecheck`, `test`, `docs:check` đạt.
+- [ ] `pnpm run lint`, `typecheck`, `test`, `docs:check` đạt.
 - [ ] Kiểm trên trình duyệt: vi + en, sáng + tối; khoá một Khách hàng rồi thử đăng nhập storefront bằng Tài khoản đó.

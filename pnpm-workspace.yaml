@@ -1,14 +1,28 @@
-# pnpm project settings for the single root package (pnpm 11 reads them here, not from .npmrc).
+# One pnpm workspace and one lockfile for the three apps and the full-stack suite (ADR 0009).
+# pnpm 11 reads its settings here, not from .npmrc.
+
+packages:
+  - apps/*
+  - packages/*
+  - e2e
 
 saveExact: true
 
+# Dependencies whose install scripts may run. Backend: Prisma downloads its engines, argon2 loads
+# its native binding. CMS: vue-demi picks the Vue 3 entry. The rest ship what they need already.
 allowBuilds:
   '@parcel/watcher': false
+  '@prisma/engines': true
+  '@scarf/scarf': false
   '@swc/core': false
+  argon2: true
   esbuild: false
   msw: false
+  prisma: true
   unrs-resolver: false
+  vue-demi: true
 
+# Security floors, from the Storefront; they now apply to every app.
 overrides:
   cross-spawn@>=7.0.0 <7.1.0: '^7.1.2'
   fast-uri: '>=3.1.9'

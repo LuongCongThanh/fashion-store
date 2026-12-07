@@ -1,6 +1,6 @@
 # Baseline giao diện CMS (Phase 0)
 
-Mốc cho performance budget và cho các issue hardening sau (01/03 trở đi). Đo ngày 02/12/2026 trên `dev`, `npm run analyze` (`vite build --mode analyze`, báo cáo chi tiết ở `dist/stats.html`), Node v24.22.2. Chưa thêm CI gate (issue 13).
+Mốc cho performance budget và cho các issue hardening sau (01/03 trở đi). Đo ngày 02/12/2026 trên `dev`, `pnpm run analyze` (`vite build --mode analyze`, báo cáo chi tiết ở `dist/stats.html`), Node v24.22.2. Chưa thêm CI gate (issue 13).
 
 ## Kích thước chunk theo route
 

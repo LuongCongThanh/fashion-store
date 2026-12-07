@@ -143,7 +143,7 @@ Bất biến: Vai trò `Admin` read-only (luôn bằng toàn bộ enum), chỉ m
 ### 5.4. Tạo Admin bằng CLI (mục tiêu)
 
 ```bash
-npm run cli -- create-admin --email admin@example.com
+pnpm run cli -- create-admin --email admin@example.com
 ```
 
 - Entrypoint riêng `src/cli.ts` dùng **nest-commander**, khởi tạo Nest application context (không mở HTTP server). Lệnh **không** có endpoint HTTP tương ứng (US-1001 AC3).

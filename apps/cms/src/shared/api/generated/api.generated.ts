@@ -1,5 +1,5 @@
 /**
- * FILE SINH TỰ ĐỘNG bằng `npm run gen:api` — KHÔNG sửa tay.
+ * FILE SINH TỰ ĐỘNG bằng `pnpm run gen:api` — KHÔNG sửa tay.
  * Nguồn: OPENAPI_URL. DTO chỉ được import trong shared/api/ và modules/<m>/lib/api/ (ADR 0005).
  */
 export interface paths {

@@ -61,7 +61,7 @@ Test chạm bộ đếm: `inventory/application/admin-inventory.service.spec.ts`
 - [ ] Hai request cùng giữ món cuối: đúng một thành công, Số lượng bán được không âm.
 - [ ] Chuyển đổi và hết hạn chạy cùng lúc trên một đơn: đúng một bên đổi được dòng `active`.
 - [ ] Đặt đơn COD không đổi hành vi; response Checkout và Swagger diff rỗng.
-- [ ] `npm run build`, `typecheck`, `lint`, `test`, `test:e2e` đạt.
+- [ ] `pnpm run build`, `typecheck`, `lint`, `test`, `test:e2e` đạt.
 
 ## Ngoài phạm vi
 

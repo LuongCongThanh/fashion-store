@@ -26,4 +26,4 @@ Cross-repo blocked by: —
 
 - [ ] Không còn tham chiếu `lockedUntil`, `failedLoginCount`, `lockCycles24h` trong `src/` và `test/`.
 - [ ] Swagger không đổi (khoá không lộ ra API).
-- [ ] `npm run lint`, `typecheck`, `test`, `test:e2e` đạt.
+- [ ] `pnpm run lint`, `typecheck`, `test`, `test:e2e` đạt.

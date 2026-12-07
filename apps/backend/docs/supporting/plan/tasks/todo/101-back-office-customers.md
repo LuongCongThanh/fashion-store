@@ -32,4 +32,4 @@ Cross-repo blocked by: —
 **Tiêu chí hoàn tất.**
 
 - [ ] OpenAPI có 4 route mới (không breaking).
-- [ ] `npm run lint`, `typecheck`, `test`, `test:e2e` đạt.
+- [ ] `pnpm run lint`, `typecheck`, `test`, `test:e2e` đạt.

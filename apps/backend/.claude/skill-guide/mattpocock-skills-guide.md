@@ -48,7 +48,7 @@ Các skill sau đã có trong project. Dùng prompt tự nhiên theo chủ đề
 
 ### Cách dùng 3 skill bổ sung (cài 2026-12-06)
 
-Gọi trực tiếp bằng `/<tên-skill>` hoặc chỉ cần mô tả nhu cầu, vì `AGENTS.md` đã định tuyến sẵn. Nguồn được pin trong `skills-lock.json`; skill canonical nằm ở `.agents/skills/` và được mirror sang `.claude/skills/` và `.github/skills/` bằng `npm run agents:sync`. Không sửa nội dung skill vendored.
+Gọi trực tiếp bằng `/<tên-skill>` hoặc chỉ cần mô tả nhu cầu, vì `AGENTS.md` đã định tuyến sẵn. Nguồn được pin trong `skills-lock.json`; skill canonical nằm ở `.agents/skills/` và được mirror sang `.claude/skills/` và `.github/skills/` bằng `pnpm run agents:sync`. Không sửa nội dung skill vendored.
 
 **`supabase-postgres-best-practices`**: 31 rule chia theo 8 nhóm (`query-`, `conn-`, `security-`, `schema-`, `lock-`, `data-`, `monitor-`, `advanced-`) trong `references/`.
 

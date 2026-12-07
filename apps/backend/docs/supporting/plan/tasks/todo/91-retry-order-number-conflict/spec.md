@@ -38,7 +38,7 @@ Lỗi unique trong một transaction PostgreSQL huỷ cả transaction đó. `Pl
 - [ ] Mã đơn sinh ra trùng một đơn có sẵn ở lần đầu → request vẫn `201` với Mã đơn khác.
 - [ ] Trùng cả 3 lần → lỗi, không có Order, Hàng chờ xuất, lượt Voucher hay Tồn kho bị đổi.
 - [ ] Trùng `quote_id` vẫn `409`.
-- [ ] `npm run build`, `typecheck`, `lint`, `test`, `test:e2e` đạt.
+- [ ] `pnpm run build`, `typecheck`, `lint`, `test`, `test:e2e` đạt.
 
 ## Ngoài phạm vi
 

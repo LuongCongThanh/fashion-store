@@ -1,0 +1,16 @@
+# Used with apps/backend/Dockerfile; patterns are relative to the build context, the repo root.
+**/node_modules
+**/dist
+**/generated
+**/.env
+**/coverage
+.git
+.husky
+apps/cms
+apps/storefront
+e2e
+docs
+apps/backend/docs
+apps/backend/doc
+apps/backend/test
+apps/backend/**/*.md

@@ -27,4 +27,4 @@ Cross-repo blocked by: —
 **Tiêu chí hoàn tất.**
 
 - [ ] OpenAPI khai `consent`, `locale` và lỗi `consent_required`. Breaking Change (hành vi lần đầu đổi).
-- [ ] `npm run lint`, `typecheck`, `test`, `test:e2e` đạt.
+- [ ] `pnpm run lint`, `typecheck`, `test`, `test:e2e` đạt.

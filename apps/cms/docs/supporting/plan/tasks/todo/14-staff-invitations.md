@@ -27,5 +27,5 @@ Cross-repo blocked by: be-demo#97
 
 **Tiêu chí hoàn tất.**
 
-- [ ] `npm run lint`, `typecheck`, `test`, `docs:check` đạt.
+- [ ] `pnpm run lint`, `typecheck`, `test`, `docs:check` đạt.
 - [ ] Kiểm trên trình duyệt: vi + en, sáng + tối; mời → mở thư ở Mailpit → đặt mật khẩu → đăng nhập bằng Tài khoản Quản lý shop.

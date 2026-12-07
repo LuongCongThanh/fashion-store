@@ -12,7 +12,7 @@ Dành cho người và agent cần mở CMS thật trong trình duyệt (Playwri
 mprocs          # Redis, Mailpit, Backend :8080, CMS :3001, Storefront :3000
 ```
 
-Chỉ cần CMS khi Backend đã chạy ở cổng 8080: trong repo này `npm run dev` (http://localhost:3001; Vite proxy `/api/v1` sang `http://localhost:8080`).
+Chỉ cần CMS khi Backend đã chạy ở cổng 8080: trong repo này `pnpm run dev` (http://localhost:3001; Vite proxy `/api/v1` sang `http://localhost:8080`).
 
 Kiểm Backend đã sẵn sàng: `curl -f http://localhost:8080/api/v1/health/ready`.
 
@@ -21,10 +21,10 @@ Kiểm Backend đã sẵn sàng: `curl -f http://localhost:8080/api/v1/health/re
 Backend tạo Admin khi seed, từ `ADMIN_BOOTSTRAP_EMAIL` và `ADMIN_BOOTSTRAP_PASSWORD` trong `be-demo/.env`:
 
 ```bash
-cd ../be-demo && npm run db:seed     # upsert Admin; không ghi đè mật khẩu đã đổi
+cd ../be-demo && pnpm run db:seed     # upsert Admin; không ghi đè mật khẩu đã đổi
 ```
 
-Cần thêm một Admin khác: `npm run build && npm run cli -- create-admin --email <email> --name <name>` trong `be-demo` (lệnh hỏi mật khẩu trên terminal, nên người chạy, không phải agent). Tài khoản Staff tạo trong CMS ở **Quản trị > Tài khoản nội bộ** sau khi đăng nhập bằng Admin.
+Cần thêm một Admin khác: `pnpm run build && pnpm run cli -- create-admin --email <email> --name <name>` trong `be-demo` (lệnh hỏi mật khẩu trên terminal, nên người chạy, không phải agent). Tài khoản Staff tạo trong CMS ở **Quản trị > Tài khoản nội bộ** sau khi đăng nhập bằng Admin.
 
 Không ghi mật khẩu thật vào tài liệu, commit hay prompt.
 

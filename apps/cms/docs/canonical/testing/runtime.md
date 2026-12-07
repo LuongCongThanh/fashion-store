@@ -35,7 +35,7 @@ Cấm `vi.mock` vào file nội bộ của module (`lib/api/`, `lib/stores/`…)
 
 > Nguồn: [`src/testing/render.ts`](../../../src/testing/render.ts) — tài liệu không chép lại code, đọc file.
 
-Chạy coverage bằng `npm run test:coverage` theo package.json.
+Chạy coverage bằng `pnpm run test:coverage` theo package.json.
 
 ---
 

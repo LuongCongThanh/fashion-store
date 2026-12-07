@@ -1,5 +1,5 @@
 ---
-status: ready-for-agent
+status: in-progress
 pr:
 blocked-by:
   - 15-monorepo-import-apps
@@ -26,3 +26,11 @@ Tiêu chí hoàn tất:
 - [ ] Không còn `package-lock.json` nào trong repo.
 - [ ] `pnpm install --frozen-lockfile` ở root qua; lint, typecheck, test và build của cả ba app qua.
 - [ ] Danh sách version của dependency trực tiếp trước và sau khi chuyển được ghi trong mục Kết quả, kèm mọi chỗ khác nhau.
+
+## Kế hoạch
+
+1. Root: `package.json` (`packageManager`, husky, commitlint, lint-staged), `pnpm-workspace.yaml` (`apps/*`, `packages/*`, `e2e`; `allowBuilds` và `overrides` lấy từ Storefront), hook husky ở root chạy kiểm tra của từng app có file thay đổi.
+2. Lockfile: `pnpm import` từng `package-lock.json` của Backend, CMS và `e2e`, gộp với lockfile của Storefront thành một `pnpm-lock.yaml` ở root, rồi `pnpm install`. Xoá mọi `package-lock.json`, lockfile và `pnpm-workspace.yaml` riêng của Storefront.
+3. So version của mọi dependency trực tiếp trước và sau; khai thêm dependency "ma" mà typecheck phát hiện.
+4. CI, `e2e`, `mprocs`, `bootstrap.sh` và Dockerfile của Backend (build context là root) dùng pnpm; đổi lệnh `npm`/`npx` trong tài liệu còn hiệu lực sang pnpm.
+5. Kiểm: `pnpm install --frozen-lockfile`; lint, typecheck, test, build cả ba app; CI của PR (gồm Prisma migrate, e2e Backend, docker build).

@@ -8,13 +8,14 @@ Mỗi máy làm một lần: tạo database riêng cho bộ test (bị reset m�
 
 ```bash
 sudo -u postgres createdb --owner nestjs_demo fashion_store_e2e
-cd e2e && npm ci && npx playwright install chromium
+pnpm install --frozen-lockfile   # ở root repo
+cd e2e && pnpm exec playwright install chromium
 ```
 
 Sau đó dừng `mprocs` (bộ test cần cổng 8080, 3000 và 3001) rồi chạy:
 
 ```bash
-cd e2e && npx playwright test
+cd e2e && pnpm exec playwright test
 ```
 
 Playwright khởi động từng ứng dụng qua `scripts/start.ts`: Redis và Mailpit bằng `docker compose`, rồi Backend (reset `fashion_store_e2e`, seed một lần, build, `node dist/main`), Storefront (`next build` với MSW tắt, `next start`) và CMS (`vite build`, `vite preview`). Mỗi test tự tạo dữ liệu qua Admin API với một tag riêng, nên các test chạy song song được.
@@ -26,7 +27,7 @@ Playwright khởi động từng ứng dụng qua `scripts/start.ts`: Redis và 
 | `E2E_SKIP_INFRA=1` | Không chạy `docker compose up` |
 | `E2E_DB_FRESH=1` | Database vừa tạo, còn trống: chạy `migrate deploy` thay cho `migrate reset` |
 
-Khi test lỗi: `test-results/` giữ trace, video và ảnh chụp màn hình; mỗi test lỗi còn đính kèm log trong `.run/<app>.log`. `npx playwright show-report` mở report HTML.
+Khi test lỗi: `test-results/` giữ trace, video và ảnh chụp màn hình; mỗi test lỗi còn đính kèm log trong `.run/<app>.log`. `pnpm exec playwright show-report` mở report HTML.
 
 ## Bố cục
 

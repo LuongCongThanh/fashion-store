@@ -27,7 +27,7 @@ class CreateAdminInput {
 }
 
 /**
- * `npm run cli -- create-admin --email <email> --name <name>` (identity.md
+ * `pnpm run cli -- create-admin --email <email> --name <name>` (identity.md
  * §5.4, US-1001). Cách hợp lệ duy nhất để tạo Admin — không có endpoint HTTP.
  * Trả exit code thay vì gọi `process.exit` để test gọi thẳng được.
  */

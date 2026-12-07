@@ -27,5 +27,5 @@ blocked-by:
 
 - [ ] Đặt hàng thành công tạo đúng một movement mỗi variant; đặt hàng thất bại vì thiếu hàng không tạo movement nào.
 - [ ] Response checkout không đổi; Swagger diff rỗng.
-- [ ] `npm run build`, `typecheck`, `lint`, `test`, `test:e2e` đạt.
+- [ ] `pnpm run build`, `typecheck`, `lint`, `test`, `test:e2e` đạt.
 - [ ] `report.md` ghi lựa chọn `reason` và kết quả.

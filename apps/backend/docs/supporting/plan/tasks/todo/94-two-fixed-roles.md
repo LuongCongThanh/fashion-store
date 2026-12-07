@@ -29,4 +29,4 @@ Cross-repo blocked by: —
 **Tiêu chí hoàn tất.**
 
 - [ ] OpenAPI không còn 9 route Vai trò; đây là Breaking Change, Contract Version tăng minor.
-- [ ] `npm run lint`, `typecheck`, `test`, `test:e2e` đạt.
+- [ ] `pnpm run lint`, `typecheck`, `test`, `test:e2e` đạt.

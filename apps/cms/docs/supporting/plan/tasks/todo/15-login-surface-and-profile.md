@@ -26,5 +26,5 @@ Cross-repo blocked by: be-demo#99, be-demo#100
 
 **Tiêu chí hoàn tất.**
 
-- [ ] `npm run lint`, `typecheck`, `test`, `docs:check` đạt.
+- [ ] `pnpm run lint`, `typecheck`, `test`, `docs:check` đạt.
 - [ ] Kiểm trên trình duyệt: vi + en, sáng + tối; Admin và Quản lý shop.

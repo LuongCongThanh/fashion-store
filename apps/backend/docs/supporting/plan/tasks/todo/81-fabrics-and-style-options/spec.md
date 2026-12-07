@@ -25,4 +25,4 @@ blocked-by:
 
 - [ ] API e2e: CRUD và ẩn Vải, Kiểu ve, Kiểu cổ theo quyền Admin; xoá mục đã dùng bị từ chối; mục ẩn không xuất hiện ở API công khai.
 - [ ] Unit test cho điều kiện May đo hợp lệ và luật ẩn Vải; e2e lọc Vải theo mùa, hoa văn, màu.
-- [ ] `npm run lint`, `typecheck`, `test`, `test:e2e` đạt; `prisma migrate diff` rỗng; OpenAPI diff được rà.
+- [ ] `pnpm run lint`, `typecheck`, `test`, `test:e2e` đạt; `prisma migrate diff` rỗng; OpenAPI diff được rà.

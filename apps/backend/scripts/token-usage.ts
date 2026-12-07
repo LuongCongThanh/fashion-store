@@ -11,7 +11,7 @@
  * Message ghi nhiều loại file thì chia đều output token cho các loại đó.
  *
  * Usage:
- *   npm run tokens -- <sessionId|latest> [...more] [--since 2026-11-07T00:00] [--until ...] [--md]
+ *   pnpm run tokens -- <sessionId|latest> [...more] [--since 2026-11-07T00:00] [--until ...] [--md]
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { homedir } from 'node:os';

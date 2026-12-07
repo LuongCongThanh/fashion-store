@@ -16,4 +16,4 @@ blocked-by: []
 
 ## Tiêu chí nghiệm thu
 
-- [ ] Case e2e trên đạt; `npm run lint`, `typecheck`, `test`, `test:e2e` đạt.
+- [ ] Case e2e trên đạt; `pnpm run lint`, `typecheck`, `test`, `test:e2e` đạt.

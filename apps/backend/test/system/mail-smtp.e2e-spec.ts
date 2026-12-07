@@ -5,7 +5,7 @@ import { MailService } from '#src/infrastructure/mail/mail.service.js';
 // Real SMTP send against Mailtrap sandbox — hits the network and depends on
 // SMTP_* being set in .env (see .env.example), so it's opt-in only and never
 // runs as part of the normal `test:e2e` / CI run.
-// Enable locally with: RUN_REAL_SMTP_TESTS=1 npm run test:e2e -- mail-smtp
+// Enable locally with: RUN_REAL_SMTP_TESTS=1 pnpm run test:e2e -- mail-smtp
 const runRealSmtpTests = process.env.RUN_REAL_SMTP_TESTS === '1';
 
 describe.skipIf(!runRealSmtpTests)('MailService — real SMTP send (e2e, opt-in)', () => {

@@ -31,4 +31,4 @@ Cross-repo blocked by: —
 **Tiêu chí hoàn tất.**
 
 - [ ] OpenAPI: `POST /admin/staff` đổi body, thêm `/admin/staff/{id}/invitations`, `PATCH` nhận `email`. Breaking Change.
-- [ ] `npm run lint`, `typecheck`, `test`, `test:e2e` đạt.
+- [ ] `pnpm run lint`, `typecheck`, `test`, `test:e2e` đạt.

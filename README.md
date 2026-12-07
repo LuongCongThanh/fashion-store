@@ -45,7 +45,7 @@ Lệnh `mani` chạy qua `mise exec` để dùng đúng phiên bản đã pin.
 | Cài dependency cả 3 repo | `mise exec -- mani run install --all` |
 | Kiểm tra lỗ hổng dependency | `mise exec -- mani run audit --all` |
 | Đẩy file trong `shared/` xuống 3 repo (mở Sync PR) | `bash scripts/sync.sh --pr` |
-| Chạy E2E full-stack (dừng `mprocs` trước) | `cd e2e && npx playwright test` ([hướng dẫn](e2e/README.md)) |
+| Chạy E2E full-stack (dừng `mprocs` trước) | `cd e2e && pnpm exec playwright test` ([hướng dẫn](e2e/README.md)) |
 | Kiểm link trong tài liệu workspace | `node scripts/check-docs.mjs` |
 | Mở cả 3 repo trong VS Code | `code fashion-store.code-workspace` |
 

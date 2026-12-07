@@ -10,7 +10,7 @@ export default async function globalSetup(): Promise<void> {
     const reason = status === null ? 'no response' : 'HTTP ' + String(status);
     throw new Error(
       `Backend is not ready at ${readyUrl} (${reason}). ` +
-        'Start it from the workspace root with `mprocs` (or `npm run start:dev` in be-demo), then run again.',
+        'Start it from the workspace root with `mprocs` (or `pnpm run start:dev` in be-demo), then run again.',
     );
   }
 }
