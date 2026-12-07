@@ -2,11 +2,11 @@
 
 > Sinh bởi `node scripts/audit.mjs` ngày 2026-12-07: không sửa tay. Sửa bảng Work breakdown trong `phases/` (cột Feature) hoặc `features.md`, rồi chạy lại. Trạng thái lấy từ file Ticket của từng repo tại lúc sinh. Thứ tự và các đợt: [Execution plan](roadmap.md#execution-plan).
 
-**Toàn MVP:** 73/196 việc xong (37%) · 2 đang làm · 36 bị chặn · 27 chưa có Ticket.
+**Toàn MVP:** 73/196 việc xong (37%) · 3 đang làm · 36 bị chặn · 27 chưa có Ticket.
 
 | Phase | Tiến độ | Xong | Đang làm | Todo | Bị chặn | Chưa có Ticket | Carry-over còn mở | Exit gate |
 |---|---|---|---|---|---|---|---|---|
-| [0](#phase-0) Foundation and decisions | `███████░░░` 71% | 67 | 0 | 15 | 5 | 7 | 2 | 0/4 |
+| [0](#phase-0) Foundation and decisions | `███████░░░` 71% | 67 | 1 | 14 | 5 | 7 | 2 | 0/4 |
 | [1](#phase-1) Catalog Features | `░░░░░░░░░░` 0% | 0 | 1 | 8 | 2 | 0 | 7 | 0/6 |
 | [2](#phase-2) Catalog to COD across repositories | `░░░░░░░░░░` 4% | 2 | 0 | 27 | 21 | 2 | 2 | 0/5 |
 | [3](#phase-3) Online payment and GHN | `█░░░░░░░░░` 7% | 1 | 1 | 3 | 3 | 6 | 4 | 0/7 |
@@ -20,17 +20,16 @@
 | Storefront | 7/16 | 0/1 | 0/7 | 1/4 | 0/3 | 0/2 | 8/33 (24%) |
 | Workspace | 15/23 | 0/1 | 0/6 | 0/2 | 0/1 | 0/1 | 15/34 (44%) |
 
-**Contract Version:** mới nhất `openapi-v0.9.0`; CMS pin `?` ⚠️, Storefront pin `?` ⚠️.
 
 ## Phase 0
 
-[Phase 0 — Foundation and decisions](phases/phase-0.md): 67/94 xong · 0 đang làm · 5 bị chặn · 7 chưa có Ticket · exit gate 0/4.
+[Phase 0 — Foundation and decisions](phases/phase-0.md): 67/94 xong · 1 đang làm · 5 bị chặn · 7 chưa có Ticket · exit gate 0/4.
 
 ### Contract
 
 | Repo | Làm gì | Ticket | Trạng thái |
 |---|---|---|---|
-| Backend | Publish the Contract Version that carries cart, checkout, inventory and Customer profile | contract openapi-v0.9.0 | ✅ done (đã phát hành) |
+| Backend | Publish the Contract Version that carries cart, checkout, inventory and Customer profile | contract trên dev | ✅ done (mọi app dùng contract trên dev) |
 | Backend | Declare the `X-Cart-Session` header in the API Contract (next patch, released by CI) (cho F08) | [be-demo#66](../../../apps/backend/docs/supporting/plan/tasks/done/66-cart-session-header-contract/spec.md) | ✅ done |
 | Backend | CI fails when a dependency update changes `openapi.json`, so a Contract Version changes only on purpose | [be-demo#68](../../../apps/backend/docs/supporting/plan/tasks/done/68-contract-change-from-dependency/spec.md) | ✅ done |
 | CMS | Pin the latest Contract Version, run `gen:api`, fix what breaks | [cms#08/01](../../../apps/cms/docs/supporting/plan/tasks/done/08-phase-0-foundation/issues/01-contract-pin-latest.md) | ✅ done |
@@ -111,7 +110,7 @@
 | Workspace | Nx, shared `packages/api-contract`, `nx affected` CI, `e2e` as an Nx project (ADR 0009 step 3) | [workspace#17](../plan/tasks/done/17-monorepo-nx-api-contract.md) | ✅ done |
 | Workspace | Remove sync, mani, Contract Version tooling; flows rewritten for one repo; old repos archived (ADR 0009 step 4) | [workspace#18](../plan/tasks/todo/18-monorepo-cleanup.md) | 🟠 blocked (chờ 23-one-repo-flows) |
 | Workspace | Shared Git tooling (policy, PR checks, Dependabot) at the root; sync removed (ADR 0009 step 4) | [workspace#19](../plan/tasks/done/19-root-git-tooling.md) | ✅ done |
-| Workspace | Contract Version workflows and scripts removed; leftover app `.github` files merged into the root (ADR 0009 step 4) | [workspace#20](../plan/tasks/todo/20-remove-contract-version.md) | ⚪ todo (ready-for-agent) |
+| Workspace | Contract Version workflows and scripts removed; leftover app `.github` files merged into the root (ADR 0009 step 4) | [workspace#20](../plan/tasks/todo/20-remove-contract-version.md) | 🔵 doing (in-progress) |
 | Workspace | Shared skills installed once at the root; app agent tooling works in the monorepo (ADR 0009 step 4) | [workspace#21](../plan/tasks/todo/21-root-skills.md) | 🟠 blocked (chờ 20-remove-contract-version) |
 | Workspace | Open app Tickets moved to the root with new numbers and one status set (ADR 0009 step 4) | [workspace#22](../plan/tasks/todo/22-root-tickets.md) | 🟠 blocked (chờ 21-root-skills) |
 | Workspace | Agent flows, AGENTS.md, GLOSSARY and ADR notes rewritten for one repo; `shared/` removed (ADR 0009 step 4) | [workspace#23](../plan/tasks/todo/23-one-repo-flows.md) | 🟠 blocked (chờ 22-root-tickets) |
