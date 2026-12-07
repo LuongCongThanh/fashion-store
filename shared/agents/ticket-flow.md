@@ -4,10 +4,10 @@
 
 Một quy trình đi từ kế hoạch tới Ticket `done`, chung cho Backend, CMS, Storefront và repo workspace. Tài liệu này chỉ nói thứ tự và quyền. Quy ước chi tiết nằm ở chỗ khác:
 
-- Tên file, artifact, kỹ năng và runner của từng repo: `docs/agents/issue-tracker.md` của repo đó (workspace: `docs/plan/README.md`).
+- Tên file, artifact, kỹ năng và runner của từng repo: `docs/agents/issue-tracker.md` của repo đó (workspace: `docs/supporting/plan/README.md`).
 - Branch, commit, PR, merge, release: `docs/agents/git-flow.md`.
 - Feature cần cả Backend lẫn CMS hoặc Storefront: `docs/agents/workspace.md`.
-- Phase, Work Item, Carry-over, audit: `docs/business-implementation/rules.md` của workspace.
+- Phase, Work Item, Carry-over, audit: `docs/supporting/business-implementation/rules.md` của workspace.
 
 ## 1. Trạng thái
 
@@ -21,7 +21,7 @@ Bộ trạng thái chung: `todo → ready-for-agent → in-progress → done`, h
 | `done` | Agent | PR của Ticket đã merge vào `dev` |
 | `wontfix` | Người quyết, agent ghi | Không làm; lý do ghi trong file Ticket |
 
-Một Ticket là một file `docs/supporting/plan/tasks/<todo|done|wontfix>/NN-slug.md` (workspace: `docs/plan/tasks/`), trạng thái ở `status` trong frontmatter. Khuôn file: `docs-structure.md` mục `supporting/plan/`. Thư mục `todo/`, `done/`, `wontfix/` chỉ để điều hướng; nguồn trạng thái là file Ticket.
+Một Ticket là một file `docs/supporting/plan/tasks/<todo|done|wontfix>/NN-slug.md`, trạng thái ở `status` trong frontmatter. Khuôn file: `docs-structure.md` mục `supporting/plan/`. Thư mục `todo/`, `done/`, `wontfix/` chỉ để điều hướng; nguồn trạng thái là file Ticket.
 
 | Repo | Trạng thái và trường riêng |
 |---|---|

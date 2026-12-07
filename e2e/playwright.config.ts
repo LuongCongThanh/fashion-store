@@ -1,4 +1,4 @@
-// Full-stack journeys (docs/testing/critical-journeys.md, ADR 0003). The suite talks to the three running
+// Full-stack journeys (docs/canonical/testing/critical-journeys.md, ADR 0003). The suite talks to the three running
 // applications over HTTP and the browser only; it never imports their source.
 
 import { defineConfig, devices } from '@playwright/test';

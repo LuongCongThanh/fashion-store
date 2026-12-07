@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Builds the release audit report from the Phase Work breakdowns and the three application repositories.
 //
-//   node scripts/audit.mjs            rewrite docs/business-implementation/plan.md
+//   node scripts/audit.mjs            rewrite docs/supporting/business-implementation/plan.md
 //   node scripts/audit.mjs --stdout   print it instead of writing it
 //   node scripts/audit.mjs --stdout --strict   exit 1 when an open Ticket sits outside the plan (CI)
 //
@@ -129,15 +129,14 @@ export function locate(file, exists = existsSync) {
   return moved ? { file: moved, stale: true } : null;
 }
 
-// The `docs/supporting/plan/tasks` (or older `docs/plan/tasks`) folder a Ticket file sits in, whichever separator the path uses.
+// The `docs/supporting/plan/tasks` folder a Ticket file sits in, whichever separator the path uses.
 export function tasksRoot(file) {
-  return file.match(/^(.*[\\/]docs[\\/](?:supporting[\\/])?plan[\\/]tasks)[\\/]/)?.[1] ?? null;
+  return file.match(/^(.*[\\/]docs[\\/]supporting[\\/]plan[\\/]tasks)[\\/]/)?.[1] ?? null;
 }
 
-// A repository's plan folder: `docs/supporting/plan` (ADR 0007), or `docs/plan` until the repository has moved.
-export function planDir(repoRoot, exists = existsSync) {
-  const moved = join(repoRoot, 'docs/supporting/plan');
-  return exists(moved) ? moved : join(repoRoot, 'docs/plan');
+// A repository's plan folder (ADR 0007).
+export function planDir(repoRoot) {
+  return join(repoRoot, 'docs/supporting/plan');
 }
 
 // Resolves one blocker name to a Ticket file: "28-cod-checkout" (a one-file Ticket or a Ticket folder) or "06" (a sibling issue).
@@ -170,9 +169,9 @@ export function runGit(args) {
 // Returns the Markdown report, the count of open Tickets outside the plan and the MVP totals.
 export function buildReport({ root, date, git = runGit }) {
   const ROOT = root;
-  const PLAN_DIR = join(ROOT, 'docs/business-implementation');
+  const PLAN_DIR = join(ROOT, 'docs/supporting/business-implementation');
   const PHASE_DIR = join(PLAN_DIR, 'phases');
-  const JOURNEYS = join(ROOT, 'docs/testing/critical-journeys.md');
+  const JOURNEYS = join(ROOT, 'docs/canonical/testing/critical-journeys.md');
 
   // Resolves one cross-repository blocker: be-demo#30, storefront#51, cms#06/08, workspace#01 or openapi-v0.7.1.
   // Returns true when it is done, false when it is open, null when it cannot be found.
@@ -330,7 +329,7 @@ export function buildReport({ root, date, git = runGit }) {
         const j = journeys[cell];
         if (!j) {
           item.status = 'missing';
-          warnings.push(`${item.id}: hành trình ${cell} không có trong docs/testing/critical-journeys.md.`);
+          warnings.push(`${item.id}: hành trình ${cell} không có trong docs/canonical/testing/critical-journeys.md.`);
         } else {
           item.status = j.status;
           item.rawStatus = j.rawStatus;
@@ -595,7 +594,7 @@ function main(args) {
   if (flag('--stdout')) {
     process.stdout.write(report);
   } else {
-    const planFile = join(root, 'docs/business-implementation/plan.md');
+    const planFile = join(root, 'docs/supporting/business-implementation/plan.md');
     writeFileSync(planFile, report);
     console.log(`Đã ghi ${relative(root, planFile)}: ${total.done}/${total.total} việc xong (${total.pct}%).`);
   }

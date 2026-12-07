@@ -58,6 +58,6 @@ test('J0: Guest sees only active Products and the Backend price for the chosen c
 });
 
 test.fixme('J0: an out-of-stock Variant is labelled and cannot be added to the cart', () => {
-  // Waits for the "PDP availability UX" decision (docs/business-implementation/decisions.md#open): the catalog
+  // Waits for the "PDP availability UX" decision (docs/supporting/business-implementation/decisions.md#open): the catalog
   // has no stock on a Variant, so the Storefront cannot label it yet. Add to Cart arrives with storefront#51.
 });

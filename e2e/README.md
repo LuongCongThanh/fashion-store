@@ -1,6 +1,6 @@
 # Full-stack E2E
 
-Các journey trong [critical journeys](../docs/testing/critical-journeys.md), chạy trên Backend, Storefront và CMS thật ([ADR 0003](../docs/adr/0003-full-stack-e2e-in-workspace.md)). Bộ test chỉ nói chuyện với các ứng dụng qua HTTP và trình duyệt, không bao giờ import source của chúng.
+Các journey trong [critical journeys](../docs/canonical/testing/critical-journeys.md), chạy trên Backend, Storefront và CMS thật ([ADR 0003](../docs/canonical/adr/0003-full-stack-e2e-in-workspace.md)). Bộ test chỉ nói chuyện với các ứng dụng qua HTTP và trình duyệt, không bao giờ import source của chúng.
 
 ## Chạy ở máy local
 

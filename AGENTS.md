@@ -1,6 +1,6 @@
 # Workspace Fashion Store: hướng dẫn cho agent
 
-Đây là repo điều phối cho ba repo ứng dụng riêng. Đọc [GLOSSARY.md](GLOSSARY.md) để biết các tên dùng ở đây, và [docs/adr/](docs/adr/) để biết vì sao workspace có hình dạng này.
+Đây là repo điều phối cho ba repo ứng dụng riêng. Đọc [GLOSSARY.md](GLOSSARY.md) để biết các tên dùng ở đây, và [docs/canonical/adr/](docs/canonical/adr/) để biết vì sao workspace có hình dạng này.
 
 ## Bố cục
 
@@ -31,7 +31,7 @@
 
 ## Kiểm thử
 
-- Chiến lược kiểm thử cho cả ba ứng dụng (mức rủi ro, trách nhiệm FE/BE, journey full-stack, gate, audit) ở [docs/testing/](docs/testing/README.md). Mỗi ứng dụng giữ strategy và traceability riêng trong repo của nó.
+- Chiến lược kiểm thử cho cả ba ứng dụng (mức rủi ro, trách nhiệm FE/BE, journey full-stack, gate, audit) ở [docs/canonical/testing/](docs/canonical/testing/README.md). Mỗi ứng dụng giữ strategy và traceability riêng trong repo của nó.
 
 ## File dùng chung
 

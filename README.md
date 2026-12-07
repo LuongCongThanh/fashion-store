@@ -8,7 +8,7 @@ Repo điều phối cho 3 ứng dụng của Fashion Store. Repo không chứa c
 | CMS | `cms/` | [fashion-store-cms](https://github.com/LuongCongThanh/fashion-store-cms) | 3001 |
 | Storefront | `fe-ecommerce-nike-style/` | [fe-ecommerce-nike-style](https://github.com/LuongCongThanh/fe-ecommerce-nike-style) | 3000 |
 
-Mỗi thư mục là một repo git riêng. Lý do tổ chức như vậy nằm trong [docs/adr/](docs/adr/).
+Mỗi thư mục là một repo git riêng. Lý do tổ chức như vậy nằm trong [docs/canonical/adr/](docs/canonical/adr/).
 
 ## Cài đặt lần đầu
 

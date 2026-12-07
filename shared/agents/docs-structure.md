@@ -61,13 +61,13 @@ Chỉ tạo thư mục khi có nội dung. Đã có thì dùng đúng tên và v
 | `supporting/archive/` | Chỉ một file `README.md`: chỉ mục tài liệu đã xoá kèm commit để xem lại. |
 | `supporting/guides/` | Hướng dẫn thao tác: chạy app, chụp màn hình, quy trình tay. |
 
-Repo được thêm thư mục bảng này không có (ví dụ `openapi/` của Backend). Phải liệt kê ở "Khác biệt của repo này" trong `docs/README.md`. Repo chưa dời sang cây này vẫn dùng cây cũ (`docs/plan/`, `docs/adr/`, …) tới PR dời của nó.
+Repo được thêm thư mục bảng này không có (ví dụ `openapi/` của Backend). Phải liệt kê ở "Khác biệt của repo này" trong `docs/README.md`.
 
 Mỗi file mục lục (`README.md`) trong `canonical/` mở đầu bằng dòng "**Tài liệu chính thống**: phải tuân theo khi code"; trong `supporting/` là "**Tài liệu bổ trợ**: chỉ tham khảo, không phải luật".
 
 ## ADR
 
-Một file `canonical/adr/NNNN-<slug>.md` (workspace: `docs/adr/`), số tăng dần, không đánh lại. Khuôn chung cho mọi repo:
+Một file `canonical/adr/NNNN-<slug>.md`, số tăng dần, không đánh lại. Khuôn chung cho mọi repo:
 
 ```markdown
 ---
