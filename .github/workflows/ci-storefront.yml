@@ -1,4 +1,4 @@
-# Storefront CI, moved from its own repository (ADR 0009, workspace#15). Runs only when apps/storefront/ changes.
+# Storefront CI, moved from its own repository (ADR 0009, workspace#15). Runs when apps/storefront/ or the root pnpm workspace files (package.json, pnpm-lock.yaml, pnpm-workspace.yaml) change.
 name: CI Storefront
 
 on:
@@ -6,11 +6,17 @@ on:
     paths:
       - 'apps/storefront/**'
       - '.github/workflows/ci-storefront.yml'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
   push:
     branches: [dev, main]
     paths:
       - 'apps/storefront/**'
       - '.github/workflows/ci-storefront.yml'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
 
 permissions:
   contents: read

@@ -1,4 +1,4 @@
-# Backend CI, moved from its own repository (ADR 0009, workspace#15). Runs only when apps/backend/ changes.
+# Backend CI, moved from its own repository (ADR 0009, workspace#15). Runs when apps/backend/ or the root pnpm workspace files (package.json, pnpm-lock.yaml, pnpm-workspace.yaml) change.
 name: CI Backend
 
 on:
@@ -6,11 +6,17 @@ on:
     paths:
       - 'apps/backend/**'
       - '.github/workflows/ci-backend.yml'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
   push:
     branches: [dev, main]
     paths:
       - 'apps/backend/**'
       - '.github/workflows/ci-backend.yml'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
 
 defaults:
   run:

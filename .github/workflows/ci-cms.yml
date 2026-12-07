@@ -1,4 +1,4 @@
-# CMS CI, moved from its own repository (ADR 0009, workspace#15). Runs only when apps/cms/ changes.
+# CMS CI, moved from its own repository (ADR 0009, workspace#15). Runs when apps/cms/ or the root pnpm workspace files (package.json, pnpm-lock.yaml, pnpm-workspace.yaml) change.
 name: CI CMS
 
 on:
@@ -6,11 +6,17 @@ on:
     paths:
       - 'apps/cms/**'
       - '.github/workflows/ci-cms.yml'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
   push:
     branches: [dev, main]
     paths:
       - 'apps/cms/**'
       - '.github/workflows/ci-cms.yml'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
 
 defaults:
   run:
