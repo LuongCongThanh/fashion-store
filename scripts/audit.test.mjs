@@ -15,6 +15,7 @@ import {
   frontmatter,
   locate,
   movedCandidates,
+  oneFileCandidate,
   normaliseStatus,
   readTicket,
   resolveBlocker,
@@ -410,5 +411,46 @@ describe('ADR 0007 plan layout', () => {
   test('planDir prefers docs/supporting/plan and falls back to docs/plan', () => {
     assert.equal(planDir('/ws/cms', () => true), join('/ws/cms', 'docs/supporting/plan'));
     assert.equal(planDir('/ws/be-demo', () => false), join('/ws/be-demo', 'docs/plan'));
+  });
+});
+
+// ADR 0008: a Ticket is one file `NN-slug.md`; folder Tickets stay readable until every repository has moved.
+describe('one-file Tickets', () => {
+  let ws;
+  const put = (path, text) => {
+    const file = join(ws, path);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, text);
+    return file;
+  };
+  before(() => {
+    ws = mkdtempSync(join(tmpdir(), 'audit-one-file-'));
+    put('be-demo/docs/supporting/plan/tasks/todo/88-rows.md', '---\nstatus: todo\npr:\nblocked-by: []\n---\n\n# Rows\n');
+    put('be-demo/docs/supporting/plan/tasks/done/87-lock.md', '---\nstatus: done\npr: #1\nblocked-by: []\n---\n\n# Lock\n');
+    put('be-demo/docs/supporting/plan/tasks/todo/29-pay/spec.md', '---\nstatus: todo\nblocked-by:\n  - 88-rows\n---\n\n# Pay\n');
+  });
+  after(() => rmSync(ws, { recursive: true, force: true }));
+
+  test('resolveBlocker finds a one-file Ticket in any state folder', () => {
+    const from = join(ws, 'be-demo/docs/supporting/plan/tasks/todo/29-pay/spec.md');
+    assert.equal(resolveBlocker(from, '88-rows'), join(ws, 'be-demo/docs/supporting/plan/tasks/todo/88-rows.md'));
+    assert.equal(resolveBlocker(from, '87-lock'), join(ws, 'be-demo/docs/supporting/plan/tasks/done/87-lock.md'));
+  });
+
+  test('readTicket reads the status of a one-file Ticket', () => {
+    const t = readTicket(join(ws, 'be-demo/docs/supporting/plan/tasks/done/87-lock.md'), ws);
+    assert.equal(t.status, 'done');
+    assert.equal(t.title, 'Lock');
+  });
+
+  test('locate follows a folder link to the one-file Ticket it became, even after a move', () => {
+    const found = locate(join(ws, 'be-demo/docs/supporting/plan/tasks/todo/87-lock/spec.md'));
+    assert.deepEqual(found, { file: join(ws, 'be-demo/docs/supporting/plan/tasks/done/87-lock.md'), stale: true });
+  });
+
+  test('oneFileCandidate works with either separator', () => {
+    assert.equal(oneFileCandidate('C:\\ws\\tasks\\todo\\88-rows\\spec.md'), 'C:\\ws\\tasks\\todo\\88-rows.md');
+    assert.equal(oneFileCandidate('/ws/tasks/todo/88-rows/spec.md'), '/ws/tasks/todo/88-rows.md');
+    assert.equal(oneFileCandidate('/ws/tasks/todo/88-rows.md'), null);
   });
 });

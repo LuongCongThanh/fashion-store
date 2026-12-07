@@ -1,6 +1,6 @@
 ---
-status: todo
-pr:
+status: done
+pr: #77
 blocked-by:
   - 11-docs-types-and-ticket-rules
 ---
@@ -20,7 +20,7 @@ Work Item `P0-DOC-CONS-TOOL` trong [Phase 0](../../../../business-implementation
 1. `audit.mjs` đọc cả `tasks/<trạng thái>/NN-slug.md` lẫn thư mục cũ; `resolveBlocker` và tra `repo#NN` tìm cả hai. Test cho cả hai kiểu, chạy được trên Windows như test hiện có.
 2. `scripts/migrate-tickets.mjs <repo>`:
    - Mỗi thư mục Ticket thành một file `NN-slug.md`: frontmatter của `spec.md`; thân `spec.md` vào `## Yêu cầu`; `guide.md`, `manifest.md`, `plan.md` vào `## Kế hoạch` (mỗi file một mục con); `report.md`, `metric.md` vào `## Kết quả`; file khác thành mục con có tên file. Không viết lại câu chữ; heading bên trong lùi một cấp.
-   - Ticket có `issues/`: in danh sách để người chia thành Ticket, không tự chia.
+   - Ticket **mở** có `issues/`: in danh sách để người chia thành Ticket, không tự chia. Ticket đã đóng có `issues/`: gộp các issue vào mục `## Issue` (lịch sử, không cần chia).
    - Sửa mọi link tương đối trong repo trỏ tới file cũ (`…/NN-slug/spec.md` → `…/NN-slug.md`, `…/report.md` → `…/NN-slug.md#kết-quả`, …).
    - `--archive`: xoá `supporting/archive/` và viết `supporting/archive/README.md`, mỗi dòng là path, commit cuối có file đó (`git log -1 --format=%h -- <path>`) và câu đầu của file.
    - `--dry-run` in kế hoạch mà không ghi gì.
@@ -33,6 +33,6 @@ Work Item `P0-DOC-CONS-TOOL` trong [Phase 0](../../../../business-implementation
 
 ## Tiêu chí hoàn tất
 
-- [ ] `node --test scripts/*.test.mjs` qua.
-- [ ] `--dry-run` trên ba repo app chạy hết, không lỗi, và in số file trước và sau.
-- [ ] `node scripts/audit.mjs --stdout` cho kết quả như trước khi đổi.
+- [x] `node --test scripts/*.test.mjs` qua.
+- [x] `--dry-run` trên ba repo app chạy hết, không lỗi, và in số file trước và sau.
+- [x] `node scripts/audit.mjs --stdout` cho kết quả như trước khi đổi.
