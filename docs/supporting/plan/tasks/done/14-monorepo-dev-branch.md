@@ -1,6 +1,6 @@
 ---
-status: todo
-pr:
+status: done
+pr: "#82"
 blocked-by: []
 ---
 
@@ -25,6 +25,16 @@ Ngoài phạm vi: chuyển code app vào repo (workspace#15).
 
 Tiêu chí hoàn tất:
 
-- [ ] `git ls-remote --heads origin` chỉ còn `main`, `dev` và branch của PR đang mở vào `dev`.
-- [ ] Default branch của `LuongCongThanh/fashion-store` là `dev`.
-- [ ] CMS #179 đã đóng.
+- [x] `git ls-remote --heads origin` chỉ còn `main`, `dev` và branch của PR đang mở vào `dev`.
+- [x] Default branch của `LuongCongThanh/fashion-store` là `dev`.
+- [x] CMS #179 đã đóng.
+
+## Kết quả
+
+Xong ngày 2026-12-07, PR #82.
+
+- Branch remote: `docs/08-docs-canonical-supporting-move`, `docs/identity-adr-0022-work-items`, `fix/audit-windows-paths` đã bị xoá sau khi merge; `docs/business-implementation-release-plan` (#5) và `docs/product-offerings-update` (#61, đóng không merge) đã xoá. Ba ghi chú `research/*` vào `main` qua #81 rồi xoá branch. Còn lại `main`, `dev`.
+- `dev` tạo từ `main` ở `2b3617d`; người dùng đặt `dev` làm default branch.
+- CMS #179 đã đóng, kèm comment trỏ tới ADR 0009.
+- `git-flow.md` mục workspace ghi `dev`/`main`; workflow `Workspace` chạy khi push vào `dev`.
+- Khác kế hoạch: lúc kiểm (2026-12-07), `dev` chưa có bảo vệ branch và `main` chỉ bắt buộc `conventional-title`. Người dùng cần bật đủ theo `git-flow.md` mục 10.
