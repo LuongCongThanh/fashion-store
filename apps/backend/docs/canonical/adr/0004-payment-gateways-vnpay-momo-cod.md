@@ -27,4 +27,4 @@ Chỉ một Cổng (MoMo) — không khớp yêu cầu business; Stripe/PayPal �
 ## Trạng thái triển khai
 
 - Đã có: port `PaymentGatewayClient` chung với adapter VNPay và MoMo; bảng `payments` (mỗi lần thử một dòng, có `gateway`) và `payment_notifications` (UK `(gateway, dedup_key)`) trong `src/modules/payment/`.
-- Chưa có: đặt đơn online, endpoint IPN và job Đối soát. Module `payment` chưa có controller nào ([Ticket 29](../../supporting/plan/tasks/todo/29-online-payment/spec.md)).
+- Chưa có: đặt đơn online, endpoint IPN và job Đối soát. Module `payment` chưa có controller nào ([workspace#26](../../../../../docs/supporting/plan/tasks/todo/26-online-payment.md)).

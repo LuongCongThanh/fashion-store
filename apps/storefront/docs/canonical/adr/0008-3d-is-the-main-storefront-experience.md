@@ -35,7 +35,7 @@ ADR 0006 made the home page the one full-page 3D surface, and the PDP had a Trì
 ## Trạng thái triển khai
 
 - Đã có: cache riêng cho `.glb` và `.ktx2` trong service worker (`src/pwa/asset-3d.ts`, `src/pwa/runtime-caching.ts`).
-- Chưa có Trình thiết kế 3D trên PDP. PDP vẫn dùng `ProductViewer3D`, chỉ tải khi bấm "Xem 3D", kể cả trên desktop đủ mạnh. Gate `useCanRender3D` vẫn ở `home/_lib/hooks/`, PDP chưa dùng chung. Ticket theo dõi: [75](../../supporting/plan/tasks/todo/75-pdp-3d-designer-fabric/spec.md).
-- Chưa có scene sau phần đầu trang danh sách. Ticket theo dõi: [77](../../supporting/plan/tasks/todo/77-listing-scroll-scene/spec.md).
+- Chưa có Trình thiết kế 3D trên PDP. PDP vẫn dùng `ProductViewer3D`, chỉ tải khi bấm "Xem 3D", kể cả trên desktop đủ mạnh. Gate `useCanRender3D` vẫn ở `home/_lib/hooks/`, PDP chưa dùng chung. Ticket theo dõi: [106](../../../../../docs/supporting/plan/tasks/todo/106-pdp-3d-designer-fabric.md).
+- Chưa có scene sau phần đầu trang danh sách. Ticket theo dõi: [107](../../../../../docs/supporting/plan/tasks/todo/107-listing-scroll-scene.md).
 - Chưa có trang nội dung Phong cách và Quy trình, nên cũng chưa có scene ở đó. Chưa có Ticket.
 - Scene vải hiện chỉ chạy trên trang chủ. Không coi các mục chưa có là hành vi hiện tại.

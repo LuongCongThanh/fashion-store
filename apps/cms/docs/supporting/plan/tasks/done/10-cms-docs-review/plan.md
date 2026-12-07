@@ -20,7 +20,7 @@
 
 ### 2. Đồng bộ issue, spec và tracker
 
-- Cập nhật các dòng blocker của issue 07/01–07/05 theo bảng xác minh ở bước 1. Sửa các mô tả lỗi thời về việc chờ migration trong các issue, [spec 07](../../../tasks/todo/07-mvp-api-integration/spec.md) và [tracker CMS](../../../README.md). Giữ nguyên `Status:` của spec 07 và các issue. Chỉ người dùng mới chuyển Ticket sang `ready-for-agent`.
+- Cập nhật các dòng blocker của issue 07/01–07/05 theo bảng xác minh ở bước 1. Sửa các mô tả lỗi thời về việc chờ migration trong các issue, [workspace#79](../../../../../../../../docs/supporting/plan/tasks/todo/79-mvp-api-integration.md) và [tracker CMS](../../../README.md). Giữ nguyên `Status:` của spec 07 và các issue. Chỉ người dùng mới chuyển Ticket sang `ready-for-agent`.
 - Đối chiếu bảng và số đếm trong tracker với `Status:` của từng spec và issue.
 - Trong mục Phase 0–5, đưa các Work Item đã hoàn tất ra khỏi thứ tự thực hiện hiện hành. Nếu cần giữ ngữ cảnh, gom liên kết vào đoạn “Lịch sử”. Phần Phase chỉ ghi thứ tự thực hiện của các Ticket đang mở và phụ thuộc còn hiệu lực. Tra trạng thái trong spec hoặc issue tương ứng.
 - Giữ trạng thái và kết quả của spec/issue đã hoàn tất. Giữ nguyên vị trí thư mục và file.

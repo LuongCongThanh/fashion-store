@@ -43,7 +43,7 @@ What counts as a foundation, and the two exceptions to "foundation first" (be-de
 | P0-TST-BE-IMG | Foundation | Backend | e2e: Product image presign → attach → primary → delete | [be-demo#64][be-64] |  | F02 |
 | P0-CON-BE-CART | Contract | Backend | Declare the `X-Cart-Session` header in the API Contract (next patch, released by CI) | [be-demo#66][be-66] |  | F08 |
 | P0-CON-BE-GUARD | Contract | Backend | CI fails when a dependency update changes `openapi.json`, so a Contract Version changes only on purpose | [be-demo#68][be-68] |  | — |
-| P0-IDN-BE-57 | Foundation | Backend | Decide and enforce the owner of the `users` table | [be-demo#57][be-57] | yes | F05 |
+| P0-IDN-BE-57 | Foundation | Backend | Decide and enforce the owner of the `users` table | [workspace#39][be-57] | yes | F05 |
 | P0-RET-BE | Returns | Backend | Design the after-delivery rules that be-demo#33 and #34 depend on | [be-demo#52][be-52] | yes | F16 |
 | P0-FND-CMS-01 | Foundation | CMS | Restructure: inventory and baseline | [cms#06/01][cms-06-01] | yes | — |
 | P0-FND-CMS-02 | Foundation | CMS | Restructure: naming and boundaries | [cms#06/02][cms-06-02] | yes | — |
@@ -68,7 +68,7 @@ What counts as a foundation, and the two exceptions to "foundation first" (be-de
 | P0-CAT-CMS-DEC04 | Catalog | CMS | Decide the Category visibility and product filter contract (resolved 2026-11-19) | [category-e2e/04][cat-04] | yes | — |
 | P0-CAT-CMS-DEC05 | Catalog | CMS | Decide Category management and ordering (resolved 2026-11-19) | [category-e2e/05][cat-05] | yes | — |
 | P0-CAT-CMS-DEC07 | Catalog | CMS | Decide the Category auto-translation lifecycle (resolved 2026-11-19) | [category-e2e/07][cat-07] | yes | — |
-| P0-CAT-CMS-UI | Catalog | CMS | Approve the Product list reference design | [cms#01/07][cms-01-07] | yes | — |
+| P0-CAT-CMS-UI | Catalog | CMS | Approve the Product list reference design | [workspace#70][cms-01-07] | yes | — |
 | P0-FND-SF-API | Foundation | Storefront | Pin the latest Contract Version; one `/api/v1` client: auth header, one refresh on 401, cookie, per-request SSR session | [storefront#54][sf-54] |  | — |
 | P0-FND-SF-MOCK | Foundation | Storefront | No MSW in a production build; Playwright project on a real Backend | [storefront#55][sf-55] |  | — |
 | P0-FND-SF-33 | Foundation | Storefront | Remove the `/admin` guard from the proxy | [storefront#33][sf-33] | yes | — |
@@ -78,12 +78,12 @@ What counts as a foundation, and the two exceptions to "foundation first" (be-de
 | P0-FND-CMS-TEST | Foundation | CMS | Stabilise slow tests that hit the 5 s timeout (`eslint.config.spec.ts`, `ProductListView.spec.ts`) | [cms#08/04][cms-08-04] |  | — |
 | P0-FND-CMS-UICHECK | Foundation | CMS | Guide to run the CMS locally and check the UI with a real login; Playwright MCP output in the repo | [cms#08/05][cms-08-05] |  | — |
 | P0-FND-SF-WIN | Foundation | Storefront | Tooling tests pass on Windows; Windows CI job | [storefront#56][sf-56] |  | — |
-| P0-FND-SF-FLAKY | Foundation | Storefront | Backend client timeout/abort test no longer hangs under load | [storefront#58][sf-58] |  | — |
+| P0-FND-SF-FLAKY | Foundation | Storefront | Backend client timeout/abort test no longer hangs under load | [workspace#99][sf-58] |  | — |
 | P0-FND-SF-STRUCT | Foundation | Storefront | Screen code of every shop route in its route `_lib`, feature folders only where a category has two or more, one protected layout; before 50–53 | [storefront#59][sf-59] |  | — |
-| P0-FND-SF-LIST | Foundation | Storefront | One catalog listing results module for `/products` and `/categories/[slug]`; category page translated | [storefront#60][sf-60] |  | — |
-| P0-FND-SF-I18N | Foundation | Storefront | Mutation toasts and reservation errors through next-intl | [storefront#61][sf-61] |  | — |
-| P0-FND-SF-SEO | Foundation | Storefront | Site search JSON-LD points at `/search` | [storefront#62][sf-62] |  | — |
-| P0-FND-SF-GITENV | Foundation | Storefront | Git tests strip the `GIT_*` variables a hook sets, so a push from a worktree neither fails nor writes into the real repository | [storefront#63][sf-63] |  | — |
+| P0-FND-SF-LIST | Foundation | Storefront | One catalog listing results module for `/products` and `/categories/[slug]`; category page translated | [workspace#100][sf-60] |  | — |
+| P0-FND-SF-I18N | Foundation | Storefront | Mutation toasts and reservation errors through next-intl | [workspace#101][sf-61] |  | — |
+| P0-FND-SF-SEO | Foundation | Storefront | Site search JSON-LD points at `/search` | [workspace#102][sf-62] |  | — |
+| P0-FND-SF-GITENV | Foundation | Storefront | Git tests strip the `GIT_*` variables a hook sets, so a push from a worktree neither fails nor writes into the real repository | [workspace#103][sf-63] |  | — |
 | P0-FND-SF-AUTHLIB | Foundation | Storefront | Screen code of the `(auth)` routes in one group-level `(auth)/_lib`; `src/modules/auth` keeps the session, store and service; before 50 | [storefront#64][sf-64] |  | — |
 | P0-FND-SF-BACKEND | Foundation | Storefront | Backend code placed by who uses it (ADR 0004): `src/shared/api/` for what several routes use, route `_lib` for one route, MSW in `src/testing/msw/`; no `src/integrations` or `src/layouts`; before 50–53 | [storefront#65][sf-65] |  | — |
 | P0-FND-WS-AUDIT | Foundation | Workspace | Tests for `scripts/audit.mjs`, on Linux and Windows | [workspace#02][ws-02] |  | — |
@@ -114,15 +114,16 @@ What counts as a foundation, and the two exceptions to "foundation first" (be-de
 | P0-MONO-TICKET-MOVE | Foundation | Workspace | Open app Tickets moved to the root with new numbers (ADR 0009 step 4) | [workspace#24][ws-24] |  | — |
 | P0-MONO-FLOWS | Foundation | Workspace | Agent flows, AGENTS.md, GLOSSARY and ADR notes rewritten for one repo; `shared/` removed (ADR 0009 step 4) | [workspace#23][ws-23] |  | — |
 | P0-DOC-BE | Foundation | Backend | ADRs in the shared format with implementation status; canonical docs that contradict the code fixed or marked not implemented | [be-demo#85][be-85] |  | — |
-| P0-CLK-BE | Foundation | Backend | `Clock` port for time-based rules (ADR 0016) | [be-demo#86][be-86] |  | — |
-| P0-CHK-BE-87 | Checkout | Backend | Checkout locks the cart and sets `CHECKED_OUT` after the order (ADR 0009; found by be-demo#85) | [be-demo#87][be-87] |  | F09 |
-| P0-CHK-BE-92 | Checkout | Backend | Drop the unused `PaymentModule` import from `CheckoutModule` (found by be-demo#85; `wontfix` if be-demo#29 part 02 starts first) | [be-demo#92][be-92] |  | F09 |
+| P0-CLK-BE | Foundation | Backend | `Clock` port for time-based rules (ADR 0016) | [workspace#54][be-86] |  | — |
+| P0-CHK-BE-87 | Checkout | Backend | Checkout locks the cart and sets `CHECKED_OUT` after the order (ADR 0009; found by be-demo#85) | [workspace#55][be-87] |  | F09 |
+| P0-CHK-BE-92 | Checkout | Backend | Drop the unused `PaymentModule` import from `CheckoutModule` (found by be-demo#85; `wontfix` if be-demo#29 part 02 starts first) | [workspace#60][be-92] |  | F09 |
 | P0-DOC-CMS-01 | Foundation | CMS | ADRs in the shared format | [cms#11/01][cms-11-01] |  | — |
 | P0-DOC-CMS-02 | Foundation | CMS | Canonical docs match the code | [cms#11/02][cms-11-02] |  | — |
 | P0-DOC-CMS-03 | Foundation | CMS | Root files in Vietnamese; hooks described as they run | [cms#11/03][cms-11-03] |  | — |
 | P0-DOC-CMS-04 | Foundation | CMS | Ticket status and index headers | [cms#11/04][cms-11-04] |  | — |
-| P0-DOC-CMS-05 | Foundation | CMS | Tests for the 7 mappers without a spec (ADR 0005) | [cms#11/05][cms-11-05] |  | — |
+| P0-DOC-CMS-05 | Foundation | CMS | Tests for the 7 mappers without a spec (ADR 0005) | [workspace#86][cms-11-05] |  | — |
 | P0-DOC-CMS-06 | Foundation | CMS | Decide the open umbrella issue of cms#10 | [cms#11/06][cms-11-06] |  | — |
+| P0-DOC-CMS | Foundation | CMS | Docs normalization parent Ticket (cms#11): closes when workspace#86 is done | [workspace#85][ws-85] | yes | — |
 | P0-DOC-SF | Foundation | Storefront | ADRs in the shared format; root files and canonical docs no longer point at removed folders | [storefront#79][sf-79] |  | — |
 | P0-FND-BE-CIGROUP | Foundation | Backend | CI runs only the checks a PR's change group needs (`git-policy.mjs group`), via a changes job and per-job `if`, so required checks still report; scripts the build or tests call count as code | NEW |  | — |
 | P0-FND-CMS-CIGROUP | Foundation | CMS | Same as P0-FND-BE-CIGROUP for the CMS CI | NEW |  | — |
@@ -195,9 +196,9 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 - [ ] Every Phase 1 and Phase 2 Work Item has a Ticket (no `NEW` left in those Phases).
 
 [cms-05-07]: ../../../../apps/cms/docs/supporting/plan/tasks/done/05-three-repo-restructure/issues/07-tier1-contract-needs.md
-[cms-01-07]: ../../../../apps/cms/docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/07-product-list-reference.md
-[cms-01-01]: ../../../../apps/cms/docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/01-reconcile-inventory-baseline.md
-[cms-01-02]: ../../../../apps/cms/docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/02-shared-formatters.md
+[cms-01-07]: ../../plan/tasks/todo/70-product-list-reference.md
+[cms-01-01]: ../../../../apps/cms/docs/supporting/plan/tasks/done/01-ui-ux-hardening/issues/01-reconcile-inventory-baseline.md
+[cms-01-02]: ../../../../apps/cms/docs/supporting/plan/tasks/done/01-ui-ux-hardening/issues/02-shared-formatters.md
 [cms-06-01]: ../../../../apps/cms/docs/supporting/plan/tasks/done/06-cms-architecture-design/issues/01-inventory-baseline.md
 [cms-06-02]: ../../../../apps/cms/docs/supporting/plan/tasks/done/06-cms-architecture-design/issues/02-naming-boundaries.md
 [cms-06-03]: ../../../../apps/cms/docs/supporting/plan/tasks/done/06-cms-architecture-design/issues/03-backend-foundation.md
@@ -217,7 +218,7 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 [cat-05]: ../../../../apps/cms/docs/supporting/plan/initiatives/category-end-to-end/issues/05-cms-management.md
 [cat-07]: ../../../../apps/cms/docs/supporting/plan/initiatives/category-end-to-end/issues/07-translation-lifecycle.md
 [be-52]: ../../../../apps/backend/docs/supporting/plan/tasks/done/52-after-delivery-rules-design/spec.md
-[be-57]: ../../../../apps/backend/docs/supporting/plan/tasks/todo/57-users-table-ownership/spec.md
+[be-57]: ../../plan/tasks/todo/39-users-table-ownership.md
 [sf-33]: ../../../../apps/storefront/docs/supporting/plan/tasks/done/33-remove-admin-route-guard/spec.md
 [ws-01]: ../../plan/tasks/done/01-full-stack-e2e-suite/spec.md
 [adr-3]: ../../../canonical/adr/0003-full-stack-e2e-in-workspace.md
@@ -241,16 +242,16 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 [cms-08-04]: ../../../../apps/cms/docs/supporting/plan/tasks/done/08-phase-0-foundation/issues/04-test-timeouts.md
 [cms-08-05]: ../../../../apps/cms/docs/supporting/plan/tasks/done/08-phase-0-foundation/issues/05-local-ui-check-guide.md
 [sf-56]: ../../../../apps/storefront/docs/supporting/plan/tasks/done/56-windows-tooling-tests/spec.md
-[sf-58]: ../../../../apps/storefront/docs/supporting/plan/tasks/todo/58-flaky-backend-client-abort-test/spec.md
+[sf-58]: ../../plan/tasks/todo/99-flaky-backend-client-abort-test.md
 [sf-59]: ../../../../apps/storefront/docs/supporting/plan/tasks/done/59-shop-route-structure/spec.md
-[sf-60]: ../../../../apps/storefront/docs/supporting/plan/tasks/todo/60-catalog-listing-results/spec.md
-[sf-61]: ../../../../apps/storefront/docs/supporting/plan/tasks/todo/61-mutation-toast-i18n/spec.md
-[sf-62]: ../../../../apps/storefront/docs/supporting/plan/tasks/todo/62-json-ld-search-target/spec.md
-[sf-63]: ../../../../apps/storefront/docs/supporting/plan/tasks/todo/63-git-tests-ignore-hook-env/spec.md
+[sf-60]: ../../plan/tasks/todo/100-catalog-listing-results.md
+[sf-61]: ../../plan/tasks/todo/101-mutation-toast-i18n.md
+[sf-62]: ../../plan/tasks/todo/102-json-ld-search-target.md
+[sf-63]: ../../plan/tasks/todo/103-git-tests-ignore-hook-env.md
 [sf-64]: ../../../../apps/storefront/docs/supporting/plan/tasks/done/64-auth-route-group-lib/spec.md
 [sf-65]: ../../../../apps/storefront/docs/supporting/plan/tasks/done/65-backend-code-shared-or-module/spec.md
 [ws-02]: ../../plan/tasks/done/02-audit-tests/spec.md
-[ws-03]: ../../plan/tasks/todo/03-shared-sync-automation/spec.md
+[ws-03]: ../../plan/tasks/wontfix/03-shared-sync-automation/spec.md
 [ws-04]: ../../plan/tasks/done/04-shared-agent-docs/spec.md
 [ws-05]: ../../plan/tasks/done/05-workspace-docs-check/spec.md
 [ws-06]: ../../plan/tasks/done/06-doctor/spec.md
@@ -271,15 +272,16 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 [ws-21]: ../../plan/tasks/done/21-root-skills.md
 [ws-22]: ../../plan/tasks/done/22-root-tickets.md
 [ws-23]: ../../plan/tasks/todo/23-one-repo-flows.md
-[ws-24]: ../../plan/tasks/todo/24-move-app-tickets.md
+[ws-24]: ../../plan/tasks/done/24-move-app-tickets.md
 [be-85]: ../../../../apps/backend/docs/supporting/plan/tasks/done/85-docs-normalization/spec.md
-[be-86]: ../../../../apps/backend/docs/supporting/plan/tasks/todo/86-clock-port/spec.md
-[be-87]: ../../../../apps/backend/docs/supporting/plan/tasks/todo/87-checkout-locks-and-closes-cart/spec.md
-[be-92]: ../../../../apps/backend/docs/supporting/plan/tasks/todo/92-checkout-drop-payment-import/spec.md
-[cms-11-01]: ../../../../apps/cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/01-adr-format.md
-[cms-11-02]: ../../../../apps/cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/02-canonical-matches-code.md
-[cms-11-03]: ../../../../apps/cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/03-root-files-vietnamese.md
-[cms-11-04]: ../../../../apps/cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/04-tracker-status-and-headers.md
-[cms-11-05]: ../../../../apps/cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/05-mapper-tests.md
-[cms-11-06]: ../../../../apps/cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/06-close-docs-review-umbrella.md
+[be-86]: ../../plan/tasks/todo/54-clock-port.md
+[be-87]: ../../plan/tasks/todo/55-checkout-locks-and-closes-cart.md
+[be-92]: ../../plan/tasks/todo/60-checkout-drop-payment-import.md
+[cms-11-01]: ../../../../apps/cms/docs/supporting/plan/tasks/done/11-docs-normalization/issues/01-adr-format.md
+[cms-11-02]: ../../../../apps/cms/docs/supporting/plan/tasks/done/11-docs-normalization/issues/02-canonical-matches-code.md
+[cms-11-03]: ../../../../apps/cms/docs/supporting/plan/tasks/done/11-docs-normalization/issues/03-root-files-vietnamese.md
+[cms-11-04]: ../../../../apps/cms/docs/supporting/plan/tasks/done/11-docs-normalization/issues/04-tracker-status-and-headers.md
+[cms-11-05]: ../../plan/tasks/todo/86-mapper-tests.md
+[cms-11-06]: ../../../../apps/cms/docs/supporting/plan/tasks/done/11-docs-normalization/issues/06-close-docs-review-umbrella.md
+[ws-85]: ../../plan/tasks/todo/85-docs-normalization.md
 [sf-79]: ../../../../apps/storefront/docs/supporting/plan/tasks/done/79-docs-normalization/spec.md

@@ -12,7 +12,7 @@ docs/supporting/plan/
 ├── initiatives/<effort>/         ← map quyết định (map.md + issues/) khi có; kết quả chốt đi vào docs/canonical/adr/ và sinh ra nhiệm vụ trong tasks/.
 │                                   Initiative đã đóng nằm ở docs/supporting/archive/initiatives/ (ví dụ realign-identity-catalog, src-wide-architecture-standard).
 └── tasks/
-    ├── todo/                     ← nhiệm vụ chưa hoàn tất (status todo hoặc in-progress)
+    ├── todo/                     ← trống: Ticket chưa xong ở tasks/todo/ của workspace (workspace#24)
     ├── done/                     ← nhiệm vụ đã hợp nhất (status done)
     └── wontfix/                  ← nhiệm vụ đã quyết định không làm, kèm lý do trong file Ticket
         ├── <NN>-<kebab-name>.md  ← Ticket một file (từ 94): frontmatter status/pr/blocked-by, ## Yêu cầu, ## Kết quả
@@ -26,7 +26,6 @@ docs/supporting/plan/
 
 | Thư mục                           | Số nhiệm vụ | Ý nghĩa                                    |
 | --------------------------------- | ----------- | ------------------------------------------ |
-| [tasks/todo/](./tasks/todo)       | 42          | Chưa hoàn tất: 41 `todo`, 1 `in-progress`. |
 | [tasks/done/](./tasks/done)       | 56          | Đã hợp nhất.                               |
 | [tasks/wontfix/](./tasks/wontfix) | 3           | Đã quyết định không làm, lý do trong spec. |
 
@@ -36,7 +35,7 @@ Quy ước:
 - Ticket mới (từ 94) là **một file** `tasks/<trạng thái>/NN-<slug>.md` theo khuôn ở ADR 0008 của workspace (`docs/canonical/adr/0008-document-types-and-one-file-tickets.md`); bản chép `docs/agents/docs-structure.md` có khuôn này từ Sync PR kế tiếp; `blocked-by` ghi tên file không có `.md`. Ticket kiểu thư mục cũ giữ nguyên tới PR chuyển Ticket của repo.
 - Trường `status` trong frontmatter của file Ticket (Ticket kiểu thư mục: đầu `spec.md`) nhận một trong các giá trị `todo` | `ready-for-agent` | `in-progress` | `done`. `ready-for-agent` theo [nhãn triage](../../agents/triage-labels.md): task đã đủ đặc tả để agent bắt đầu; chỉ người dùng chuyển `todo` sang `ready-for-agent`. Cập nhật bảng cùng lúc.
 - Chỉ viết đầy đủ nội dung nhiệm vụ khi bắt đầu (sau khi nhiệm vụ trước đã được hợp nhất); trước đó chỉ cần khung Ticket. Ngoại lệ: các nhiệm vụ được tạo từ cùng một buổi phân tích/đánh giá kiến trúc (ví dụ 07–08) có thể được viết đầy đủ cùng lúc để lưu lại các quyết định; khi bắt đầu từng nhiệm vụ phải đối chiếu lại với mã hiện tại.
-- Khi phát sinh việc mới: tạo file Ticket `tasks/todo/NN-<slug>.md` và thêm một dòng vào bảng **Chưa hoàn tất**.
+- Khi phát sinh việc mới: tạo Ticket ở `docs/supporting/plan/tasks/todo/` của workspace với `apps: [backend]`, và thêm một dòng vào [bảng Ticket của workspace](../../../../../docs/supporting/plan/README.md).
 - Thư mục nhóm theo tình trạng chỉ để điều hướng; `status` trong frontmatter vẫn là nguồn chuẩn. Task `todo` và `in-progress` đều nằm trong `tasks/todo/`.
 - Khi task hợp nhất: đặt `status: done`, ghi `pr`, viết `## Kết quả` (Ticket kiểu thư mục: `report.md`), rồi `git mv` file hoặc cả thư mục sang `tasks/done/`, chuyển dòng sang bảng **Đã hoàn tất** và sửa các link trỏ tới task đó. Task cha (như 25) chỉ chuyển khi mọi task con đã `done` và tiêu chí của nó đạt.
 - Khi quyết định không làm: ghi quyết định và lý do trong file Ticket, rồi `git mv` file hoặc cả thư mục sang `tasks/wontfix/`. Chưa rõ hoặc đang bị chặn thì vẫn ở `tasks/todo/`.
@@ -50,52 +49,9 @@ Kế hoạch phát hành liên repo (Phase, việc của từng repo): `docs/bus
 
 Đề xuất Backend-only về Hàng có sẵn và May đo (bản nháp, chưa phải Ticket): [roadmap.md](./roadmap.md). Map quyết định: [initiatives/product-offerings/](./initiatives/product-offerings/map.md).
 
-### Chưa hoàn tất (`tasks/todo/`)
+### Chưa hoàn tất
 
-| #   | Nhiệm vụ                                                                                                                                 | Trạng thái  | Phụ thuộc                                                                                                                                               |
-| --- | ---------------------------------------------------------------------------------------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 25  | [MVP thương mại end-to-end](./tasks/todo/25-mvp-commerce-end-to-end/spec.md) (nhiệm vụ cha)                                              | todo        | 17-access-admin-api, 24-category-content                                                                                                                |
-| 29  | [Thanh toán online và đối soát](./tasks/todo/29-online-payment/spec.md)                                                                  | in-progress | 28-cod-checkout, 46-migrate-checkout                                                                                                                    |
-| 30  | [Tra cứu và xem đơn Buyer](./tasks/todo/30-buyer-order-access/spec.md)                                                                   | todo        | 28-cod-checkout, 37-customer-identity-profile, 96-link-activation-and-set-password, 98-google-login-links-pending-account                               |
-| 31  | [Huỷ đơn Buyer và hoàn nghĩa vụ](./tasks/todo/31-buyer-cancellation/spec.md)                                                             | todo        | 28-cod-checkout, 29-online-payment                                                                                                                      |
-| 32  | [Vận đơn GHN và đối soát giao hàng](./tasks/todo/32-ghn-fulfillment/spec.md)                                                             | todo        | 28-cod-checkout, 29-online-payment                                                                                                                      |
-| 33  | [Nghiệp vụ Staff xử lý đơn](./tasks/todo/33-staff-order-operations/spec.md)                                                              | todo        | 27-inventory-availability, 41-migrate-inventory, 32-ghn-fulfillment, 17-access-admin-api, 52-after-delivery-rules-design, 53-staff-cod-order-operations |
-| 34  | [Hoàn hàng, Đổi trả và Hoàn tiền](./tasks/todo/34-returns-refunds/spec.md)                                                               | todo        | 29-online-payment, 33-staff-order-operations, 52-after-delivery-rules-design                                                                            |
-| 35  | [Thông báo Email theo vòng đời đơn](./tasks/todo/35-order-notifications/spec.md)                                                         | todo        | 28-cod-checkout, 29-online-payment, 32-ghn-fulfillment, 34-returns-refunds                                                                              |
-| 36  | [Đồng ý dữ liệu, vận hành và báo cáo](./tasks/todo/36-compliance-operations-reporting/spec.md)                                           | todo        | 17-access-admin-api, 28-cod-checkout, 33-staff-order-operations, 34-returns-refunds, 96-link-activation-and-set-password, 101-back-office-customers     |
-| 51  | [Ghi movement khi trừ kho cho đơn hàng](./tasks/todo/51-order-stock-movements/spec.md)                                                   | todo        | 46-migrate-checkout                                                                                                                                     |
-| 53  | [Staff xử lý đơn COD cơ bản](./tasks/todo/53-staff-cod-order-operations/spec.md)                                                         | todo        | 17-access-admin-api, 27-inventory-availability, 28-cod-checkout, 41-migrate-inventory, 51-order-stock-movements                                         |
-| 55  | [Khoá Biến thể theo thứ tự cố định khi sửa Giá khuyến mãi](./tasks/todo/55-ordered-variant-locks/spec.md)                                | todo        | —                                                                                                                                                       |
-| 57  | [Chốt module sở hữu bảng `users`](./tasks/todo/57-users-table-ownership/spec.md)                                                         | todo        | —                                                                                                                                                       |
-| 65  | [Danh sách Tồn kho và lịch sử biến động cho Back-office](./tasks/todo/65-inventory-list-movement-history/spec.md)                        | todo        | 51-order-stock-movements, 58-e2e-ci-gate                                                                                                                |
-| 69  | [Đọc giỏ vãng lai phải gia hạn 30 ngày](./tasks/todo/69-guest-cart-read-extends-ttl/spec.md)                                             | todo        | —                                                                                                                                                       |
-| 70  | [Giỏ từ chối Biến thể của Sản phẩm không đang bán](./tasks/todo/70-cart-rejects-inactive-product/spec.md)                                | todo        | —                                                                                                                                                       |
-| 71  | [Giỏ vãng lai hết hạn trả giỏ trống mới thay vì 409](./tasks/todo/71-expired-guest-cart-session/spec.md)                                 | todo        | —                                                                                                                                                       |
-| 72  | [`itemId` của giỏ không phải UUID trả 404 hoặc 400, không phải 500](./tasks/todo/72-cart-item-id-uuid/spec.md)                           | todo        | —                                                                                                                                                       |
-| 73  | [`variantId`/`countId` của Tồn kho không phải UUID trả 404 hoặc 400, không phải 500](./tasks/todo/73-inventory-id-uuid/spec.md)          | todo        | —                                                                                                                                                       |
-| 74  | [`addressId` không phải UUID trả 404 hoặc 400, không phải 500](./tasks/todo/74-me-address-id-uuid/spec.md)                               | todo        | —                                                                                                                                                       |
-| 76  | [Bỏ index cũ "một ảnh chính cho mỗi Sản phẩm" để mỗi màu có ảnh chính riêng](./tasks/todo/76-drop-one-primary-per-product-index/spec.md) | todo        | —                                                                                                                                                       |
-| 79  | [Loại trang phục, Phom và luật Giới tính](./tasks/todo/79-garment-type-fit-gender/spec.md)                                               | todo        | —                                                                                                                                                       |
-| 80  | [Phương thức bán Hàng có sẵn và May đo, điều kiện đăng bán](./tasks/todo/80-product-offerings-publish-rule/spec.md)                      | todo        | 79-garment-type-fit-gender                                                                                                                              |
-| 81  | [Vải, Kiểu ve, Kiểu cổ](./tasks/todo/81-fabrics-and-style-options/spec.md)                                                               | todo        | 80-product-offerings-publish-rule                                                                                                                       |
-| 82  | [Bảng số đo](./tasks/todo/82-size-charts/spec.md)                                                                                        | todo        | 79-garment-type-fit-gender                                                                                                                              |
-| 83  | [Bộ vest](./tasks/todo/83-suits/spec.md)                                                                                                 | todo        | 80-product-offerings-publish-rule                                                                                                                       |
-| 84  | [Danh sách Storefront cho Phương thức bán](./tasks/todo/84-storefront-offering-listing/spec.md)                                          | todo        | 80-product-offerings-publish-rule                                                                                                                       |
-| 86  | [Đưa `Clock` port vào cho luật dựa trên thời gian](./tasks/todo/86-clock-port/spec.md)                                                   | todo        | —                                                                                                                                                       |
-| 87  | [Checkout khoá giỏ và đóng giỏ sau khi đặt đơn](./tasks/todo/87-checkout-locks-and-closes-cart/spec.md)                                  | todo        | —                                                                                                                                                       |
-| 88  | [Giữ hàng bằng bản ghi `inventory_reservations`, bỏ bộ đếm `reserved_quantity`](./tasks/todo/88-inventory-reservation-rows/spec.md)      | todo        | —                                                                                                                                                       |
-| 89  | [Ghi audit cho mọi thao tác ghi ở back-office](./tasks/todo/89-back-office-audit-logs/spec.md)                                           | todo        | —                                                                                                                                                       |
-| 90  | [Lưu hash của `sessionId` giỏ vãng lai, không lưu nguyên văn](./tasks/todo/90-hash-guest-cart-session/spec.md)                           | todo        | —                                                                                                                                                       |
-| 91  | [Sinh lại Mã đơn khi trùng thay vì làm hỏng request đặt đơn](./tasks/todo/91-retry-order-number-conflict/spec.md)                        | todo        | —                                                                                                                                                       |
-| 92  | [Bỏ `PaymentModule` khỏi `imports` của `CheckoutModule` khi chưa dùng](./tasks/todo/92-checkout-drop-payment-import/spec.md)             | todo        | —                                                                                                                                                       |
-| 94  | [Thay RBAC tuỳ biến bằng hai Vai trò cố định](./tasks/todo/94-two-fixed-roles.md)                                                        | todo        | —                                                                                                                                                       |
-| 95  | [Bỏ khoá Tài khoản sau nhiều lần đăng nhập sai](./tasks/todo/95-drop-login-lockout.md)                                                   | todo        | —                                                                                                                                                       |
-| 96  | [Kích hoạt bằng Link kích hoạt và một endpoint đặt mật khẩu](./tasks/todo/96-link-activation-and-set-password.md)                        | todo        | —                                                                                                                                                       |
-| 97  | [Mời Quản lý shop bằng Lời mời](./tasks/todo/97-staff-invitations.md)                                                                    | todo        | 94-two-fixed-roles, 96-link-activation-and-set-password                                                                                                 |
-| 98  | [Google login kích hoạt Khách hàng Chờ kích hoạt và hỏi đồng ý lần đầu](./tasks/todo/98-google-login-links-pending-account.md)           | todo        | 96-link-activation-and-set-password                                                                                                                     |
-| 99  | [Từ chối sai loại Tài khoản lúc đăng nhập bằng `X-Client-Surface`](./tasks/todo/99-client-surface-header.md)                             | todo        | —                                                                                                                                                       |
-| 100 | [`/me` cho mọi loại Tài khoản và `PUT /me/password`](./tasks/todo/100-me-for-every-account.md)                                           | todo        | 94-two-fixed-roles, 96-link-activation-and-set-password                                                                                                 |
-| 101 | [Xem và khoá Khách hàng ở back-office](./tasks/todo/101-back-office-customers.md)                                                        | todo        | 94-two-fixed-roles, 96-link-activation-and-set-password                                                                                                 |
+Từ workspace#24, Ticket chưa xong của Backend nằm ở `docs/supporting/plan/tasks/todo/` của workspace, frontmatter có `apps: [backend]`: xem [bảng Ticket của workspace](../../../../../docs/supporting/plan/README.md). `tasks/todo/` của Backend không còn Ticket.
 
 ### Đã hoàn tất (`tasks/done/`)
 
@@ -162,12 +118,14 @@ Ghi chú:
 
 - Nhiệm vụ 17 hoàn tất qua hai PR: #83 hợp nhất phần API RBAC, #115 hợp nhất closure tài liệu và guard CLI ngăn tạo Admin thứ hai active.
 - Nhiệm vụ 24 hoàn tất phần BE: ticket 01–03 về locale, backfill và biên tập bản dịch (PR #98, closure tài liệu #116). Danh sách ticket nằm trong [issues của nhiệm vụ](./tasks/done/24-category-content/issues/README.md). Phần cập nhật CMS/cửa hàng và triển khai chuyển đổi dữ liệu/bản dịch cần kế hoạch riêng, chưa tính vào nhiệm vụ này.
-- Nhiệm vụ 25 là nhiệm vụ cha/điều phối của 26–37, không có PR triển khai riêng. Chỉ chuyển sang `tasks/done/` khi 26–37 đã `done` và kiểm thử end-to-end tổng thể trong spec đã đạt.
+- Nhiệm vụ 25 là nhiệm vụ cha/điều phối của các nhiệm vụ 26–37 cũ, không có PR triển khai riêng. Chỉ chuyển sang `tasks/done/` khi mọi Ticket trong `blocked-by` của nó đã `done` và kiểm thử end-to-end tổng thể trong spec đã đạt.
 - Nhiệm vụ 28 là một vertical slice độc lập: quote nhận danh sách dòng trực tiếp; tích hợp Cart (26), GHN (32) và cấu hình vận hành là phần mở rộng.
 
 ## Thứ tự thực hiện
 
 Cập nhật ngày 2026-12-02. Thứ tự giữa bốn repo, các đợt (wave) và điểm chờ repo khác nằm ở mục "Execution plan" của `docs/business-implementation/roadmap.md` trong workspace. Phase của từng nhiệm vụ do bảng Work breakdown trong `docs/business-implementation/phases/` của workspace quyết định. Trạng thái chỉ ghi trong `spec.md`. Agent chạy song song tối đa năm worktree.
+
+Từ workspace#24, Ticket chưa xong nằm ở `docs/supporting/plan/tasks/todo/` của workspace và mang số mới (dòng `Trước đây: be-demo#NN` trong Ticket giữ số cũ). Trong mục này, số có link `tasks/done/` là số cũ của Backend, các số còn lại là số ở workspace.
 
 **Phase 0 (Foundation): Backend xong nền móng rồi mới làm tính năng.**
 
@@ -178,22 +136,22 @@ Cập nhật ngày 2026-12-02. Thứ tự giữa bốn repo, các đợt (wave) 
    - [67 `agents:check` trên Windows](./tasks/done/67-agents-check-windows/spec.md) và [68 chặn contract đổi do nâng dependency](./tasks/done/68-contract-change-from-dependency/spec.md).
 2. **Đợt 2:**
    - Sau 58: [59 Giỏ hàng](./tasks/done/59-cart-e2e/spec.md), [60 Giá khuyến mãi và Voucher](./tasks/done/60-sale-price-voucher-e2e/spec.md), [61 Tồn kho](./tasks/done/61-inventory-http-e2e/spec.md), [62 Định danh](./tasks/done/62-identity-e2e-gaps/spec.md), [63 checkout đồng thời](./tasks/done/63-checkout-concurrency-e2e/spec.md), [64 ảnh Product](./tasks/done/64-product-image-presign-e2e/spec.md); thứ tự bất kỳ, song song được.
-   - [57 module sở hữu bảng `users`](./tasks/todo/57-users-table-ownership/spec.md): chờ người dùng chọn phương án ở map `phase-0-decisions` (ticket 05) của workspace, rồi chuyển code theo ADR.
-3. **Ngoại lệ:** 29 (thanh toán online) đang làm thì làm tiếp.
+   - [39 module sở hữu bảng `users`](../../../../../docs/supporting/plan/tasks/todo/39-users-table-ownership.md): chờ người dùng chọn phương án ở map `phase-0-decisions` (ticket 05) của workspace, rồi chuyển code theo ADR.
+3. **Ngoại lệ:** [26 thanh toán online](../../../../../docs/supporting/plan/tasks/todo/26-online-payment.md) làm tiếp: phần 01 đã merge (be-demo#156), còn [27](../../../../../docs/supporting/plan/tasks/todo/27-online-checkout-settlement.md) rồi [28](../../../../../docs/supporting/plan/tasks/todo/28-reconciliation-expiry.md).
 
-**Phase 1:** [51 movement khi trừ kho](./tasks/todo/51-order-stock-movements/spec.md), [55 khóa Variant theo thứ tự id](./tasks/todo/55-ordered-variant-locks/spec.md).
+**Phase 1:** [36 movement khi trừ kho](../../../../../docs/supporting/plan/tasks/todo/36-order-stock-movements.md), [38 khóa Variant theo thứ tự id](../../../../../docs/supporting/plan/tasks/todo/38-ordered-variant-locks.md).
 
-**Phase 2:** [30 tra cứu và xem đơn Buyer](./tasks/todo/30-buyer-order-access/spec.md); [53 Staff xử lý đơn COD](./tasks/todo/53-staff-cod-order-operations/spec.md) sau 51; [65 danh sách tồn kho và sổ biến động](./tasks/todo/65-inventory-list-movement-history/spec.md) sau 51 và 58.
+**Phase 2:** [29 tra cứu và xem đơn Buyer](../../../../../docs/supporting/plan/tasks/todo/29-buyer-order-access.md); [37 Staff xử lý đơn COD](../../../../../docs/supporting/plan/tasks/todo/37-staff-cod-order-operations.md) sau 36; [40 danh sách tồn kho và sổ biến động](../../../../../docs/supporting/plan/tasks/todo/40-inventory-list-movement-history.md) sau 36 và be-demo#58 (đã xong).
 
-**Phase 2, Hàng có sẵn và May đo** ([map quyết định](./initiatives/product-offerings/map.md)): [79](./tasks/todo/79-garment-type-fit-gender/spec.md) → [80](./tasks/todo/80-product-offerings-publish-rule/spec.md) (Breaking Change; CMS và Storefront nâng Contract Version sau khi nó phát hành) → song song [81](./tasks/todo/81-fabrics-and-style-options/spec.md), [83](./tasks/todo/83-suits/spec.md), [84](./tasks/todo/84-storefront-offering-listing/spec.md); [82](./tasks/todo/82-size-charts/spec.md) làm được ngay sau 79, khi đã chốt cột số đo.
+**Phase 2, Hàng có sẵn và May đo** ([map quyết định](./initiatives/product-offerings/map.md)): [48](../../../../../docs/supporting/plan/tasks/todo/48-garment-type-fit-gender.md) → [49](../../../../../docs/supporting/plan/tasks/todo/49-product-offerings-publish-rule.md) (Breaking Change; CMS và Storefront nâng Contract Version sau khi nó phát hành) → song song [50](../../../../../docs/supporting/plan/tasks/todo/50-fabrics-and-style-options.md), [52](../../../../../docs/supporting/plan/tasks/todo/52-suits.md), [53](../../../../../docs/supporting/plan/tasks/todo/53-storefront-offering-listing.md); [51](../../../../../docs/supporting/plan/tasks/todo/51-size-charts.md) làm được ngay sau 48, khi đã chốt cột số đo.
 
 **Phase 2, Định danh theo ADR 0022** ([ADR 0022](../../canonical/adr/0022-two-fixed-roles-and-link-based-activation.md), quyết định 2026-12-07):
 
-1. Song song: [94](./tasks/todo/94-two-fixed-roles.md), [95](./tasks/todo/95-drop-login-lockout.md), [96](./tasks/todo/96-link-activation-and-set-password.md), [99](./tasks/todo/99-client-surface-header.md).
-2. Sau 94 và 96: [97](./tasks/todo/97-staff-invitations.md), [98](./tasks/todo/98-google-login-links-pending-account.md) (chỉ cần 96), [100](./tasks/todo/100-me-for-every-account.md) (chỉ cần 94), [101](./tasks/todo/101-back-office-customers.md).
-3. 94, 96–100 là Breaking Change. Merge liên tiếp; CMS và Storefront để mở PR bump minor tới khi Ticket breaking cuối cùng merge rồi sửa một lần trên đó. 101 chỉ thêm route. Màn hình ở CMS 12–16 và Storefront 50, 81, 82.
+1. Song song: [61](../../../../../docs/supporting/plan/tasks/todo/61-two-fixed-roles.md), [62](../../../../../docs/supporting/plan/tasks/todo/62-drop-login-lockout.md), [63](../../../../../docs/supporting/plan/tasks/todo/63-link-activation-and-set-password.md), [66](../../../../../docs/supporting/plan/tasks/todo/66-client-surface-header.md).
+2. Sau 61 và 63: [64](../../../../../docs/supporting/plan/tasks/todo/64-staff-invitations.md), [65](../../../../../docs/supporting/plan/tasks/todo/65-google-login-links-pending-account.md) (chỉ cần 63), [67](../../../../../docs/supporting/plan/tasks/todo/67-me-for-every-account.md) (chỉ cần 61), [68](../../../../../docs/supporting/plan/tasks/todo/68-back-office-customers.md).
+3. 61, 63–67 là Breaking Change. Merge liên tiếp; CMS và Storefront để mở PR bump minor tới khi Ticket breaking cuối cùng merge rồi sửa một lần trên đó. 68 chỉ thêm route. Màn hình ở 87–91 (CMS) và 94, 109, 110 (Storefront).
 
-**Phase 3–5:** 29, 31–36 theo `blocked-by` và Phase của workspace. 25 đóng sau cùng, khi 26–37 đã `done` và kiểm thử end-to-end tổng thể đạt.
+**Phase 3–5:** 26–28, 30–35 theo `blocked-by` và Phase của workspace. 25 đóng sau cùng, khi mọi Ticket trong `blocked-by` của nó đã `done` và kiểm thử end-to-end tổng thể đạt.
 
 ### Không làm (`tasks/wontfix/`)
 

@@ -14,7 +14,7 @@ allow-test-changes: false
 
 Branch: `feature/74-vest-asset-brief`
 
-Part of: [Kế hoạch 3D atelier](../../../initiatives/atelier-home-3d/map.md), bước 3 của mục "Khoảng trống và thứ tự bước tiếp theo". Chặn [ticket 75](../../todo/75-pdp-3d-designer-fabric/spec.md) và [ticket 71](../../todo/71-home-3d-model-figure/spec.md).
+Part of: [Kế hoạch 3D atelier](../../../initiatives/atelier-home-3d/map.md), bước 3 của mục "Khoảng trống và thứ tự bước tiếp theo". Chặn [workspace#106](../../../../../../../../docs/supporting/plan/tasks/todo/106-pdp-3d-designer-fabric.md) và [workspace#105](../../../../../../../../docs/supporting/plan/tasks/todo/105-home-3d-model-figure.md).
 
 ## Problem Statement
 

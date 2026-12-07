@@ -32,9 +32,10 @@ Rolling plan: rows marked `NEW` get a Ticket in the owning repo before Phase 5 s
 | P5-DEP-CMS | Deploy | CMS | Production build, environment, API origin, smoke tests | NEW |  | — |
 | P5-DEP-SF | Deploy | Storefront | Production domain, HTTPS, cookies, locale, SEO, browser journeys | NEW |  | — |
 | P5-E2E-LOAD | E2E | Workspace | Load and correctness run on staging against the approved thresholds | NEW |  | — |
-| P5-UI-CMS-UI14 | UI | CMS | UI hardening: motion policy | [cms#01/14][cms-01-14] | yes | — |
-| P5-UI-CMS-UI15 | UI | CMS | UI hardening: command palette | [cms#01/15][cms-01-15] | yes | — |
-| P5-DEPS-SF | Dependencies | Storefront | Major upgrades closed out of Dependabot: four GitHub Actions, Vitest 5, `@hookform/resolvers` 7 (ADR 0006) | [storefront#57][sf-57] |  | — |
+| P5-UI-CMS-UI14 | UI | CMS | UI hardening: motion policy | [workspace#77][cms-01-14] | yes | — |
+| P5-UI-CMS-UI15 | UI | CMS | UI hardening: command palette | [workspace#78][cms-01-15] | yes | — |
+| P5-UI-CMS | UI | CMS | UI hardening parent Ticket (cms#01): closes when workspace#70–78 are done | [workspace#69][ws-69] | yes | — |
+| P5-DEPS-SF | Dependencies | Storefront | Major upgrades closed out of Dependabot: four GitHub Actions, Vitest 5, `@hookform/resolvers` 7 (ADR 0006) | [workspace#98][sf-57] |  | — |
 
 ## Backend checklist
 
@@ -88,6 +89,7 @@ Every gate names one person (First Last) and a date. As of 2026-12-01 no person 
 | Business/Operations | Business and policy content, Ministry of Industry and Trade website notification | Phase 5 starts | _unassigned_ | — |
 | Engineering/Release | AWS, secrets, deploy/migration/rollback, backup/restore, monitoring, email/workers, E2E and approved load/correctness thresholds | Go-live | _unassigned_ | — |
 
-[cms-01-14]: ../../../../apps/cms/docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/14-motion-policy.md
-[cms-01-15]: ../../../../apps/cms/docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/15-command-palette.md
-[sf-57]: ../../../../apps/storefront/docs/supporting/plan/tasks/todo/57-major-dependency-upgrades/spec.md
+[cms-01-14]: ../../plan/tasks/todo/77-motion-policy.md
+[cms-01-15]: ../../plan/tasks/todo/78-command-palette.md
+[ws-69]: ../../plan/tasks/todo/69-ui-ux-hardening.md
+[sf-57]: ../../plan/tasks/todo/98-major-dependency-upgrades.md

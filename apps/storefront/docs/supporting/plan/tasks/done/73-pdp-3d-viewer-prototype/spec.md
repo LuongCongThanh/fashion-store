@@ -14,7 +14,7 @@ allow-test-changes: false
 
 Branch: `docs/73-pdp-3d-viewer-prototype` (report, metric, docs); code thử ở `chore/73-pdp-3d-viewer-prototype-code`, không merge.
 
-Part of: [Kế hoạch trang chủ 3D atelier](../../../initiatives/atelier-home-3d/map.md), bước 2 của mục "Khoảng trống và thứ tự bước tiếp theo". Chặn [ticket 71](../../todo/71-home-3d-model-figure/spec.md).
+Part of: [Kế hoạch trang chủ 3D atelier](../../../initiatives/atelier-home-3d/map.md), bước 2 của mục "Khoảng trống và thứ tự bước tiếp theo". Chặn [workspace#105](../../../../../../../../docs/supporting/plan/tasks/todo/105-home-3d-model-figure.md).
 
 ## Problem Statement
 

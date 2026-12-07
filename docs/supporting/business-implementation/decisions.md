@@ -11,7 +11,7 @@ Phase 0 decisions (Tier 1 contract gaps, `users` table owner, Release Gate perso
 | Return model and after-delivery design ([be-demo#52][be-52]) | Rules decided 2026-11-29; one schema choice open | Drop `return_shipping_paid_by`: derivable from `reason` (BR-RET-06) | be-demo#33, #34, storefront#06 |
 | PDP availability UX | No stock on a Variant in the catalog; J0 expects an out-of-stock label | Disable purchase when the Backend says unavailable; show a label without exact quantity | J0, F04, F08 |
 | Refresh cookie scope | `Path=/api/v1/auth; SameSite=Strict`: server-rendered Storefront pages cannot see the session | Keep; the Storefront loads account and checkout data in the browser (storefront#50) | SSR of account pages |
-| `onShelfQuantity` and the inventory → catalog boundary ([be-demo#65][be-65]) | Backend meaning differs from the glossary; inventory may not call catalog | Decide in be-demo#65 before code | F10 |
+| `onShelfQuantity` and the inventory → catalog boundary ([workspace#40][be-65]) | Backend meaning differs from the glossary; inventory may not call catalog | Decide in be-demo#65 before code | F10 |
 | Wishlist story and Phase (F23) | Not hidden; no story, no endpoint | Write the story, then give it a Phase before go-live | Go-live |
 | P2 reporting exception (US-1003) | P2 stays in the MVP unless approved | Complete it, or approve an exception with owner, risk and mitigation | MVP scope |
 
@@ -22,7 +22,7 @@ Phase 0 decisions (Tier 1 contract gaps, `users` table owner, Release Gate perso
 | Date | Decision | Holds |
 |---|---|---|
 | 2026-11-19 | Category visibility, management and auto-translation behaviour (category-e2e 04, 05, 07) | yes |
-| 2026-11-30 | Staff COD orders split from be-demo#33 into [be-demo#53][be-53] | yes |
+| 2026-11-30 | Staff COD orders split from be-demo#33 into [workspace#37][be-53] | yes |
 | 2026-12-01 | P2 is part of the MVP; a P2 story is dropped only through an approved exception ([user stories][stories], be-demo PR #164) | yes |
 | 2026-12-01 | Admin Settings move to Phase 4, with their API in be-demo#36 | yes |
 | 2026-12-01 | J1 checks the order email only once be-demo#35 ships (Phase 4) | yes |
@@ -57,8 +57,8 @@ Phase 0 decisions (Tier 1 contract gaps, `users` table owner, Release Gate perso
 | 2026-12-07 | Identity follows be-demo ADR 0022: two fixed Roles, activation link and Staff Invitation, no login lockout, back office locks Customers. New Work Items in Phase 2: be-demo#94–101, cms#12–16, storefront#81–82; be-demo#54 is `wontfix` | yes |
 
 [be-52]: ../../../apps/backend/docs/supporting/plan/tasks/done/52-after-delivery-rules-design/spec.md
-[be-53]: ../../../apps/backend/docs/supporting/plan/tasks/todo/53-staff-cod-order-operations/spec.md
-[be-65]: ../../../apps/backend/docs/supporting/plan/tasks/todo/65-inventory-list-movement-history/spec.md
+[be-53]: ../plan/tasks/todo/37-staff-cod-order-operations.md
+[be-65]: ../plan/tasks/todo/40-inventory-list-movement-history.md
 [cms-05-07]: ../../../apps/cms/docs/supporting/plan/tasks/done/05-three-repo-restructure/issues/07-tier1-contract-needs.md
-[cms-01-07]: ../../../apps/cms/docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/07-product-list-reference.md
+[cms-01-07]: ../plan/tasks/todo/70-product-list-reference.md
 [stories]: ../../../apps/backend/docs/canonical/business/03-user-stories.md

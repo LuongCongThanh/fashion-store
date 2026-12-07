@@ -15,7 +15,8 @@ const APP_FOLDERS = ['apps'];
 const ROOT_FILES = ['README.md', 'GLOSSARY.md', 'AGENTS.md'];
 
 // Replaces code fences and inline code with spaces, keeping line numbers.
-export function stripCode(text) {
+// `inline: false` keeps inline code: a heading anchor is built from its text.
+export function stripCode(text, { inline = true } = {}) {
   const lines = text.replaceAll('\r\n', '\n').split('\n');
   let fence = null;
   return lines
@@ -29,7 +30,7 @@ export function stripCode(text) {
         fence = open[1];
         return '';
       }
-      return line.replace(/(`+)[\s\S]*?\1/g, (m) => ' '.repeat(m.length));
+      return inline ? line.replace(/(`+)[\s\S]*?\1/g, (m) => ' '.repeat(m.length)) : line;
     })
     .join('\n');
 }
@@ -52,7 +53,7 @@ export function slug(heading) {
 export function anchors(text) {
   const result = new Set();
   const seen = new Map();
-  for (const line of stripCode(text).split('\n')) {
+  for (const line of stripCode(text, { inline: false }).split('\n')) {
     const h = line.match(/^\s{0,3}#{1,6}\s+(.+?)\s*#*\s*$/);
     if (h) {
       const base = slug(h[1]);

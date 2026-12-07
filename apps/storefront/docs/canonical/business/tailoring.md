@@ -74,7 +74,7 @@ Chốt 2026-12-05 từ [khảo sát kiểu vest](../../supporting/research/ateli
 - CTA "Yêu cầu tư vấn may đo" nhận Tên, Số điện thoại, Ghi chú, kèm mẫu và lựa chọn. Cửa hàng gọi lại thống nhất lịch; web không cho chọn ngày giờ.
 - Form có ô đồng ý riêng về việc dùng số điện thoại để liên hệ; thời hạn lưu do Backend quyết định.
 - Danh sách tuỳ chọn lấy từ CMS/Backend theo [API Contract flow](../../agents/workspace.md). Gửi Màu minh họa trong form cần chốt riêng luồng và API.
-- Triển khai trên trang chủ: [ticket 70](../../supporting/plan/tasks/todo/70-tailoring-consultation-form/spec.md).
+- Triển khai trên trang chủ: [workspace#104](../../../../../docs/supporting/plan/tasks/todo/104-tailoring-consultation-form.md).
 
 ## Chờ cửa hàng
 

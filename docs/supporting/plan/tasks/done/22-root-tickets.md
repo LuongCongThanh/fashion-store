@@ -11,7 +11,7 @@ Một phần của [workspace#18](../todo/18-monorepo-cleanup.md) (bước 4 c�
 
 ## Yêu cầu
 
-Ngày 2026-12-07 người dùng chọn tách việc chuyển Ticket thành hai PR: Ticket này làm công cụ, [workspace#24](../todo/24-move-app-tickets.md) chuyển Ticket.
+Ngày 2026-12-07 người dùng chọn tách việc chuyển Ticket thành hai PR: Ticket này làm công cụ, [workspace#24](../done/24-move-app-tickets.md) chuyển Ticket.
 
 Phạm vi:
 
