@@ -54,6 +54,7 @@ Phase 0 decisions (Tier 1 contract gaps, `users` table owner, Release Gate perso
 | 2026-12-01 | Consumers pin the latest Contract Version when their Ticket starts (`openapi-v0.8.0` today, straight from `v0.7.0`); plans name no fixed number. A dependency update that changes `openapi.json` fails CI (be-demo#68) ([decision](../plan/initiatives/phase-0-decisions/issues/01-consumer-contract-pin.md)) | yes |
 | 2026-12-02 | Dependabot version updates run once a month, one grouped PR per ecosystem for minor and patch updates, from one shared config ([ADR 0006](../../canonical/adr/0006-dependabot-security-first.md)) | yes |
 | 2026-12-05 | Products sold Ready-to-wear, Bespoke or both (be-demo ADR 0019, 0020) join Phase 2 as F24 (Staff authoring) and F25 (Shopper); the Bespoke consultation request stays in its own map | yes |
+| 2026-12-07 | Identity follows be-demo ADR 0022: two fixed Roles, activation link and Staff Invitation, no login lockout, back office locks Customers. New Work Items in Phase 2: be-demo#94–101, cms#12–16, storefront#81–82; be-demo#54 is `wontfix` | yes |
 
 [be-52]: ../../../be-demo/docs/supporting/plan/tasks/done/52-after-delivery-rules-design/spec.md
 [be-53]: ../../../be-demo/docs/supporting/plan/tasks/todo/53-staff-cod-order-operations/spec.md
