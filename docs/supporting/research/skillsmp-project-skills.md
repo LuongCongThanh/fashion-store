@@ -157,7 +157,7 @@ nguồn, mở một phiên mới và yêu cầu dùng skill cụ thể trong m�
 Xem [Ticket flow](../../../shared/agents/ticket-flow.md),
 [API Contract flow](../../../shared/agents/workspace.md),
 [Git flow](../../../shared/agents/git-flow.md) và
-[chiến lược kiểm thử](../../testing/README.md).
+[chiến lược kiểm thử](../../canonical/testing/README.md).
 
 Ví dụ yêu cầu thử sau khi đã có Ticket: “Dùng `writing-plans` của
 Superpowers để lập các bước cho Ticket xác nhận đơn COD. Dựa trên
