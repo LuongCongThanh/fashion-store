@@ -107,6 +107,11 @@ What counts as a foundation, and the two exceptions to "foundation first" (be-de
 | P0-MONO-PNPM | Foundation | Workspace | One pnpm workspace and lockfile; Backend and CMS off npm (ADR 0009 step 2) | [workspace#16][ws-16] |  | — |
 | P0-MONO-NX | Foundation | Workspace | Nx, shared `packages/api-contract`, `nx affected` CI, `e2e` as an Nx project (ADR 0009 step 3) | [workspace#17][ws-17] |  | — |
 | P0-MONO-CLEANUP | Foundation | Workspace | Remove sync, mani, Contract Version tooling; flows rewritten for one repo; old repos archived (ADR 0009 step 4) | [workspace#18][ws-18] |  | — |
+| P0-MONO-GIT | Foundation | Workspace | Shared Git tooling (policy, PR checks, Dependabot) at the root; sync removed (ADR 0009 step 4) | [workspace#19][ws-19] |  | — |
+| P0-MONO-CONTRACT | Foundation | Workspace | Contract Version workflows and scripts removed; leftover app `.github` files merged into the root (ADR 0009 step 4) | [workspace#20][ws-20] |  | — |
+| P0-MONO-SKILLS | Foundation | Workspace | Shared skills installed once at the root; app agent tooling works in the monorepo (ADR 0009 step 4) | [workspace#21][ws-21] |  | — |
+| P0-MONO-TICKETS | Foundation | Workspace | Open app Tickets moved to the root with new numbers and one status set (ADR 0009 step 4) | [workspace#22][ws-22] |  | — |
+| P0-MONO-FLOWS | Foundation | Workspace | Agent flows, AGENTS.md, GLOSSARY and ADR notes rewritten for one repo; `shared/` removed (ADR 0009 step 4) | [workspace#23][ws-23] |  | — |
 | P0-DOC-BE | Foundation | Backend | ADRs in the shared format with implementation status; canonical docs that contradict the code fixed or marked not implemented | [be-demo#85][be-85] |  | — |
 | P0-CLK-BE | Foundation | Backend | `Clock` port for time-based rules (ADR 0016) | [be-demo#86][be-86] |  | — |
 | P0-CHK-BE-87 | Checkout | Backend | Checkout locks the cart and sets `CHECKED_OUT` after the order (ADR 0009; found by be-demo#85) | [be-demo#87][be-87] |  | F09 |
@@ -260,6 +265,11 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 [ws-16]: ../../plan/tasks/done/16-monorepo-pnpm-workspace.md
 [ws-17]: ../../plan/tasks/done/17-monorepo-nx-api-contract.md
 [ws-18]: ../../plan/tasks/todo/18-monorepo-cleanup.md
+[ws-19]: ../../plan/tasks/todo/19-root-git-tooling.md
+[ws-20]: ../../plan/tasks/todo/20-remove-contract-version.md
+[ws-21]: ../../plan/tasks/todo/21-root-skills.md
+[ws-22]: ../../plan/tasks/todo/22-root-tickets.md
+[ws-23]: ../../plan/tasks/todo/23-one-repo-flows.md
 [be-85]: ../../../../apps/backend/docs/supporting/plan/tasks/done/85-docs-normalization/spec.md
 [be-86]: ../../../../apps/backend/docs/supporting/plan/tasks/todo/86-clock-port/spec.md
 [be-87]: ../../../../apps/backend/docs/supporting/plan/tasks/todo/87-checkout-locks-and-closes-cart/spec.md
