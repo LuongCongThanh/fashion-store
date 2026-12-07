@@ -88,6 +88,7 @@ What counts as a foundation, and the two exceptions to "foundation first" (be-de
 | P0-FND-SF-BACKEND | Foundation | Storefront | Backend code placed by who uses it (ADR 0004): `src/shared/api/` for what several routes use, route `_lib` for one route, MSW in `src/testing/msw/`; no `src/integrations` or `src/layouts`; before 50–53 | [storefront#65][sf-65] |  | — |
 | P0-FND-WS-AUDIT | Foundation | Workspace | Tests for `scripts/audit.mjs`, on Linux and Windows | [workspace#02][ws-02] |  | — |
 | P0-FND-WS-SYNC | Foundation | Workspace | Open sync PRs when `shared/` changes; one source for required checks; alert on red scheduled runs | [workspace#03][ws-03] |  | — |
+| P0-SKL-WS | Foundation | Workspace | `sync.sh` lists the shared skill folders in every repository's `.prettierignore` (Storefront ADR 0002) | [workspace#09][ws-09] |  | — |
 | P0-FND-WS-AGENTDOCS | Foundation | Workspace | Shared Ticket conventions, PR draft and stacked-PR rules, CI job table | [workspace#04][ws-04] |  | — |
 | P0-FND-WS-DOCS | Foundation | Workspace | Local `docs:check` for the workspace | [workspace#05][ws-05] |  | — |
 | P0-FND-WS-DOCTOR | Foundation | Workspace | `scripts/doctor` checks the developer machine | [workspace#06][ws-06] |  | — |
@@ -237,6 +238,7 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 [ws-06]: ../../plan/tasks/done/06-doctor/spec.md
 [ws-07]: ../../plan/tasks/done/07-docs-normalization/spec.md
 [ws-08]: ../../plan/tasks/todo/08-docs-canonical-supporting-move/spec.md
+[ws-09]: ../../plan/tasks/done/09-prettierignore-shared-skills/spec.md
 [ws-10]: ../../plan/tasks/todo/10-business-implementation-vietnamese/spec.md
 [be-85]: ../../../be-demo/docs/supporting/plan/tasks/done/85-docs-normalization/spec.md
 [be-86]: ../../../be-demo/docs/supporting/plan/tasks/todo/86-clock-port/spec.md
