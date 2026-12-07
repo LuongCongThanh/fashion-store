@@ -19,7 +19,6 @@ pnpm run dev                  # http://localhost:3001, cần Backend ở cổng 
 | `pnpm test` / `pnpm run test:coverage`                    | Unit + component test (Vitest)                        |
 | `pnpm run test:e2e`                                      | E2E (Playwright)                                      |
 | `pnpm run lint` / `pnpm run format` / `pnpm run typecheck` | Kiểm tra code                                         |
-| `pnpm run gen:api`                                       | Sinh kiểu API từ tag OpenAPI của BE (`OPENAPI_URL`)   |
 | `pnpm run knip` / `pnpm run analyze`                      | Tìm code thừa / xem kích thước bundle                 |
 
 ## Tài liệu

@@ -1,4 +1,6 @@
-# Backend CI, moved from its own repository (ADR 0009, workspace#15). Runs when apps/backend/ or the root pnpm workspace files (package.json, pnpm-lock.yaml, pnpm-workspace.yaml) change.
+# Backend checks that are not Nx targets: agent config (also on Windows), e2e against Postgres and Redis,
+# the OpenAPI drift and dependency-contract guards, Markdown links and the Docker image. Lint, typecheck,
+# unit tests and the build run in ci.yml through `nx affected` (workspace#17).
 name: CI Backend
 
 on:
@@ -62,48 +64,6 @@ jobs:
       # Task 78: the specs that spawn tools or resolve paths, the ones that broke only on Windows.
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec vitest run scripts/oxlint-boundaries/boundaries.spec.ts scripts/hooks/hook-parity.spec.ts
-
-  lint:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: apps/backend/.nvmrc
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm run lint
-      - run: pnpm run lint:boundaries:check
-
-  typecheck:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: apps/backend/.nvmrc
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm run prisma:generate
-      - run: pnpm run typecheck
-
-  unit-test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: apps/backend/.nvmrc
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm run prisma:generate
-      - run: pnpm run test:cov
 
   e2e-test:
     runs-on: ubuntu-latest
@@ -223,18 +183,9 @@ jobs:
           args: --offline --no-progress --include-fragments './apps/backend/**/*.md' --exclude-path node_modules
           fail: true
 
-  build:
+  # The Dockerfile installs, generates Prisma and builds by itself.
+  docker:
     runs-on: ubuntu-latest
-    needs: [lint, typecheck, unit-test, e2e-test]
     steps:
       - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: apps/backend/.nvmrc
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm run prisma:generate
-      - run: pnpm run build
       - run: docker build -f Dockerfile -t nestjs-demo:ci ../..

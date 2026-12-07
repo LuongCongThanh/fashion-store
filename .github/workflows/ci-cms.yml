@@ -1,4 +1,5 @@
-# CMS CI, moved from its own repository (ADR 0009, workspace#15). Runs when apps/cms/ or the root pnpm workspace files (package.json, pnpm-lock.yaml, pnpm-workspace.yaml) change.
+# CMS checks that are not Nx targets: the Playwright suite, knip and dependency review. Lint, format,
+# docs, typecheck, unit tests and the build run in ci.yml through `nx affected` (workspace#17).
 name: CI CMS
 
 on:
@@ -6,6 +7,8 @@ on:
     paths:
       - 'apps/cms/**'
       - '.github/workflows/ci-cms.yml'
+      - 'packages/api-contract/**'
+      - 'apps/backend/docs/openapi/openapi.json'
       - 'package.json'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
@@ -14,6 +17,8 @@ on:
     paths:
       - 'apps/cms/**'
       - '.github/workflows/ci-cms.yml'
+      - 'packages/api-contract/**'
+      - 'apps/backend/docs/openapi/openapi.json'
       - 'package.json'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
@@ -27,74 +32,6 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  lint:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: apps/cms/.nvmrc
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm run lint
-      - run: pnpm run format:check
-      - run: pnpm run docs:check
-
-  typecheck:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: apps/cms/.nvmrc
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm run typecheck
-
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: apps/cms/.nvmrc
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm run test:coverage
-
-  # api.generated.ts phải khớp hợp đồng OpenAPI của tag pin trong .env.development (OPENAPI_URL).
-  openapi-contract:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: apps/cms/.nvmrc
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm run gen:api
-      - run: git diff --exit-code src/shared/api/generated/api.generated.ts
-
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: apps/cms/.nvmrc
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm run build
 
   e2e:
     runs-on: ubuntu-latest

@@ -13,7 +13,7 @@
 | commitlint          | Kiểm tra commit           | `@commitlint/cli`, `@commitlint/config-conventional`                                                                                                                    |
 | vue-tsc             | Typecheck                 | `vue-tsc`                                                                                                                                                               |
 | Vitest / Playwright | Test                      | `vitest`, `@vue/test-utils`, `jsdom`, `@vitest/coverage-v8`, `axios-mock-adapter`, `@playwright/test` ([§I](../testing/runtime.md))                                                |
-| openapi-typescript  | Sinh type API             | `pnpm run gen:api` (`scripts/GenApi.ts`)                                                                                                                                 |
+| openapi-typescript  | Sinh type API             | Trong package `@fashion-store/api-contract` của workspace; CMS không còn generator                                                                                                                                 |
 
 npm scripts:
 

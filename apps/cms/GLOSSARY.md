@@ -12,6 +12,6 @@ Thuật ngữ **kỹ thuật** của app CMS. Nghĩa nghiệp vụ (Product, Var
 | **Refresh cookie** | Cookie `HttpOnly` do Backend sở hữu, dùng để đổi lấy Access token ở endpoint refresh. Frontend không đọc được và không gửi nó trong body JSON. |
 | **Expired session** | Backend từ chối refresh token (401): người dùng phải đăng nhập lại. Không nhầm với Connection loss. |
 | **Connection loss** | Không gọi được Backend hoặc Backend trả lỗi (mạng, timeout, 5xx). Session được giữ; người dùng thử lại. Không phải Expired session. |
-| **Generated API** | `api.generated.ts` (trong `shared/api/generated/`, ADR 0005), sinh từ định nghĩa OpenAPI của Backend bằng `pnpm run gen:api`; không sửa tay. DTO chỉ được import trong `shared/api/` và code gọi Backend (endpoint, mapper); mapper là nơi duy nhất chuyển DTO → model, và type đi theo owner (ADR 0003). Tài liệu migration phải dùng đúng tên này, không dùng "generated contract". |
+| **Generated API** | `api.generated.ts` (trong `shared/api/generated/`, ADR 0005), re-export type của package `@fashion-store/api-contract` của workspace, sinh từ định nghĩa OpenAPI của Backend (workspace ADR 0009); không sửa tay. DTO chỉ được import trong `shared/api/` và code gọi Backend (endpoint, mapper); mapper là nơi duy nhất chuyển DTO → model, và type đi theo owner (ADR 0003). Tài liệu migration phải dùng đúng tên này, không dùng "generated contract". |
 
 Đã bỏ (không còn trong phạm vi): Store, StoreScope, `X-Store-Id`, Promotion và Coupon (dùng **Voucher**), User và Staff user (dùng **Internal account**), Content Page.

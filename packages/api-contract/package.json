@@ -1,0 +1,41 @@
+{
+  "name": "@fashion-store/api-contract",
+  "version": "0.0.0",
+  "private": true,
+  "description": "TypeScript types of the Backend API Contract, generated from apps/backend/docs/openapi/openapi.json (ADR 0009).",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepare": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "openapi-typescript": "7.13.0"
+  },
+  "nx": {
+    "name": "api-contract",
+    "implicitDependencies": [
+      "openapi"
+    ],
+    "targets": {
+      "build": {
+        "inputs": [
+          "{projectRoot}/scripts/**/*",
+          "{projectRoot}/package.json",
+          "{workspaceRoot}/apps/backend/docs/openapi/openapi.json"
+        ],
+        "outputs": [
+          "{projectRoot}/dist"
+        ]
+      }
+    }
+  }
+}
