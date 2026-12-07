@@ -1,9 +1,9 @@
 ---
-status: accepted
+status: superseded
 date: 2026-11-24
 implementation: done
 supersedes: []
-superseded-by: []
+superseded-by: [0009]
 ---
 
 # Version the API Contract automatically and let each consumer pull it in

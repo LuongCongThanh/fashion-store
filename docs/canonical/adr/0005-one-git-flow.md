@@ -3,7 +3,7 @@ status: accepted
 date: 2026-12-01
 implementation: done
 supersedes: [0001]
-superseded-by: []
+superseded-by: [0009]
 ---
 
 # One Git flow for every repository, modelled on the Backend

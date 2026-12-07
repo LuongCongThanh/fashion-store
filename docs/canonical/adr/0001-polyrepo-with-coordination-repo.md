@@ -1,9 +1,9 @@
 ---
-status: accepted
+status: superseded
 date: 2026-11-24
 implementation: done
 supersedes: []
-superseded-by: [0005]
+superseded-by: [0005, 0009]
 ---
 
 # Keep three repositories and coordinate them from a thin workspace repository

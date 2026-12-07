@@ -3,7 +3,7 @@ status: accepted
 date: 2026-12-07
 implementation: not-started
 supersedes: [0004]
-superseded-by: []
+superseded-by: [0009]
 ---
 
 # Mỗi tài liệu thuộc một trong sáu loại, mỗi Ticket là một file, và không giữ archive trong cây

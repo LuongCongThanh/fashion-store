@@ -15,7 +15,7 @@ Khi tài liệu nói khác nhau: source và config đúng về hành vi hiện t
 
 | Thư mục | Giữ gì |
 |---|---|
-| [adr/](canonical/adr/) | Quyết định của workspace: 0001 polyrepo, 0002 version Contract tự động, 0003 E2E full-stack, 0004 chuẩn thư mục docs, 0005 một Git flow, 0006 Dependabot, 0007 tài liệu chính thống và bổ trợ, 0008 sáu loại tài liệu và Ticket một file |
+| [adr/](canonical/adr/) | Quyết định của workspace: 0001 polyrepo (đã bị 0009 thay), 0002 version Contract tự động (đã bị 0009 thay), 0003 E2E full-stack, 0004 chuẩn thư mục docs, 0005 một Git flow, 0006 Dependabot, 0007 tài liệu chính thống và bổ trợ, 0008 sáu loại tài liệu và Ticket một file, 0009 monorepo với pnpm và Nx |
 | [testing/](canonical/testing/README.md) | Chiến lược kiểm thử chung cho ba app, journey full-stack, quality gate, audit test |
 
 ## supporting

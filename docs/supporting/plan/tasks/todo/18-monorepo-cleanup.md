@@ -1,0 +1,30 @@
+---
+status: todo
+pr:
+blocked-by:
+  - 17-monorepo-nx-api-contract
+---
+
+# Remove the polyrepo tooling, rewrite the flows for one repo and archive the old repos
+
+Cross-repo blocked by: —
+
+Bước 4 của [ADR 0009](../../../../canonical/adr/0009-monorepo-pnpm-nx.md). Work Item `P0-MONO-CLEANUP` trong [Phase 0](../../../business-implementation/phases/phase-0.md).
+
+## Yêu cầu
+
+Phạm vi:
+
+- Xoá `shared/`, `scripts/sync.sh`, `mani.yaml`, `contract-bump.yml`, workflow phát hành `openapi-v*`, và check `sync.sh --check` trong workflow `Workspace`.
+- Viết lại cho một repo: `AGENTS.md`, `docs/agents/` (từ `shared/agents/`: `workspace.md`, `git-flow.md`, `ticket-flow.md`, `docs-structure.md`), `docs/agents/` của từng app (link lên root), mục Feature Done và các mục nói Contract Version trong `business-implementation/`.
+- Ticket: Ticket mới ở `docs/supporting/plan/tasks/` ở root với trường `apps`; Ticket chưa `done` của ba app chuyển về root với số mới và dòng `Trước đây: <repo>#NN`; một bộ trạng thái, bỏ ngoại lệ Storefront; `audit.mjs` đọc theo bố cục mới.
+- Skills cài một lần ở root. Dependabot dùng một file ở root (một entry npm cho `/`, một entry github-actions), gộp `dependabot.be-demo.yml` vào.
+- Chuyển [workspace#03](03-shared-sync-automation/spec.md) sang `wontfix` vì ADR 0009 đã bỏ việc sync.
+- Đặt ADR 0009 `implementation: done`, thêm ghi chú vào các câu bị thay trong ADR 0005 và 0008.
+- Archive be-demo, fashion-store-cms, fe-ecommerce-nike-style (**chỉ người** làm), và thêm dòng trỏ tới monorepo vào README của mỗi repo trước khi archive.
+
+Tiêu chí hoàn tất:
+
+- [ ] `rg -l "sync.sh|Contract Version|Sync PR|Cross-repo blocked" --glob '!docs/canonical/adr/**'` không trả về file nào, trừ báo cáo có ngày.
+- [ ] `node scripts/check-docs.mjs`, `node --test scripts/*.test.mjs` và `node scripts/audit.mjs --strict` qua.
+- [ ] Ba repo cũ ở trạng thái archived.
