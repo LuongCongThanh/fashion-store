@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
@@ -39,7 +39,8 @@ describe('Codex guard', () => {
 
   // Needs a symlink: skipped on Windows without Developer Mode (EPERM).
   it.skipIf(!canSymlink)('blocks aliases and shell patterns that can resolve to paths outside the checkout', () => {
-    const scratch = mkdtempSync(join(tmpdir(), 'storefront-guard-'));
+    // realpath: macOS tmpdir() is /var/folders, a symlink to /private/var, which the guard would reject as a whole.
+    const scratch = realpathSync(mkdtempSync(join(tmpdir(), 'storefront-guard-')));
     try {
       const checkout = join(scratch, 'checkout');
       const outside = join(scratch, 'outside.txt');

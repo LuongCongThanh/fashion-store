@@ -2,11 +2,11 @@
 
 > Sinh bởi `node scripts/audit.mjs` ngày 2026-12-07: không sửa tay. Sửa bảng Work breakdown trong `phases/` (cột Feature) hoặc `features.md`, rồi chạy lại. Trạng thái lấy từ file Ticket của từng repo tại lúc sinh. Thứ tự và các đợt: [Execution plan](roadmap.md#execution-plan).
 
-**Toàn MVP:** 74/196 việc xong (38%) · 2 đang làm · 35 bị chặn · 27 chưa có Ticket.
+**Toàn MVP:** 74/196 việc xong (38%) · 3 đang làm · 35 bị chặn · 27 chưa có Ticket.
 
 | Phase | Tiến độ | Xong | Đang làm | Todo | Bị chặn | Chưa có Ticket | Carry-over còn mở | Exit gate |
 |---|---|---|---|---|---|---|---|---|
-| [0](#phase-0) Foundation and decisions | `███████░░░` 72% | 68 | 0 | 15 | 4 | 7 | 2 | 0/4 |
+| [0](#phase-0) Foundation and decisions | `███████░░░` 72% | 68 | 1 | 14 | 4 | 7 | 2 | 0/4 |
 | [1](#phase-1) Catalog Features | `░░░░░░░░░░` 0% | 0 | 1 | 8 | 2 | 0 | 7 | 0/6 |
 | [2](#phase-2) Catalog to COD across repositories | `░░░░░░░░░░` 4% | 2 | 0 | 27 | 21 | 2 | 2 | 0/5 |
 | [3](#phase-3) Online payment and GHN | `█░░░░░░░░░` 7% | 1 | 1 | 3 | 3 | 6 | 4 | 0/7 |
@@ -23,7 +23,7 @@
 
 ## Phase 0
 
-[Phase 0 — Foundation and decisions](phases/phase-0.md): 68/94 xong · 0 đang làm · 4 bị chặn · 7 chưa có Ticket · exit gate 0/4.
+[Phase 0 — Foundation and decisions](phases/phase-0.md): 68/94 xong · 1 đang làm · 4 bị chặn · 7 chưa có Ticket · exit gate 0/4.
 
 ### Contract
 
@@ -111,7 +111,7 @@
 | Workspace | Remove sync, mani, Contract Version tooling; flows rewritten for one repo; old repos archived (ADR 0009 step 4) | [workspace#18](../plan/tasks/todo/18-monorepo-cleanup.md) | 🟠 blocked (chờ 23-one-repo-flows) |
 | Workspace | Shared Git tooling (policy, PR checks, Dependabot) at the root; sync removed (ADR 0009 step 4) | [workspace#19](../plan/tasks/done/19-root-git-tooling.md) | ✅ done |
 | Workspace | Contract Version workflows and scripts removed; leftover app `.github` files merged into the root (ADR 0009 step 4) | [workspace#20](../plan/tasks/done/20-remove-contract-version.md) | ✅ done |
-| Workspace | Shared skills installed once at the root; app agent tooling works in the monorepo (ADR 0009 step 4) | [workspace#21](../plan/tasks/todo/21-root-skills.md) | ⚪ todo (ready-for-agent) |
+| Workspace | Shared skills installed once at the root; app agent tooling works in the monorepo (ADR 0009 step 4) | [workspace#21](../plan/tasks/todo/21-root-skills.md) | 🔵 doing (in-progress) |
 | Workspace | Open app Tickets moved to the root with new numbers and one status set (ADR 0009 step 4) | [workspace#22](../plan/tasks/todo/22-root-tickets.md) | 🟠 blocked (chờ 21-root-skills) |
 | Workspace | Agent flows, AGENTS.md, GLOSSARY and ADR notes rewritten for one repo; `shared/` removed (ADR 0009 step 4) | [workspace#23](../plan/tasks/todo/23-one-repo-flows.md) | 🟠 blocked (chờ 22-root-tickets) |
 

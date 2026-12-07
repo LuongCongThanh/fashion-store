@@ -40,19 +40,6 @@ yarn.lock
 .claude/skills/review-animations/
 .claude/skills/tanstack-query/
 .claude/skills/vercel-react-best-practices/
-.github/skills/animation-vocabulary/
-.github/skills/apple-design/
-.github/skills/emil-design-eng/
-.github/skills/find-animation-opportunities/
-.github/skills/frontend-a11y/
-.github/skills/hallmark/
-.github/skills/improve-animations/
-.github/skills/pick-ui-library/
-.github/skills/playwright-best-practices/
-.github/skills/prototype/
-.github/skills/review-animations/
-.github/skills/tanstack-query/
-.github/skills/vercel-react-best-practices/
 skills-lock.json
 
 # Copies of the root shared/agents/ until workspace#23 replaces them with links.
@@ -60,35 +47,3 @@ docs/agents/workspace.md
 docs/agents/docs-structure.md
 docs/agents/git-flow.md
 docs/agents/ticket-flow.md
-
-# Shared upstream skills (one root copy in workspace#21): keep identical to upstream.
-.agents/skills/code-review/
-.claude/skills/code-review/
-.github/skills/code-review/
-.agents/skills/codebase-design/
-.claude/skills/codebase-design/
-.github/skills/codebase-design/
-.agents/skills/diagnosing-bugs/
-.claude/skills/diagnosing-bugs/
-.github/skills/diagnosing-bugs/
-.agents/skills/domain-modeling/
-.claude/skills/domain-modeling/
-.github/skills/domain-modeling/
-.agents/skills/grilling/
-.claude/skills/grilling/
-.github/skills/grilling/
-.agents/skills/grill-with-docs/
-.claude/skills/grill-with-docs/
-.github/skills/grill-with-docs/
-.agents/skills/tdd/
-.claude/skills/tdd/
-.github/skills/tdd/
-.agents/skills/to-spec/
-.claude/skills/to-spec/
-.github/skills/to-spec/
-.agents/skills/to-tickets/
-.claude/skills/to-tickets/
-.github/skills/to-tickets/
-.agents/skills/api-security-review/
-.claude/skills/api-security-review/
-.github/skills/api-security-review/

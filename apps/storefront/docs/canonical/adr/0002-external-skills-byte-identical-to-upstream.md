@@ -32,5 +32,5 @@ Skill lấy từ repo bên ngoài (các entry trong `skills-lock.json`) được
 ## Trạng thái triển khai
 
 - Đã theo ADR: 13 skill bên ngoài có tên trong `.prettierignore` (ba vị trí).
-- Khác ADR: 10 skill do workspace cài vào mọi repo (`shared/skills.txt` của workspace, `installMode: copy` trong `skills-lock.json`) chưa có trong `.prettierignore`; `format:check` vẫn qua vì nội dung nguồn đã đúng định dạng Prettier. Mirror của chúng là bản chép (ghi chú ở mục Quyết định).
+- Từ workspace#21: 10 skill dùng chung chỉ còn một bản ở root workspace (`.agents/skills/` với bản chép cho mỗi agent, ghim trong `skills-lock.json` ở root; root không có cấu hình Prettier hay lint-staged nên chúng giữ nguyên byte). Ghi chép cũ: 10 skill do workspace cài vào mọi repo (`shared/skills.txt` của workspace, `installMode: copy` trong `skills-lock.json`) chưa có trong `.prettierignore`; `format:check` vẫn qua vì nội dung nguồn đã đúng định dạng Prettier. Mirror của chúng là bản chép (ghi chú ở mục Quyết định).
 - Ticket theo dõi: workspace#09 (PR LuongCongThanh/fashion-store#73) cho `scripts/sync.sh` thêm các thư mục này vào `.prettierignore`; Sync PR kế tiếp đưa vào repo này. Khi Sync PR đó merge, đổi `implementation` sang `done`.

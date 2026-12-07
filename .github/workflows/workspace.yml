@@ -26,6 +26,8 @@ jobs:
           node-version: 24
       - name: Workspace script tests
         run: node --test "scripts/*.test.mjs"
+      - name: Root skills: one copy per agent, none left in an app
+        run: node scripts/skills.mjs check
       # The runner lacks mprocs and PostgreSQL, so doctor reports FAIL lines; the step only proves it runs to the end.
       - name: Doctor runs on this platform
         shell: bash

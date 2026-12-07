@@ -6,6 +6,11 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const REPO_ROOT = fileURLToPath(new URL('../', import.meta.url));
 
+/** The monorepo root (ADR 0009): the skills every app uses and the Copilot instructions live there. */
+function workspaceOf(root) {
+  return resolve(root, '../..');
+}
+
 export const MIRROR_GROUPS = [
   {
     name: 'Claude/Codex hook scripts',
@@ -15,7 +20,8 @@ export const MIRROR_GROUPS = [
   {
     name: 'Project skills',
     source: '.agents/skills',
-    roots: ['.agents/skills', '.github/skills', '.claude/skills'],
+    // Copilot reads only the workspace root's .github, so the app keeps no .github/skills (workspace#21).
+    roots: ['.agents/skills', '.claude/skills'],
   },
 ];
 
@@ -512,15 +518,20 @@ function ruleScopeDirectories(rule) {
 // A Claude rule scoped with `paths:` must also reach Copilot (a `.github/instructions/`
 // file) and Codex (the `AGENTS.md` of every top-level directory the rule covers),
 // each linking the same rule file. Nested AGENTS.md files live one level deep.
-export async function checkFileScopedRules(root = REPO_ROOT) {
+export async function checkFileScopedRules(root = REPO_ROOT, workspaceRoot = workspaceOf(root)) {
   const errors = [];
-  const instructions = await readMarkdownFiles(resolve(root, '.github/instructions'));
+  // Copilot reads instructions only from the workspace root; each one links the rule by its workspace path.
+  const instructions = await readMarkdownFiles(resolve(workspaceRoot, '.github/instructions'));
+  const appPath = relative(workspaceRoot, root).split(sep).join('/');
   for (const { name, text } of await readMarkdownFiles(resolve(root, '.claude/rules'))) {
     const directories = ruleScopeDirectories(text);
     if (directories.length === 0) continue;
     const link = `.claude/rules/${name}`;
-    if (!instructions.some((instruction) => instruction.text.includes(link))) {
-      errors.push(`${link} is not referenced by any .github/instructions/*.instructions.md (Copilot)`);
+    const workspaceLink = appPath ? `${appPath}/${link}` : link;
+    if (!instructions.some((instruction) => instruction.text.includes(workspaceLink))) {
+      errors.push(
+        `${link} is not referenced by any .github/instructions/*.instructions.md at the workspace root (Copilot)`,
+      );
     }
     for (const directory of directories) {
       const agentsPath = `${directory}/AGENTS.md`;
@@ -552,7 +563,7 @@ function flowSkills(content) {
     .filter(Boolean);
 }
 
-export async function checkSharedFlows(root = REPO_ROOT) {
+export async function checkSharedFlows(root = REPO_ROOT, workspaceRoot = workspaceOf(root)) {
   const errors = [];
   for (const name of SHARED_FLOWS) {
     const flowPath = `docs/agents/flows/${name}.md`;
@@ -568,8 +579,13 @@ export async function checkSharedFlows(root = REPO_ROOT) {
         errors.push(`${flowPath} must declare its skills in an inline \`skills: [...]\` frontmatter list`);
       }
       for (const skill of skills) {
-        if (!(await fileState(resolve(root, '.agents/skills', skill, 'SKILL.md')))) {
-          errors.push(`${flowPath} names skill ${skill}, which is not vendored in .agents/skills/`);
+        const vendored =
+          (await fileState(resolve(root, '.agents/skills', skill, 'SKILL.md'))) ||
+          (await fileState(resolve(workspaceRoot, '.agents/skills', skill, 'SKILL.md')));
+        if (!vendored) {
+          errors.push(
+            `${flowPath} names skill ${skill}, which is vendored neither in .agents/skills/ nor at the workspace root`,
+          );
         }
       }
     }
