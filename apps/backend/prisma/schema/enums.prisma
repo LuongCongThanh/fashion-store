@@ -1,0 +1,73 @@
+enum ProductStatus {
+  DRAFT
+  ACTIVE
+  ARCHIVED
+}
+
+// Đối tượng mặc của Sản phẩm (BR-CAT-14). Lọc MEN/WOMEN gộp cả UNISEX.
+enum Gender {
+  MEN
+  WOMEN
+  KIDS
+  UNISEX
+}
+
+// Kiểu giảm của Voucher (BR-VCH-03).
+enum VoucherType {
+  PERCENT
+  FIXED
+}
+
+enum VariantStatus {
+  ACTIVE
+  ARCHIVED
+}
+
+enum CartStatus {
+  ACTIVE
+  CHECKED_OUT
+  MERGED
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  PLACED
+  CONFIRMED
+  PACKING
+  SHIPPING
+  DELIVERED
+  COMPLETED
+  CANCELLED
+  RETURNED_TO_SENDER
+}
+
+enum PaymentMethod {
+  COD
+  ONLINE
+}
+
+enum PaymentGateway {
+  VNPAY
+  MOMO
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+  EXPIRED
+}
+
+enum PaymentConfirmationSource {
+  IPN
+  RECONCILIATION
+}
+
+// English category names: automatic translation or an editorial override.
+enum CategoryTranslationStatus {
+  PENDING
+  TRANSLATED
+  MANUAL
+  REVIEW
+  FAILED
+}

@@ -1,0 +1,228 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [dev, main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  agent-config:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run agents:test
+      - run: npm run agents:check
+      - run: npm run git-policy:test
+
+  # A Windows checkout without symlinks (task 67): the symlinked skill mirrors arrive as text files holding the target.
+  agent-config-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Check out without symlinks, as on a Windows machine without Developer Mode
+        run: git config --global core.symlinks false
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: node --test scripts/sync-agent-configs.test.mjs
+      - run: npm run agents:check
+      # Task 78: the specs that spawn tools or resolve paths, the ones that broke only on Windows.
+      - run: npm ci
+      - run: npx vitest run scripts/oxlint-boundaries/boundaries.spec.ts scripts/hooks/hook-parity.spec.ts
+
+  commit-message-policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Check commit messages for AI attribution
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if [[ -z "$BASE_SHA" || "$BASE_SHA" =~ ^0+$ ]]; then
+            git show -s --format=%B "$HEAD_SHA" | npx --no -- commitlint
+          else
+            npx --no -- commitlint --from "$BASE_SHA" --to "$HEAD_SHA"
+          fi
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run lint:boundaries:check
+
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run prisma:generate
+      - run: npm run typecheck
+
+  unit-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run prisma:generate
+      - run: npm run test:cov
+
+  e2e-test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: nestjs_demo
+          POSTGRES_PASSWORD: nestjs_demo
+          POSTGRES_DB: nestjs_demo
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U nestjs_demo"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+      redis:
+        image: redis:8-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://nestjs_demo:nestjs_demo@localhost:5432/nestjs_demo
+      JWT_ACCESS_SECRET: ci-test-secret-at-least-32-characters-long
+      ADMIN_BOOTSTRAP_EMAIL: admin@example.com
+      ADMIN_BOOTSTRAP_PASSWORD: CI-Test-Only-Password-123!
+      REDIS_URL: redis://localhost:6379
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run prisma:generate
+      - run: npx prisma migrate deploy --config prisma7.config.ts
+      # Fail if the schema changed without a corresponding migration.
+      - name: Check schema/migration drift
+        run: npx prisma migrate diff --config prisma7.config.ts --from-config-datasource --to-schema prisma/schema --exit-code
+      - run: npm run db:seed
+      - run: npm run test:e2e
+      # Operations of the contract that no e2e calls, or calls only with status >= 400. Report only:
+      # `--strict` closes the Backend gate once tickets 59-64 are done.
+      - name: Contract operations without e2e
+        if: always()
+        run: npm run e2e:contract-report -- --summary "$GITHUB_STEP_SUMMARY"
+
+  openapi-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run prisma:generate
+      # Regenerate the contract and compare it with the committed version.
+      - run: npm run openapi:write
+      - name: Check docs/openapi/openapi.json is up to date
+        run: git diff --exit-code -- docs/openapi/openapi.json
+
+  # A dependency update must not change the API Contract (task 68): the Contract Version changes only on purpose.
+  # Every PR runs it, so it can be a required check; only a dependency update builds and compares the contract.
+  contract-guard:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Is this a dependency update?
+        id: kind
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          PR_HEAD_REF: ${{ github.head_ref }}
+        run: node scripts/dependency-update.mjs | tee -a "$GITHUB_OUTPUT"
+      - if: steps.kind.outputs.dependency == 'true'
+        run: npm ci && npm run prisma:generate && npm run openapi:write
+      - name: Install oasdiff
+        if: steps.kind.outputs.dependency == 'true'
+        env:
+          OASDIFF_VERSION: 1.39.0
+          OASDIFF_SHA256: 71a85930728f367a2086077b7ae1411319421549d18473a3e8258b6451520433
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          archive="oasdiff_${OASDIFF_VERSION}_linux_amd64.tar.gz"
+          cd "$RUNNER_TEMP"
+          gh release download "v$OASDIFF_VERSION" --repo oasdiff/oasdiff --pattern "$archive"
+          echo "$OASDIFF_SHA256  $archive" | sha256sum --check -
+          tar xzf "$archive" oasdiff
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: The contract is the one on the base branch
+        if: steps.kind.outputs.dependency == 'true'
+        run: scripts/check-dependency-contract.sh "origin/${{ github.base_ref }}" "$GITHUB_STEP_SUMMARY"
+
+  docs-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --no-progress --include-fragments './**/*.md' --exclude-path node_modules
+          fail: true
+
+  build:
+    runs-on: ubuntu-latest
+    needs: [lint, typecheck, unit-test, e2e-test]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run prisma:generate
+      - run: npm run build
+      - run: docker build -t nestjs-demo:ci .

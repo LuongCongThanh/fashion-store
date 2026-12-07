@@ -1,0 +1,57 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run typecheck)",
+      "Bash(npm run lint)",
+      "Bash(npm run test)",
+      "mcp__claude_ai_Figma__get_screenshot"
+    ],
+    "ask": ["Bash(gh pr merge:*)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$(git rev-parse --show-toplevel)/.claude/hooks/protect-files.sh\""
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "ROOT=$(git rev-parse --show-toplevel 2>/dev/null) || { echo 'Blocked: open the repository root as the workspace so repository hooks can load.' >&2; exit 2; }; bash \"$ROOT/.claude/hooks/enforce-git-workflow.sh\""
+          },
+          {
+            "type": "command",
+            "command": "ROOT=$(git rev-parse --show-toplevel 2>/dev/null) || { echo 'Blocked: open the repository root as the workspace so repository hooks can load.' >&2; exit 2; }; bash \"$ROOT/.claude/hooks/enforce-pr-template.sh\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$(git rev-parse --show-toplevel)/.claude/hooks/check-swagger-completeness.sh\""
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "ROOT=$(git rev-parse --show-toplevel 2>/dev/null) || { echo 'Blocked: open the repository root as the workspace so repository hooks can load.' >&2; exit 2; }; bash \"$ROOT/.claude/hooks/after-pr-create.sh\""
+          }
+        ]
+      }
+    ]
+  }
+}
