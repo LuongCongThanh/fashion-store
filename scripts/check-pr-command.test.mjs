@@ -40,7 +40,10 @@ test('commands that send no PR body pass', () => {
 
 test('a body file that follows the template passes, relative to a leading cd', () => {
   assert.ok(goodBody.includes('- [x] Code review: no findings'), 'fixture must tick the code-review line');
-  assert.deepEqual(checkPrCommand('cd /repo && gh pr create --title "chore(x): y" --body-file body.md', '/elsewhere', read), []);
+  assert.deepEqual(
+    checkPrCommand('cd /repo && gh pr create --title "chore(x): y" --body-file body.md', '/elsewhere', read),
+    [],
+  );
 });
 
 test('a body file missing template sections is blocked', () => {
@@ -61,12 +64,32 @@ test('a missing body file is reported', () => {
 test('the hook exits 2 with the problems on stderr and 0 for other commands', () => {
   const hook = fileURLToPath(new URL('./check-pr-command.mjs', import.meta.url));
   const run = (command) =>
-    spawnSync(process.execPath, [hook], { input: JSON.stringify({ tool_input: { command }, cwd: process.cwd() }), encoding: 'utf8' });
+    spawnSync(process.execPath, [hook], {
+      input: JSON.stringify({ tool_input: { command }, cwd: process.cwd() }),
+      encoding: 'utf8',
+    });
 
   const blocked = run('gh pr create --title t --body x');
   assert.equal(blocked.status, 2);
   assert.match(blocked.stderr, /--body-file/);
   assert.equal(run('git status').status, 0);
+});
+
+test('PR guard hooks pass their script path as part of the command', () => {
+  const settingsPaths = [
+    '../.claude/settings.json',
+    '../apps/cms/.claude/settings.json',
+    '../apps/storefront/.claude/settings.json',
+  ];
+
+  for (const settingsPath of settingsPaths) {
+    const settings = JSON.parse(readFileSync(fileURLToPath(new URL(settingsPath, import.meta.url)), 'utf8'));
+    const bashHooks = settings.hooks.PreToolUse.find((hook) => hook.matcher === 'Bash')?.hooks ?? [];
+    const bashHook = bashHooks.find((hook) => hook.command?.includes('check-pr-command.mjs'));
+
+    assert.ok(bashHook, `${settingsPath} should register the PR guard`);
+    assert.equal(bashHook.args, undefined, `${settingsPath} should pass arguments in the command string`);
+  }
 });
 
 test('a PR merge is recognised however it is written', () => {
