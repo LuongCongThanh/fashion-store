@@ -2,11 +2,11 @@
 
 > Sinh bởi `node scripts/audit.mjs` ngày 2026-12-07: không sửa tay. Sửa bảng Work breakdown trong `phases/` (cột Feature) hoặc `features.md`, rồi chạy lại. Trạng thái lấy từ file Ticket của từng repo tại lúc sinh. Thứ tự và các đợt: [Execution plan](roadmap.md#execution-plan).
 
-**Toàn MVP:** 64/165 việc xong (39%) · 2 đang làm · 23 bị chặn · 24 chưa có Ticket.
+**Toàn MVP:** 65/166 việc xong (39%) · 2 đang làm · 23 bị chặn · 24 chưa có Ticket.
 
 | Phase | Tiến độ | Xong | Đang làm | Todo | Bị chặn | Chưa có Ticket | Carry-over còn mở | Exit gate |
 |---|---|---|---|---|---|---|---|---|
-| [0](#phase-0) Foundation and decisions | `████████░░` 76% | 58 | 0 | 13 | 2 | 3 | 2 | 0/4 |
+| [0](#phase-0) Foundation and decisions | `████████░░` 77% | 59 | 0 | 13 | 2 | 3 | 2 | 0/4 |
 | [1](#phase-1) Catalog Features | `░░░░░░░░░░` 0% | 0 | 1 | 9 | 2 | 0 | 8 | 0/6 |
 | [2](#phase-2) Catalog to COD across repositories | `█░░░░░░░░░` 5% | 2 | 0 | 22 | 11 | 2 | 2 | 0/5 |
 | [3](#phase-3) Online payment and GHN | `█░░░░░░░░░` 7% | 1 | 1 | 3 | 3 | 6 | 4 | 0/7 |
@@ -18,13 +18,13 @@
 | Backend | 15/20 | 0/4 | 0/18 | 0/6 | 0/5 | 0/2 | 15/55 (27%) |
 | CMS | 30/33 | 0/6 | 2/8 | 0/2 | 3/9 | 0/3 | 35/61 (57%) |
 | Storefront | 7/14 | 0/1 | 0/5 | 1/4 | 0/3 | 0/2 | 8/29 (28%) |
-| Workspace | 6/9 | 0/1 | 0/6 | 0/2 | 0/1 | 0/1 | 6/20 (30%) |
+| Workspace | 7/10 | 0/1 | 0/6 | 0/2 | 0/1 | 0/1 | 7/21 (33%) |
 
 **Contract Version:** mới nhất `openapi-v0.9.0`; CMS pin `openapi-v0.9.0` ✅, Storefront pin `openapi-v0.9.0` ✅.
 
 ## Phase 0
 
-[Phase 0 — Foundation and decisions](phases/phase-0.md): 58/76 xong · 0 đang làm · 2 bị chặn · 3 chưa có Ticket · exit gate 0/4.
+[Phase 0 — Foundation and decisions](phases/phase-0.md): 59/77 xong · 0 đang làm · 2 bị chặn · 3 chưa có Ticket · exit gate 0/4.
 
 ### Contract
 
@@ -91,6 +91,7 @@
 | Storefront | Same as P0-FND-BE-CIGROUP for the Storefront CI (tooling group runs `lint:tooling`, `test:tooling`, scripts typecheck) | chưa có, viết trước Phase 0 | 🔴 chưa có Ticket |
 | Workspace | Tests for `scripts/audit.mjs`, on Linux and Windows | [workspace#02](../plan/tasks/done/02-audit-tests/spec.md) | ✅ done |
 | Workspace | Open sync PRs when `shared/` changes; one source for required checks; alert on red scheduled runs | [workspace#03](../plan/tasks/todo/03-shared-sync-automation/spec.md) | ⚪ todo (ready-for-agent) |
+| Workspace | `sync.sh` lists the shared skill folders in every repository's `.prettierignore` (Storefront ADR 0002) | [workspace#09](../plan/tasks/done/09-prettierignore-shared-skills/spec.md) | ✅ done |
 | Workspace | Shared Ticket conventions, PR draft and stacked-PR rules, CI job table | [workspace#04](../plan/tasks/done/04-shared-agent-docs/spec.md) | ✅ done |
 | Workspace | Local `docs:check` for the workspace | [workspace#05](../plan/tasks/done/05-workspace-docs-check/spec.md) | ✅ done |
 | Workspace | `scripts/doctor` checks the developer machine | [workspace#06](../plan/tasks/done/06-doctor/spec.md) | ✅ done |
