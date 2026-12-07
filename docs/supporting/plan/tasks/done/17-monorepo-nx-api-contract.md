@@ -1,6 +1,6 @@
 ---
-status: in-progress
-pr:
+status: done
+pr: "#88"
 blocked-by:
   - 16-monorepo-pnpm-workspace
 ---
@@ -37,3 +37,10 @@ Tiêu chí hoàn tất:
 5. CI: workflow `CI` với job `affected` chạy `nx affected` (lint, typecheck, test, build và các kiểm tra cùng loại của từng app) so với base của PR, job `e2e` chạy `nx affected -t e2e`, job `commit-message-policy` chạy commitlint trên commit mới của PR, job `contract-diff` chạy `oasdiff breaking` khi `openapi.json` đổi và chỉ cảnh báo. Workflow của từng app chỉ giữ việc không phải target Nx (Windows, Postgres, Docker, trình duyệt production, knip, dependency-review, contract-guard, lychee).
 6. Scope commitlint: `backend`, `cms`, `storefront`, `api-contract`, `e2e`, `repo`, `docs`.
 7. Kiểm: ba tiêu chí hoàn tất; `pnpm install --frozen-lockfile`; `nx run-many -t lint typecheck test build`; test script của workspace; CI của PR.
+
+## Kết quả
+
+- PR #88. Ba tiêu chí đạt: đổi `apps/cms/src/main.ts` chỉ làm `cms` và `e2e` affected; đổi `slug` trong `openapi.json` làm typecheck của CMS và Storefront đỏ (`TS2339`); `nx run-many -t build` lần hai lấy 5/5 task từ cache.
+- Không dùng plugin `@nx/*` (ghi chú trong ADR 0009). `openapi.json` có project Nx riêng `openapi`.
+- Types từ `openapi.json` hiện tại giống hệt bản `openapi-v0.9.0` mà hai consumer đang ghim, nên không phải sửa caller.
+- Để lại cho workspace#18: `contract-bump` trong `apps/*`, `docs/agents/workspace.md`, Contract Version trong GLOSSARY.

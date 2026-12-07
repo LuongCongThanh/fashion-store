@@ -24,7 +24,7 @@ Quy ước theo [ADR 0008](../../canonical/adr/0008-document-types-and-one-file-
 | 14 | [Workspace có nhánh `dev` trước khi thành monorepo](tasks/done/14-monorepo-dev-branch.md) | done |
 | 15 | [Đưa lịch sử Backend, CMS và Storefront vào `apps/`](tasks/done/15-monorepo-import-apps.md) | done |
 | 16 | [Một pnpm workspace và một lockfile cho cả ba app](tasks/done/16-monorepo-pnpm-workspace.md) | done |
-| 17 | [Nx, package `api-contract` dùng chung và CI chỉ chạy phần bị ảnh hưởng](tasks/todo/17-monorepo-nx-api-contract.md) | ready-for-agent |
+| 17 | [Nx, package `api-contract` dùng chung và CI chỉ chạy phần bị ảnh hưởng](tasks/done/17-monorepo-nx-api-contract.md) | done |
 | 18 | [Bỏ tooling polyrepo, viết lại quy trình cho một repo, archive repo cũ](tasks/todo/18-monorepo-cleanup.md) | ready-for-agent |
 
 ## Thứ tự thực hiện
