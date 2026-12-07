@@ -73,3 +73,34 @@ it('switches two task branches in one Git checkout, preserving local edits and i
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+it('runs from the app folder of a monorepo: the gate finds the runner beside the app, not at the Git root', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'storefront-monorepo-'));
+  const app = join(root, 'apps/storefront');
+  const run: Runner = (cmd, args, options) =>
+    cmd === 'corepack' ? Promise.resolve({ code: 0, stdout: '', stderr: '' }) : realRunner(cmd, args, options);
+  const git = async (...args: string[]) => {
+    const result = await realRunner('git', args, { cwd: root });
+    expect(result.code, result.stderr).toBe(0);
+  };
+  const task: Task = { name: '01-first', number: '01', status: 'ready-for-agent', blockedBy: [], kind: 'logic', specPath: '' };
+  try {
+    await git('init', '-q', '-b', 'dev');
+    await git('config', 'user.name', 'Checkout test');
+    await git('config', 'user.email', 'checkout@example.invalid');
+    await git('config', 'commit.gpgsign', 'false');
+    await git('config', 'core.autocrlf', 'false');
+    await git('remote', 'add', 'origin', root);
+    mkdirSync(join(app, 'scripts/agent-run'), { recursive: true });
+    writeFileSync(join(app, 'scripts/agent-run/checkout.ts'), '');
+    writeFileSync(join(root, '.gitignore'), '.agent-run/\n');
+    await git('add', '-A');
+    await git('commit', '-qm', 'base');
+
+    const prep = () => prepareCheckout({ runner: run }, { repoRoot: app }, task, 'feature/01-first', '---\nstatus: ready-for-agent\n---\n');
+    expect(await prep()).toMatchObject({ worktree: app, fresh: true });
+    expect(await prep()).toMatchObject({ worktree: app, fresh: false });
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});

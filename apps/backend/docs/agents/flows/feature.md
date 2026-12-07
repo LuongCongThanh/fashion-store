@@ -22,7 +22,7 @@ The single definition of the `feature` workflow for every agent (Claude Code, Co
 
 Follow [`docs/agents/execution-workflow.md`](../execution-workflow.md) for scope, preserving existing work, verification, and the completion report. This flow ends at "implemented + verified"; publishing is the separate [ship flow](ship.md).
 
-Every skill named below is vendored in `.agents/skills/` and mirrored to `.github/skills/` and `.claude/skills/`, so every agent can invoke it by the same name. Do not substitute a user-global skill for a step.
+Every skill named below is vendored in this app's `.agents/skills/` or, for skills every app uses, in the workspace root's `.agents/skills/`, each with its agent copies, so every agent reaches it by the same name (Copilot reads a Backend-only skill by its path; see [the Copilot workflow](../workflows/copilot.md)). Do not substitute a user-global skill for a step.
 
 Some vendored skills mention skills that are not vendored (for example `superpowers:*`, `using-git-worktrees`, `writing-plans`). Ignore those references and stay on this flow's step; never create, switch to, or remove a Git worktree unless the user asks (`AGENTS.md#git-worktree-policy`).
 

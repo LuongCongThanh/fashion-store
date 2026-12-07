@@ -56,14 +56,16 @@ async function main(): Promise<number> {
     process.stderr.write('agent-run: --provider phải là claude hoặc codex\n');
     return 64;
   }
-  const top = await realRunner('git', ['rev-parse', '--path-format=absolute', '--git-common-dir'], { cwd: process.cwd() });
+  // The app folder (apps/storefront in the monorepo), not the Git root: tickets, .claude/agent-guard.json,
+  // .codex/agents and .env.example sit beside the app.
+  const repoRoot = resolve(import.meta.dirname, '../..');
+  const top = await realRunner('git', ['rev-parse', '--path-format=absolute', '--git-common-dir'], { cwd: repoRoot });
   if (top.code !== 0) {
     process.stderr.write('agent-run: not inside a git repository\n');
     return 64;
   }
-  const repoRoot = dirname(top.stdout.trim());
-  const checkout = await realRunner('git', ['rev-parse', '--show-toplevel'], { cwd: process.cwd() });
-  if (checkout.code !== 0 || resolve(checkout.stdout.trim()) !== repoRoot) {
+  const checkout = await realRunner('git', ['rev-parse', '--show-toplevel'], { cwd: repoRoot });
+  if (checkout.code !== 0 || resolve(checkout.stdout.trim()) !== dirname(top.stdout.trim())) {
     process.stderr.write('agent-run: chạy từ checkout chính của repository.\n');
     return 64;
   }

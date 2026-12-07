@@ -349,14 +349,15 @@ test('MCP check rejects a missing agent MCP config', async (context) => {
   assert.ok(errors.some((error) => error.includes('.codex/config.toml')));
 });
 
+// The app sits at apps/backend of a workspace, whose root .github/instructions is the only one Copilot reads.
 async function createRulesFixture() {
-  const root = await createTestRoot('rules');
+  const root = join(await createTestRoot('rules'), 'apps/backend');
   await writeFixture(root, '.claude/rules/api.md', "---\npaths:\n  - 'src/**/*.ts'\n---\n\nAPI rules\n");
   await writeFixture(root, '.claude/rules/git.md', 'Always-on rule without paths\n');
   await writeFixture(
-    root,
-    '.github/instructions/api.instructions.md',
-    "---\napplyTo: 'src/**/*.ts'\n---\n\nRead [rules](../../.claude/rules/api.md).\n",
+    join(root, '../..'),
+    '.github/instructions/backend-api.instructions.md',
+    "---\napplyTo: 'apps/backend/src/**/*.ts'\n---\n\nRead [rules](../../apps/backend/.claude/rules/api.md).\n",
   );
   await writeFixture(root, 'src/AGENTS.md', 'Read [rules](../.claude/rules/api.md).\n');
   return root;
@@ -364,13 +365,13 @@ async function createRulesFixture() {
 
 test('file-scoped rule check passes when every scoped rule reaches Copilot and Codex', async (context) => {
   const root = await createRulesFixture();
-  context.after(() => rm(root, { recursive: true, force: true }));
+  context.after(() => rm(join(root, '../..'), { recursive: true, force: true }));
   assert.deepEqual(await checkFileScopedRules(root), []);
 });
 
 test('file-scoped rule check rejects a scoped rule no nested AGENTS.md references', async (context) => {
   const root = await createRulesFixture();
-  context.after(() => rm(root, { recursive: true, force: true }));
+  context.after(() => rm(join(root, '../..'), { recursive: true, force: true }));
   await writeFixture(root, 'src/AGENTS.md', 'No rule links here.\n');
   const errors = await checkFileScopedRules(root);
   assert.ok(errors.some((error) => error.includes('.claude/rules/api.md') && error.includes('AGENTS.md')));
@@ -378,8 +379,8 @@ test('file-scoped rule check rejects a scoped rule no nested AGENTS.md reference
 
 test('file-scoped rule check rejects a scoped rule no Copilot instruction references', async (context) => {
   const root = await createRulesFixture();
-  context.after(() => rm(root, { recursive: true, force: true }));
-  await rm(join(root, '.github/instructions/api.instructions.md'));
+  context.after(() => rm(join(root, '../..'), { recursive: true, force: true }));
+  await rm(join(root, '../../.github/instructions/backend-api.instructions.md'));
   const errors = await checkFileScopedRules(root);
   assert.ok(errors.some((error) => error.includes('.claude/rules/api.md') && error.includes('.github/instructions')));
 });
@@ -412,7 +413,7 @@ test('MCP check rejects configs that declare no servers at all', async (context)
 
 test('file-scoped rule check requires the link in the AGENTS.md of every directory the rule covers', async (context) => {
   const root = await createRulesFixture();
-  context.after(() => rm(root, { recursive: true, force: true }));
+  context.after(() => rm(join(root, '../..'), { recursive: true, force: true }));
   await writeFixture(root, 'src/AGENTS.md', 'No rule links here.\n');
   await writeFixture(root, 'test/AGENTS.md', 'Read [rules](../.claude/rules/api.md).\n');
   const errors = await checkFileScopedRules(root);
@@ -421,7 +422,7 @@ test('file-scoped rule check requires the link in the AGENTS.md of every directo
 
 test('file-scoped rule check ignores paths: outside the frontmatter and reads CRLF frontmatter', async (context) => {
   const root = await createRulesFixture();
-  context.after(() => rm(root, { recursive: true, force: true }));
+  context.after(() => rm(join(root, '../..'), { recursive: true, force: true }));
   await writeFixture(root, '.claude/rules/body-only.md', '---\ndescription: x\n---\n\npaths: not frontmatter\n');
   await writeFixture(root, '.claude/rules/crlf.md', "---\r\npaths:\r\n  - 'prisma/**/*'\r\n---\r\n\r\nRule\r\n");
   const errors = await checkFileScopedRules(root);
@@ -482,4 +483,27 @@ test('sync leaves a symlink stub in place and converges', async () => {
   } finally {
     await rm(root, { recursive: true, force: true });
   }
+});
+
+test('shared flows accept a skill vendored once at the workspace root', async (context) => {
+  const { root } = await createFlowFixture();
+  const workspace = await createTestRoot('flows-workspace');
+  context.after(() => Promise.all([root, workspace].map((dir) => rm(dir, { recursive: true, force: true }))));
+  await rm(join(root, '.agents/skills/tdd'), { recursive: true });
+  assert.ok((await checkSharedFlows(root, workspace)).some((error) => error.includes('names skill tdd')));
+  await mkdir(join(workspace, '.agents/skills/tdd'), { recursive: true });
+  await writeFile(join(workspace, '.agents/skills/tdd/SKILL.md'), 'tdd\n');
+  assert.deepEqual(await checkSharedFlows(root, workspace), []);
+});
+
+test('file-scoped rule check does not count an instruction that links another app rule of the same name', async (context) => {
+  const root = await createRulesFixture();
+  context.after(() => rm(join(root, '../..'), { recursive: true, force: true }));
+  await writeFixture(
+    join(root, '../..'),
+    '.github/instructions/backend-api.instructions.md',
+    "---\napplyTo: 'apps/cms/src/**/*.ts'\n---\n\nRead [rules](../../apps/cms/.claude/rules/api.md).\n",
+  );
+  const errors = await checkFileScopedRules(root);
+  assert.ok(errors.some((error) => error.includes('.claude/rules/api.md') && error.includes('workspace root')));
 });

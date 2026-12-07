@@ -83,7 +83,7 @@ pnpm build
 - `AGENTS.md` là hướng dẫn dùng chung; `CLAUDE.md` là entrypoint chuyển tiếp. Copilot và các agent khác cần theo cùng quy ước, không thay thế chúng bằng hướng dẫn từ repo sibling.
 - Chọn skill theo nhu cầu: `storefront-workflow` cho làm rõ/tracker, `plan-task` cho bước lập plan đã được workflow yêu cầu, `fashion-storefront-ui-director` cho UI, `feature` cho implementation, `vitest` cho test, và `api-security-review` chỉ cho review tĩnh/read-only.
 - `api-security-review` không cho phép gọi service, chạy scanner/active test hoặc dùng credentials. UI guard chỉ phục vụ UX; không coi đó là authorization phía server.
-- `.agents/skills/` là nguồn chuẩn của project skills. Những skill được expose cho Claude Code và Copilot có bản mirror chọn lọc trong `.claude/skills/` và `.github/skills/`.
+- `.agents/skills/` là nguồn chuẩn của skill riêng Storefront; những skill expose cho Claude Code có bản mirror chọn lọc trong `.claude/skills/`. Skill mọi app dùng chỉ có một bản ở root workspace (`.agents/skills/`, chép sang `.claude/skills/` và `.github/skills/` bằng `node scripts/skills.mjs sync`, ghim trong `skills-lock.json` ở root); không thêm bản chép vào app. Copilot chỉ đọc skill ở `.github/skills/` của root, nên `.github/copilot-instructions.md` ở root chỉ tới skill riêng của app theo đường dẫn.
 - Sửa skill tại `.agents/skills/`, cập nhật các mirror đã chọn trong cùng thay đổi và so sánh toàn bộ file (kể cả references) trước khi hoàn tất. Không sửa riêng một bản mirror.
 - Giữ nguyên cấu hình, quyền, hooks và workflow theo định dạng riêng của từng nền tảng. Không sao chép settings cục bộ, quyền hoặc đường dẫn tuyệt đối giữa repo/máy.
 

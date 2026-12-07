@@ -36,6 +36,6 @@ Một context, một `GLOSSARY.md` ở gốc repo. ADR ở `docs/canonical/adr/`
 ## Cấu hình AI và skill
 
 - Hướng dẫn chung cho cả repo nằm ở file này; `AGENTS.md` trỏ về đây. File đầu vào của từng nền tảng link tới các file này, không chép lại luật.
-- `.agents/skills/` là nguồn chuẩn của skill dự án. Skill bật cho Claude Code và GitHub Copilot có bản mirror ở `.claude/skills/` và `.github/skills/`.
+- `.agents/skills/` là nguồn chuẩn của skill riêng CMS; skill bật cho Claude Code có bản mirror ở `.claude/skills/`. Skill mọi app dùng chỉ có một bản ở root workspace (`.agents/skills/`, chép sang `.claude/skills/` và `.github/skills/` bằng `node scripts/skills.mjs sync`, ghim trong `skills-lock.json` ở root); không thêm bản chép vào app. Copilot chỉ đọc skill ở `.github/skills/` của root, nên `.github/copilot-instructions.md` ở root chỉ tới skill riêng của app theo đường dẫn.
 - Sửa skill ở `.agents/skills/`, rồi cập nhật các mirror đã chọn trong cùng thay đổi. Không sửa riêng một mirror. Trước khi xong, so từng mirror với skill nguồn, gồm cả file được tham chiếu.
 - Settings/hooks của Claude, settings/hooks của Codex và file riêng của Copilot giữ định dạng gốc. Giữ nguyên permission, hook và workflow đang có; không chép settings local hay đường dẫn tuyệt đối của máy giữa các nền tảng.

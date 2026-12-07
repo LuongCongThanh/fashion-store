@@ -52,7 +52,7 @@ export async function prepareCheckout(
   if (state && state.stage !== 'done') {
     if (state.task !== task.name) blocked(`Checkout đang giữ task ${state.task}. Tiếp tục task đó trước khi chạy ${task.name}.`);
     if (state.branch !== branch || current.stdout.trim() !== branch) blocked(`Chuyển về branch ${state.branch} để tiếp tục ${task.name}.`);
-    const supported = await git(['cat-file', '-e', 'HEAD:scripts/agent-run/checkout.ts']);
+    const supported = await git(['cat-file', '-e', 'HEAD:./scripts/agent-run/checkout.ts']);
     if (supported.code !== 0) blocked('Branch task chưa có runner dùng checkout hiện tại.');
     if (state.installPending !== true) return { worktree, fresh: false };
     await installDeps(runner, worktree);
@@ -69,7 +69,8 @@ export async function prepareCheckout(
   if (fetch.code !== 0) throw new Stop(SITUATION.claudeFailed, `git fetch origin dev lỗi: ${trimLog(fetch.stderr, 500)}`, fetch.stderr);
 
   // A checkout of an older dev would bring back the old gate that creates a Git worktree.
-  const supported = await git(['cat-file', '-e', 'origin/dev:scripts/agent-run/checkout.ts']);
+  // `./` reads the path from the app folder (apps/storefront in the monorepo), not from the Git root.
+  const supported = await git(['cat-file', '-e', 'origin/dev:./scripts/agent-run/checkout.ts']);
   if (supported.code !== 0) blocked('origin/dev chưa có runner dùng checkout hiện tại. Cập nhật dev trước khi chạy task mới.');
 
   const checkout = await git(['switch', '--no-overwrite-ignore', '-c', branch, 'origin/dev']);
