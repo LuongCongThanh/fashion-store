@@ -18,15 +18,13 @@
 
 ## Chạy ở máy local
 
-- `mise install`: các công cụ đã pin (Node, pnpm, mani, mprocs). Mỗi ứng dụng vẫn dùng `.nvmrc` riêng.
+- `mise install`: các công cụ đã pin (Node, pnpm, mprocs). Mỗi ứng dụng vẫn dùng `.nvmrc` riêng.
 - `mprocs`: khởi động Redis và Mailpit (`docker compose`) cùng cả ba ứng dụng.
 - PostgreSQL chạy trực tiếp trên máy, không chạy trong Docker. Không bật `apps/backend/docker-compose.yml` cùng lúc với compose file của workspace: cả hai đều chiếm Redis ở cổng 6379.
 - Mailpit hiện mọi email Backend gửi: http://localhost:8025.
 
 ## Làm việc trên nhiều repo
 
-- `mise exec -- mani run status --all`, `mise exec -- mani run pull --all`, `mise exec -- mani run dev --all`, `mise exec -- mani run install --all`, `mise exec -- mani run audit --all` (xem `mani.yaml`).
-- Trước một thay đổi chạm nhiều ứng dụng, kiểm mọi repo bị ảnh hưởng đều sạch (`mise exec -- mani run status --all`), và cho mỗi repo một branch và một PR riêng.
 - Flow API Contract (Contract Version, Breaking Change, thứ tự merge cho một tính năng trải qua Backend và một consumer) ở [shared/agents/workspace.md](shared/agents/workspace.md). Làm đúng theo đó.
 
 ## Kiểm thử

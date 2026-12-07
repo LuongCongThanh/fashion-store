@@ -3,7 +3,7 @@
 //
 //   node scripts/doctor.mjs     exit 1 when a line is FAIL
 //
-// Runs with plain `node`: it needs neither mani nor mise to start. It only reads; it changes nothing on the machine.
+// Runs with plain `node`: it does not need mise to start. It only reads; it changes nothing on the machine.
 // The checks are pure functions over command output, so the tests feed them fake output.
 
 import { execFileSync } from 'node:child_process';
@@ -21,7 +21,7 @@ const fail = (check, message, fix) => ({ check, level: 'FAIL', message, fix });
 
 // ---------- parsing ----------
 
-// The pinned versions in mise.toml's [tools] table: { node: '24', pnpm: '11.24.0', mani: 'latest', mprocs: '0.9.6' }.
+// The pinned versions in mise.toml's [tools] table: { node: '24', pnpm: '11.24.0', mprocs: '0.9.6' }.
 export function parseMiseToml(text) {
   const pins = {};
   let inTools = false;
@@ -78,10 +78,10 @@ export function checkGhAuth(loggedIn) {
   return loggedIn ? ok('gh đã đăng nhập', 'đã đăng nhập') : fail('gh đã đăng nhập', 'chưa đăng nhập GitHub CLI', 'gh auth login');
 }
 
-// A repository must be cloned; its branch and uncommitted changes are reported.
-export function checkRepo(repo, { cloned, branch, porcelain }) {
+// An app folder must be in the checkout; the branch and the app's uncommitted changes are reported.
+export function checkRepo(repo, { present, branch, porcelain }) {
   const check = `Repo ${repo}`;
-  if (!cloned) return fail(check, 'chưa clone', 'mise exec -- mani sync');
+  if (!present) return fail(check, 'không có trong checkout', `git checkout HEAD -- ${repo}`);
   const changes = (porcelain ?? '').split('\n').filter(Boolean).length;
   const where = `branch ${branch || '?'}`;
   return changes ? warn(check, `${where}, ${changes} file chưa commit`) : ok(check, `${where}, sạch`);
@@ -164,21 +164,21 @@ async function main() {
   const results = [];
 
   results.push(checkTool('mise', run('mise', ['--version']), 'latest'));
-  for (const tool of ['mani', 'mprocs', 'pnpm']) results.push(checkTool(tool, run(tool, ['--version']), pins[tool]));
+  for (const tool of ['mprocs', 'pnpm']) results.push(checkTool(tool, run(tool, ['--version']), pins[tool]));
   results.push(checkTool('gh', run('gh', ['--version']), 'latest'));
   results.push(checkGhAuth(run('gh', ['auth', 'status']) !== null));
 
   for (const repo of APPS) {
     const dir = join(root, repo);
-    const cloned = existsSync(join(dir, '.git'));
+    const present = existsSync(dir);
     results.push(
       checkRepo(repo, {
-        cloned,
-        branch: cloned ? run('git', ['-C', dir, 'branch', '--show-current'])?.trim() : null,
-        porcelain: cloned ? run('git', ['-C', dir, 'status', '--porcelain']) : null,
+        present,
+        branch: present ? run('git', ['-C', dir, 'branch', '--show-current'])?.trim() : null,
+        porcelain: present ? run('git', ['-C', dir, 'status', '--porcelain', '--', '.']) : null,
       }),
     );
-    if (!cloned) continue;
+    if (!present) continue;
     results.push(checkNode(repo, read(`${repo}/.nvmrc`), run('node', ['--version'], dir)));
     if (windows) results.push(checkSymlinks(repo, run('git', ['-C', dir, 'config', '--get', 'core.symlinks'])));
   }

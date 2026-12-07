@@ -82,7 +82,7 @@ Khi PR đụng nhiều vùng, chọn theo lý do chính ghi ở mục `Lý do` c
 | `docs` | Chỉ đổi tài liệu, ADR, plan, tracker, `AGENTS.md`, hoặc file sinh lại như `plan.md` | Có đổi script hay code đi kèm |
 | `style` | Chỉ đổi định dạng, khoảng trắng, thứ tự import | Đổi CSS hay giao diện (`feat`, `fix`) |
 | `ci` | Đổi `.github/workflows`, pipeline CI, phiên bản GitHub Actions | Workflow chỉ phục vụ một bộ test mới (`test`); vá lỗ hổng trong workflow (`security`) |
-| `build` | Đổi dependency, lockfile, phiên bản Node hay runtime, Dockerfile, compose, bundler, Contract Version được pin | Tool chỉ dùng ở máy dev như mise, mani, mprocs, husky (`chore`); GitHub Actions (`ci`) |
+| `build` | Đổi dependency, lockfile, phiên bản Node hay runtime, Dockerfile, compose, bundler, Contract Version được pin | Tool chỉ dùng ở máy dev như mise, mprocs, husky (`chore`); GitHub Actions (`ci`) |
 | `chore` | Release, sync hướng dẫn và skill, cấu hình tooling cho dev hay Dependabot, git hooks | Khớp bất kỳ type nào ở trên |
 | `revert` | Tiêu đề `revert: <tiêu đề cũ>`, body ghi PR hoặc commit bị hoàn tác | Viết lại theo cách khác (type của cách mới) |
 

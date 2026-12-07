@@ -34,20 +34,16 @@ Cần có: [mise](https://mise.jdx.dev/getting-started.html), Docker, PostgreSQL
 
 ## Hằng ngày
 
-Lệnh `mani` chạy qua `mise exec` để dùng đúng phiên bản đã pin.
-
 | Việc | Lệnh |
 |---|---|
 | Chạy Redis, Mailpit và 3 app | `mprocs` |
-| Xem trạng thái git cả 3 repo | `mise exec -- mani run status --all` |
-| Kéo code mới | `mise exec -- mani run pull --all` |
-| Chuyển cả 3 repo về `dev` | `mise exec -- mani run dev --all` |
-| Cài dependency cả 3 repo | `mise exec -- mani run install --all` |
-| Kiểm tra lỗ hổng dependency | `mise exec -- mani run audit --all` |
+| Chuyển về `dev` và kéo code mới | `git switch dev && git pull --ff-only` |
+| Cài dependency của 3 app và `e2e/` | `pnpm install` |
+| Kiểm tra lỗ hổng dependency | `pnpm audit` |
 | Đẩy file trong `shared/` xuống 3 repo (mở Sync PR) | `bash scripts/sync.sh --pr` |
 | Chạy E2E full-stack (dừng `mprocs` trước) | `cd e2e && pnpm exec playwright test` ([hướng dẫn](e2e/README.md)) |
 | Kiểm link trong tài liệu workspace | `node scripts/check-docs.mjs` |
-| Mở cả 3 repo trong VS Code | `code fashion-store.code-workspace` |
+| Mở workspace trong VS Code (settings và extension gợi ý cho cả 3 app) | `code fashion-store.code-workspace` |
 
 - Mailpit hiện mọi email Backend gửi: http://localhost:8025.
 - PostgreSQL chạy trên máy, không chạy trong Docker. Không chạy `apps/backend/docker-compose.yml` cùng lúc với workspace: cả hai cùng dùng cổng Redis 6379.
