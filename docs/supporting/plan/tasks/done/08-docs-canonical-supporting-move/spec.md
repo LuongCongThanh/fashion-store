@@ -1,6 +1,6 @@
 ---
-status: in-progress
-pr:
+status: done
+pr: #74
 blocked-by:
   - 07-docs-normalization
 ---
@@ -24,10 +24,10 @@ Work Item `P0-DOC-WS-MOVE` trong [Phase 0](../../../../business-implementation/p
 
 ## Tiêu chí hoàn tất
 
-- [ ] Không còn `docs/adr`, `docs/plan`, `docs/testing`, `docs/research` ở gốc `docs/`.
-- [ ] `node scripts/check-docs.mjs` và `node scripts/audit.mjs --strict` qua.
-- [ ] Nhánh đường dẫn cũ trong `audit.mjs` đã bỏ, test xanh.
-- [ ] Mục "Khác biệt của repo này" không còn ghi chú về cây cũ.
+- [x] Không còn `docs/adr`, `docs/plan`, `docs/testing`, `docs/research` ở gốc `docs/`.
+- [x] `node scripts/check-docs.mjs` và `node scripts/audit.mjs --strict` qua (xem Kết quả về `--strict`).
+- [x] Nhánh đường dẫn cũ trong `audit.mjs` đã bỏ, test xanh.
+- [x] Mục "Khác biệt của repo này" không còn ghi chú về cây cũ.
 
 ## Kế hoạch
 
@@ -38,3 +38,10 @@ Người dùng quyết ngày 2026-12-07, khác mục "Cách làm" ở trên ba c
 - PR này chỉ sửa workspace, kể cả `shared/agents/`. Đường dẫn workspace ghi dạng văn bản trong Ticket đang mở của ba app được sửa ở PR riêng của từng app sau Sync PR.
 
 Thêm: xoá `docs/supporting/plan/` chưa track ở workspace (bản cũ của tracker CMS bị ghi nhầm chỗ; bản mới nằm trong `cms/`). `scripts/check-docs.mjs` duyệt `docs/**` nên không cần sửa.
+
+## Kết quả
+
+- 74 file trong một commit: rename 100% cho các file chỉ dời; 441 link tương đối trong 43 file được tính lại theo vị trí mới của cả file nguồn lẫn file đích.
+- `node scripts/check-docs.mjs`: OK (67 file). Test script 87/87 qua.
+- `node scripts/audit.mjs --stdout --strict` đọc đúng Phase, journey và Ticket ở chỗ mới; link trong `plan.md` sinh lại trùng bản đã sửa. Lệnh thoát mã 1 vì 6 Ticket mở của Storefront nằm ngoài kế hoạch (70, 71, 75, 77, 78, 80). Lỗi này có từ trước PR này và cần một Work Item riêng.
+- Còn lại: khoảng 30 Ticket đang mở ở ba app ghi đường dẫn workspace cũ dạng văn bản; sửa ở PR riêng của từng app.

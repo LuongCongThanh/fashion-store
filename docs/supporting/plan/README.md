@@ -15,7 +15,7 @@ Quy ước theo [ADR 0008](../../canonical/adr/0008-document-types-and-one-file-
 | 05 | [`docs:check` cho workspace chạy được ở máy local](tasks/done/05-workspace-docs-check/spec.md) | done |
 | 06 | [`scripts/doctor` kiểm môi trường máy dev](tasks/done/06-doctor/spec.md) | done |
 | 07 | [Chuẩn hoá tài liệu workspace và khuôn ADR chung](tasks/done/07-docs-normalization/spec.md) | done |
-| 08 | [Dời `docs/` của workspace sang `canonical/` và `supporting/`](tasks/todo/08-docs-canonical-supporting-move/spec.md) | in-progress |
+| 08 | [Dời `docs/` của workspace sang `canonical/` và `supporting/`](tasks/done/08-docs-canonical-supporting-move/spec.md) | done |
 | 09 | [`sync.sh` thêm skill dùng chung vào `.prettierignore` của mọi repo](tasks/done/09-prettierignore-shared-skills/spec.md) | done |
 | 10 | [Dịch `docs/supporting/business-implementation/` sang tiếng Việt](tasks/todo/10-business-implementation-vietnamese/spec.md) | todo |
 | 11 | [Viết lại luật tài liệu chung theo ADR 0008](tasks/done/11-docs-types-and-ticket-rules/spec.md) | done |

@@ -1,7 +1,7 @@
 ---
 status: accepted
 date: 2026-12-04
-implementation: partial
+implementation: done
 supersedes: [0004]
 superseded-by: []
 ---
@@ -33,4 +33,4 @@ Chúng tôi chia `docs/` của mỗi repo thành `canonical/` (tài liệu chín
 ## Trạng thái triển khai
 
 - CMS, Backend và Storefront đã dời sang `canonical/` và `supporting/`.
-- `docs/` của workspace chưa dời: [workspace#08](../../supporting/plan/tasks/todo/08-docs-canonical-supporting-move/spec.md). Nhánh đọc đường dẫn cũ trong `scripts/audit.mjs` bỏ khi Ticket đó xong.
+- `docs/` của workspace đã dời ở [workspace#08](../../supporting/plan/tasks/done/08-docs-canonical-supporting-move/spec.md); nhánh đọc đường dẫn cũ trong `scripts/audit.mjs` đã bỏ.

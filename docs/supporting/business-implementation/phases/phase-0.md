@@ -244,7 +244,7 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 [ws-05]: ../../plan/tasks/done/05-workspace-docs-check/spec.md
 [ws-06]: ../../plan/tasks/done/06-doctor/spec.md
 [ws-07]: ../../plan/tasks/done/07-docs-normalization/spec.md
-[ws-08]: ../../plan/tasks/todo/08-docs-canonical-supporting-move/spec.md
+[ws-08]: ../../plan/tasks/done/08-docs-canonical-supporting-move/spec.md
 [ws-09]: ../../plan/tasks/done/09-prettierignore-shared-skills/spec.md
 [ws-10]: ../../plan/tasks/todo/10-business-implementation-vietnamese/spec.md
 [ws-11]: ../../plan/tasks/done/11-docs-types-and-ticket-rules/spec.md
