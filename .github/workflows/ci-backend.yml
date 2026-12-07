@@ -43,6 +43,7 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Check out without symlinks, as on a Windows machine without Developer Mode
+        working-directory: ${{ github.workspace }} # apps/backend does not exist before the checkout
         run: git config --global core.symlinks false
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7

@@ -159,7 +159,7 @@ describe('Copilot-compatible command hooks', () => {
     expect(result.stderr).toContain('could not read the Bash command');
   });
 
-  it('fails closed when the workspace is not the repository root', () => {
+  it('fails closed when the workspace is not the Backend folder', () => {
     const settingsPath = resolve(repoRoot, '.claude/settings.json');
     const settings: {
       hooks: {
@@ -175,14 +175,17 @@ describe('Copilot-compatible command hooks', () => {
       const result = spawnSync('bash', ['-c', command ?? ''], {
         cwd: tempDir,
         encoding: 'utf8',
-        // A git hook (e.g. pre-push from a linked worktree) exports GIT_DIR, which
-        // would make `git rev-parse` succeed outside any repository.
-        env: Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith('GIT_'))),
+        // The hook finds the Backend through CLAUDE_PROJECT_DIR or the working folder; drop the
+        // variable so an agent session running this test does not point it back at the Backend.
+        // A git hook (e.g. pre-push from a linked worktree) also exports GIT_DIR; keep it out too.
+        env: Object.fromEntries(
+          Object.entries(process.env).filter(([key]) => key !== 'CLAUDE_PROJECT_DIR' && !key.startsWith('GIT_')),
+        ),
         input: JSON.stringify(copilotPayload('gh pr create --body-file -')),
       });
 
       expect(result.status).toBe(2);
-      expect(result.stderr).toContain('open the repository root');
+      expect(result.stderr).toContain('open apps/backend as the workspace');
     } finally {
       rmSync(tempDir, { recursive: true, force: true });
     }
