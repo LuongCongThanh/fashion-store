@@ -24,7 +24,7 @@ How the plan is kept, and what "done" means. Terms are defined in the [glossary]
 - **Foundation first:** each repository finishes its [Phase 0](phases/phase-0.md) Work Items before it starts a Feature.
 - **Phase order per repository:** a Ticket of a later Phase starts only when no Ticket of an earlier Phase is startable in that repository. The audit reports other cases under "Làm vượt Phase".
 - **Finish open work first:** no new plan (a new Initiative, or Tickets for `NEW` rows) starts while an earlier Phase has a startable Carry-over Ticket.
-- Exceptions, both decided on 2026-12-01: be-demo#29 continues (it was already in progress), and be-demo#54 (security) may run before the Backend's Phase 0 closes.
+- Exception, decided on 2026-12-01: be-demo#29 continues (it was already in progress).
 
 ### Audit
 

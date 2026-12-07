@@ -33,7 +33,7 @@ Rolling plan: rows marked `NEW` get a Ticket in the owning repo before Phase 4 s
 | P4-CUS-CMS-13 | Customers | CMS | Restructure: Customers | [cms#06/13][cms-06-13] | yes | F20 |
 | P4-SET-CMS-14 | Settings | CMS | Restructure: Settings and dashboard | [cms#06/14][cms-06-14] | yes | F19, F21 |
 | P4-FND-CMS-15 | Foundation | CMS | Restructure: final reconcile | [cms#06/15][cms-06-15] | yes | — |
-| P4-CUS-CMS | Customers | CMS | Customer list/detail and stock count on the real API | NEW |  | F20 |
+| P4-CUS-CMS | Customers | CMS | Stock count on the real API (Customer list, detail and lock are cms#16 in Phase 2) | NEW |  | — |
 | P4-SET-CMS | Settings | CMS | Admin operating settings on be-demo#36 | NEW |  | F19 |
 | P4-RET-CMS | Returns | CMS | Staff return by line and manual refund | NEW |  | F16 |
 | P4-CMP-CMS | Compliance | CMS | Read-only audit/access logs and compliance requests | NEW |  | F18 |
@@ -43,7 +43,6 @@ Rolling plan: rows marked `NEW` get a Ticket in the owning repo before Phase 4 s
 | P4-CNT-SF | Content | Storefront | Approved company, privacy, return, shipping, payment and complaint pages | NEW |  | F22 |
 | P4-E2E-J9 | E2E | Workspace | J9: delivered → return → partial accept → refund | J9 |  | F16 |
 | P4-SET-CMS-UI12 | Settings | CMS | UI hardening: dashboard reference | [cms#01/12][cms-01-12] | yes | F21 |
-| P4-CUS-BE | Customers | Backend | Staff Customer list/detail API (no Ticket covers it; be-demo#36 only audits access) | NEW |  | F20 |
 
 ## Backend checklist
 
@@ -57,7 +56,7 @@ Rolling plan: rows marked `NEW` get a Ticket in the owning repo before Phase 4 s
 ## CMS checklist
 
 - [ ] Restructure each module (cms#06 issues 13–15) before integrating it.
-- [ ] Connect Customer list/detail, stock count and revenue/export reports (Tier 2).
+- [ ] Connect stock count and revenue/export reports (Tier 2). Customer list and detail are cms#16 in Phase 2.
 - [ ] Connect Admin operating settings.
 - [ ] Connect Staff return by line and manual refund (Tier 4).
 - [ ] Connect read-only audit/access logs and compliance requests with permission/error/retry states.

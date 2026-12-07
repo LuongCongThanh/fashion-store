@@ -2,22 +2,22 @@
 
 > Sinh bởi `node scripts/audit.mjs` ngày 2026-12-07: không sửa tay. Sửa bảng Work breakdown trong `phases/` (cột Feature) hoặc `features.md`, rồi chạy lại. Trạng thái lấy từ file Ticket của từng repo tại lúc sinh. Thứ tự và các đợt: [Execution plan](roadmap.md#execution-plan).
 
-**Toàn MVP:** 68/173 việc xong (39%) · 2 đang làm · 22 bị chặn · 28 chưa có Ticket.
+**Toàn MVP:** 68/186 việc xong (37%) · 2 đang làm · 32 bị chặn · 27 chưa có Ticket.
 
 | Phase | Tiến độ | Xong | Đang làm | Todo | Bị chặn | Chưa có Ticket | Carry-over còn mở | Exit gate |
 |---|---|---|---|---|---|---|---|---|
 | [0](#phase-0) Foundation and decisions | `███████░░░` 74% | 62 | 0 | 14 | 1 | 7 | 2 | 0/4 |
-| [1](#phase-1) Catalog Features | `░░░░░░░░░░` 0% | 0 | 1 | 9 | 2 | 0 | 8 | 0/6 |
-| [2](#phase-2) Catalog to COD across repositories | `█░░░░░░░░░` 5% | 2 | 0 | 22 | 11 | 2 | 2 | 0/5 |
+| [1](#phase-1) Catalog Features | `░░░░░░░░░░` 0% | 0 | 1 | 8 | 2 | 0 | 7 | 0/6 |
+| [2](#phase-2) Catalog to COD across repositories | `░░░░░░░░░░` 4% | 2 | 0 | 27 | 21 | 2 | 2 | 0/5 |
 | [3](#phase-3) Online payment and GHN | `█░░░░░░░░░` 7% | 1 | 1 | 3 | 3 | 6 | 4 | 0/7 |
-| [4](#phase-4) After-sales, notifications and compliance | `██░░░░░░░░` 17% | 3 | 0 | 3 | 4 | 8 | 6 | 0/6 |
+| [4](#phase-4) After-sales, notifications and compliance | `██░░░░░░░░` 18% | 3 | 0 | 3 | 4 | 7 | 6 | 0/6 |
 | [5](#phase-5) Production readiness and go-live | `░░░░░░░░░░` 0% | 0 | 0 | 2 | 1 | 5 | 2 | 0/6 |
 
 | Repo | P0 | P1 | P2 | P3 | P4 | P5 | Tổng |
 |---|---|---|---|---|---|---|---|
-| Backend | 15/21 | 0/4 | 0/18 | 0/6 | 0/5 | 0/2 | 15/56 (27%) |
-| CMS | 30/34 | 0/6 | 2/8 | 0/2 | 3/9 | 0/3 | 35/62 (56%) |
-| Storefront | 7/16 | 0/1 | 0/5 | 1/4 | 0/3 | 0/2 | 8/31 (26%) |
+| Backend | 15/21 | 0/3 | 0/26 | 0/6 | 0/4 | 0/2 | 15/62 (24%) |
+| CMS | 30/34 | 0/6 | 2/13 | 0/2 | 3/9 | 0/3 | 35/67 (52%) |
+| Storefront | 7/16 | 0/1 | 0/7 | 1/4 | 0/3 | 0/2 | 8/33 (24%) |
 | Workspace | 10/13 | 0/1 | 0/6 | 0/2 | 0/1 | 0/1 | 10/24 (42%) |
 
 **Contract Version:** mới nhất `openapi-v0.9.0`; CMS pin `openapi-v0.9.0` ✅, Storefront pin `openapi-v0.9.0` ✅.
@@ -157,7 +157,7 @@
 
 ## Phase 1
 
-[Phase 1 — Catalog Features](phases/phase-1.md): 0/12 xong · 1 đang làm · 2 bị chặn · 0 chưa có Ticket · exit gate 0/6.
+[Phase 1 — Catalog Features](phases/phase-1.md): 0/11 xong · 1 đang làm · 2 bị chặn · 0 chưa có Ticket · exit gate 0/6.
 
 ### F01 Staff manages the Category tree, images and translations
 
@@ -201,12 +201,6 @@
 |---|---|---|---|
 | Backend | Record stock movements when an order takes stock (cho F09) | [be-demo#51](../../../be-demo/docs/supporting/plan/tasks/todo/51-order-stock-movements/spec.md) | ⚪ todo |
 
-### Khác: Identity
-
-| Repo | Làm gì | Ticket | Trạng thái |
-|---|---|---|---|
-| Backend | Google login honours a locked account (security) (cho F06) | [be-demo#54](../../../be-demo/docs/supporting/plan/tasks/todo/54-google-login-lock-check/spec.md) | ⚪ todo |
-
 ### Khác: Foundation
 
 | Repo | Làm gì | Ticket | Trạng thái |
@@ -223,26 +217,44 @@
 
 ## Phase 2
 
-[Phase 2 — Catalog to COD across repositories](phases/phase-2.md): 2/37 xong · 0 đang làm · 11 bị chặn · 2 chưa có Ticket · exit gate 0/5.
+[Phase 2 — Catalog to COD across repositories](phases/phase-2.md): 2/52 xong · 0 đang làm · 21 bị chặn · 2 chưa có Ticket · exit gate 0/5.
 
-### F05 Staff logs in, keeps the session, manages accounts and roles
+### F05 Staff logs in, keeps the session, invites and manages shop manager accounts, locks Customers
 
 | Repo | Phase | Làm gì | Ticket | Trạng thái |
 |---|---|---|---|---|
 | Backend | 0 | e2e: Google login, `/me`, addresses, roles and role assignment | [be-demo#62](../../../be-demo/docs/supporting/plan/tasks/done/62-identity-e2e-gaps/spec.md) | ✅ done |
 | Backend | 0 | Decide and enforce the owner of the `users` table | [be-demo#57](../../../be-demo/docs/supporting/plan/tasks/todo/57-users-table-ownership/spec.md) | ⚪ todo |
 | CMS | 0 | Restructure: accounts and roles (API already in v0.7.1) | [cms#06/09](../../../cms/docs/supporting/plan/tasks/done/06-cms-architecture-design/issues/09-accounts-roles.md) | ✅ done |
-| CMS | 2 | Verify login, session refresh and Staff/Admin permissions on the real API | [cms#07/02](../../../cms/docs/supporting/plan/tasks/todo/07-mvp-api-integration/issues/02-identity-session.md) | ⚪ todo (needs-triage) |
+| Backend | 2 | Two fixed Roles: Permissions follow the account type; drop the custom role routes and tables (Breaking Change) | [be-demo#94](../../../be-demo/docs/supporting/plan/tasks/todo/94-two-fixed-roles.md) | ⚪ todo |
+| Backend | 2 | Drop login lockout and its columns | [be-demo#95](../../../be-demo/docs/supporting/plan/tasks/todo/95-drop-login-lockout.md) | ⚪ todo |
+| Backend | 2 | Activation link, one `set-password` endpoint, sign-up consent, no email enumeration (Breaking Change) | [be-demo#96](../../../be-demo/docs/supporting/plan/tasks/todo/96-link-activation-and-set-password.md) | ⚪ todo |
+| Backend | 2 | Invite Staff by email; resend, change email, disable and enable (Breaking Change) | [be-demo#97](../../../be-demo/docs/supporting/plan/tasks/todo/97-staff-invitations.md) | ⚪ todo |
+| Backend | 2 | `X-Client-Surface` header on login and Google login (Breaking Change) | [be-demo#99](../../../be-demo/docs/supporting/plan/tasks/todo/99-client-surface-header.md) | ⚪ todo |
+| Backend | 2 | `/me` for every account type and `PUT /me/password` (Breaking Change) | [be-demo#100](../../../be-demo/docs/supporting/plan/tasks/todo/100-me-for-every-account.md) | ⚪ todo |
+| Backend | 2 | Back office views Customers and locks or unlocks them with a reason | [be-demo#101](../../../be-demo/docs/supporting/plan/tasks/todo/101-back-office-customers.md) | ⚪ todo |
+| CMS | 2 | Remove the Role screens; show the two fixed Roles | [cms#12](../../../cms/docs/supporting/plan/tasks/todo/12-remove-role-screens.md) | 🟠 blocked (chờ be-demo#94) |
+| CMS | 2 | One `set-password` page for an Invitation and a reset link | [cms#13](../../../cms/docs/supporting/plan/tasks/todo/13-set-password-page.md) | 🟠 blocked (chờ be-demo#96, be-demo#97) |
+| CMS | 2 | Invite Staff by email; Invitation status, resend, change email | [cms#14](../../../cms/docs/supporting/plan/tasks/todo/14-staff-invitations.md) | 🟠 blocked (chờ be-demo#97) |
+| CMS | 2 | `X-Client-Surface: backoffice`, `/me`, profile and change password | [cms#15](../../../cms/docs/supporting/plan/tasks/todo/15-login-surface-and-profile.md) | 🟠 blocked (chờ be-demo#99, be-demo#100) |
+| CMS | 2 | Customers list and detail on the real API; lock and unlock with a reason | [cms#16](../../../cms/docs/supporting/plan/tasks/todo/16-customers-view-and-lock.md) | 🟠 blocked (chờ be-demo#101) |
+| CMS | 2 | Accept login, session, Invitations and the two fixed Roles on the real API (after cms#12–15) | [cms#07/02](../../../cms/docs/supporting/plan/tasks/todo/07-mvp-api-integration/issues/02-identity-session.md) | 🟠 blocked (chờ cms#12, cms#13, cms#14, cms#15, be-demo#94, be-demo#96, be-demo#97, be-demo#99, be-demo#100) |
 | Workspace | 2 | J7: Buyer B opens A's order; Staff calls an Admin action | J7 | ⚪ todo (Chưa build) |
 
-### F06 Customer registers, logs in (incl. Google), refreshes, logs out, edits profile and addresses
+### F06 Customer registers by activation link, logs in (incl. Google), refreshes, logs out, edits profile, password and addresses
 
 | Repo | Phase | Làm gì | Ticket | Trạng thái |
 |---|---|---|---|---|
 | Backend | 0 | e2e: Google login, `/me`, addresses, roles and role assignment | [be-demo#62](../../../be-demo/docs/supporting/plan/tasks/done/62-identity-e2e-gaps/spec.md) | ✅ done |
-| Backend | 1 | Google login honours a locked account (security) | [be-demo#54](../../../be-demo/docs/supporting/plan/tasks/todo/54-google-login-lock-check/spec.md) | ⚪ todo |
 | Backend | 2 | A `/me` `addressId` that is not a UUID is 404 or 400, not 500 (found by be-demo#62) | [be-demo#74](../../../be-demo/docs/supporting/plan/tasks/todo/74-me-address-id-uuid/spec.md) | ⚪ todo |
-| Storefront | 2 | Cut auth/session over from MSW to the real API (Customer, refresh, logout) | [storefront#50](../../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/todo/50-auth-session-real-api/spec.md) | ⚪ todo |
+| Backend | 2 | Drop login lockout and its columns | [be-demo#95](../../../be-demo/docs/supporting/plan/tasks/todo/95-drop-login-lockout.md) | ⚪ todo |
+| Backend | 2 | Activation link, one `set-password` endpoint, sign-up consent, no email enumeration (Breaking Change) | [be-demo#96](../../../be-demo/docs/supporting/plan/tasks/todo/96-link-activation-and-set-password.md) | ⚪ todo |
+| Backend | 2 | Google login asks for consent and activates a pending Customer (Breaking Change) | [be-demo#98](../../../be-demo/docs/supporting/plan/tasks/todo/98-google-login-links-pending-account.md) | ⚪ todo |
+| Backend | 2 | `X-Client-Surface` header on login and Google login (Breaking Change) | [be-demo#99](../../../be-demo/docs/supporting/plan/tasks/todo/99-client-surface-header.md) | ⚪ todo |
+| Backend | 2 | `/me` for every account type and `PUT /me/password` (Breaking Change) | [be-demo#100](../../../be-demo/docs/supporting/plan/tasks/todo/100-me-for-every-account.md) | ⚪ todo |
+| Storefront | 2 | Session, Google login with consent and `/me` on the real API (Customer, refresh, logout) | [storefront#50](../../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/todo/50-auth-session-real-api/spec.md) | 🟠 blocked (chờ be-demo#98, be-demo#99, be-demo#100) |
+| Storefront | 2 | Sign-up by activation link, one `set-password` page, forgot password on the real API | [storefront#81](../../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/todo/81-register-activation-link.md) | 🟠 blocked (chờ be-demo#96) |
+| Storefront | 2 | Change password from the account page | [storefront#82](../../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/todo/82-change-password.md) | 🟠 blocked (chờ be-demo#100) |
 
 ### F07 Staff manages Vouchers
 
@@ -294,7 +306,7 @@
 
 | Repo | Phase | Làm gì | Ticket | Trạng thái |
 |---|---|---|---|---|
-| Backend | 2 | Guest order lookup, Customer order history/detail and ownership | [be-demo#30](../../../be-demo/docs/supporting/plan/tasks/todo/30-buyer-order-access/spec.md) | ⚪ todo |
+| Backend | 2 | Guest order lookup, Customer order history/detail and ownership | [be-demo#30](../../../be-demo/docs/supporting/plan/tasks/todo/30-buyer-order-access/spec.md) | 🟠 blocked (chờ 96-link-activation-and-set-password, 98-google-login-links-pending-account) |
 | Storefront | 2 | Customer order history/detail and Guest lookup | [storefront#53](../../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/todo/53-order-history-guest-lookup/spec.md) | 🟠 blocked (chờ be-demo#30) |
 | Workspace | 2 | J7: Buyer B opens A's order; Staff calls an Admin action | J7 | ⚪ todo (Chưa build) |
 
@@ -307,6 +319,14 @@
 | CMS | 2 | Orders list/detail/history on be-demo#53; render `allowedActions[]`; confirm and cancel COD with reason | [cms#07/03](../../../cms/docs/supporting/plan/tasks/todo/07-mvp-api-integration/issues/03-cod-orders.md) | 🟠 blocked (chờ 02, be-demo#53) |
 | CMS | 2 | UI hardening: Order detail reference | [cms#01/09](../../../cms/docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/09-order-detail-reference.md) | ⚪ todo (ready-for-agent) |
 | Workspace | 2 | J5: Staff confirms and packs; Staff cancels another with reason | J5 | ⚪ todo (Chưa build (be-demo#53)) |
+
+### F20 Staff views Customers
+
+| Repo | Phase | Làm gì | Ticket | Trạng thái |
+|---|---|---|---|---|
+| Backend | 2 | Back office views Customers and locks or unlocks them with a reason | [be-demo#101](../../../be-demo/docs/supporting/plan/tasks/todo/101-back-office-customers.md) | ⚪ todo |
+| CMS | 2 | Customers list and detail on the real API; lock and unlock with a reason | [cms#16](../../../cms/docs/supporting/plan/tasks/todo/16-customers-view-and-lock.md) | 🟠 blocked (chờ be-demo#101) |
+| CMS | 4 | Restructure: Customers | [cms#06/13](../../../cms/docs/supporting/plan/tasks/done/06-cms-architecture-design/issues/13-customers.md) | ✅ done |
 
 ### F24 Staff authors Products with Ready-to-wear and Bespoke offerings, garment type and Phom, Fabrics, lapel and collar styles, size charts and Suits
 
@@ -370,7 +390,7 @@
 
 ## Phase 4
 
-[Phase 4 — After-sales, notifications and compliance](phases/phase-4.md): 3/18 xong · 0 đang làm · 4 bị chặn · 8 chưa có Ticket · exit gate 0/6.
+[Phase 4 — After-sales, notifications and compliance](phases/phase-4.md): 3/17 xong · 0 đang làm · 4 bị chặn · 7 chưa có Ticket · exit gate 0/6.
 
 ### F16 Staff records a return per line and refunds
 
@@ -392,7 +412,7 @@
 
 | Repo | Phase | Làm gì | Ticket | Trạng thái |
 |---|---|---|---|---|
-| Backend | 4 | Consent, erasure, PII access audit, operating settings, reporting/export | [be-demo#36](../../../be-demo/docs/supporting/plan/tasks/todo/36-compliance-operations-reporting/spec.md) | 🟠 blocked (chờ 33-staff-order-operations, 34-returns-refunds) |
+| Backend | 4 | Consent, erasure, PII access audit, operating settings, reporting/export | [be-demo#36](../../../be-demo/docs/supporting/plan/tasks/todo/36-compliance-operations-reporting/spec.md) | 🟠 blocked (chờ 33-staff-order-operations, 34-returns-refunds, 96-link-activation-and-set-password, 101-back-office-customers) |
 | CMS | 4 | Read-only audit/access logs and compliance requests | chưa có, viết trước Phase 4 | 🔴 chưa có Ticket |
 | Storefront | 4 | Consent and data requests for Guest/Customer | chưa có, viết trước Phase 4 | 🔴 chưa có Ticket |
 
@@ -400,23 +420,15 @@
 
 | Repo | Phase | Làm gì | Ticket | Trạng thái |
 |---|---|---|---|---|
-| Backend | 4 | Consent, erasure, PII access audit, operating settings, reporting/export | [be-demo#36](../../../be-demo/docs/supporting/plan/tasks/todo/36-compliance-operations-reporting/spec.md) | 🟠 blocked (chờ 33-staff-order-operations, 34-returns-refunds) |
+| Backend | 4 | Consent, erasure, PII access audit, operating settings, reporting/export | [be-demo#36](../../../be-demo/docs/supporting/plan/tasks/todo/36-compliance-operations-reporting/spec.md) | 🟠 blocked (chờ 33-staff-order-operations, 34-returns-refunds, 96-link-activation-and-set-password, 101-back-office-customers) |
 | CMS | 4 | Restructure: Settings and dashboard | [cms#06/14](../../../cms/docs/supporting/plan/tasks/done/06-cms-architecture-design/issues/14-settings-dashboard.md) | ✅ done |
 | CMS | 4 | Admin operating settings on be-demo#36 | chưa có, viết trước Phase 4 | 🔴 chưa có Ticket |
-
-### F20 Staff views Customers
-
-| Repo | Phase | Làm gì | Ticket | Trạng thái |
-|---|---|---|---|---|
-| Backend | 4 | Staff Customer list/detail API (no Ticket covers it; be-demo#36 only audits access) | chưa có, viết trước Phase 4 | 🔴 chưa có Ticket |
-| CMS | 4 | Restructure: Customers | [cms#06/13](../../../cms/docs/supporting/plan/tasks/done/06-cms-architecture-design/issues/13-customers.md) | ✅ done |
-| CMS | 4 | Customer list/detail and stock count on the real API | chưa có, viết trước Phase 4 | 🔴 chưa có Ticket |
 
 ### F21 Revenue report, export and dashboard (US-1003, P2)
 
 | Repo | Phase | Làm gì | Ticket | Trạng thái |
 |---|---|---|---|---|
-| Backend | 4 | Consent, erasure, PII access audit, operating settings, reporting/export | [be-demo#36](../../../be-demo/docs/supporting/plan/tasks/todo/36-compliance-operations-reporting/spec.md) | 🟠 blocked (chờ 33-staff-order-operations, 34-returns-refunds) |
+| Backend | 4 | Consent, erasure, PII access audit, operating settings, reporting/export | [be-demo#36](../../../be-demo/docs/supporting/plan/tasks/todo/36-compliance-operations-reporting/spec.md) | 🟠 blocked (chờ 33-staff-order-operations, 34-returns-refunds, 96-link-activation-and-set-password, 101-back-office-customers) |
 | CMS | 4 | Restructure: Settings and dashboard | [cms#06/14](../../../cms/docs/supporting/plan/tasks/done/06-cms-architecture-design/issues/14-settings-dashboard.md) | ✅ done |
 | CMS | 4 | Revenue report and export (US-1003, P2) | chưa có, viết trước Phase 4 | 🔴 chưa có Ticket |
 | CMS | 4 | UI hardening: dashboard reference | [cms#01/12](../../../cms/docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/12-dashboard-reference.md) | ⚪ todo (ready-for-agent) |
@@ -432,6 +444,13 @@
 | Repo | Làm gì | Ticket | Trạng thái |
 |---|---|---|---|
 | Backend | Backend MVP parent Ticket: closes when #26–#37 and #53 are done | [be-demo#25](../../../be-demo/docs/supporting/plan/tasks/todo/25-mvp-commerce-end-to-end/spec.md) | 🟠 blocked (chờ 29-online-payment, 30-buyer-order-access, 31-buyer-cancellation, 32-ghn-fulfillment, 33-staff-order-operations, 34-returns-refunds, 35-order-notifications, 36-compliance-operations-reporting, 53-staff-cod-order-operations) |
+
+### Khác: Customers
+
+| Repo | Làm gì | Ticket | Trạng thái |
+|---|---|---|---|
+| CMS | Restructure: Customers (cho F20) | [cms#06/13](../../../cms/docs/supporting/plan/tasks/done/06-cms-architecture-design/issues/13-customers.md) | ✅ done |
+| CMS | Stock count on the real API (Customer list, detail and lock are cms#16 in Phase 2) | chưa có, viết trước Phase 4 | 🔴 chưa có Ticket |
 
 ### Khác: Foundation
 
@@ -486,7 +505,7 @@ Mọi Ticket mở phải thuộc một Phase. Thêm nó vào Work breakdown (Car
 
 Chỉ việc đã bắt đầu trước quy tắc 2026-12-01 (be-demo#29) được giữ; việc mới phải đợi các Phase trước của cùng repo hết việc làm được.
 
-- P3-PAY-BE be-demo#29 (Phase 3) đang làm trong khi Backend còn 19 việc làm được ở Phase trước: P0-IDN-BE-57, P0-CLK-BE, P0-CHK-BE-87, P0-CHK-BE-92, P1-INV-BE, P1-IDN-BE-54, P1-CAT-BE-76, P1-PRC-BE-55, P2-ORD-BE-30, P2-CRT-BE-69, P2-CRT-BE-70, P2-CRT-BE-71, P2-CRT-BE-72, P2-INV-BE-73, P2-IDN-BE-74, P2-AUD-BE-89, P2-CRT-BE-90, P2-ORD-BE-91, P2-OFR-BE-79
+- P3-PAY-BE be-demo#29 (Phase 3) đang làm trong khi Backend còn 25 việc làm được ở Phase trước: P0-IDN-BE-57, P0-CLK-BE, P0-CHK-BE-87, P0-CHK-BE-92, P1-INV-BE, P1-CAT-BE-76, P1-PRC-BE-55, P2-CRT-BE-69, P2-CRT-BE-70, P2-CRT-BE-71, P2-CRT-BE-72, P2-INV-BE-73, P2-IDN-BE-74, P2-IDN-BE-94, P2-IDN-BE-95, P2-IDN-BE-96, P2-IDN-BE-97, P2-IDN-BE-98, P2-IDN-BE-99, P2-IDN-BE-100, P2-IDN-BE-101, P2-AUD-BE-89, P2-CRT-BE-90, P2-ORD-BE-91, P2-OFR-BE-79
 
 ### Cảnh báo (0)
 
