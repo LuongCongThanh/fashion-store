@@ -25,7 +25,7 @@ jobs:
         with:
           node-version: 24
       - name: Workspace script tests
-        run: node --test "scripts/*.test.mjs" shared/git/git-policy.test.mjs shared/git/check-pr-command.test.mjs
+        run: node --test "scripts/*.test.mjs"
       # The runner lacks mprocs and PostgreSQL, so doctor reports FAIL lines; the step only proves it runs to the end.
       - name: Doctor runs on this platform
         shell: bash
@@ -34,8 +34,7 @@ jobs:
           grep -E '^[0-9]+ OK · [0-9]+ WARN · [0-9]+ FAIL$' "$RUNNER_TEMP/doctor.txt"
 
   # The applications live in apps/ (ADR 0009). Still off pull requests: `audit.mjs --strict` lists
-  # open Tickets outside the plan that predate the monorepo. The shared-file sync check is gone:
-  # the copies in apps/ are dropped with shared/ in workspace#18.
+  # open Tickets outside the plan that predate the monorepo.
   cross-repo:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
@@ -48,7 +47,5 @@ jobs:
           node-version: 24
       - name: Every open Ticket belongs to a Phase
         run: node scripts/audit.mjs --stdout --strict > "$RUNNER_TEMP/audit.md"
-      - name: Policy tests
-        run: node --test shared/git/git-policy.test.mjs shared/git/check-pr-command.test.mjs
       - name: Relative links and anchors resolve
         run: node scripts/check-docs.mjs

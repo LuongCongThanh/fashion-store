@@ -366,11 +366,6 @@ export default defineConfig(
       'playwright-report/',
       'test-results/',
       'src/shared/api/generated/**',
-      // Synced from the workspace (shared/git/), checked by node --test there.
-      'commitlint.config.mjs',
-      'scripts/git-policy.mjs',
-      'scripts/git-policy.test.mjs',
-      'scripts/check-pr-command.mjs',
     ],
   },
   ...tseslint.configs.strictTypeChecked,

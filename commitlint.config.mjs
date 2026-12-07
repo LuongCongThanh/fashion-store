@@ -1,6 +1,6 @@
 // Conventional Commits and no AI attribution for every commit in the monorepo (git-flow.md sections 4-5).
 // A scope is optional; when present it names an Nx project, or `repo` (root tooling) or `docs` (workspace#17).
-import { COMMIT_TYPES, isDependabotCommit, validateCommitMessage } from './shared/git/git-policy.mjs';
+import { COMMIT_TYPES, isDependabotCommit, validateCommitMessage } from './scripts/git-policy.mjs';
 
 export default {
   extends: ['@commitlint/config-conventional'],

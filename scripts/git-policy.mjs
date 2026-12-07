@@ -1,4 +1,3 @@
-// Synced from the fashion-store workspace (shared/git/). Edit it there, not here.
 import { realpathSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -217,8 +216,8 @@ async function main() {
   }
 }
 
-// Run the CLI only when this file is the entry point, wherever it lives: scripts/ in an
-// application, shared/git/ in the workspace and in CI. Compare real paths so Windows
+// Run the CLI only when this file is the entry point, wherever it is copied or linked from.
+// Compare real paths so Windows
 // separators and short (8.3) names do not hide the match.
 function isEntryPoint() {
   if (!process.argv[1]) return false;

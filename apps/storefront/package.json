@@ -34,9 +34,7 @@
     "test:e2e:headed": "playwright test --headed",
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:debug": "playwright test --debug",
-    "analyze": "ANALYZE=true next build --webpack",
-    "prepare": "husky",
-    "git-policy:test": "node --test scripts/git-policy.test.mjs"
+    "analyze": "ANALYZE=true next build --webpack"
   },
   "dependencies": {
     "@fashion-store/api-contract": "workspace:*",
@@ -86,8 +84,6 @@
     "zustand": "5.1.0"
   },
   "devDependencies": {
-    "@commitlint/cli": "21.3.0",
-    "@commitlint/config-conventional": "21.3.0",
     "@eslint/js": "9.39.5",
     "@gltf-transform/cli": "4.5.1",
     "@next/bundle-analyzer": "16.4.6",
@@ -119,7 +115,6 @@
     "eslint-plugin-sonarjs": "4.2.3",
     "eslint-plugin-tailwindcss": "4.4.0",
     "eslint-plugin-unused-imports": "4.4.1",
-    "husky": "9.1.7",
     "jsdom": "29.1.1",
     "lint-staged": "17.6.3",
     "msw": "2.15.0",

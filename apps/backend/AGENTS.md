@@ -5,8 +5,7 @@
 Before `git commit`, `git push`, `git worktree`, or `gh pr create`, read:
 
 - `CONTRIBUTING.md`
-- `.github/pull_request_template.md`
-- Run `pnpm run git-policy:test`
+- `.github/pull_request_template.md` at the monorepo root
 
 ### Matt Pocock skill artifacts
 

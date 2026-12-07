@@ -18,7 +18,7 @@ fi
 # Only when `gh pr create` is actually invoked (start of command or after ; & | ( ), not merely mentioned
 [[ "$COMMAND" =~ (^|[\;\&\|\(][[:space:]]*)gh[[:space:]]+pr[[:space:]]+create ]] || exit 0
 
-TEMPLATE="$REPO_ROOT/.github/pull_request_template.md"
+TEMPLATE="$REPO_ROOT/../../.github/pull_request_template.md"
 fail() {
   echo "Blocked: PR body must follow $TEMPLATE — $1. Copy the template to a file, keep required sections, remove sections that do not apply, then run: gh pr create --base dev --title \"<type>: ...\" --body-file <absolute path>" >&2
   exit 2
@@ -45,7 +45,7 @@ fi
 BODY=$(tr -d '\r' <<< "$BODY")
 POLICY_FILE=$(mktemp)
 printf '%s' "$BODY" > "$POLICY_FILE"
-if ! POLICY_OUTPUT=$(node "$REPO_ROOT/scripts/git-policy.mjs" pr "$POLICY_FILE" 2>&1); then
+if ! POLICY_OUTPUT=$(node "$REPO_ROOT/../../scripts/git-policy.mjs" pr "$POLICY_FILE" 2>&1); then
   rm -f "$POLICY_FILE"
   fail "$POLICY_OUTPUT"
 fi

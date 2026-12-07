@@ -23,3 +23,11 @@ Tiêu chí hoàn tất:
 - [ ] `rg -l "shared/git|sync.sh" --glob '!docs/**' --glob '!**/docs/**'` không trả về file nào.
 - [ ] Commit có AI attribution bị chặn ở `commit-msg` và ở CI; `gh pr create` với body sai bị hook chặn.
 - [ ] `node --test "scripts/*.test.mjs"` qua.
+
+## Kế hoạch
+
+1. `git mv` `git-policy.mjs`, `check-pr-body.sh`, `check-pr-command.mjs` và test của chúng từ `shared/git/` sang `scripts/`; PR template sang `.github/`. Commitlint, hook husky ở root, `pr-title.yml`, `pr-body.yml`, `workspace.yml` và hook PreToolUse trỏ vào đó.
+2. `pr-body.yml` chạy trên `pull_request` của repo này (trước đây chỉ có `workflow_call`, nên body PR của monorepo không được kiểm trên CI).
+3. Xoá bản chép trong `apps/*` (`scripts/git-policy*`, `scripts/check-pr-*`, `commitlint.config.mjs`, `.husky/`, PR template, `dependabot.yml`), script `git-policy:test` và `prepare` cùng devDependency husky/commitlint của app; hook PR của Backend, `.claude/settings.json` của CMS và Storefront trỏ lên root.
+4. Một `.github/dependabot.yml` ở root: npm và github-actions cho `/`, Docker cho `apps/backend`, Compose cho `/` và `apps/backend`.
+5. Xoá `scripts/sync.sh`, `shared/skills.txt`, phần còn lại của `shared/git/`; sửa các câu nói về sync trong `AGENTS.md`, README, `CONTRIBUTING.md` và `git-flow.md`.

@@ -4,11 +4,11 @@ Repo do một developer duy trì, hiện chưa nhận đóng góp từ bên ngo�
 
 ## Git flow
 
-Repo theo **một Git flow chung với Backend và CMS**: [docs/agents/git-flow.md](docs/agents/git-flow.md) (workspace ADR 0005). Branch, commit, AI attribution, PR template, merge, release, hook và branch protection đều ở đó. Hook, `commitlint.config.mjs`, `scripts/git-policy.mjs`, `scripts/check-pr-body.sh`, PR template, `pr-title.yml` và `pr-body.yml` được chép từ workspace (danh sách đầy đủ ở mục "Synced from the fashion-store workspace" của `.prettierignore`). Sửa chúng ở workspace rồi chạy `scripts/sync.sh`, không sửa ở đây.
+Repo theo **một Git flow chung với Backend và CMS**: [docs/agents/git-flow.md](docs/agents/git-flow.md) (workspace ADR 0005). Branch, commit, AI attribution, PR template, merge, release, hook và branch protection đều ở đó. Hook, `commitlint.config.mjs`, `../../scripts/git-policy.mjs`, `../../scripts/check-pr-body.sh`, PR template, `pr-title.yml` và `pr-body.yml` chỉ có một bản, ở root của monorepo (workspace#19).
 
 Riêng Storefront:
 
-- Hook: `pre-commit` chạy `pnpm run git-policy:test` và `pnpm exec lint-staged` (Prettier trên file đã stage); `pre-push` chạy `pnpm run typecheck`, bỏ qua khi branch chỉ đổi docs hoặc CI; test chạy trong CI.
+- Hook (ở root monorepo): `pre-commit` chạy `pnpm exec lint-staged` (Prettier trên file đã stage); `pre-push` chạy `pnpm run typecheck`, bỏ qua khi branch chỉ đổi docs hoặc CI; test chạy trong CI.
 - Task runner (`pnpm agent-run`) đặt tên branch theo `kind` của task: `ui` và `logic` → `feature/<NN>-<slug>`, `refactor` → `chore/<NN>-<slug>`, `docs` → `docs/<NN>-<slug>`.
 
 ## CI

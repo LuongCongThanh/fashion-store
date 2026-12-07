@@ -13,7 +13,6 @@ for app in $apps; do
     cd "$app" || exit 1
     has() { node -e "process.exit(require('./package.json').scripts?.['$1'] ? 0 : 1)"; }
     if has agents:check; then pnpm run agents:check || exit 1; fi
-    if has git-policy:test; then pnpm run git-policy:test || exit 1; fi
   ) || exit 1
 done
 

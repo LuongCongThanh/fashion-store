@@ -1,11 +1,12 @@
-# PR body rule for the Backend, CMS and Storefront (ADR 0005), called as a reusable workflow.
-# It checks the body against the shared template with the one copy of git-policy.mjs in this repository.
+# PR body rule (ADR 0005): the body follows .github/pull_request_template.md and its Type matches the title.
 name: PR body
 
 on:
-  workflow_call:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
 
 permissions:
+  contents: read
   pull-requests: read
 
 jobs:
@@ -16,10 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          repository: LuongCongThanh/fashion-store
-          ref: main
-          path: .fashion-store
-          sparse-checkout: shared/git
+          sparse-checkout: scripts
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -29,4 +27,4 @@ jobs:
           TITLE: ${{ github.event.pull_request.title }}
         run: |
           printf '%s' "$BODY" > "$RUNNER_TEMP/pr-body.md"
-          node .fashion-store/shared/git/git-policy.mjs pr "$RUNNER_TEMP/pr-body.md" "$TITLE"
+          node scripts/git-policy.mjs pr "$RUNNER_TEMP/pr-body.md" "$TITLE"

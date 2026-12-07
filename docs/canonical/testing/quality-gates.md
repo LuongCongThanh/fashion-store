@@ -21,7 +21,7 @@ E2E full-stack chạy hằng đêm và trên mọi PR mà project `e2e` bị ả
 | `ci.yml` | `commit-message-policy` | commitlint (type, scope, không AI attribution) trên commit mới của PR | Mọi PR |
 | `ci.yml` | `contract-diff` | `oasdiff breaking` khi `openapi.json` đổi; chỉ cảnh báo, không chặn | Mọi PR |
 | `e2e.yml` | `journeys` | `nx affected -t e2e` (PR), `nx run e2e:e2e` (nightly, chạy tay) | Mọi PR; hằng đêm |
-| `ci-backend.yml` | `agent-config`, `agent-config-windows` | `agents:test`, `agents:check`, `git-policy:test`; checkout không symlink trên Windows | PR đổi Backend |
+| `ci-backend.yml` | `agent-config`, `agent-config-windows` | `agents:test`, `agents:check`; checkout không symlink trên Windows | PR đổi Backend |
 | `ci-backend.yml` | `e2e-test` | `prisma migrate deploy`, kiểm migration khớp schema, seed, `test:e2e` trên Postgres và Redis thật | PR đổi Backend |
 | `ci-backend.yml` | `openapi-contract` | `openapi:write`, `git diff --exit-code docs/openapi/openapi.json` | PR đổi Backend |
 | `ci-backend.yml` | `contract-guard` | PR cập nhật dependency không được đổi contract | PR đổi Backend |

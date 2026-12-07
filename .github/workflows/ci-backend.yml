@@ -45,7 +45,6 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm run agents:test
       - run: pnpm run agents:check
-      - run: pnpm run git-policy:test
 
   # A Windows checkout without symlinks (task 67): the symlinked skill mirrors arrive as text files holding the target.
   agent-config-windows:

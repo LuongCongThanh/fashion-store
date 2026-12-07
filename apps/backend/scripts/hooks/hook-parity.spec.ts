@@ -155,7 +155,7 @@ writeFileSync(
 const bodyWithTemplate = join(fixtureDir, 'body.md');
 writeFileSync(
   bodyWithTemplate,
-  readFileSync(resolve(repoRoot, '.github/pull_request_template.md'), 'utf8')
+  readFileSync(resolve(repoRoot, '../../.github/pull_request_template.md'), 'utf8')
     .replace('- [ ] chore', '- [x] chore')
     .replace('- [ ] Code review:', '- [x] Code review: 0 findings'),
 );

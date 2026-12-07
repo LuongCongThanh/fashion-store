@@ -31,7 +31,7 @@
           {
             "type": "command",
             "command": "node",
-            "args": ["${CLAUDE_PROJECT_DIR}/scripts/check-pr-command.mjs"],
+            "args": ["${CLAUDE_PROJECT_DIR}/../../scripts/check-pr-command.mjs"],
             "timeout": 10
           }
         ]

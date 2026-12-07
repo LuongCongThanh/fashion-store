@@ -74,7 +74,7 @@ pnpm build
 - `agent-run` thực hiện từng task theo thứ tự trong checkout hiện tại, không tạo worktree. Agent tương tác được chạy song song các task có mọi `blocked-by` đã `done`, mỗi task một Git worktree trên branch riêng từ `dev`; rebase lên `dev` mới nhất trước khi merge và xóa worktree sau khi xong. Xử lý task đang dở trước khi chuyển sang task khác.
 - `agent-run` vẫn để script tự làm branch, commit, push và mở PR; script không merge.
 - Mọi agent được sửa `AGENTS.md`, `CLAUDE.md`, `.claude/rules/`, `docs/agents/issue-tracker.md` khi task yêu cầu. Guard (`.claude/agent-guard.json`) luôn chặn stop file `.agent-stop` và file secret (`.env`, `.env.*`); phase plan và review giữ giới hạn vai trò riêng.
-- Không sửa file sync từ workspace (có comment "Synced from the fashion-store workspace", danh sách trong `.prettierignore`). Sửa ở workspace; sau khi merge, người dùng chạy `scripts/sync.sh --pr`.
+- `docs/agents/workspace.md`, `docs-structure.md`, `git-flow.md`, `ticket-flow.md` là bản chép của `shared/agents/` ở root (tới workspace#23): sửa ở đó và ở cả bốn bản. Git tooling (hook, commitlint, `git-policy.mjs`, PR template) chỉ có một bản ở root.
 
 - Đọc `GLOSSARY.md` nếu có theo chủ đề và tài liệu owner hiện tại trước khi đặt tên domain; báo xung đột thay vì tự đổi nghĩa. Glossary API thuộc `be-demo`; thuật ngữ kỹ thuật CMS thuộc repo `cms`. Không bắt buộc các sibling repo có mặt trong checkout frontend.
 
