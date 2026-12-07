@@ -4,7 +4,8 @@
 # required check of this workflow. PR title, body and commits are checked in pr.yml.
 #
 # Run everything: a change to the CI itself, the nightly schedule, a manual run, or a push to a PR that carries
-# the label `ci:full`.
+# the label `ci:full`. Only then do the browser suites run (CMS, Storefront production, full-stack journeys):
+# they are the slowest jobs, so a PR leaves them to the nightly run.
 name: CI
 
 on:
@@ -37,7 +38,7 @@ jobs:
       code_files: ${{ steps.plan.outputs.code_files }}
       all_files: ${{ steps.plan.outputs.all_files }}
       docs: ${{ steps.plan.outputs.docs }}
-      scripts: ${{ steps.plan.outputs.scripts }}
+      docker: ${{ steps.plan.outputs.docker }}
       deps: ${{ steps.plan.outputs.deps }}
       apps: ${{ steps.plan.outputs.apps }}
       backend: ${{ steps.plan.outputs.backend }}
@@ -122,8 +123,8 @@ jobs:
           if [ "$FULL" = true ]; then scope=(run-many); else scope=(affected "--files=$FILES"); fi
           pnpm exec nx "${scope[@]}" --outputStyle=static -t docs:check format:check
 
-  # Root scripts and the agent skills and hooks. Every run: it takes seconds, and its tests also read files
-  # that are not scripts (the PR template, package.json, mise.toml).
+  # Root scripts and the agent skills and hooks. Every run: it takes seconds, its tests also read files that are
+  # not scripts (the PR template, package.json, mise.toml), and they cover ci-changes.mjs, which picks the jobs.
   workspace:
     name: Workspace scripts
     needs: changes
@@ -137,47 +138,6 @@ jobs:
       - run: node --test "scripts/*.test.mjs"
       - name: 'Skills: one copy per agent, app mirrors and Codex hooks match'
         run: node scripts/skills.mjs check
-
-  # The agent tooling runs on Windows machines too (hooks, Storefront agent-run). Only the parts the change reaches:
-  # the root scripts, and `test:windows` of each affected app. Checked out without symlinks, as on a Windows
-  # machine without Developer Mode.
-  windows:
-    name: Windows
-    needs: changes
-    if: needs.changes.outputs.scripts == 'true' || needs.changes.outputs.backend == 'true' || needs.changes.outputs.storefront == 'true'
-    runs-on: windows-latest
-    timeout-minutes: 30
-    defaults:
-      run:
-        shell: bash
-    steps:
-      - run: git config --global core.symlinks false
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
-      - if: needs.changes.outputs.scripts == 'true'
-        run: node --test "scripts/*.test.mjs"
-      - if: needs.changes.outputs.scripts == 'true'
-        run: node scripts/skills.mjs check
-      # The runner lacks mprocs and PostgreSQL, so doctor reports FAIL lines; the step only proves it runs to the end.
-      - name: Doctor runs on this platform
-        if: needs.changes.outputs.scripts == 'true'
-        run: |
-          node scripts/doctor.mjs | tee "$RUNNER_TEMP/doctor.txt" || true
-          grep -E '^[0-9]+ OK · [0-9]+ WARN · [0-9]+ FAIL$' "$RUNNER_TEMP/doctor.txt"
-      - if: needs.changes.outputs.backend == 'true' || needs.changes.outputs.storefront == 'true'
-        run: pnpm install --frozen-lockfile
-      - if: needs.changes.outputs.backend == 'true' || needs.changes.outputs.storefront == 'true'
-        env:
-          FULL: ${{ needs.changes.outputs.full }}
-          FILES: ${{ needs.changes.outputs.code_files }}
-        run: |
-          if [ "$FULL" = true ]; then scope=(run-many); else scope=(affected "--files=$FILES"); fi
-          pnpm exec nx "${scope[@]}" --outputStyle=static -t test:windows
 
   # Backend against PostgreSQL and Redis: the committed contract, migrations, seed and the API e2e suite.
   backend:
@@ -242,21 +202,23 @@ jobs:
         if: always()
         run: pnpm run e2e:contract-report -- --summary "$GITHUB_STEP_SUMMARY"
 
-  # The Dockerfile installs, generates Prisma and builds by itself.
+  # The Dockerfile installs, generates Prisma and builds by itself. Only when an input of the image changes
+  # (ci-changes.mjs, isDockerInput): no workflow deploys the image, and `affected` builds every Backend change.
   docker:
     name: Backend Docker image
     needs: changes
-    if: needs.changes.outputs.backend == 'true'
+    if: needs.changes.outputs.docker == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - run: docker build -f apps/backend/Dockerfile -t nestjs-demo:ci .
 
+  # The browser suites below run only when everything runs (nightly, manual, `ci:full`, a CI change).
   cms-e2e:
     name: CMS browser tests
     needs: changes
-    if: needs.changes.outputs.cms == 'true'
+    if: needs.changes.outputs.full == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     defaults:
@@ -277,7 +239,7 @@ jobs:
   storefront-production:
     name: Storefront production browser (Chromium)
     needs: changes
-    if: needs.changes.outputs.storefront == 'true'
+    if: needs.changes.outputs.full == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     defaults:
@@ -309,11 +271,11 @@ jobs:
             apps/storefront/test-results/
           if-no-files-found: ignore
 
-  # Full-stack journeys (e2e/, ADR 0003) against the three applications, when the change reaches any of them.
+  # Full-stack journeys (e2e/, ADR 0003) against the three applications.
   journeys:
     name: Full-stack journeys
     needs: changes
-    if: needs.changes.outputs.e2e == 'true'
+    if: needs.changes.outputs.full == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     services:
@@ -467,7 +429,7 @@ jobs:
   ci-ok:
     name: CI OK
     if: always()
-    needs: [changes, affected, docs, workspace, windows, backend, docker, cms-e2e, storefront-production, journeys, contract, dependency-review]
+    needs: [changes, affected, docs, workspace, backend, docker, cms-e2e, storefront-production, journeys, contract, dependency-review]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

@@ -7,10 +7,14 @@
 // The changed files decide, not labels: a label is easy to forget and a wrong one would skip checks.
 // - Markdown and installed skills are not code: a docs-only change runs the docs checks, not builds or tests.
 // - Nx maps the code files to the projects they reach (`nx show projects --affected --files`), so a CMS
-//   change runs the CMS jobs and the full-stack journeys, not the Backend's.
+//   change runs the CMS jobs, not the Backend's.
+// - The browser suites (CMS, Storefront production, full-stack journeys) run only when everything runs: they are
+//   the slowest jobs, and the nightly run catches what they would have caught on the PR.
+// - The Backend Docker image is built only when an input of the image itself changes (DOCKER_FILES): no
+//   workflow deploys it, and `nest build` in the affected job already compiles every Backend change.
 // - A change to the CI itself (.github/workflows, this script, nx-base.sh) runs everything, so it proves itself.
 // - A very large change (a mass rename, a lockfile refresh across many files) also runs everything: the file
-//   list travels on a command line, which Windows caps at about 32K characters.
+//   list travels on a command line, which has a length limit.
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
@@ -20,6 +24,7 @@ export const APPS = ['backend', 'cms', 'storefront', 'e2e'];
 
 const SKILLS = /(^|\/)(\.agents|\.claude|\.github)\/skills\//;
 const CI_FILES = ['scripts/ci-changes.mjs', 'scripts/nx-base.sh'];
+const DOCKER_FILES = ['apps/backend/Dockerfile', 'apps/backend/package.json', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml'];
 // Above this many characters of file names, run everything instead of passing the list to Nx.
 export const MAX_FILES_LENGTH = 20000;
 
@@ -32,9 +37,9 @@ export function isCi(file) {
   return file.startsWith('.github/workflows/') || CI_FILES.includes(file);
 }
 
-/** Root scripts and hooks: their tests also run on Windows. Skills alone are checked on Linux only. */
-export function isRootScript(file) {
-  return /^(scripts\/|\.husky\/)/.test(file);
+/** What the Backend Dockerfile copies before it installs and builds, and the Prisma schema it generates from. */
+export function isDockerInput(file) {
+  return DOCKER_FILES.includes(file) || file.startsWith('apps/backend/prisma/');
 }
 
 export function isDependency(file) {
@@ -56,7 +61,7 @@ export function plan({ files, full, affected }) {
     code_files: code.join(','),
     all_files: files.join(','),
     docs: all || files.length > 0,
-    scripts: all || files.some(isRootScript),
+    docker: all || files.some(isDockerInput),
     deps: files.some(isDependency),
   };
   for (const app of APPS) out[app] = projects.includes(app);

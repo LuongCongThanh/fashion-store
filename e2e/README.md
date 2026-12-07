@@ -36,4 +36,4 @@ Khi test lỗi: `test-results/` giữ trace, video và ảnh chụp màn hình; 
 - `support/env.ts`: cổng, URL, Admin đã seed và biến môi trường của Backend.
 - `support/test.ts`: hàm `test` của bộ test, đính kèm log ứng dụng vào test bị lỗi.
 
-CI: job `Full-stack journeys` của `.github/workflows/ci.yml` chạy hằng đêm, và trên PR có đổi code của một app hoặc `e2e/` (workspace#111).
+CI: job `Full-stack journeys` của `.github/workflows/ci.yml` chạy hằng đêm, khi chạy tay, và trên PR đổi chính CI hoặc có label `ci:full`; PR thường không chạy nó (workspace#111).

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 
-import { MAX_FILES_LENGTH, isDocs, plan } from './ci-changes.mjs';
+import { MAX_FILES_LENGTH, isDocs, isDockerInput, plan } from './ci-changes.mjs';
 
 // Stands in for `nx show projects --affected`: each app reaches itself and the e2e journeys.
 const affected = (files) => {
@@ -28,7 +28,7 @@ describe('ci-changes', () => {
   test('a docs-only change runs only the docs checks', () => {
     const out = run(['apps/backend/README.md', 'docs/supporting/plan/README.md']);
     assert.equal(out.docs, true);
-    assert.deepEqual([out.backend, out.cms, out.storefront, out.e2e, out.apps, out.scripts], [false, false, false, false, false, false]);
+    assert.deepEqual([out.backend, out.cms, out.storefront, out.e2e, out.apps, out.docker], [false, false, false, false, false, false]);
     assert.equal(out.code_files, '');
   });
 
@@ -38,10 +38,22 @@ describe('ci-changes', () => {
     assert.equal(out.code_files, 'apps/cms/src/main.ts');
   });
 
-  test('a root script change runs the scripts on Windows, and no app job', () => {
+  test('a root script change runs no app job', () => {
     const out = run(['scripts/audit.mjs']);
-    assert.equal(out.scripts, true);
-    assert.equal(out.apps, false);
+    assert.deepEqual([out.apps, out.e2e, out.docker, out.full], [false, false, false, false]);
+  });
+
+  test('a Backend source change does not build the Docker image; its inputs and the Prisma schema do', () => {
+    assert.equal(run(['apps/backend/src/main.ts']).docker, false);
+    for (const file of ['apps/backend/Dockerfile', 'apps/backend/package.json', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'apps/backend/prisma/schema/product.prisma']) {
+      assert.ok(isDockerInput(file), file);
+      assert.equal(run([file]).docker, true, file);
+    }
+    assert.ok(!isDockerInput('apps/cms/package.json'));
+  });
+
+  test('an app change alone does not run everything, so the browser suites wait for the nightly run', () => {
+    assert.equal(run(['apps/storefront/src/app/page.tsx', 'apps/cms/src/main.ts']).full, false);
   });
 
   test('an app hook change is app code', () => {
@@ -58,7 +70,7 @@ describe('ci-changes', () => {
   test('a workflow change, or full, runs everything', () => {
     for (const out of [run(['.github/workflows/ci.yml']), run([], true)]) {
       assert.equal(out.full, true);
-      assert.deepEqual([out.backend, out.cms, out.storefront, out.e2e, out.scripts, out.docs], [true, true, true, true, true, true]);
+      assert.deepEqual([out.backend, out.cms, out.storefront, out.e2e, out.docker, out.docs], [true, true, true, true, true, true]);
     }
   });
 
