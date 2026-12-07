@@ -10,6 +10,9 @@ on:
       - 'e2e/**'
       - '.github/workflows/e2e.yml'
       - 'docker-compose.yml'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
 
 permissions:
   contents: read
@@ -44,17 +47,15 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - name: Enable pnpm (Storefront's packageManager)
+      - name: Enable pnpm (the root package.json's packageManager)
         run: corepack enable
       - name: Install the applications and the suite
         run: |
-          (cd apps/backend && npm ci)
-          (cd apps/cms && npm ci)
-          (cd apps/storefront && pnpm install --frozen-lockfile)
-          (cd e2e && npm ci && npx playwright install --with-deps chromium)
+          pnpm install --frozen-lockfile
+          (cd e2e && pnpm exec playwright install --with-deps chromium)
       - name: Run the journeys
         working-directory: e2e
-        run: npx playwright test
+        run: pnpm exec playwright test
       - name: Keep the report, traces, videos and application logs
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4

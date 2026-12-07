@@ -13,7 +13,7 @@
 | commitlint          | Kiểm tra commit           | `@commitlint/cli`, `@commitlint/config-conventional`                                                                                                                    |
 | vue-tsc             | Typecheck                 | `vue-tsc`                                                                                                                                                               |
 | Vitest / Playwright | Test                      | `vitest`, `@vue/test-utils`, `jsdom`, `@vitest/coverage-v8`, `axios-mock-adapter`, `@playwright/test` ([§I](../testing/runtime.md))                                                |
-| openapi-typescript  | Sinh type API             | `npm run gen:api` (`scripts/GenApi.ts`)                                                                                                                                 |
+| openapi-typescript  | Sinh type API             | `pnpm run gen:api` (`scripts/GenApi.ts`)                                                                                                                                 |
 
 npm scripts:
 
@@ -25,11 +25,11 @@ VS Code: `.vscode/settings.json` (format on save bằng Prettier, `source.fixAll
 
 ## Danh sách package
 
-Nguyên tắc: chỉ cài khi có step/feature dùng đến; khoá version bằng `package-lock.json`; kiểm tra `npm audit` và license (cấm GPL) trước khi thêm package mới; mỗi package mới cần lý do trong PR.
+Nguyên tắc: chỉ cài khi có step/feature dùng đến; khoá version bằng `pnpm-lock.yaml` ở root; kiểm tra `pnpm audit` và license (cấm GPL) trước khi thêm package mới; mỗi package mới cần lý do trong PR.
 
 ## Dependencies hiện hành
 
-[`package.json`](../../../package.json) và `package-lock.json` sở hữu dependency/version thực tế; không chép danh sách package dự kiến từ scaffold. Cấu hình nằm ở `vite.config.ts`, `vitest.config.ts`, `playwright.config.ts`, `eslint.config.ts` và scripts trong package.json.
+[`package.json`](../../../package.json) và `pnpm-lock.yaml` ở root sở hữu dependency/version thực tế; không chép danh sách package dự kiến từ scaffold. Cấu hình nằm ở `vite.config.ts`, `vitest.config.ts`, `playwright.config.ts`, `eslint.config.ts` và scripts trong package.json.
 
 ## Dependencies theo nhu cầu
 

@@ -23,4 +23,4 @@ blocked-by:
 
 - [ ] API e2e: Sản phẩm chỉ May đo xuất hiện trong danh sách và tìm kiếm; biến mất khi lọc size hoặc màu; lọc và sắp xếp giá đúng với cả hai loại.
 - [ ] Không hồi quy US-101, US-102, US-103 hiện có.
-- [ ] `npm run lint`, `typecheck`, `test`, `test:e2e` đạt; OpenAPI diff được rà.
+- [ ] `pnpm run lint`, `typecheck`, `test`, `test:e2e` đạt; OpenAPI diff được rà.

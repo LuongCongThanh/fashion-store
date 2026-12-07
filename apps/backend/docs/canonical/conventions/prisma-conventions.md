@@ -59,9 +59,9 @@ model CartItem {
 Quy trình chuẩn:
 
 1. Sửa `prisma/schema/*.prisma`.
-2. `npx prisma migrate dev --create-only --name <ten_thay_doi> --config prisma7.config.ts` — sinh SQL, **chưa** apply.
+2. `pnpm exec prisma migrate dev --create-only --name <ten_thay_doi> --config prisma7.config.ts` — sinh SQL, **chưa** apply.
 3. Đọc SQL; thêm tay phần Prisma DSL không biểu diễn được (xem dưới).
-4. `npx prisma migrate dev --config prisma7.config.ts` — apply. Prisma v7 **không** tự chạy `generate`/seed → chạy `npx prisma generate --config prisma7.config.ts` nếu cần.
+4. `pnpm exec prisma migrate dev --config prisma7.config.ts` — apply. Prisma v7 **không** tự chạy `generate`/seed → chạy `pnpm exec prisma generate --config prisma7.config.ts` nếu cần.
 
 SQL viết tay trong migration (danh sách đầy đủ: `11-database.md` §3.4, §5.2):
 
@@ -142,7 +142,7 @@ this.prisma.product.findMany({
 
 ## 5. Seed
 
-- `prisma/seed.ts`, chạy bằng `npm run db:seed` (không tự chạy sau `migrate dev` ở v7).
+- `prisma/seed.ts`, chạy bằng `pnpm run db:seed` (không tự chạy sau `migrate dev` ở v7).
 - Seed phải **idempotent**: dùng `upsert` theo khoá tự nhiên (email, `settings.key`, `sku`) để chạy lại nhiều lần không lỗi/trùng.
 - Chỉ seed dữ liệu khởi tạo cần thiết (Master Admin, settings, danh mục tra cứu); dữ liệu demo tách hàm riêng.
 - CI chạy `db:seed` trước e2e test.
@@ -150,22 +150,22 @@ this.prisma.product.findMany({
 ## 6. Testing
 
 - Unit test service: dựng fake Persistence Port (object chỉ chứa các method service gọi, `vi.fn()`), không kết nối DB.
-- E2E (`npm run test:e2e`) chạy trên Postgres thật đã `migrate deploy` + seed; dựng app qua `test/support/create-test-app.ts`, tạo dữ liệu qua helper (`create-test-user.ts`). Mỗi test tự tạo dữ liệu với giá trị unique (email/sku ngẫu nhiên) để không phụ thuộc thứ tự chạy.
+- E2E (`pnpm run test:e2e`) chạy trên Postgres thật đã `migrate deploy` + seed; dựng app qua `test/support/create-test-app.ts`, tạo dữ liệu qua helper (`create-test-user.ts`). Mỗi test tự tạo dữ liệu với giá trị unique (email/sku ngẫu nhiên) để không phụ thuộc thứ tự chạy.
 - Logic dựa vào ràng buộc DB (partial unique, CHECK, row lock) phải có e2e test — mock không bắt được.
 
 ## 7. Lệnh CLI hay dùng
 
 Thêm `--config prisma7.config.ts` cho mọi lệnh dưới đây.
 
-| Lệnh                                            | Mục đích                                          |
-| ----------------------------------------------- | ------------------------------------------------- |
-| `npx prisma format`                             | Format + kiểm cú pháp schema                      |
-| `npx prisma validate`                           | Validate schema                                   |
-| `npx prisma generate`                           | Sinh lại Prisma Client vào `src/generated/prisma` |
-| `npx prisma migrate dev --create-only --name x` | Sinh SQL migration, chưa apply                    |
-| `npx prisma migrate dev`                        | Apply migration đang chờ (máy dev)                |
-| `npx prisma migrate deploy`                     | Apply migration ở CI/production                   |
-| `npx prisma migrate status`                     | Xem migration nào chưa apply                      |
-| `npx prisma migrate reset`                      | Xoá DB dev, apply lại từ đầu (**chỉ máy dev**)    |
-| `npx prisma studio`                             | Xem/sửa dữ liệu qua UI                            |
-| `npm run db:seed`                               | Chạy seed                                         |
+| Lệnh                                                  | Mục đích                                          |
+| ----------------------------------------------------- | ------------------------------------------------- |
+| `pnpm exec prisma format`                             | Format + kiểm cú pháp schema                      |
+| `pnpm exec prisma validate`                           | Validate schema                                   |
+| `pnpm exec prisma generate`                           | Sinh lại Prisma Client vào `src/generated/prisma` |
+| `pnpm exec prisma migrate dev --create-only --name x` | Sinh SQL migration, chưa apply                    |
+| `pnpm exec prisma migrate dev`                        | Apply migration đang chờ (máy dev)                |
+| `pnpm exec prisma migrate deploy`                     | Apply migration ở CI/production                   |
+| `pnpm exec prisma migrate status`                     | Xem migration nào chưa apply                      |
+| `pnpm exec prisma migrate reset`                      | Xoá DB dev, apply lại từ đầu (**chỉ máy dev**)    |
+| `pnpm exec prisma studio`                             | Xem/sửa dữ liệu qua UI                            |
+| `pnpm run db:seed`                                    | Chạy seed                                         |

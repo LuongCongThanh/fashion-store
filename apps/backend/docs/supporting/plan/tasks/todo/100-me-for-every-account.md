@@ -26,4 +26,4 @@ Cross-repo blocked by: —
 **Tiêu chí hoàn tất.**
 
 - [ ] Breaking Change (`GET /auth/me` bị gỡ, `/me` đổi phạm vi).
-- [ ] `npm run lint`, `typecheck`, `test`, `test:e2e` đạt.
+- [ ] `pnpm run lint`, `typecheck`, `test`, `test:e2e` đạt.

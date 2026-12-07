@@ -22,13 +22,13 @@ Route meta dùng chung (khai báo kiểu trong `src/app/router/routeMeta.d.ts`):
 
 | Tool | Vai trò |
 | --- | --- |
-| `vite-plugin-checker` | Hiện lỗi `vue-tsc` và ESLint trên overlay trình duyệt khi `npm run dev` |
+| `vite-plugin-checker` | Hiện lỗi `vue-tsc` và ESLint trên overlay trình duyệt khi `pnpm run dev` |
 | `vite-plugin-vue-devtools` | Vue devtools trong trang, chỉ khi dev server |
 | `@tanstack/vue-query-devtools` | Xem cache query; `App.vue` chỉ load khi `import.meta.env.DEV` |
 | `@faker-js/faker` | Factory dữ liệu test: `src/testing/factories/<entity>.factory.ts` |
 | `.github/dependabot.yml` | Hằng tháng, mỗi ecosystem (`npm`, `github-actions`) một PR gom mọi bản minor và patch; bản major không tự động (workspace ADR 0006) |
 | `knip` | Tìm file, export, dependency thừa; job CI `knip` không chặn merge |
-| `rollup-plugin-visualizer` | `npm run analyze` xem kích thước bundle (`dist/stats.html`) |
+| `rollup-plugin-visualizer` | `pnpm run analyze` xem kích thước bundle (`dist/stats.html`) |
 
 ---
 

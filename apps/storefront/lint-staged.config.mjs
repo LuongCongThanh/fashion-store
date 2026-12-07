@@ -4,7 +4,8 @@
 // minus what `.prettierignore` excludes.
 // A moved or deleted source file can leave docs naming it, so docs:check (about 3 s) runs once
 // after Prettier whenever a doc or source file is staged. Commands in one array run in order.
-// Paths go in relative to the repository: lint-staged sizes its chunks for absolute paths
+// Paths go in relative to this app (lint-staged runs the tasks here, even when started from the
+// monorepo root): lint-staged sizes its chunks for absolute paths
 // without quotes, and on Windows a chunk of long quoted absolute paths overflows cmd's 8191 limit.
 import { relative } from 'node:path';
 
@@ -12,7 +13,7 @@ const DOCS_INPUT = /\.(?:md|ts|tsx|mjs)$/;
 
 export default {
   '*': (files) => [
-    `prettier --write --ignore-unknown ${files.map((file) => JSON.stringify(relative(process.cwd(), file))).join(' ')}`,
+    `prettier --write --ignore-unknown ${files.map((file) => JSON.stringify(relative(import.meta.dirname, file))).join(' ')}`,
     ...(files.some((file) => DOCS_INPUT.test(file)) ? ['pnpm docs:check'] : []),
   ],
 };

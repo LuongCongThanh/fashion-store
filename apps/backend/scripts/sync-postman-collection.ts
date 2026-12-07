@@ -39,7 +39,7 @@ async function fetchOpenApiSpec(): Promise<unknown> {
   const res = await fetch(OPENAPI_URL);
   if (!res.ok) {
     throw new Error(
-      `Failed to fetch OpenAPI spec from ${OPENAPI_URL} (${res.status}). Is the app running (npm run start:dev)?`,
+      `Failed to fetch OpenAPI spec from ${OPENAPI_URL} (${res.status}). Is the app running (pnpm run start:dev)?`,
     );
   }
   return res.json();

@@ -28,7 +28,7 @@ function setup(callRefresh = vi.fn(async () => ({ accessToken: 'fresh' }))) {
   return { mock, api: createContractClient(http), callRefresh }
 }
 
-describe('ContractClient types (checked by `npm run typecheck`)', () => {
+describe('ContractClient types (checked by `pnpm run typecheck`)', () => {
   it('derives paths, bodies and responses from the pinned contract', () => {
     expectTypeOf<'/auth/login'>().toExtend<ContractPath<'post'>>()
     expectTypeOf<'/admin/products/{id}'>().toExtend<ContractPath<'get'>>()

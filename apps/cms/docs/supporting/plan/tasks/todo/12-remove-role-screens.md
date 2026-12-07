@@ -28,5 +28,5 @@ Làm trên nhánh của PR bump minor chứa be-demo#94 (`chore/contract-openapi
 **Tiêu chí hoàn tất.**
 
 - [ ] Client sinh từ Contract Version chứa be-demo#94 không còn path Vai trò.
-- [ ] `npm run lint`, `typecheck`, `test`, `docs:check` đạt.
+- [ ] `pnpm run lint`, `typecheck`, `test`, `docs:check` đạt.
 - [ ] Kiểm trên trình duyệt: vi + en, sáng + tối, đăng nhập bằng Admin và Quản lý shop.

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Fail when a dependency update changes the API Contract (task 68).
 #   scripts/check-dependency-contract.sh <base-ref> [summary-file]
-# Run after `npm run openapi:write`: compares the contract generated from this branch with the one on
+# Run after `pnpm run openapi:write`: compares the contract generated from this branch with the one on
 # <base-ref>. Needs `oasdiff` on PATH. Writes the oasdiff summary to stdout and to [summary-file].
 set -euo pipefail
 

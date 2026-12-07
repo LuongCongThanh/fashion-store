@@ -31,7 +31,7 @@ Import thừa làm app dựng provider của `payment` (cấu hình Cổng, adap
 ## Tiêu chí hoàn tất
 
 - [ ] `grep -rn "PaymentModule" src/modules/checkout` không còn kết quả.
-- [ ] `npm run build`, `typecheck`, `lint`, `test`, `test:e2e` đạt; `openapi:write` diff rỗng.
+- [ ] `pnpm run build`, `typecheck`, `lint`, `test`, `test:e2e` đạt; `openapi:write` diff rỗng.
 
 ## Ngoài phạm vi
 

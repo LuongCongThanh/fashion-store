@@ -5,9 +5,9 @@ Tài liệu này liệt kê các skill/MCP đã được cài **toàn cục** (d
 ## Vị trí cài đặt
 
 - **Skills:** `C:\Users\SMD415 - ThanhLuong\.claude\skills\<tên-skill>\SKILL.md` — 100 skill đã copy từ 5 repo nguồn. Không có xung đột tên với các skill đã cài trước đó (mattpocock-skills, agentic-awesome-skills).
-- **MCP:** `czlonkowski/n8n-mcp` được thêm bằng `claude mcp add --scope user n8n-mcp -- npx -y n8n-mcp` → có hiệu lực ở **user config**, dùng được mọi project. Trạng thái: đã kết nối (`✔ Connected`).
+- **MCP:** `czlonkowski/n8n-mcp` được thêm bằng `claude mcp add --scope user n8n-mcp -- pnpm exec -y n8n-mcp` → có hiệu lực ở **user config**, dùng được mọi project. Trạng thái: đã kết nối (`✔ Connected`).
   - Hiện chạy ở chế độ **chỉ tra cứu tài liệu node/template** (không có `N8N_API_URL` / `N8N_API_KEY`). Muốn cho phép tạo/sửa/chạy thử workflow trên một instance n8n thật, chạy:
-    `claude mcp add --scope user n8n-mcp -e N8N_API_URL=https://<instance>/api/v1 -e N8N_API_KEY=<key> -- npx -y n8n-mcp`
+    `claude mcp add --scope user n8n-mcp -e N8N_API_URL=https://<instance>/api/v1 -e N8N_API_KEY=<key> -- pnpm exec -y n8n-mcp`
     (ghi đè server hiện có). Chỉ làm việc này trên môi trường n8n thử nghiệm trước.
   - Gọi bằng cách nhắc tới n8n / workflow / node trong hội thoại — Claude Code sẽ tự dùng tool MCP tương ứng, không cần `/` command.
 

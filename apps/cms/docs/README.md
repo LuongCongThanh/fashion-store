@@ -82,4 +82,4 @@ Mỗi effort nhiều file dùng `README.md` bên trong thư mục của nó; Ini
   - `mockup-decision.md`, `design-skills.md`: quyết định và công cụ thiết kế của Ticket UI.
 - `canonical/testing/runtime.md` giữ runtime kiểm thử dùng chung (setup, helper), ngoài `strategy.md` và `traceability.md`.
 - Chưa có `canonical/business/` vì luật nghiệp vụ thuộc Backend.
-- `npm run docs:check` (`scripts/CheckDocs.ts`, chạy trong CI) kiểm link và anchor; link chéo repo chỉ được kiểm khi chạy trong workspace.
+- `pnpm run docs:check` (`scripts/CheckDocs.ts`, chạy trong CI) kiểm link và anchor; link chéo repo chỉ được kiểm khi chạy trong workspace.

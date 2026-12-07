@@ -40,4 +40,4 @@ Test: `src/shared/formatting/format.spec.ts` theo bảng vi/en, 0, số âm, nul
 | `ProductDetailView`, `RecentOrders`, `TopProducts`, `LowStockList` | không còn trong source (`git ls-files`); widget dashboard hiện có dùng `StatCard` |
 | `format.spec.ts` | đã có bảng vi/en, 0, số âm, `null`/`undefined`, ngày sai định dạng |
 
-Lệnh: `npm run lint`, `typecheck`, `test`, `format:check` đạt.
+Lệnh: `pnpm run lint`, `typecheck`, `test`, `format:check` đạt.

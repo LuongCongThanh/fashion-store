@@ -417,9 +417,9 @@ describe('Resources (e2e)', () => {
 
 ### Prisma và npm scripts
 
-Lệnh Prisma, kể cả `--config prisma7.config.ts`, nằm trong [prisma-conventions.md §7](prisma-conventions.md#7-lệnh-cli-hay-dùng). Các script dự án chuẩn được khai trong `package.json`; thường dùng `npm run test`, `npm run test:e2e`, `npm run lint`, `npm run typecheck` và `npm run build`.
+Lệnh Prisma, kể cả `--config prisma7.config.ts`, nằm trong [prisma-conventions.md §7](prisma-conventions.md#7-lệnh-cli-hay-dùng). Các script dự án chuẩn được khai trong `package.json`; thường dùng `pnpm run test`, `pnpm run test:e2e`, `pnpm run lint`, `pnpm run typecheck` và `pnpm run build`.
 
-Sau khi cập nhật Swagger endpoint, đồng bộ Postman bằng `npm run start:dev` rồi `npm run postman:sync` ([api-rules.md §R8](api-rules.md#r8-swagger--openapi)).
+Sau khi cập nhật Swagger endpoint, đồng bộ Postman bằng `pnpm run start:dev` rồi `pnpm run postman:sync` ([api-rules.md §R8](api-rules.md#r8-swagger--openapi)).
 
 Git/PR: xem [git flow](../../agents/git-flow.md).
 

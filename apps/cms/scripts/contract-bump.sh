@@ -59,8 +59,8 @@ branch="${BRANCH_PREFIX}${tag//./-}"
 echo "Nâng openapi-v$current → $tag ($kind)"
 git switch --quiet -C "$branch"
 sed -i "s|releases/download/openapi-v$current/|releases/download/$tag/|" "${PIN_FILES[@]}"
-[[ -d node_modules ]] || npm ci --no-audit --no-fund
-npm run --silent gen:api
+[[ -d node_modules ]] || pnpm install --frozen-lockfile
+pnpm run --silent gen:api
 
 title="chore(api): bump API Contract to $tag"
 compare="https://github.com/$BACKEND_REPO/compare/openapi-v$current...$tag"
@@ -102,7 +102,7 @@ cat >"$body" <<EOF
 ## 4. Changes
 
 - **Configuration:** \`OPENAPI_URL\` trong \`.env.development\`, \`.env.example\` trỏ tới \`$tag\`.
-- **API:** Type sinh lại bằng \`npm run gen:api\` theo [so sánh tag]($compare).
+- **API:** Type sinh lại bằng \`pnpm run gen:api\` theo [so sánh tag]($compare).
 
 ## 5. Verification
 

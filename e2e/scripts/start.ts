@@ -52,13 +52,13 @@ switch (app) {
     const cwd = join(WORKSPACE, 'apps/backend');
     const env = backendEnv();
     if (process.env.E2E_SKIP_INFRA !== '1') step(WORKSPACE, 'docker', ['compose', 'up', '-d', '--wait', 'redis', 'mailpit']);
-    step(cwd, 'npm', ['run', 'prisma:generate'], env);
+    step(cwd, 'pnpm', ['run', 'prisma:generate'], env);
     // One reset and one seed per run; each test then creates its own data with unique codes.
     // E2E_DB_FRESH=1: the database was just created empty (a throwaway container), so migrating is enough.
     const migrate = process.env.E2E_DB_FRESH === '1' ? ['migrate', 'deploy'] : ['migrate', 'reset', '--force'];
-    step(cwd, 'npx', ['prisma', ...migrate, '--config', 'prisma7.config.ts'], env);
-    step(cwd, 'npm', ['run', 'db:seed'], env);
-    if (build) step(cwd, 'npm', ['run', 'build'], env);
+    step(cwd, 'pnpm', ['exec', 'prisma', ...migrate, '--config', 'prisma7.config.ts'], env);
+    step(cwd, 'pnpm', ['run', 'db:seed'], env);
+    if (build) step(cwd, 'pnpm', ['run', 'build'], env);
     serve(cwd, 'node', ['dist/main'], env);
     break;
   }
@@ -76,8 +76,8 @@ switch (app) {
   }
   case 'cms': {
     const cwd = join(WORKSPACE, 'apps/cms');
-    if (build) step(cwd, 'npm', ['run', 'build']);
-    serve(cwd, 'npx', ['vite', 'preview', '--port', String(PORTS.cms), '--strictPort'], {});
+    if (build) step(cwd, 'pnpm', ['run', 'build']);
+    serve(cwd, 'pnpm', ['exec', 'vite', 'preview', '--port', String(PORTS.cms), '--strictPort'], {});
     break;
   }
   default:

@@ -8,13 +8,13 @@ Backend cho cửa hàng thời trang bán online tại Việt Nam: Danh mục & 
 
 ```bash
 nvm use                      # Node theo .nvmrc
-npm install                  # cài dependency + git hooks (husky)
+pnpm install                 # ở root repo: cài mọi app và git hooks (husky)
 cp .env.example .env         # điền giá trị (xem bảng bên dưới)
 docker compose up -d postgres redis
-npm run prisma:generate
-npx prisma migrate dev --config prisma7.config.ts
-npm run db:seed
-npm run start:dev
+pnpm run prisma:generate
+pnpm exec prisma migrate dev --config prisma7.config.ts
+pnpm run db:seed
+pnpm run start:dev
 ```
 
 - API: <http://localhost:8080/api>
@@ -33,7 +33,7 @@ Chạy toàn bộ bằng Docker: `docker compose up --build`.
 | `PORT`, `JWT_ACCESS_TTL`, `REFRESH_TOKEN_TTL`, `REFRESH_TOKEN_COOKIE_NAME` |          | Có giá trị mặc định               |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`            |          | Gửi email                         |
 | `FRONTEND_URL`                                                             |          | CORS, link trong email            |
-| `POSTMAN_API_KEY`, `POSTMAN_COLLECTION_ID`                                 |          | Chỉ cho `npm run postman:sync`    |
+| `POSTMAN_API_KEY`, `POSTMAN_COLLECTION_ID`                                 |          | Chỉ cho `pnpm run postman:sync`   |
 
 Bảng trên chỉ gồm biến hay dùng. Đủ mọi biến (Swagger, Google, Cloudinary, VNPay, MoMo), mặc định, cách kiểm và biến có trong `.env.example` nhưng app không đọc (`REDIS_URL`, `S3_*`, `GHN_*`): [docs/canonical/architecture/12-configuration.md](docs/canonical/architecture/12-configuration.md).
 
@@ -41,17 +41,17 @@ Bảng trên chỉ gồm biến hay dùng. Đủ mọi biến (Swagger, Google, 
 
 ## Lệnh thường dùng
 
-| Lệnh                                   | Việc                                    |
-| -------------------------------------- | --------------------------------------- |
-| `npm run start:dev`                    | Chạy dev, tự reload                     |
-| `npm run build` / `npm run start:prod` | Build và chạy bản production            |
-| `npm run lint`                         | oxlint                                  |
-| `npm run typecheck`                    | `tsc --noEmit`                          |
-| `npm run test` / `npm run test:cov`    | Unit test / kèm coverage (ngưỡng 50%)   |
-| `npm run test:e2e`                     | E2E, cần Postgres đang chạy và đã seed  |
-| `npm run prisma:generate`              | Sinh Prisma Client vào `src/generated/` |
-| `npm run db:seed`                      | Seed dữ liệu                            |
-| `npm run postman:sync`                 | Đồng bộ Swagger sang Postman            |
+| Lệnh                                     | Việc                                    |
+| ---------------------------------------- | --------------------------------------- |
+| `pnpm run start:dev`                     | Chạy dev, tự reload                     |
+| `pnpm run build` / `pnpm run start:prod` | Build và chạy bản production            |
+| `pnpm run lint`                          | oxlint                                  |
+| `pnpm run typecheck`                     | `tsc --noEmit`                          |
+| `pnpm run test` / `pnpm run test:cov`    | Unit test / kèm coverage (ngưỡng 50%)   |
+| `pnpm run test:e2e`                      | E2E, cần Postgres đang chạy và đã seed  |
+| `pnpm run prisma:generate`               | Sinh Prisma Client vào `src/generated/` |
+| `pnpm run db:seed`                       | Seed dữ liệu                            |
+| `pnpm run postman:sync`                  | Đồng bộ Swagger sang Postman            |
 
 ## Cấu trúc thư mục
 
@@ -88,7 +88,7 @@ Mục lục ở [`docs/README.md`](docs/README.md). Thứ tự đọc: [`docs/ca
 
 - Branch tách từ `dev`: `feature/*`, `fix/*`, `chore/*`, `docs/*` (kebab-case). Không push thẳng lên `main`/`dev`.
 - Commit và tiêu đề PR theo Conventional Commits, không có AI attribution.
-- Hook local: `pre-commit` (lint-staged) → `commit-msg` (commitlint) → `pre-push` (kiểm tra branch, typecheck, test).
+- Hook local: `pre-commit` (lint-staged) → `commit-msg` (commitlint) → `pre-push` (kiểm tra branch, typecheck; test chạy trên CI).
 - PR vào `dev` dùng Squash and Merge; `dev` → `main` dùng Merge Commit.
 
 Chi tiết: [`CONTRIBUTING.md`](CONTRIBUTING.md).

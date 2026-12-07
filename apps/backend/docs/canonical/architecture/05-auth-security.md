@@ -30,7 +30,7 @@ Control bắt buộc: HTTPS, hash mật khẩu (argon2/bcrypt), access token ng�
 
 ## 3. Vai trò và phân quyền
 
-Theo [ADR 0022](../adr/0022-two-fixed-roles-and-link-based-activation.md): back-office có **hai Vai trò cố định**, Admin và Quản lý shop (`STAFF`); mỗi Tài khoản nội bộ có đúng một Vai trò, không có API tạo, sửa, xoá hay gán Vai trò. Hệ thống có đúng một Admin, tạo bằng CLI `npm run cli -- create-admin` (entrypoint riêng `src/cli.ts`, nest-commander, không mở qua HTTP — xem [modules/identity.md](./modules/identity.md) §5.4); lệnh từ chối khi đã có Admin.
+Theo [ADR 0022](../adr/0022-two-fixed-roles-and-link-based-activation.md): back-office có **hai Vai trò cố định**, Admin và Quản lý shop (`STAFF`); mỗi Tài khoản nội bộ có đúng một Vai trò, không có API tạo, sửa, xoá hay gán Vai trò. Hệ thống có đúng một Admin, tạo bằng CLI `pnpm run cli -- create-admin` (entrypoint riêng `src/cli.ts`, nest-commander, không mở qua HTTP — xem [modules/identity.md](./modules/identity.md) §5.4); lệnh từ chối khi đã có Admin.
 
 - Mỗi route back-office vẫn khai báo **tường minh** Quyền cần có (`@Authorize(Permission.CATALOG_PRODUCT_VIEW)`, `src/security/authorization/permissions/`); Tài khoản phải có **mọi** Quyền khai báo. Quyền của mỗi Vai trò là hằng số trong code (`ADMIN_ROLE_PERMISSIONS` = toàn bộ enum, `STAFF_ROLE_PERMISSIONS` theo ma trận [business/02 §3.2](../business/02-actors-permissions.md)), đưa vào access token lúc login/refresh. Route chỉ cho một loại tài khoản (Khách hàng) dùng `@AuthorizeAccountType` (`src/security/authorization/account-type/`).
 - Guard thứ tự: `AuthGuard` (401) → `PermissionsGuard` (403) → kiểm tra sở hữu tài nguyên trong service (đơn của chính mình).
@@ -158,7 +158,7 @@ flowchart LR
         sf["Storefront<br/>Next.js · :3000"]
         cms["CMS back-office<br/>Vue + Nuxt UI · :3001"]
         be["Backend API<br/>NestJS · :8080<br/>module identity"]
-        cli["CLI<br/>npm run cli -- create-admin"]
+        cli["CLI<br/>pnpm run cli -- create-admin"]
         db[("PostgreSQL<br/>users, tokens, consent, audit")]
         redis[("Redis<br/>rate limit, cache session_version")]
     end

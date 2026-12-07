@@ -2,11 +2,11 @@
 
 > Sinh bởi `node scripts/audit.mjs` ngày 2026-12-07: không sửa tay. Sửa bảng Work breakdown trong `phases/` (cột Feature) hoặc `features.md`, rồi chạy lại. Trạng thái lấy từ file Ticket của từng repo tại lúc sinh. Thứ tự và các đợt: [Execution plan](roadmap.md#execution-plan).
 
-**Toàn MVP:** 68/186 việc xong (37%) · 2 đang làm · 32 bị chặn · 27 chưa có Ticket.
+**Toàn MVP:** 71/191 việc xong (37%) · 2 đang làm · 33 bị chặn · 27 chưa có Ticket.
 
 | Phase | Tiến độ | Xong | Đang làm | Todo | Bị chặn | Chưa có Ticket | Carry-over còn mở | Exit gate |
 |---|---|---|---|---|---|---|---|---|
-| [0](#phase-0) Foundation and decisions | `███████░░░` 74% | 62 | 0 | 14 | 1 | 7 | 2 | 0/4 |
+| [0](#phase-0) Foundation and decisions | `███████░░░` 73% | 65 | 0 | 15 | 2 | 7 | 2 | 0/4 |
 | [1](#phase-1) Catalog Features | `░░░░░░░░░░` 0% | 0 | 1 | 8 | 2 | 0 | 7 | 0/6 |
 | [2](#phase-2) Catalog to COD across repositories | `░░░░░░░░░░` 4% | 2 | 0 | 27 | 21 | 2 | 2 | 0/5 |
 | [3](#phase-3) Online payment and GHN | `█░░░░░░░░░` 7% | 1 | 1 | 3 | 3 | 6 | 4 | 0/7 |
@@ -18,13 +18,13 @@
 | Backend | 15/21 | 0/3 | 0/26 | 0/6 | 0/4 | 0/2 | 15/62 (24%) |
 | CMS | 30/34 | 0/6 | 2/13 | 0/2 | 3/9 | 0/3 | 35/67 (52%) |
 | Storefront | 7/16 | 0/1 | 0/7 | 1/4 | 0/3 | 0/2 | 8/33 (24%) |
-| Workspace | 10/13 | 0/1 | 0/6 | 0/2 | 0/1 | 0/1 | 10/24 (42%) |
+| Workspace | 13/18 | 0/1 | 0/6 | 0/2 | 0/1 | 0/1 | 13/29 (45%) |
 
 **Contract Version:** mới nhất `openapi-v0.9.0`; CMS pin `openapi-v0.9.0` ✅, Storefront pin `openapi-v0.9.0` ✅.
 
 ## Phase 0
 
-[Phase 0 — Foundation and decisions](phases/phase-0.md): 62/84 xong · 0 đang làm · 1 bị chặn · 7 chưa có Ticket · exit gate 0/4.
+[Phase 0 — Foundation and decisions](phases/phase-0.md): 65/89 xong · 0 đang làm · 2 bị chặn · 7 chưa có Ticket · exit gate 0/4.
 
 ### Contract
 
@@ -105,6 +105,11 @@
 | Workspace | Shared docs rules per ADR 0008: six document types, one-file Tickets, no archive in the tree | [workspace#11](../plan/tasks/done/11-docs-types-and-ticket-rules/spec.md) | ✅ done |
 | Workspace | `audit.mjs` reads one-file Tickets; script to migrate Tickets and archives (ADR 0008) | [workspace#12](../plan/tasks/done/12-one-file-ticket-tooling/spec.md) | ✅ done |
 | Workspace | Workspace Tickets to one file; Phase links updated; folder Tickets dropped from `audit.mjs` (ADR 0008) | [workspace#13](../plan/tasks/todo/13-workspace-one-file-tickets/spec.md) | ⚪ todo |
+| Workspace | Workspace gets `dev` as default branch; hanging branches resolved; CMS #179 closed (ADR 0009 step 0) | [workspace#14](../plan/tasks/done/14-monorepo-dev-branch.md) | ✅ done |
+| Workspace | Backend, CMS and Storefront histories imported into `apps/*`; CI green per app (ADR 0009 step 1) | [workspace#15](../plan/tasks/done/15-monorepo-import-apps.md) | ✅ done |
+| Workspace | One pnpm workspace and lockfile; Backend and CMS off npm (ADR 0009 step 2) | [workspace#16](../plan/tasks/done/16-monorepo-pnpm-workspace.md) | ✅ done |
+| Workspace | Nx, shared `packages/api-contract`, `nx affected` CI, `e2e` as an Nx project (ADR 0009 step 3) | [workspace#17](../plan/tasks/todo/17-monorepo-nx-api-contract.md) | ⚪ todo (ready-for-agent) |
+| Workspace | Remove sync, mani, Contract Version tooling; flows rewritten for one repo; old repos archived (ADR 0009 step 4) | [workspace#18](../plan/tasks/todo/18-monorepo-cleanup.md) | 🟠 blocked (chờ 17-monorepo-nx-api-contract) |
 
 ### Checkout
 

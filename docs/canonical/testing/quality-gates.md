@@ -20,25 +20,25 @@ E2E full-stack bắt đầu ở nightly. Khi bộ này đã ổn định, ngư�
 | Workspace | `conventional-title` | Kiểm tiêu đề PR | Có | `.github/workflows/pr-title.yml` |
 | Workspace | `cross-repo` | `scripts/sync.sh --check`, `node scripts/audit.mjs --strict`, test `git-policy`, `node scripts/check-docs.mjs` (link và anchor) | Không: không chạy trên PR (so với `dev` của ba app); chạy sau khi merge vào `main`, hằng ngày và khi chạy tay | `.github/workflows/workspace.yml` |
 | Workspace | `script-tests` (ubuntu, windows) | `node --test "scripts/*.test.mjs"`, `node scripts/doctor.mjs` chạy hết trên từng nền tảng | Không: chờ nó xanh rồi mới merge | `.github/workflows/workspace.yml` |
-| Workspace | `journeys` (workflow `E2E`) | `npx playwright test` trong `e2e/`, ba app build production trên `dev` | Không: nightly, và chạy trên PR đổi `e2e/` | `.github/workflows/e2e.yml` |
-| Backend | `agent-config` | `npm run agents:test`, `agents:check`, `git-policy:test` | Có | `be-demo/.github/workflows/ci.yml` |
+| Workspace | `journeys` (workflow `E2E`) | `pnpm exec playwright test` trong `e2e/`, ba app build production trên `dev` | Không: nightly, và chạy trên PR đổi `e2e/` | `.github/workflows/e2e.yml` |
+| Backend | `agent-config` | `pnpm run agents:test`, `agents:check`, `git-policy:test` | Có | `be-demo/.github/workflows/ci.yml` |
 | Backend | `commit-message-policy` | commitlint và git-policy trên các commit của PR | Có | `be-demo/.github/workflows/ci.yml` |
-| Backend | `lint` | `npm run lint`, `lint:boundaries:check` | Có | `be-demo/.github/workflows/ci.yml` |
-| Backend | `typecheck` | `npm run typecheck` | Có | `be-demo/.github/workflows/ci.yml` |
-| Backend | `unit-test` | `npm run test:cov` | Có | `be-demo/.github/workflows/ci.yml` |
-| Backend | `e2e-test` | `prisma migrate deploy`, kiểm migration khớp schema, seed, `npm run test:e2e` trên Postgres thật | Có | `be-demo/.github/workflows/ci.yml` |
-| Backend | `openapi-contract` | `npm run openapi:write`, `git diff --exit-code docs/openapi/openapi.json` | Có | `be-demo/.github/workflows/ci.yml` |
+| Backend | `lint` | `pnpm run lint`, `lint:boundaries:check` | Có | `be-demo/.github/workflows/ci.yml` |
+| Backend | `typecheck` | `pnpm run typecheck` | Có | `be-demo/.github/workflows/ci.yml` |
+| Backend | `unit-test` | `pnpm run test:cov` | Có | `be-demo/.github/workflows/ci.yml` |
+| Backend | `e2e-test` | `prisma migrate deploy`, kiểm migration khớp schema, seed, `pnpm run test:e2e` trên Postgres thật | Có | `be-demo/.github/workflows/ci.yml` |
+| Backend | `openapi-contract` | `pnpm run openapi:write`, `git diff --exit-code docs/openapi/openapi.json` | Có | `be-demo/.github/workflows/ci.yml` |
 | Backend | `docs-links` | lychee `--offline` trên mọi `.md` | Có | `be-demo/.github/workflows/ci.yml` |
-| Backend | `build` | `npm run build`, `docker build` | Có | `be-demo/.github/workflows/ci.yml` |
+| Backend | `build` | `pnpm run build`, `docker build` | Có | `be-demo/.github/workflows/ci.yml` |
 | Backend | `tag`, `release` | Tag và phát hành Contract Version khi `openapi.json` đổi trên `dev` | Không (chạy sau merge) | `be-demo/.github/workflows/openapi-version.yml`, `openapi-release.yml` |
-| CMS | `lint` | `npm run lint`, `format:check`, `docs:check` | Có | `cms/.github/workflows/ci.yml` |
+| CMS | `lint` | `pnpm run lint`, `format:check`, `docs:check` | Có | `cms/.github/workflows/ci.yml` |
 | CMS | `commit-message-policy` | commitlint và git-policy | Có | `cms/.github/workflows/ci.yml` |
-| CMS | `typecheck` | `npm run typecheck` | Có | `cms/.github/workflows/ci.yml` |
-| CMS | `test` | `npm run test:coverage` | Có | `cms/.github/workflows/ci.yml` |
-| CMS | `openapi-contract` | `npm run gen:api`, `git diff --exit-code` file sinh | Có | `cms/.github/workflows/ci.yml` |
-| CMS | `build` | `npm run build` | Có | `cms/.github/workflows/ci.yml` |
-| CMS | `e2e` | `npm run test:e2e` (Playwright, Chromium, API mock) | Có | `cms/.github/workflows/ci.yml` |
-| CMS | `knip` | `npm run knip` | Có | `cms/.github/workflows/ci.yml` |
+| CMS | `typecheck` | `pnpm run typecheck` | Có | `cms/.github/workflows/ci.yml` |
+| CMS | `test` | `pnpm run test:coverage` | Có | `cms/.github/workflows/ci.yml` |
+| CMS | `openapi-contract` | `pnpm run gen:api`, `git diff --exit-code` file sinh | Có | `cms/.github/workflows/ci.yml` |
+| CMS | `build` | `pnpm run build` | Có | `cms/.github/workflows/ci.yml` |
+| CMS | `e2e` | `pnpm run test:e2e` (Playwright, Chromium, API mock) | Có | `cms/.github/workflows/ci.yml` |
+| CMS | `knip` | `pnpm run knip` | Có | `cms/.github/workflows/ci.yml` |
 | CMS | `dependency-review` | Kiểm dependency mới | Có | `cms/.github/workflows/ci.yml` |
 | CMS | `bump` | Mở PR `chore/contract-openapi-v*`; bỏ qua khi thiếu secret `CONTRACT_BUMP_TOKEN` | Không | `cms/.github/workflows/contract-bump.yml` |
 | Storefront | `Commit message policy` | commitlint và git-policy | Có | `fe-ecommerce-nike-style/.github/workflows/ci.yml` |

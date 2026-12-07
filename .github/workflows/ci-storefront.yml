@@ -1,4 +1,4 @@
-# Storefront CI, moved from its own repository (ADR 0009, workspace#15). Runs only when apps/storefront/ changes.
+# Storefront CI, moved from its own repository (ADR 0009, workspace#15). Runs when apps/storefront/ or the root pnpm workspace files (package.json, pnpm-lock.yaml, pnpm-workspace.yaml) change.
 name: CI Storefront
 
 on:
@@ -6,11 +6,17 @@ on:
     paths:
       - 'apps/storefront/**'
       - '.github/workflows/ci-storefront.yml'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
   push:
     branches: [dev, main]
     paths:
       - 'apps/storefront/**'
       - '.github/workflows/ci-storefront.yml'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
 
 permissions:
   contents: read
@@ -31,13 +37,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
-        with:
-          package_json_file: apps/storefront/package.json
       - uses: actions/setup-node@v4
         with:
           node-version-file: apps/storefront/.nvmrc
           cache: pnpm
-          cache-dependency-path: apps/storefront/pnpm-lock.yaml
+          cache-dependency-path: pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm docs:check
 
@@ -48,13 +52,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
-        with:
-          package_json_file: apps/storefront/package.json
       - uses: actions/setup-node@v4
         with:
           node-version-file: apps/storefront/.nvmrc
           cache: pnpm
-          cache-dependency-path: apps/storefront/pnpm-lock.yaml
+          cache-dependency-path: pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm run lint
       - run: pnpm run lint:tooling
@@ -67,13 +69,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
-        with:
-          package_json_file: apps/storefront/package.json
       - uses: actions/setup-node@v4
         with:
           node-version-file: apps/storefront/.nvmrc
           cache: pnpm
-          cache-dependency-path: apps/storefront/pnpm-lock.yaml
+          cache-dependency-path: pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       # The committed types must match the contract tag pinned in scripts/gen-api.mjs.
       - run: pnpm gen:api
@@ -86,13 +86,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
-        with:
-          package_json_file: apps/storefront/package.json
       - uses: actions/setup-node@v4
         with:
           node-version-file: apps/storefront/.nvmrc
           cache: pnpm
-          cache-dependency-path: apps/storefront/pnpm-lock.yaml
+          cache-dependency-path: pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm run typecheck
 
@@ -103,13 +101,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
-        with:
-          package_json_file: apps/storefront/package.json
       - uses: actions/setup-node@v4
         with:
           node-version-file: apps/storefront/.nvmrc
           cache: pnpm
-          cache-dependency-path: apps/storefront/pnpm-lock.yaml
+          cache-dependency-path: pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm run test
       - run: pnpm run test:tooling
@@ -123,13 +119,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
-        with:
-          package_json_file: apps/storefront/package.json
       - uses: actions/setup-node@v4
         with:
           node-version-file: apps/storefront/.nvmrc
           cache: pnpm
-          cache-dependency-path: apps/storefront/pnpm-lock.yaml
+          cache-dependency-path: pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm run test:tooling
 
@@ -140,13 +134,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
-        with:
-          package_json_file: apps/storefront/package.json
       - uses: actions/setup-node@v4
         with:
           node-version-file: apps/storefront/.nvmrc
           cache: pnpm
-          cache-dependency-path: apps/storefront/pnpm-lock.yaml
+          cache-dependency-path: pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm run test:coverage
 
@@ -162,13 +154,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
-        with:
-          package_json_file: apps/storefront/package.json
       - uses: actions/setup-node@v4
         with:
           node-version-file: apps/storefront/.nvmrc
           cache: pnpm
-          cache-dependency-path: apps/storefront/pnpm-lock.yaml
+          cache-dependency-path: pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm run build
       - run: pnpm run check:no-msw
@@ -184,13 +174,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
-        with:
-          package_json_file: apps/storefront/package.json
       - uses: actions/setup-node@v4
         with:
           node-version-file: apps/storefront/.nvmrc
           cache: pnpm
-          cache-dependency-path: apps/storefront/pnpm-lock.yaml
+          cache-dependency-path: pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm run build

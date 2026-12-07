@@ -270,7 +270,7 @@ async function main(): Promise<void> {
   if (mode === '--check') {
     if (readFileSync(target, 'utf8') !== expected) {
       console.error(
-        'oxlint.json is out of date with scripts/generate-oxlint-boundaries.ts. Run: npm run lint:boundaries',
+        'oxlint.json is out of date with scripts/generate-oxlint-boundaries.ts. Run: pnpm run lint:boundaries',
       );
       process.exit(1);
     }

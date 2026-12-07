@@ -9,7 +9,7 @@ import { loadEnv } from 'vite'
 const OUTPUT = fileURLToPath(new URL('../src/shared/api/generated/api.generated.ts', import.meta.url))
 
 const HEADER = `/**
- * FILE SINH TỰ ĐỘNG bằng \`npm run gen:api\` — KHÔNG sửa tay.
+ * FILE SINH TỰ ĐỘNG bằng \`pnpm run gen:api\` — KHÔNG sửa tay.
  * Nguồn: OPENAPI_URL. DTO chỉ được import trong shared/api/ và modules/<m>/lib/api/ (ADR 0005).
  */
 `
@@ -21,7 +21,7 @@ async function main() {
     console.error(
       [
         'Thiếu OPENAPI_URL.',
-        'Đặt trong .env.local (xem .env.example) hoặc chạy: OPENAPI_URL=<url-swagger> npm run gen:api',
+        'Đặt trong .env.local (xem .env.example) hoặc chạy: OPENAPI_URL=<url-swagger> pnpm run gen:api',
       ].join('\n'),
     )
     process.exit(1)

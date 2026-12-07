@@ -46,7 +46,7 @@ HTTP client và refresh seam có một nguồn chuẩn tại [HTTP/Session](http
 
 ### API Contract — Swagger
 
-[`npm run gen:api`](../../../scripts/GenApi.ts) đọc `OPENAPI_URL` và sinh [`src/shared/api/generated/api.generated.ts`](../../../src/shared/api/generated/api.generated.ts). Không sửa tay; không dùng path cũ `src/types/api.generated.ts` hoặc biến `API_SWAGGER_URL`.
+[`pnpm run gen:api`](../../../scripts/GenApi.ts) đọc `OPENAPI_URL` và sinh [`src/shared/api/generated/api.generated.ts`](../../../src/shared/api/generated/api.generated.ts). Không sửa tay; không dùng path cũ `src/types/api.generated.ts` hoặc biến `API_SWAGGER_URL`.
 
 Contract Version pin trong [cấu hình development](../../../.env.development). CI sinh lại và kiểm diff theo [workflow](../../../../../.github/workflows/ci-cms.yml). Flow bump/Breaking Change/merge order theo [workspace](../../../../shared/agents/workspace.md). Generated types chỉ kiểm tĩnh, không kiểm JSON runtime; endpoint trong `lib/api/` kiểm kiểu caller qua ContractClient ([ADR 0003](../adr/0003-backend-api-boundary.md)).
 
@@ -104,7 +104,7 @@ Test seam, render/runtime overrides và mock boundary ở [runtime kiểm thử]
 
 ### Development Commands
 
-Dùng scripts của [package.json](../../../package.json): `npm run dev`, `build`, `preview`, `lint`, `format:check`, `typecheck`, `test`, `test:coverage`, `test:e2e`, `gen:api`, `knip`, `analyze`. Toolchain theo `.nvmrc` và lockfile; không scaffold lại repo đã có source.
+Dùng scripts của [package.json](../../../package.json): `pnpm run dev`, `build`, `preview`, `lint`, `format:check`, `typecheck`, `test`, `test:coverage`, `test:e2e`, `gen:api`, `knip`, `analyze`. Toolchain theo `.nvmrc` và lockfile; không scaffold lại repo đã có source.
 
 ## Trạng thái tài liệu và tích hợp
 

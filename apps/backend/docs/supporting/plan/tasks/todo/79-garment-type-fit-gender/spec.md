@@ -22,4 +22,4 @@ blocked-by: []
 
 - [ ] Unit test cho luật Giới tính và Phom; API e2e: tạo/sửa đúng, Unisex hoặc Trẻ em với Loại trang phục trả 400, thiếu Phom trả 400.
 - [ ] Sản phẩm cũ sau migration giữ nguyên dữ liệu, Loại trang phục và Phom trống.
-- [ ] `npm run lint`, `typecheck`, `test`, `test:e2e` đạt; `prisma migrate diff` rỗng; OpenAPI diff chỉ thêm trường.
+- [ ] `pnpm run lint`, `typecheck`, `test`, `test:e2e` đạt; `prisma migrate diff` rỗng; OpenAPI diff chỉ thêm trường.

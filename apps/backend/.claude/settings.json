@@ -1,9 +1,9 @@
 {
   "permissions": {
     "allow": [
-      "Bash(npm run typecheck)",
-      "Bash(npm run lint)",
-      "Bash(npm run test)",
+      "Bash(pnpm run typecheck)",
+      "Bash(pnpm run lint)",
+      "Bash(pnpm run test)",
       "mcp__claude_ai_Figma__get_screenshot"
     ],
     "ask": ["Bash(gh pr merge:*)"]

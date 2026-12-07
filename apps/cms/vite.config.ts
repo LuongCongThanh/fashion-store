@@ -59,7 +59,7 @@ export default defineConfig(({ command, mode }) => ({
         vueTsc: { tsconfigPath: 'tsconfig.app.json' },
         eslint: { lintCommand: 'eslint "./src/**/*.{ts,vue}"', useFlatConfig: true },
       }),
-    // `npm run analyze` → dist/stats.html
+    // `pnpm run analyze` → dist/stats.html
     mode === 'analyze' && visualizer({ filename: 'dist/stats.html', gzipSize: true, open: false }),
   ],
   server: {

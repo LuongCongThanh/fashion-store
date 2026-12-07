@@ -12,7 +12,7 @@ export default defineConfig({
     globals: true,
     root: './',
     include: ['**/*.e2e-spec.ts'],
-    // Xoá file ghi nhận operation của lần chạy trước (`npm run e2e:contract-report`).
+    // Xoá file ghi nhận operation của lần chạy trước (`pnpm run e2e:contract-report`).
     globalSetup: ['./test/support/e2e-global-setup.ts'],
     // E2E specs share one PostgreSQL database and mutate global locale state.
     fileParallelism: false,

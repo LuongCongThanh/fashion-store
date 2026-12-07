@@ -39,7 +39,7 @@ Some vendored skills mention skills that are not vendored (for example `superpow
 
 A one-line change to `JWT_EXPIRES_IN`, CORS, rate limits, pool sizes, or a feature flag is still Medium: it changes behavior or security.
 
-- **Quick** — requirements are fully clear, the change is local, and it does not touch public behavior, API contracts, schema/data, auth/security/permissions, or several modules. Skip to Step 4: minimal test if needed → change → `npm run lint` and the affected tests → report.
+- **Quick** — requirements are fully clear, the change is local, and it does not touch public behavior, API contracts, schema/data, auth/security/permissions, or several modules. Skip to Step 4: minimal test if needed → change → `pnpm run lint` and the affected tests → report.
 - **Medium** — one behavior in one session: Steps 1 → 2 → 4 → 5.
 - **Large** — several behaviors or sessions: Steps 1 → 2 → 3 → 4 (per ticket) → 5.
 
@@ -80,7 +80,7 @@ A ticket is one vertical slice (DB → service → API → tests), never a layer
 ## Step 5 — Verify (gate for the whole feature)
 
 - Unit tests for business logic; integration/API tests when touching DB/HTTP; E2E only for multi-step business flows.
-- Run `npm run lint && npm run typecheck && npm run test`, plus `npm run build` or `npm run test:e2e` when the change requires them.
+- Run `pnpm run lint && pnpm run typecheck && pnpm run test`, plus `pnpm run build` or `pnpm run test:e2e` when the change requires them.
 - Inspect the final diff for scope, accidental changes or deletions, and missing tests.
 - Apply `verification-before-completion`: report only checks that actually ran, with their real results.
 

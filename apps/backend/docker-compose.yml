@@ -32,7 +32,9 @@ services:
       MP_SMTP_AUTH_ALLOW_INSECURE: 1
 
   api:
-    build: .
+    build:
+      context: ../.. # the monorepo root: the pnpm lockfile lives there
+      dockerfile: apps/backend/Dockerfile
     ports:
       - '8080:8080'
     environment:

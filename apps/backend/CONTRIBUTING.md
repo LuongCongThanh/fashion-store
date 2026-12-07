@@ -8,11 +8,11 @@ Phần dưới chỉ ghi những gì riêng của Backend.
 
 ## Hook
 
-`pre-commit` chạy thêm `npm run agents:check` (cấu hình agent đồng bộ, ADR 0014) trước `git-policy:test` và `lint-staged`. `pre-push` chạy `npm run typecheck` và `npm run test`. Node theo `.nvmrc` (`nvm use`).
+Hook nằm ở `.husky/` của root monorepo và chạy cho từng app có file thay đổi. Với Backend, `pre-commit` chạy `pnpm run agents:check` (cấu hình agent đồng bộ, ADR 0014) trước `git-policy:test` và `lint-staged`. `pre-push` chạy `pnpm run typecheck`, bỏ qua khi thay đổi chỉ gồm file nhóm `docs` hoặc `ci`; test chạy trên CI. Node theo `.nvmrc` (`nvm use`).
 
 ## CI (`.github/workflows/`)
 
-- `ci.yml` — chạy trên mọi PR và push vào `dev`/`main`: kiểm tra agent config, commit-message policy, lint, typecheck, unit test + coverage, e2e trên Postgres và Redis, schema/migration drift, báo cáo operation chưa có e2e (`npm run e2e:contract-report`, ở step summary), OpenAPI contract, `contract-guard` (PR nâng dependency không được đổi contract, xem `docs/agents/dependency-contract-change.md`), Markdown link, build và Docker build.
+- `ci.yml` — chạy trên mọi PR và push vào `dev`/`main`: kiểm tra agent config, commit-message policy, lint, typecheck, unit test + coverage, e2e trên Postgres và Redis, schema/migration drift, báo cáo operation chưa có e2e (`pnpm run e2e:contract-report`, ở step summary), OpenAPI contract, `contract-guard` (PR nâng dependency không được đổi contract, xem `docs/agents/dependency-contract-change.md`), Markdown link, build và Docker build.
 - `pr-title.yml`, `pr-body.yml` — chép từ workspace (`shared/git/`), xem [git flow](docs/agents/git-flow.md) mục 6.
 - `openapi-version.yml` — khi `docs/openapi/openapi.json` thay đổi trên `dev`, tự gắn tag `openapi-vX.Y.Z` rồi gọi `openapi-release.yml` để phát hành. `scripts/next-contract-version.sh` chọn số: thay đổi breaking (theo `oasdiff`) tăng minor, thay đổi khác tăng patch. **Không gắn tag `openapi-v*` bằng tay sau khi merge**; chỉ dùng `workflow_dispatch` của `openapi-release.yml` để phát hành lại một tag có sẵn.
 - Dependabot (`.github/dependabot.yml`) — mở PR cập nhật `npm`, GitHub Actions, `Dockerfile`, Docker Compose vào `dev` hằng tuần. `pr-body.yml` bỏ qua PR do `dependabot[bot]` tạo. `commitlint` bỏ qua commit Dependabot (header `chore|ci(deps…): bump` kèm trailer `Signed-off-by: dependabot[bot]`, xem `isDependabotCommit` trong `scripts/git-policy.mjs`), kể cả sau khi squash-merge; khi sửa message squash, giữ nguyên header và trailer đó.

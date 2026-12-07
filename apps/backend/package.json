@@ -86,8 +86,10 @@
     "@types/node": "^24.19.4",
     "@types/nodemailer": "^8.0.2",
     "@types/passport-jwt": "^4.0.2",
+    "@types/pg": "8.23.1",
     "@types/supertest": "^7.0.0",
     "@vitest/coverage-v8": "^5.1.2",
+    "dotenv": "17.4.2",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.3",
     "oxlint": "^1.95.0",
@@ -99,15 +101,6 @@
     "tsx": "^4.23.15",
     "typescript": "^6.0.2",
     "vitest": "^5.1.0"
-  },
-  "overrides": {
-    "deepmerge-ts": "^8.0.2",
-    "mysql2": "^3.24.3",
-    "multer": "^2.3.0",
-    "effect": "^3.22.1",
-    "@nestjs/cli": {
-      "minimatch": "^11.0.1"
-    }
   },
   "engines": {
     "node": ">=24"

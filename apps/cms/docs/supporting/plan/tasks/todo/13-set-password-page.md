@@ -29,5 +29,5 @@ Nhánh Lời mời cần be-demo#97; trang cho link đặt lại chỉ cần be-
 
 **Tiêu chí hoàn tất.**
 
-- [ ] `npm run lint`, `typecheck`, `test`, `docs:check` đạt.
+- [ ] `pnpm run lint`, `typecheck`, `test`, `docs:check` đạt.
 - [ ] Kiểm trên trình duyệt: vi + en, sáng + tối, với link thật từ Mailpit.

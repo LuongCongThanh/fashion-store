@@ -1,4 +1,4 @@
-# CMS CI, moved from its own repository (ADR 0009, workspace#15). Runs only when apps/cms/ changes.
+# CMS CI, moved from its own repository (ADR 0009, workspace#15). Runs when apps/cms/ or the root pnpm workspace files (package.json, pnpm-lock.yaml, pnpm-workspace.yaml) change.
 name: CI CMS
 
 on:
@@ -6,11 +6,17 @@ on:
     paths:
       - 'apps/cms/**'
       - '.github/workflows/ci-cms.yml'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
   push:
     branches: [dev, main]
     paths:
       - 'apps/cms/**'
       - '.github/workflows/ci-cms.yml'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
 
 defaults:
   run:
@@ -25,78 +31,84 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v7
         with:
           node-version-file: apps/cms/.nvmrc
-          cache: npm
-          cache-dependency-path: apps/cms/package-lock.json
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run format:check
-      - run: npm run docs:check
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run lint
+      - run: pnpm run format:check
+      - run: pnpm run docs:check
 
   typecheck:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v7
         with:
           node-version-file: apps/cms/.nvmrc
-          cache: npm
-          cache-dependency-path: apps/cms/package-lock.json
-      - run: npm ci
-      - run: npm run typecheck
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run typecheck
 
   test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v7
         with:
           node-version-file: apps/cms/.nvmrc
-          cache: npm
-          cache-dependency-path: apps/cms/package-lock.json
-      - run: npm ci
-      - run: npm run test:coverage
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run test:coverage
 
   # api.generated.ts phải khớp hợp đồng OpenAPI của tag pin trong .env.development (OPENAPI_URL).
   openapi-contract:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v7
         with:
           node-version-file: apps/cms/.nvmrc
-          cache: npm
-          cache-dependency-path: apps/cms/package-lock.json
-      - run: npm ci
-      - run: npm run gen:api
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run gen:api
       - run: git diff --exit-code src/shared/api/generated/api.generated.ts
 
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v7
         with:
           node-version-file: apps/cms/.nvmrc
-          cache: npm
-          cache-dependency-path: apps/cms/package-lock.json
-      - run: npm ci
-      - run: npm run build
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build
 
   e2e:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v7
         with:
           node-version-file: apps/cms/.nvmrc
-          cache: npm
-          cache-dependency-path: apps/cms/package-lock.json
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm run test:e2e
 
   # Tìm file/export/dependency thừa — báo cáo, không chặn merge (§S.2).
   knip:
@@ -104,13 +116,14 @@ jobs:
     continue-on-error: true
     steps:
       - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v7
         with:
           node-version-file: apps/cms/.nvmrc
-          cache: npm
-          cache-dependency-path: apps/cms/package-lock.json
-      - run: npm ci
-      - run: npm run knip
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run knip
 
   # Chặn PR thêm dependency có lỗ hổng từ mức moderate; lỗ hổng sẵn có do Dependabot alerts báo.
   # Pin SHA vì tag của action có thể bị force-push (xem vụ trivy-action 03/2026).

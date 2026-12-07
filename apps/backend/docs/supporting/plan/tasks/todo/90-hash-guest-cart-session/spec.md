@@ -40,7 +40,7 @@ Token khác trong repo đã lưu hash: `identity/auth/application/token.service.
 - [ ] Không còn dòng `carts` nào có `session_id` bằng giá trị client gửi.
 - [ ] Giỏ tạo trước migration vẫn đọc, sửa, gộp được bằng `sessionId` cũ.
 - [ ] Response và Swagger không đổi; `openapi:write` diff rỗng.
-- [ ] `npm run build`, `typecheck`, `lint`, `test`, `test:e2e` đạt.
+- [ ] `pnpm run build`, `typecheck`, `lint`, `test`, `test:e2e` đạt.
 
 ## Ngoài phạm vi
 

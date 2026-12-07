@@ -27,4 +27,4 @@ blocked-by:
 - [ ] Unit test cho BR-CAT-20 với từng thao tác ở trên; API e2e: Sản phẩm chỉ May đo đăng được không cần Biến thể và cân nặng; tắt Phương thức bán cuối của Sản phẩm `active` trả lỗi; gọi API trực tiếp cũng bị từ chối.
 - [ ] Integration test migration: Sản phẩm cũ bật Hàng có sẵn, trạng thái không đổi.
 - [ ] Ảnh không màu tạo và đọc được; ảnh chính theo màu vẫn đúng.
-- [ ] `npm run lint`, `typecheck`, `test`, `test:e2e` đạt; `prisma migrate diff` rỗng; OpenAPI diff được rà và ghi là breaking.
+- [ ] `pnpm run lint`, `typecheck`, `test`, `test:e2e` đạt; `prisma migrate diff` rỗng; OpenAPI diff được rà và ghi là breaking.

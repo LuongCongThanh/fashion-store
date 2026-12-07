@@ -24,4 +24,4 @@ blocked-by:
 
 - [ ] Unit test cho luật liên kết và điều kiện hợp lệ; API e2e: tạo Bộ vest đúng, các lỗi sai loại/Giới tính, archive Quần âu của Bộ vest `active` chỉ có Hàng có sẵn bị từ chối.
 - [ ] E2E: thêm Biến thể của các món vào Giỏ hàng rồi đặt COD, tồn kho trừ theo từng Biến thể.
-- [ ] `npm run lint`, `typecheck`, `test`, `test:e2e` đạt; `prisma migrate diff` rỗng; OpenAPI diff được rà.
+- [ ] `pnpm run lint`, `typecheck`, `test`, `test:e2e` đạt; `prisma migrate diff` rỗng; OpenAPI diff được rà.

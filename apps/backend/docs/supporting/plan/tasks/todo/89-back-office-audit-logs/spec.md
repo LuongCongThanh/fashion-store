@@ -58,7 +58,7 @@ Route `presign` (`POST …/images/presign`) không ghi DB nên không cần audi
 
 - [ ] Mọi route ghi trong bảng (trừ hai mục chờ người dùng quyết) tạo đúng một dòng audit khi thành công và không tạo dòng nào khi bị từ chối.
 - [ ] Response và Swagger không đổi; `openapi:write` diff rỗng.
-- [ ] `npm run build`, `typecheck`, `lint`, `test`, `test:e2e` đạt.
+- [ ] `pnpm run build`, `typecheck`, `lint`, `test`, `test:e2e` đạt.
 
 ## Ngoài phạm vi
 

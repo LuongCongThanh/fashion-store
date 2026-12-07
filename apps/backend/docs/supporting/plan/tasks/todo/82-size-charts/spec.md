@@ -23,4 +23,4 @@ blocked-by:
 ## Tiêu chí nghiệm thu
 
 - [ ] Unit test cho kiểm giá trị (dương, bội 0,5, đúng cột); API e2e: Admin sửa, Người mua đọc, Staff không sửa được.
-- [ ] `npm run lint`, `typecheck`, `test`, `test:e2e` đạt; `prisma migrate diff` rỗng; OpenAPI diff được rà.
+- [ ] `pnpm run lint`, `typecheck`, `test`, `test:e2e` đạt; `prisma migrate diff` rỗng; OpenAPI diff được rà.

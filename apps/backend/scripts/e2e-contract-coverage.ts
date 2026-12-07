@@ -1,11 +1,11 @@
 /**
  * Báo cáo operation của contract (`docs/openapi/openapi.json`) mà e2e chưa gọi tới.
  *
- *   npm run e2e:contract-report                     in Markdown ra stdout
- *   npm run e2e:contract-report -- --summary <file> ghi thêm vào file (CI: $GITHUB_STEP_SUMMARY)
- *   npm run e2e:contract-report -- --strict         thoát 1 khi còn operation chưa có happy path
+ *   pnpm run e2e:contract-report                     in Markdown ra stdout
+ *   pnpm run e2e:contract-report -- --summary <file> ghi thêm vào file (CI: $GITHUB_STEP_SUMMARY)
+ *   pnpm run e2e:contract-report -- --strict         thoát 1 khi còn operation chưa có happy path
  *
- * Nguồn: `.e2e-contract/operations.jsonl`, do `test/support/contract-operation-recorder.ts` ghi khi chạy `npm run test:e2e`.
+ * Nguồn: `.e2e-contract/operations.jsonl`, do `test/support/contract-operation-recorder.ts` ghi khi chạy `pnpm run test:e2e`.
  */
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -115,7 +115,7 @@ function main(args: string[]): void {
   const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
   const recorded = join(root, '.e2e-contract/operations.jsonl');
   if (!existsSync(recorded)) {
-    console.error('Không có .e2e-contract/operations.jsonl: chạy `npm run test:e2e` trước.');
+    console.error('Không có .e2e-contract/operations.jsonl: chạy `pnpm run test:e2e` trước.');
     process.exit(1);
   }
   const contract = JSON.parse(readFileSync(join(root, 'docs/openapi/openapi.json'), 'utf8')) as OpenApi;

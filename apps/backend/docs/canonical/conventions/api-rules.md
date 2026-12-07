@@ -110,7 +110,7 @@ Swagger UI: `http://localhost:8080/docs`; spec: `/docs-json` (ADR 0002). Cấu h
 - **Ngoại lệ — endpoint hạ tầng** không dành cho client (vd. `/metrics` cho Prometheus): ẩn bằng `@ApiExcludeController()`, không cần tag.
 - **Response lỗi**: dùng `@ApiErrorResponses(...)` (`src/common/swagger/api-error-responses.decorator.ts`) — body `ErrorResponseDto` khớp `AllExceptionsFilter`. Khai đúng các status route thực sự trả (400 khi có body/query/`ParseUUIDPipe`; 401+403 khi có guard; 404/409 theo service), `[status, 'mô tả']` khi cần ghi rõ nguyên nhân. **Không khai 429** ở route — `openapi.ts` tự thêm cho mọi route vì `ThrottlerGuard` là guard toàn cục.
 - Khai **response `type:`** (`@ApiOkResponse({ type })`, `@ApiCreatedResponse({ type })`), không chỉ `description`. `type:` trỏ vào Response DTO.
-- **Postman**: không sửa tay collection. Sau khi thêm/sửa API: `npm run start:dev` rồi `npm run postman:sync` (cần `POSTMAN_API_KEY`, `POSTMAN_COLLECTION_ID` trong `.env`). Script ghi đè toàn bộ collection.
+- **Postman**: không sửa tay collection. Sau khi thêm/sửa API: `pnpm run start:dev` rồi `pnpm run postman:sync` (cần `POSTMAN_API_KEY`, `POSTMAN_COLLECTION_ID` trong `.env`). Script ghi đè toàn bộ collection.
 
 ### R9. Pagination
 
@@ -130,8 +130,8 @@ Vitest (`vitest.config.ts` unit, `vitest.config.e2e.ts` e2e) + `supertest`.
 
 - Unit test mock dependency ở boundary của đơn vị cần kiểm tra, không kết nối DB; service unit test mock Port (Persistence Port, `TransactionRunner`) thay vì `PrismaService`.
 - e2e gọi `configureApp(app)` — **không duplicate bootstrap config** giữa `main.ts` và e2e (lệch config → test pass nhưng app thật khác).
-- Token ADMIN cho e2e: login 1 lần trong `beforeAll` bằng tài khoản seed (`npm run db:seed`), dùng chung cả file.
-- Chạy: `npm run test` · `npm run test:e2e` · `npm run test:cov`.
+- Token ADMIN cho e2e: login 1 lần trong `beforeAll` bằng tài khoản seed (`pnpm run db:seed`), dùng chung cả file.
+- Chạy: `pnpm run test` · `pnpm run test:e2e` · `pnpm run test:cov`.
 
 ## C. Business/Use-case API (non-CRUD)
 
@@ -175,7 +175,7 @@ API chỉ hoàn tất khi business rule và authorization đã rõ, contract/doc
 - [ ] Swagger: `type:`, `@ApiOperation`, `@ApiTags(API_TAGS.X.name)` (R8)
 - [ ] Pagination + `@Max(limit)` + `orderBy` tie-breaker cho mọi `findAll()` (R9)
 - [ ] Đã qua Authorization checkpoint (R5)
-- [ ] `npm run test`, `npm run test:e2e` (nếu có), `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm run build` đều đạt
+- [ ] `pnpm run test`, `pnpm run test:e2e` (nếu có), `pnpm run lint`, `pnpm run typecheck`, `pnpm run format:check`, `pnpm run build` đều đạt
 
 ### API nghiệp vụ (non-CRUD)
 

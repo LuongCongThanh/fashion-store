@@ -38,4 +38,4 @@ Cross-repo blocked by: —
 **Tiêu chí hoàn tất.**
 
 - [ ] OpenAPI có `register` mới, `resend-activation`, `set-password`; không còn 3 route cũ. Breaking Change.
-- [ ] `npm run lint`, `typecheck`, `test`, `test:e2e` đạt.
+- [ ] `pnpm run lint`, `typecheck`, `test`, `test:e2e` đạt.

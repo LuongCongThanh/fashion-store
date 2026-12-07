@@ -1,0 +1,51 @@
+# One pnpm workspace and one lockfile for the three apps and the full-stack suite (ADR 0009).
+# pnpm 11 reads its settings here, not from .npmrc.
+
+packages:
+  - apps/*
+  - packages/*
+  - e2e
+
+saveExact: true
+
+# Dependencies whose install scripts may run. Backend: Prisma downloads its engines, argon2 loads
+# its native binding. CMS: vue-demi picks the Vue 3 entry. The rest ship what they need already.
+allowBuilds:
+  '@parcel/watcher': false
+  '@prisma/engines': true
+  '@scarf/scarf': false
+  '@swc/core': false
+  argon2: true
+  esbuild: false
+  msw: false
+  prisma: true
+  unrs-resolver: false
+  vue-demi: true
+
+# Security overrides; they apply to every app. pnpm reads overrides only here: the npm `overrides`
+# the Backend and CMS kept in package.json moved in (deepmerge-ts, effect, multer, mysql2, the
+# @nestjs/cli and editorconfig minimatch pins, glob ^14.0.7); the rest came from the Storefront.
+# A `>=` entry is a floor. A caret entry (`^x`) also caps that package at major x for every app,
+# so raise it on purpose when an app needs the next major. A ranged key (`name@<x`) leaves
+# versions already past the fix alone.
+overrides:
+  '@nestjs/cli>minimatch': '^11.0.1'
+  cross-spawn@>=7.0.0 <7.1.0: '^7.1.2'
+  deepmerge-ts: '^8.0.2'
+  editorconfig>minimatch: '^11.0.9'
+  effect: '^3.22.1'
+  fast-uri: '>=3.1.9'
+  glob@>=9.0.0 <14.0.7: '^14.0.7'
+  # Keep each consumer on a compatible export API (v3 is callable; v9 and later use named exports).
+  # 9.x and 10.x move to 11: GHSA globparts DoS is fixed only from 11.0.1, with the same named-export API.
+  minimatch@>=3 <4: '^3.1.5'
+  minimatch@>=9 <11.0.1: '^11.0.9'
+  multer: '^2.3.0'
+  mysql2: '^3.24.3'
+  nanoid@<3.3.17: '^3.3.17'
+  postcss: '>=8.5.23'
+  serialize-javascript: '>=7.0.5'
+  sharp: '>=0.35.0'
+  terser@>=5.0.0 <5.51.3: '^5.51.3'
+  vite: '>=8.2.4'
+  zod: '>=4.6.6'

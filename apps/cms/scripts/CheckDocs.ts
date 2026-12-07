@@ -1,4 +1,4 @@
-// Kiểm tra link và anchor trong mọi file Markdown của repo (`npm run docs:check`).
+// Kiểm tra link và anchor trong mọi file Markdown của repo (`pnpm run docs:check`).
 // Link ra ngoài repo (sang be-demo, Storefront, workspace) chỉ được kiểm khi thư mục đó có mặt cạnh repo,
 // nên CI chỉ checkout CMS vẫn chạy được; trong workspace thì kiểm cả link chéo repo.
 import { execFileSync } from 'node:child_process'

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Prepare a machine for the Fashion Store monorepo. Safe to run again.
 #   1. install pinned tools (mise)   2. create local env files that do not exist yet
-#   3. install dependencies of each app in apps/
+#   3. install the pnpm workspace (every app, e2e, git hooks)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -15,9 +15,7 @@ copy_if_missing apps/backend .env.example .env
 copy_if_missing apps/cms .env.example .env.local
 copy_if_missing apps/storefront .env.example .env.local
 
-(cd apps/backend && mise exec -- npm ci)
-(cd apps/cms && mise exec -- npm ci)
-(cd apps/storefront && mise exec -- pnpm install --frozen-lockfile)
+mise exec -- pnpm install --frozen-lockfile   # one workspace: all apps, e2e and the git hooks
 
 cat <<'MSG'
 
