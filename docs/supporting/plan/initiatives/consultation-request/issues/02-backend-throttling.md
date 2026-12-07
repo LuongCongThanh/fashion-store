@@ -13,7 +13,7 @@ Trong `be-demo`: endpoint công khai nào (đăng ký, đăng nhập, quên mậ
 
 ## Answer
 
-2026-12-04, research. Chi tiết: [02-backend-throttling.md](https://github.com/LuongCongThanh/fashion-store/blob/research/consultation-backend-throttling/docs/plan/initiatives/consultation-request/research/02-backend-throttling.md) trên nhánh `research/consultation-backend-throttling` (không merge).
+2026-12-04, research. Chi tiết: [02-backend-throttling.md](../research/02-backend-throttling.md).
 
 - Cơ chế đang chạy: `@nestjs/throttler` làm guard toàn cục, 20 request/60 s theo IP, đếm trong bộ nhớ từng process; chưa có Redis, CAPTCHA, honeypot hay khóa tài khoản.
 - Giới hạn riêng theo route: `login`, `google` 5/phút theo IP; `forgot-password`, `resend-verification` dùng `EmailThrottlerGuard` tự viết (1/60 s theo route + email, trong bộ nhớ).

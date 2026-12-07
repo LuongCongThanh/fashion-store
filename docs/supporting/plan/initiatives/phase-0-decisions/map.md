@@ -11,7 +11,7 @@ Mọi quyết định mà Foundation và exit gate của [Phase 0](../../../busi
 - Lập ngày 2026-12-01. Map chỉ lập kế hoạch: mỗi ticket ra một quyết định, không ra code. Ticket thực thi Phase 0 (be-demo#58–#64, chuỗi cms#06 04d→10, storefront#54/#55…) nằm ngoài map, theo dõi bằng `node scripts/audit.mjs`.
 - Mỗi phiên đọc skill wayfinder; ticket grilling gọi thêm grilling và domain-modeling. Đọc `AGENTS.md` của repo bị ảnh hưởng. Domain nghiệp vụ do Backend sở hữu (`be-demo/GLOSSARY.md`, `be-demo/docs/canonical/business/`).
 - Ticket dùng format của map CMS: `Type`, `Labels: wayfinder:<type>`, `Status: open|closed`, `Assignee:` (claim), `Blocked by:` theo số ticket trong `issues/`. Frontier = open, chưa claim, mọi blocker đã closed.
-- Ticket research ghi kết quả trên nhánh `research/<tên>` (đẩy lên, không mở PR) và để link trong ticket.
+- Ticket research ghi kết quả vào `research/` của initiative này và để link trong ticket.
 - Một quyết định đổi Ticket của repo khác: sửa Ticket đó trong một PR của repo đó, link PR vào resolution.
 
 ## Decisions so far
