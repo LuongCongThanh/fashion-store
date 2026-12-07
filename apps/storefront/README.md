@@ -1,10 +1,10 @@
 # ANTIGRAVITY.STORE storefront
 
-Storefront thời trang bằng Next.js App Router, hỗ trợ tiếng Việt và tiếng Anh. Đây là app độc lập ở root; API do `be-demo` sở hữu, back-office do repo `cms` sở hữu. Catalog đọc API thật; các luồng mua hàng và tài khoản còn ở giai đoạn chuyển tiếp MSW.
+Storefront thời trang bằng Next.js App Router, hỗ trợ tiếng Việt và tiếng Anh. App nằm trong `apps/storefront/` của pnpm/Nx monorepo; Backend trong `apps/backend/` sở hữu API Contract, còn CMS nằm trong `apps/cms/`. Catalog đọc API thật; các luồng mua hàng và tài khoản còn ở giai đoạn chuyển tiếp MSW.
 
 ## Chạy local
 
-Dùng Node.js 24 (pin trong `.nvmrc` ở workspace root, ràng buộc `engines` trong `package.json`) và pnpm được pin bởi `packageManager` ở workspace root. Khởi động Backend có dữ liệu catalog trước khi duyệt sản phẩm.
+Dùng Node.js 24 (pin trong `.nvmrc` ở workspace root, ràng buộc `engines` trong `package.json`) và pnpm được pin bởi `packageManager` ở workspace root. Cài dependency từ workspace root; sau đó chạy lệnh Storefront từ `apps/storefront/`. Khởi động Backend có dữ liệu catalog trước khi duyệt sản phẩm.
 
 ```bash
 corepack pnpm install --frozen-lockfile
@@ -21,8 +21,8 @@ Bộ onboarding gồm trang này và năm trang sau:
 - [Docs index](docs/README.md): tìm tài liệu theo câu hỏi và chủ sở hữu.
 - [Overview](docs/canonical/business/overview.md): capability hiện có, real/mock và giới hạn.
 - [Architecture](docs/canonical/architecture/README.md): module, data/state, locale, PWA và 3D.
-- [API integration](docs/canonical/architecture/api-integration.md): proxy, contract pin và cutover.
-- [Plan](docs/supporting/plan/README.md): ticket và thứ tự thực hiện; kế hoạch release liên repo ở workspace (`docs/business-implementation/plan.md`).
+- [API integration](docs/canonical/architecture/api-integration.md): proxy, API Contract workspace và cutover.
+- [Plan](../../docs/supporting/plan/README.md): Ticket và thứ tự thực hiện; kế hoạch release ở workspace ([business implementation](../../docs/supporting/business-implementation/plan.md)).
 
 Khi đóng góp đọc [CONTRIBUTING](CONTRIBUTING.md); khi sửa visual đọc [design](DESIGN.md); công cụ bắt đầu từ [AGENTS](AGENTS.md).
 

@@ -15,7 +15,7 @@
 
 ### Ticket tracker
 
-Ticket là file Markdown trong workspace root `docs/supporting/plan/tasks/{todo,done,wontfix}/NN-<feature>.md`; map Initiative nằm ở `docs/supporting/plan/initiatives/`. Xem [Ticket index](../../docs/supporting/plan/README.md) và [CMS issue-tracker notes](docs/agents/issue-tracker.md).
+Ticket đang hoạt động của mọi app là file Markdown một-Ticket-một-file trong workspace root `../../docs/supporting/plan/tasks/{todo,done,wontfix}/`; xem [Ticket flow](../../docs/agents/ticket-flow.md) và [Ticket index](../../docs/supporting/plan/README.md). [CMS tracker notes](docs/agents/issue-tracker.md) chỉ dành cho việc đọc hồ sơ tracker CMS cũ, không phải quy trình tạo hoặc cập nhật Ticket hiện hành.
 
 ### Domain docs
 

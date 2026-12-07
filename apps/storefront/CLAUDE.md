@@ -4,4 +4,4 @@ Convention theo phạm vi ở `.claude/rules/`; bản đồ chung tại [code co
 
 Phiên tương tác dùng `/storefront-workflow <ticket hoặc câu hỏi>` để làm rõ domain, viết spec hoặc đánh giá runner. [Runner](docs/agents/runner.md#chọn-skill-và-provenance) giải thích chọn skill; [UI workflow](docs/agents/ui-workflow.md) áp dụng khi sửa visual. Quy trình workspace dùng chung nằm ở [root `docs/agents/`](../../docs/agents/).
 
-[Tracker](docs/agents/issue-tracker.md) giữ schema/status/report và ngoại lệ Wayfinder; [index](docs/supporting/plan/README.md) chỉ điều hướng. Storefront là app duy nhất ở root, không còn apps/admin hoặc apps/cms. Đọc glossary nếu có và tài liệu owner theo chủ đề; [architecture](docs/canonical/architecture/README.md) giữ hiện trạng.
+[Ticket flow](../../docs/agents/ticket-flow.md) và [index workspace](../../docs/supporting/plan/README.md) là nguồn chuẩn cho Ticket hiện hành; [ghi chú tracker cũ](docs/agents/issue-tracker.md) chỉ để đọc hồ sơ Storefront/Wayfinder lịch sử. Storefront nằm trong `apps/storefront/` cùng Backend và CMS. Dùng `../../GLOSSARY.md` và tài liệu owner theo chủ đề; [architecture](docs/canonical/architecture/README.md) giữ hiện trạng.

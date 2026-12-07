@@ -44,7 +44,7 @@ Continue the current skill if its phase is still unresolved; otherwise select th
 
 ### Issue tracker
 
-Work is tracked as local Markdown tasks in `docs/supporting/plan/` (not GitHub Issues). See `docs/agents/issue-tracker.md`.
+Active Tickets for every app are Markdown files in the workspace root at `../../docs/supporting/plan/tasks/` (not GitHub Issues). Follow the shared [Ticket flow](../../docs/agents/ticket-flow.md) and [index](../../docs/supporting/plan/README.md).
 
 ### Domain docs
 

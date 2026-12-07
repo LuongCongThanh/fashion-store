@@ -25,6 +25,6 @@ Riêng Storefront:
 
 Xóa hướng dẫn lỗi thời khi chỗ thay thế đã có link từ chỉ mục tài liệu. Giữ quyết định đã chấp nhận và bằng chứng task còn dùng được; ghi rõ phần nào là bối cảnh lịch sử. Không xóa fixture, contract sinh tự động hay public asset chỉ vì quét import không thấy chỗ dùng.
 
-## Task
+## Ticket
 
-Task là file Markdown cục bộ (`docs/supporting/plan/tasks/todo/<NN>-<name>/spec.md`), không dùng GitHub Issues. Trạng thái nằm ở trường `status` trong frontmatter; xem `docs/supporting/plan/README.md` và `docs/agents/issue-tracker.md`.
+Ticket đang hoạt động của mọi app là file Markdown một-Ticket-một-file trong workspace root `../../docs/supporting/plan/tasks/`; xem [Ticket flow](../../docs/agents/ticket-flow.md) và [chỉ mục](../../docs/supporting/plan/README.md). Cây Ticket app-local chỉ còn làm hồ sơ lịch sử.
