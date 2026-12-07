@@ -26,13 +26,12 @@ describe('parsing', () => {
       '[tools]',
       'node = "24"',
       'pnpm = "11.24.0"',
-      '"github:alajmo/mani" = "latest"',
       '"github:pvolok/mprocs" = "0.9.6"  # note',
       '',
       '[settings]',
       'idiomatic_version_file_enable_tools = ["node"]',
     ].join('\n');
-    assert.deepEqual(parseMiseToml(toml), { node: '24', pnpm: '11.24.0', mani: 'latest', mprocs: '0.9.6' });
+    assert.deepEqual(parseMiseToml(toml), { node: '24', pnpm: '11.24.0', mprocs: '0.9.6' });
   });
   test('version from typical --version output', () => {
     assert.equal(parseVersion('v24.22.2\n'), '24.22.2');
@@ -58,7 +57,7 @@ describe('parsing', () => {
 
 describe('tools', () => {
   test('missing from PATH fails with the mise fix', () => {
-    const r = checkTool('mani', null, 'latest');
+    const r = checkTool('mprocs', null, '0.9.6');
     assert.equal(r.level, 'FAIL');
     assert.match(r.fix, /mise install/);
   });
@@ -84,11 +83,11 @@ describe('repositories', () => {
     assert.match(r.message, /Node 24\.22\.2, \.nvmrc cần 22/);
     assert.equal(checkNode('cms', null, 'v24.0.0').level, 'WARN');
   });
-  test('not cloned fails; uncommitted changes warn; clean is OK', () => {
-    assert.equal(checkRepo('cms', { cloned: false }).fix, 'mise exec -- mani sync');
-    const dirty = checkRepo('cms', { cloned: true, branch: 'dev', porcelain: ' M a\n?? b\n' });
+  test('missing app folder fails; uncommitted changes warn; clean is OK', () => {
+    assert.equal(checkRepo('apps/cms', { present: false }).fix, 'git checkout HEAD -- apps/cms');
+    const dirty = checkRepo('apps/cms', { present: true, branch: 'dev', porcelain: ' M a\n?? b\n' });
     assert.deepEqual([dirty.level, dirty.message], ['WARN', 'branch dev, 2 file chưa commit']);
-    assert.equal(checkRepo('cms', { cloned: true, branch: 'dev', porcelain: '' }).level, 'OK');
+    assert.equal(checkRepo('apps/cms', { present: true, branch: 'dev', porcelain: '' }).level, 'OK');
   });
 });
 
@@ -122,10 +121,10 @@ describe('services', () => {
 
 describe('render', () => {
   test('one line per check, fix under each non-OK line, totals last', () => {
-    const out = render([checkGhAuth(true), checkTool('mani', null, 'latest'), checkPort('Redis', 6379, false, false)]);
+    const out = render([checkGhAuth(true), checkTool('mprocs', null, '0.9.6'), checkPort('Redis', 6379, false, false)]);
     const lines = out.split('\n');
     assert.match(lines[0], /^OK {4}gh đã đăng nhập/);
-    assert.match(lines[1], /^FAIL {2}mani trong PATH/);
+    assert.match(lines[1], /^FAIL {2}mprocs trong PATH/);
     assert.match(lines[2], /^ {6}sửa: mise install/);
     assert.match(lines[3], /^WARN {2}Redis/);
     assert.equal(lines.at(-1), '1 OK · 1 WARN · 1 FAIL');

@@ -1,17 +1,46 @@
 {
-  "folders": [
-    { "name": "workspace", "path": "." },
-    { "name": "backend", "path": "apps/backend" },
-    { "name": "cms", "path": "apps/cms" },
-    { "name": "storefront", "path": "apps/storefront" }
-  ],
+  "folders": [{ "path": "." }],
   "settings": {
-    "files.exclude": {
-      "apps": true,
-      "be-demo": true,
-      "cms": true,
-      "fe-ecommerce-nike-style": true
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.eslint": "explicit"
     },
-    "editor.formatOnSave": true
+    // Each app keeps its own ESLint config; auto mode lints a file from the nearest app folder.
+    // The Backend has no ESLint (it uses oxlint), so its files are not linted by ESLint.
+    "eslint.workingDirectories": [{ "mode": "auto" }],
+    "eslint.validate": ["typescript", "vue"],
+    "files.associations": {
+      "*.css": "tailwindcss"
+    },
+    "i18n-ally.localesPaths": ["apps/cms/src/i18n/locales"]
+  },
+  "extensions": {
+    "recommendations": [
+      "esbenp.prettier-vscode",
+      "dbaeumer.vscode-eslint",
+      "oxc.oxc-vscode",
+      "Vue.volar",
+      "bradlc.vscode-tailwindcss",
+      "EditorConfig.EditorConfig",
+      "prisma.prisma",
+      "vitest.explorer",
+      "ryanluker.vscode-coverage-gutters",
+      "yoavbls.pretty-ts-errors",
+      "usernamehw.errorlens",
+      "eamodio.gitlens",
+      "github.vscode-github-actions",
+      "ms-azuretools.vscode-containers",
+      "cweijan.vscode-postgresql-client2",
+      "dotenv.dotenv-vscode",
+      "redhat.vscode-yaml",
+      "bierner.markdown-mermaid",
+      "davidanson.vscode-markdownlint",
+      "yzhang.markdown-all-in-one",
+      "streetsidesoftware.code-spell-checker",
+      "gruntfuggly.todo-tree",
+      "imgildev.vscode-nestjs-snippets-extension"
+    ],
+    "unwantedRecommendations": ["orta.vscode-jest"]
   }
 }
