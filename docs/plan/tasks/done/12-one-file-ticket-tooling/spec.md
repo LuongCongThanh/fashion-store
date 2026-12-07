@@ -1,6 +1,6 @@
 ---
-status: in-progress
-pr:
+status: done
+pr: #77
 blocked-by:
   - 11-docs-types-and-ticket-rules
 ---
