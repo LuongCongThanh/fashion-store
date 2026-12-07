@@ -16,7 +16,7 @@ Quy ước theo [ADR 0008](../adr/0008-document-types-and-one-file-tickets.md): 
 | 08 | [Dời `docs/` của workspace sang `canonical/` và `supporting/`](tasks/todo/08-docs-canonical-supporting-move/spec.md) | todo |
 | 09 | [`sync.sh` thêm skill dùng chung vào `.prettierignore` của mọi repo](tasks/done/09-prettierignore-shared-skills/spec.md) | done |
 | 10 | [Dịch `docs/business-implementation/` sang tiếng Việt](tasks/todo/10-business-implementation-vietnamese/spec.md) | todo |
-| 11 | [Viết lại luật tài liệu chung theo ADR 0008](tasks/todo/11-docs-types-and-ticket-rules/spec.md) | in-progress |
+| 11 | [Viết lại luật tài liệu chung theo ADR 0008](tasks/done/11-docs-types-and-ticket-rules/spec.md) | done |
 | 12 | [`audit.mjs` đọc Ticket một file, và script chuyển Ticket cùng archive](tasks/todo/12-one-file-ticket-tooling/spec.md) | todo |
 | 13 | [Workspace chuyển sang Ticket một file và bỏ kiểu thư mục khỏi `audit.mjs`](tasks/todo/13-workspace-one-file-tickets/spec.md) | todo |
 

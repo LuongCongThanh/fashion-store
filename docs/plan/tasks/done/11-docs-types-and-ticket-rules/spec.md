@@ -1,6 +1,6 @@
 ---
-status: in-progress
-pr:
+status: done
+pr: #76
 blocked-by:
   - 07-docs-normalization
 ---
