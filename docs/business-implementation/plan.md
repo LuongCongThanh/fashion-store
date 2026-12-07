@@ -2,11 +2,11 @@
 
 > Sinh bởi `node scripts/audit.mjs` ngày 2026-12-07: không sửa tay. Sửa bảng Work breakdown trong `phases/` (cột Feature) hoặc `features.md`, rồi chạy lại. Trạng thái lấy từ file Ticket của từng repo tại lúc sinh. Thứ tự và các đợt: [Execution plan](roadmap.md#execution-plan).
 
-**Toàn MVP:** 65/166 việc xong (39%) · 2 đang làm · 23 bị chặn · 24 chưa có Ticket.
+**Toàn MVP:** 65/173 việc xong (38%) · 2 đang làm · 25 bị chặn · 28 chưa có Ticket.
 
 | Phase | Tiến độ | Xong | Đang làm | Todo | Bị chặn | Chưa có Ticket | Carry-over còn mở | Exit gate |
 |---|---|---|---|---|---|---|---|---|
-| [0](#phase-0) Foundation and decisions | `████████░░` 77% | 59 | 0 | 13 | 2 | 3 | 2 | 0/4 |
+| [0](#phase-0) Foundation and decisions | `███████░░░` 70% | 59 | 0 | 14 | 4 | 7 | 2 | 0/4 |
 | [1](#phase-1) Catalog Features | `░░░░░░░░░░` 0% | 0 | 1 | 9 | 2 | 0 | 8 | 0/6 |
 | [2](#phase-2) Catalog to COD across repositories | `█░░░░░░░░░` 5% | 2 | 0 | 22 | 11 | 2 | 2 | 0/5 |
 | [3](#phase-3) Online payment and GHN | `█░░░░░░░░░` 7% | 1 | 1 | 3 | 3 | 6 | 4 | 0/7 |
@@ -15,16 +15,16 @@
 
 | Repo | P0 | P1 | P2 | P3 | P4 | P5 | Tổng |
 |---|---|---|---|---|---|---|---|
-| Backend | 15/20 | 0/4 | 0/18 | 0/6 | 0/5 | 0/2 | 15/55 (27%) |
-| CMS | 30/33 | 0/6 | 2/8 | 0/2 | 3/9 | 0/3 | 35/61 (57%) |
-| Storefront | 7/14 | 0/1 | 0/5 | 1/4 | 0/3 | 0/2 | 8/29 (28%) |
-| Workspace | 7/10 | 0/1 | 0/6 | 0/2 | 0/1 | 0/1 | 7/21 (33%) |
+| Backend | 15/21 | 0/4 | 0/18 | 0/6 | 0/5 | 0/2 | 15/56 (27%) |
+| CMS | 30/34 | 0/6 | 2/8 | 0/2 | 3/9 | 0/3 | 35/62 (56%) |
+| Storefront | 7/16 | 0/1 | 0/5 | 1/4 | 0/3 | 0/2 | 8/31 (26%) |
+| Workspace | 7/13 | 0/1 | 0/6 | 0/2 | 0/1 | 0/1 | 7/24 (29%) |
 
 **Contract Version:** mới nhất `openapi-v0.9.0`; CMS pin `openapi-v0.9.0` ✅, Storefront pin `openapi-v0.9.0` ✅.
 
 ## Phase 0
 
-[Phase 0 — Foundation and decisions](phases/phase-0.md): 59/77 xong · 0 đang làm · 2 bị chặn · 3 chưa có Ticket · exit gate 0/4.
+[Phase 0 — Foundation and decisions](phases/phase-0.md): 59/84 xong · 0 đang làm · 4 bị chặn · 7 chưa có Ticket · exit gate 0/4.
 
 ### Contract
 
@@ -49,6 +49,7 @@
 | Backend | Decide and enforce the owner of the `users` table (cho F05) | [be-demo#57](../../be-demo/docs/supporting/plan/tasks/todo/57-users-table-ownership/spec.md) | ⚪ todo |
 | Backend | `agents:check` and its pre-commit hook pass on a Windows checkout without symlinks; Windows CI job | [be-demo#67](../../be-demo/docs/supporting/plan/tasks/done/67-agents-check-windows/spec.md) | ✅ done |
 | Backend | `npm test` passes on Windows (oxlint spawn, hook path), so pushes from Windows need no `--no-verify` | [be-demo#78](../../be-demo/docs/supporting/plan/tasks/done/78-windows-unit-tests/spec.md) | ✅ done |
+| Backend | Migrate Tickets to one file each and delete the archive (ADR 0008) | chưa có, viết trước Phase 0 | 🔴 chưa có Ticket |
 | Backend | ADRs in the shared format with implementation status; canonical docs that contradict the code fixed or marked not implemented | [be-demo#85](../../be-demo/docs/supporting/plan/tasks/done/85-docs-normalization/spec.md) | ✅ done |
 | Backend | `Clock` port for time-based rules (ADR 0016) | [be-demo#86](../../be-demo/docs/supporting/plan/tasks/todo/86-clock-port/spec.md) | ⚪ todo |
 | Backend | CI runs only the checks a PR's change group needs (`git-policy.mjs group`), via a changes job and per-job `if`, so required checks still report; scripts the build or tests call count as code | chưa có, viết trước Phase 0 | 🔴 chưa có Ticket |
@@ -68,6 +69,7 @@
 | CMS | UI hardening: shared formatters | [cms#01/02](../../cms/docs/supporting/plan/tasks/todo/01-ui-ux-hardening/issues/02-shared-formatters.md) | ✅ done |
 | CMS | Stabilise slow tests that hit the 5 s timeout (`eslint.config.spec.ts`, `ProductListView.spec.ts`) | [cms#08/04](../../cms/docs/supporting/plan/tasks/done/08-phase-0-foundation/issues/04-test-timeouts.md) | ✅ done |
 | CMS | Guide to run the CMS locally and check the UI with a real login; Playwright MCP output in the repo | [cms#08/05](../../cms/docs/supporting/plan/tasks/done/08-phase-0-foundation/issues/05-local-ui-check-guide.md) | ✅ done |
+| CMS | Turn efforts and issues into one-file Tickets with frontmatter status; delete the archive (ADR 0008) | chưa có, viết trước Phase 0 | 🔴 chưa có Ticket |
 | CMS | ADRs in the shared format | [cms#11/01](../../cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/01-adr-format.md) | ✅ done |
 | CMS | Canonical docs match the code | [cms#11/02](../../cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/02-canonical-matches-code.md) | ✅ done |
 | CMS | Root files in Vietnamese; hooks described as they run | [cms#11/03](../../cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/03-root-files-vietnamese.md) | ✅ done |
@@ -87,6 +89,8 @@
 | Storefront | Git tests strip the `GIT_*` variables a hook sets, so a push from a worktree neither fails nor writes into the real repository | [storefront#63](../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/todo/63-git-tests-ignore-hook-env/spec.md) | ⚪ todo |
 | Storefront | Screen code of the `(auth)` routes in one group-level `(auth)/_lib`; `src/modules/auth` keeps the session, store and service; before 50 | [storefront#64](../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/done/64-auth-route-group-lib/spec.md) | ✅ done |
 | Storefront | Backend code placed by who uses it (ADR 0004): `src/shared/api/` for what several routes use, route `_lib` for one route, MSW in `src/testing/msw/`; no `src/integrations` or `src/layouts`; before 50–53 | [storefront#65](../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/done/65-backend-code-shared-or-module/spec.md) | ✅ done |
+| Storefront | `agent-run` writes into the sections of the Ticket file instead of `plan.md`/`report.md`/`metric.md` (ADR 0008) | chưa có, viết trước Phase 0 | 🔴 chưa có Ticket |
+| Storefront | Migrate Tickets to one file each (ADR 0008) | chưa có, viết trước Phase 0 | 🔴 chưa có Ticket |
 | Storefront | ADRs in the shared format; root files and canonical docs no longer point at removed folders | [storefront#79](../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/todo/79-docs-normalization/spec.md) | 🟠 blocked (chờ — (khuôn ADR ở workspace#07 (?), merge theo thứ tự nào cũng được) (?)) |
 | Storefront | Same as P0-FND-BE-CIGROUP for the Storefront CI (tooling group runs `lint:tooling`, `test:tooling`, scripts typecheck) | chưa có, viết trước Phase 0 | 🔴 chưa có Ticket |
 | Workspace | Tests for `scripts/audit.mjs`, on Linux and Windows | [workspace#02](../plan/tasks/done/02-audit-tests/spec.md) | ✅ done |
@@ -98,6 +102,9 @@
 | Workspace | Shared ADR format (frontmatter `status`, `date`, `implementation`); workspace docs match the repo; private data out of public docs | [workspace#07](../plan/tasks/done/07-docs-normalization/spec.md) | ✅ done |
 | Workspace | Move the workspace `docs/` to `canonical/` and `supporting/` (ADR 0007) | [workspace#08](../plan/tasks/todo/08-docs-canonical-supporting-move/spec.md) | ⚪ todo |
 | Workspace | Translate `docs/business-implementation/` to Vietnamese (ADR 0007 language rule) | [workspace#10](../plan/tasks/todo/10-business-implementation-vietnamese/spec.md) | 🟠 blocked (chờ 08-docs-canonical-supporting-move) |
+| Workspace | Shared docs rules per ADR 0008: six document types, one-file Tickets, no archive in the tree | [workspace#11](../plan/tasks/todo/11-docs-types-and-ticket-rules/spec.md) | ⚪ todo |
+| Workspace | `audit.mjs` reads one-file Tickets; script to migrate Tickets and archives (ADR 0008) | [workspace#12](../plan/tasks/todo/12-one-file-ticket-tooling/spec.md) | 🟠 blocked (chờ 11-docs-types-and-ticket-rules) |
+| Workspace | Workspace Tickets to one file; Phase links updated; folder Tickets dropped from `audit.mjs` (ADR 0008) | [workspace#13](../plan/tasks/todo/13-workspace-one-file-tickets/spec.md) | 🟠 blocked (chờ 12-one-file-ticket-tooling, 08-docs-canonical-supporting-move) |
 
 ### Checkout
 
@@ -466,13 +473,13 @@
 
 ## Cần xử lý
 
-### ❌ Ticket mở nằm ngoài kế hoạch (5)
+### ❌ Ticket mở nằm ngoài kế hoạch (6)
 
 Mọi Ticket mở phải thuộc một Phase. Thêm nó vào Work breakdown (Carry-over = yes nếu có từ trước), hoặc chuyển sang `wontfix` trong repo của nó kèm lý do.
 
 - **Backend** (0): không có
 - **CMS** (0): không có
-- **Storefront** (5): `docs/supporting/plan/tasks/todo/70-tailoring-consultation-form/spec.md`, `docs/supporting/plan/tasks/todo/71-home-3d-model-figure/spec.md`, `docs/supporting/plan/tasks/todo/75-pdp-3d-designer-fabric/spec.md`, `docs/supporting/plan/tasks/todo/77-listing-scroll-scene/spec.md`, `docs/supporting/plan/tasks/todo/78-ktx2-size-budget/spec.md`
+- **Storefront** (6): `docs/supporting/plan/tasks/todo/70-tailoring-consultation-form/spec.md`, `docs/supporting/plan/tasks/todo/71-home-3d-model-figure/spec.md`, `docs/supporting/plan/tasks/todo/75-pdp-3d-designer-fabric/spec.md`, `docs/supporting/plan/tasks/todo/77-listing-scroll-scene/spec.md`, `docs/supporting/plan/tasks/todo/78-ktx2-size-budget/spec.md`, `docs/supporting/plan/tasks/todo/80-agent-run-one-file-ticket/spec.md`
 - **Workspace** (0): không có
 
 ### Làm vượt Phase (1)

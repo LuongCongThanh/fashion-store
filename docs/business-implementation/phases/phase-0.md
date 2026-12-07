@@ -95,6 +95,13 @@ What counts as a foundation, and the two exceptions to "foundation first" (be-de
 | P0-DOC-WS | Foundation | Workspace | Shared ADR format (frontmatter `status`, `date`, `implementation`); workspace docs match the repo; private data out of public docs | [workspace#07][ws-07] |  | — |
 | P0-DOC-WS-MOVE | Foundation | Workspace | Move the workspace `docs/` to `canonical/` and `supporting/` (ADR 0007) | [workspace#08][ws-08] |  | — |
 | P0-DOC-WS-LANG | Foundation | Workspace | Translate `docs/business-implementation/` to Vietnamese (ADR 0007 language rule) | [workspace#10][ws-10] |  | — |
+| P0-DOC-CONS-RULES | Foundation | Workspace | Shared docs rules per ADR 0008: six document types, one-file Tickets, no archive in the tree | [workspace#11][ws-11] |  | — |
+| P0-DOC-CONS-TOOL | Foundation | Workspace | `audit.mjs` reads one-file Tickets; script to migrate Tickets and archives (ADR 0008) | [workspace#12][ws-12] |  | — |
+| P0-DOC-CONS-SF-RUN | Foundation | Storefront | `agent-run` writes into the sections of the Ticket file instead of `plan.md`/`report.md`/`metric.md` (ADR 0008) | NEW |  | — |
+| P0-DOC-CONS-BE | Foundation | Backend | Migrate Tickets to one file each and delete the archive (ADR 0008) | NEW |  | — |
+| P0-DOC-CONS-CMS | Foundation | CMS | Turn efforts and issues into one-file Tickets with frontmatter status; delete the archive (ADR 0008) | NEW |  | — |
+| P0-DOC-CONS-SF | Foundation | Storefront | Migrate Tickets to one file each (ADR 0008) | NEW |  | — |
+| P0-DOC-CONS-WS | Foundation | Workspace | Workspace Tickets to one file; Phase links updated; folder Tickets dropped from `audit.mjs` (ADR 0008) | [workspace#13][ws-13] |  | — |
 | P0-DOC-BE | Foundation | Backend | ADRs in the shared format with implementation status; canonical docs that contradict the code fixed or marked not implemented | [be-demo#85][be-85] |  | — |
 | P0-CLK-BE | Foundation | Backend | `Clock` port for time-based rules (ADR 0016) | [be-demo#86][be-86] |  | — |
 | P0-CHK-BE-87 | Checkout | Backend | Checkout locks the cart and sets `CHECKED_OUT` after the order (ADR 0009; found by be-demo#85) | [be-demo#87][be-87] |  | F09 |
@@ -240,6 +247,9 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 [ws-08]: ../../plan/tasks/todo/08-docs-canonical-supporting-move/spec.md
 [ws-09]: ../../plan/tasks/done/09-prettierignore-shared-skills/spec.md
 [ws-10]: ../../plan/tasks/todo/10-business-implementation-vietnamese/spec.md
+[ws-11]: ../../plan/tasks/todo/11-docs-types-and-ticket-rules/spec.md
+[ws-12]: ../../plan/tasks/todo/12-one-file-ticket-tooling/spec.md
+[ws-13]: ../../plan/tasks/todo/13-workspace-one-file-tickets/spec.md
 [be-85]: ../../../be-demo/docs/supporting/plan/tasks/done/85-docs-normalization/spec.md
 [be-86]: ../../../be-demo/docs/supporting/plan/tasks/todo/86-clock-port/spec.md
 [be-87]: ../../../be-demo/docs/supporting/plan/tasks/todo/87-checkout-locks-and-closes-cart/spec.md
