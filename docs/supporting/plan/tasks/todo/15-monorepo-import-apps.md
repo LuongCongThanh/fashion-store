@@ -1,5 +1,5 @@
 ---
-status: todo
+status: ready-for-agent
 pr:
 blocked-by:
   - 14-monorepo-dev-branch

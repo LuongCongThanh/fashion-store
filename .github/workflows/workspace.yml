@@ -4,7 +4,7 @@ name: Workspace
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [dev, main]
   schedule:
     - cron: '0 2 * * *' # 09:00 Vietnam time, after the applications' nightly jobs
   workflow_dispatch:
