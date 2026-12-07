@@ -31,7 +31,7 @@ Quy ước theo [ADR 0008](../../canonical/adr/0008-document-types-and-one-file-
 | 21 | [Cài skill một lần ở root](tasks/done/21-root-skills.md) | done |
 | 22 | [Mọi công cụ đọc Ticket ở root theo `apps`](tasks/done/22-root-tickets.md) | done |
 | 23 | [Viết lại quy trình agent cho một repo](tasks/todo/23-one-repo-flows.md) | ready-for-agent |
-| 24 | [Chuyển mọi Ticket mở của ba app về root](tasks/todo/24-move-app-tickets.md) | in-progress |
+| 24 | [Chuyển mọi Ticket mở của ba app về root](tasks/done/24-move-app-tickets.md) | done |
 | 25 | [MVP thương mại end-to-end](tasks/todo/25-mvp-commerce-end-to-end.md) (Backend) | todo |
 | 26 | [Thanh toán online và đối soát](tasks/todo/26-online-payment.md) (Backend) | todo |
 | 27 | [Đặt đơn online, Giữ hàng và xác nhận qua IPN](tasks/todo/27-online-checkout-settlement.md) (Backend) | todo |

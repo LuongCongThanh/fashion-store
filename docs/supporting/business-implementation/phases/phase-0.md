@@ -272,7 +272,7 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 [ws-21]: ../../plan/tasks/done/21-root-skills.md
 [ws-22]: ../../plan/tasks/done/22-root-tickets.md
 [ws-23]: ../../plan/tasks/todo/23-one-repo-flows.md
-[ws-24]: ../../plan/tasks/todo/24-move-app-tickets.md
+[ws-24]: ../../plan/tasks/done/24-move-app-tickets.md
 [be-85]: ../../../../apps/backend/docs/supporting/plan/tasks/done/85-docs-normalization/spec.md
 [be-86]: ../../plan/tasks/todo/54-clock-port.md
 [be-87]: ../../plan/tasks/todo/55-checkout-locks-and-closes-cart.md

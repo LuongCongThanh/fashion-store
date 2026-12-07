@@ -11,7 +11,7 @@ Cross-repo blocked by: —
 
 Bước 4 của [ADR 0009](../../../../canonical/adr/0009-monorepo-pnpm-nx.md). Work Item `P0-MONO-CLEANUP` trong [Phase 0](../../../business-implementation/phases/phase-0.md).
 
-Tách thành [workspace#19](../done/19-root-git-tooling.md) → [#20](../done/20-remove-contract-version.md) → [#21](../done/21-root-skills.md) → [#22](../done/22-root-tickets.md) → [#24](24-move-app-tickets.md) → [#23](23-one-repo-flows.md), mỗi Ticket một PR (người dùng duyệt ngày 2026-12-07). Ticket này đóng cùng PR của #23; archive ba repo cũ vẫn là việc của người.
+Tách thành [workspace#19](../done/19-root-git-tooling.md) → [#20](../done/20-remove-contract-version.md) → [#21](../done/21-root-skills.md) → [#22](../done/22-root-tickets.md) → [#24](../done/24-move-app-tickets.md) → [#23](23-one-repo-flows.md), mỗi Ticket một PR (người dùng duyệt ngày 2026-12-07). Ticket này đóng cùng PR của #23; archive ba repo cũ vẫn là việc của người.
 
 ## Yêu cầu
 
