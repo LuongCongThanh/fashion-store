@@ -2,11 +2,11 @@
 
 > Sinh bởi `node scripts/audit.mjs` ngày 2026-12-07: không sửa tay. Sửa bảng Work breakdown trong `phases/` (cột Feature) hoặc `features.md`, rồi chạy lại. Trạng thái lấy từ file Ticket của từng repo tại lúc sinh. Thứ tự và các đợt: [Execution plan](roadmap.md#execution-plan).
 
-**Toàn MVP:** 73/196 việc xong (37%) · 3 đang làm · 36 bị chặn · 27 chưa có Ticket.
+**Toàn MVP:** 74/196 việc xong (38%) · 2 đang làm · 35 bị chặn · 27 chưa có Ticket.
 
 | Phase | Tiến độ | Xong | Đang làm | Todo | Bị chặn | Chưa có Ticket | Carry-over còn mở | Exit gate |
 |---|---|---|---|---|---|---|---|---|
-| [0](#phase-0) Foundation and decisions | `███████░░░` 71% | 67 | 1 | 14 | 5 | 7 | 2 | 0/4 |
+| [0](#phase-0) Foundation and decisions | `███████░░░` 72% | 68 | 0 | 15 | 4 | 7 | 2 | 0/4 |
 | [1](#phase-1) Catalog Features | `░░░░░░░░░░` 0% | 0 | 1 | 8 | 2 | 0 | 7 | 0/6 |
 | [2](#phase-2) Catalog to COD across repositories | `░░░░░░░░░░` 4% | 2 | 0 | 27 | 21 | 2 | 2 | 0/5 |
 | [3](#phase-3) Online payment and GHN | `█░░░░░░░░░` 7% | 1 | 1 | 3 | 3 | 6 | 4 | 0/7 |
@@ -18,12 +18,12 @@
 | Backend | 15/21 | 0/3 | 0/26 | 0/6 | 0/4 | 0/2 | 15/62 (24%) |
 | CMS | 30/34 | 0/6 | 2/13 | 0/2 | 3/9 | 0/3 | 35/67 (52%) |
 | Storefront | 7/16 | 0/1 | 0/7 | 1/4 | 0/3 | 0/2 | 8/33 (24%) |
-| Workspace | 15/23 | 0/1 | 0/6 | 0/2 | 0/1 | 0/1 | 15/34 (44%) |
+| Workspace | 16/23 | 0/1 | 0/6 | 0/2 | 0/1 | 0/1 | 16/34 (47%) |
 
 
 ## Phase 0
 
-[Phase 0 — Foundation and decisions](phases/phase-0.md): 67/94 xong · 1 đang làm · 5 bị chặn · 7 chưa có Ticket · exit gate 0/4.
+[Phase 0 — Foundation and decisions](phases/phase-0.md): 68/94 xong · 0 đang làm · 4 bị chặn · 7 chưa có Ticket · exit gate 0/4.
 
 ### Contract
 
@@ -110,8 +110,8 @@
 | Workspace | Nx, shared `packages/api-contract`, `nx affected` CI, `e2e` as an Nx project (ADR 0009 step 3) | [workspace#17](../plan/tasks/done/17-monorepo-nx-api-contract.md) | ✅ done |
 | Workspace | Remove sync, mani, Contract Version tooling; flows rewritten for one repo; old repos archived (ADR 0009 step 4) | [workspace#18](../plan/tasks/todo/18-monorepo-cleanup.md) | 🟠 blocked (chờ 23-one-repo-flows) |
 | Workspace | Shared Git tooling (policy, PR checks, Dependabot) at the root; sync removed (ADR 0009 step 4) | [workspace#19](../plan/tasks/done/19-root-git-tooling.md) | ✅ done |
-| Workspace | Contract Version workflows and scripts removed; leftover app `.github` files merged into the root (ADR 0009 step 4) | [workspace#20](../plan/tasks/todo/20-remove-contract-version.md) | 🔵 doing (in-progress) |
-| Workspace | Shared skills installed once at the root; app agent tooling works in the monorepo (ADR 0009 step 4) | [workspace#21](../plan/tasks/todo/21-root-skills.md) | 🟠 blocked (chờ 20-remove-contract-version) |
+| Workspace | Contract Version workflows and scripts removed; leftover app `.github` files merged into the root (ADR 0009 step 4) | [workspace#20](../plan/tasks/done/20-remove-contract-version.md) | ✅ done |
+| Workspace | Shared skills installed once at the root; app agent tooling works in the monorepo (ADR 0009 step 4) | [workspace#21](../plan/tasks/todo/21-root-skills.md) | ⚪ todo (ready-for-agent) |
 | Workspace | Open app Tickets moved to the root with new numbers and one status set (ADR 0009 step 4) | [workspace#22](../plan/tasks/todo/22-root-tickets.md) | 🟠 blocked (chờ 21-root-skills) |
 | Workspace | Agent flows, AGENTS.md, GLOSSARY and ADR notes rewritten for one repo; `shared/` removed (ADR 0009 step 4) | [workspace#23](../plan/tasks/todo/23-one-repo-flows.md) | 🟠 blocked (chờ 22-root-tickets) |
 
