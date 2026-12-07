@@ -5,7 +5,7 @@ import { join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { branchFor, readTasks, selectTask, slugOf, type Task } from './tasks';
+import { branchFor, readTasks, selectTask, slugOf, ticketApps, type Task } from './tasks';
 
 const dirs: string[] = [];
 function repo(tasks: Record<string, string>): string {
@@ -117,4 +117,13 @@ describe('branch naming (D9, D32)', () => {
     expect(branchFor(t('06-w', null))).toBe('feature/06-w');
   });
   it('slugOf drops the number prefix', () => expect(slugOf('03-product-card')).toBe('product-card'));
+});
+
+describe('ticketApps (workspace#22)', () => {
+  it('reads an inline list, a dash list and quoted names, only from the frontmatter', () => {
+    expect(ticketApps('---\nstatus: todo\napps: [storefront, backend]\n---\n')).toEqual(['storefront', 'backend']);
+    expect(ticketApps("---\napps:\n  - 'cms'\n  - storefront\nkind: ui\n---\n")).toEqual(['cms', 'storefront']);
+    expect(ticketApps('---\napps: storefront\n---\n')).toEqual(['storefront']);
+    expect(ticketApps('---\nstatus: todo\n---\n\napps: [storefront]\n')).toEqual([]);
+  });
 });

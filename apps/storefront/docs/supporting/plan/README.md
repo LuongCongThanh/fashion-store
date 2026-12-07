@@ -12,7 +12,7 @@ docs/supporting/plan/
 ├── initiatives/
 │   └── atelier-home-3d/map.md   # bản đồ Initiative trang chủ và 3D atelier
 └── tasks/
-    ├── todo/       # ticket chưa xong, kể cả `review`
+    ├── todo/       # ticket chưa xong, kể cả `in-progress` có PR đang mở
     ├── done/       # ticket đã merge và hồ sơ Wayfinder đã chốt
     └── wontfix/    # ticket đã quyết định không làm
 ```
@@ -40,8 +40,6 @@ Runner chỉ chọn ticket có `status: ready-for-agent`, không thuộc Wayfind
 | 75  | [Trình thiết kế 3D đợt 1 (vải, màu và Kiểu vest) trên trang chi tiết](tasks/todo/75-pdp-3d-designer-fabric/spec.md)           | `todo`     | [74](tasks/done/74-vest-asset-brief/spec.md), model vest                                                                                                            |
 | 77  | [Scene vải phía sau phần đầu trang danh sách](tasks/todo/77-listing-scroll-scene/spec.md)                                     | `todo`     | —                                                                                                                                                                   |
 | 78  | [Đo dung lượng KTX2 và chốt ngân sách texture](tasks/todo/78-ktx2-size-budget/spec.md)                                        | `todo`     | [74](tasks/done/74-vest-asset-brief/spec.md), KTX-Software                                                                                                          |
-| 79  | [Chuẩn hoá ADR và sửa tài liệu chính thống lệch với code](tasks/todo/79-docs-normalization/spec.md)                           | `todo`     | —                                                                                                                                                                   |
-| 80  | [`agent-run` đọc và ghi Ticket một file](tasks/todo/80-agent-run-one-file-ticket/spec.md)                                     | `review`   |
 | 81  | [Đăng ký bằng Link kích hoạt và một trang đặt mật khẩu](tasks/todo/81-register-activation-link.md)                            | `todo`     | [50](tasks/todo/50-auth-session-real-api/spec.md), be-demo task 96                                                                                                  |
 | 82  | [Đổi mật khẩu trong trang tài khoản](tasks/todo/82-change-password.md)                                                        | `todo`     | [50](tasks/todo/50-auth-session-real-api/spec.md), be-demo task 100                                                                                                 |
 
@@ -99,6 +97,8 @@ Với ticket triển khai, `done` nghĩa là PR đã merge. Giữ nguyên artifa
 | 73  | [Prototype Trình xem 3D trên trang chi tiết bằng model mẫu](tasks/done/73-pdp-3d-viewer-prototype/spec.md)         |
 | 74  | [Brief asset Bộ vest và đo model nén](tasks/done/74-vest-asset-brief/spec.md)                                      |
 | 76  | [Cache riêng cho file 3D trong service worker](tasks/done/76-3d-asset-cache/spec.md)                               |
+| 79  | [Chuẩn hoá ADR và sửa tài liệu chính thống lệch với code](tasks/done/79-docs-normalization/spec.md)                |
+| 80  | [`agent-run` đọc và ghi Ticket một file](tasks/done/80-agent-run-one-file-ticket/spec.md)                          |
 
 ### Hồ sơ Wayfinder
 

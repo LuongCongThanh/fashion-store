@@ -1,24 +1,32 @@
 ---
-status: ready-for-agent
+status: in-progress
 pr:
 blocked-by:
   - 21-root-skills
 ---
 
-# Move every open app Ticket to the root
+# Read workspace Tickets in every tool before the move
 
 Một phần của [workspace#18](18-monorepo-cleanup.md) (bước 4 của [ADR 0009](../../../../canonical/adr/0009-monorepo-pnpm-nx.md)). Người dùng duyệt việc tách và đặt `ready-for-agent` trong cuộc trò chuyện ngày 2026-12-07.
 
 ## Yêu cầu
 
+Ngày 2026-12-07 người dùng chọn tách việc chuyển Ticket thành hai PR: Ticket này làm công cụ, [workspace#24](24-move-app-tickets.md) chuyển Ticket.
+
 Phạm vi:
 
-- 71 Ticket chưa `done` (Backend 42, Storefront 21, CMS 8) chuyển về `docs/supporting/plan/tasks/` với số mới, frontmatter có `apps`, và dòng `Trước đây: <repo>#NN`. Ticket kiểu thư mục thành một file (ADR 0008). Ticket `done`/`wontfix` ở lại app.
-- Một bộ trạng thái `todo → ready-for-agent → in-progress → done | wontfix`; bỏ `review`, `needs-info`, `blocked`, `ready-for-human` của Storefront và `Status:` của CMS.
-- Sửa link tới Ticket cũ (Phase, `plan.md`, ADR, tài liệu app) và bảng `docs/supporting/plan/README.md`.
-- `audit.mjs` đọc bố cục mới. Chuyển [workspace#03](03-shared-sync-automation/spec.md) sang `wontfix`.
+- Một bộ trạng thái `todo → ready-for-agent → in-progress → done | wontfix` cho mọi Ticket; bỏ `review`, `needs-info`, `blocked`, `ready-for-human` của Storefront.
+- `agent-run` của Storefront đọc Ticket một file ở `docs/supporting/plan/tasks/` của root có `apps` gồm `storefront` (vẫn đọc Ticket còn trong app cho tới #24); Ticket của app khác chỉ dùng để xét `blocked-by`.
+- `audit.mjs` tính Ticket ở root theo `apps`; `--strict` báo Ticket ở root sai trạng thái hoặc `apps` lạ.
 
 Tiêu chí hoàn tất:
 
-- [ ] `apps/*/docs/supporting/plan/tasks/todo/` rỗng.
-- [ ] `node scripts/audit.mjs --strict` và `node scripts/check-docs.mjs` qua.
+- [ ] Test `agent-run` chạy một Ticket ở root tới PR, và không chạy Ticket của app khác.
+- [ ] `node scripts/audit.mjs --strict` báo Ticket ở root có trạng thái cũ; test của nó qua.
+
+## Kế hoạch
+
+1. Storefront `agent-run`: `readTasks` đọc thêm Ticket một file ở root (`../../docs/supporting/plan/tasks/`); Ticket có `apps` không gồm `storefront` là `foreign`: không chọn, chỉ góp trạng thái cho `blocked-by`. Guard giữ agent trong thư mục app, nên agent đọc bản chép `.agent-run/<task>/ticket.md` (làm mới trước mỗi lần gọi agent; guard chặn ghi vì đó là `AGENT_TASK_FILE`); runner vẫn ghi vào file thật ở root.
+2. Một bộ trạng thái: mở PR giữ `in-progress` (thay `review`); mọi lần dừng ghi `todo` (thay `needs-info`, `blocked`); sau hai lần resume, dòng inbox nói người làm tiếp (thay `ready-for-human`). `check-docs.ts` chỉ nhận bộ mới; Ticket 79 và 80 của Storefront (PR #245, #246 đã merge ở repo cũ) đóng sang `done`.
+3. `audit.mjs`: Ticket ở root có `apps` được tính cho app đầu tiên; mục mới "Ticket sai trạng thái hoặc app"; `--strict` thoát 1 khi có.
+4. Tài liệu trạng thái của Storefront (`issue-tracker.md`, `runner.md`, `AGENTS.md`).

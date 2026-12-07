@@ -29,8 +29,9 @@ Quy ước theo [ADR 0008](../../canonical/adr/0008-document-types-and-one-file-
 | 19 | [Tooling Git chung về root, bỏ sync](tasks/done/19-root-git-tooling.md) | done |
 | 20 | [Bỏ tooling Contract Version và phần `.github` còn sót trong app](tasks/done/20-remove-contract-version.md) | done |
 | 21 | [Cài skill một lần ở root](tasks/done/21-root-skills.md) | done |
-| 22 | [Chuyển mọi Ticket mở của ba app về root](tasks/todo/22-root-tickets.md) | ready-for-agent |
+| 22 | [Mọi công cụ đọc Ticket ở root theo `apps`](tasks/todo/22-root-tickets.md) | in-progress |
 | 23 | [Viết lại quy trình agent cho một repo](tasks/todo/23-one-repo-flows.md) | ready-for-agent |
+| 24 | [Chuyển mọi Ticket mở của ba app về root](tasks/todo/24-move-app-tickets.md) | todo |
 
 ## Thứ tự thực hiện
 

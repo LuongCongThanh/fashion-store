@@ -46,9 +46,11 @@ const EXEMPT_FROM_HUMAN_HANDOFF = new Set<SituationNumber>([SITUATION.stopFile, 
 
 export function reportStop(ctx: StopContext, stop: Stop): void {
   const info = SITUATIONS[stop.situation];
-  let status = info.status;
+  const status = info.status;
   const resumes = ctx.worktree && hasState(ctx.worktree) ? (readState(ctx.worktree).resumeCount ?? 0) : 0;
-  if ((status === 'needs-info' || status === 'blocked') && resumes >= 2 && !EXEMPT_FROM_HUMAN_HANDOFF.has(stop.situation)) status = 'ready-for-human';
+  // After two resumes the human takes the task over; the status stays `todo`, the inbox line says so.
+  const handOff = status === 'todo' && resumes >= 2 && !EXEMPT_FROM_HUMAN_HANDOFF.has(stop.situation);
+  const action = handOff ? `${stop.action} Đã chạy lại ${resumes} lần: người làm tiếp task này, đừng đặt lại ready-for-agent.` : stop.action;
   if (ctx.taskName && status && !ctx.preserveStatus) setTaskStatus(ctx.repoRoot, ctx.taskName, status);
   if (ctx.worktree && hasState(ctx.worktree)) {
     updateState(ctx.worktree, (s) => {
@@ -56,6 +58,6 @@ export function reportStop(ctx: StopContext, stop: Stop): void {
     });
   }
   if (!info.notifyHuman) return;
-  appendInbox(ctx.repoRoot, ctx.now, ctx.taskName, stop.situation, stop.action);
-  ctx.notify(`agent-run: ${ctx.taskName ?? 'no task'} (tình huống ${stop.situation})`, stop.action);
+  appendInbox(ctx.repoRoot, ctx.now, ctx.taskName, stop.situation, action);
+  ctx.notify(`agent-run: ${ctx.taskName ?? 'no task'} (tình huống ${stop.situation})`, action);
 }

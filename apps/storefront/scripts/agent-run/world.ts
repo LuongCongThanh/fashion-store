@@ -53,8 +53,19 @@ export interface World {
   proc: { pid: number; alive: Set<number> };
 }
 
-export function makeWorld(opts: { tasks?: Record<string, string>; handlers?: Handler[] } = {}): World {
-  const repo = mkdtempSync(join(tmpdir(), 'run-repo-'));
+/**
+ * `rootTasks` are one-file Tickets at the workspace root: the app sits at `<workspace>/apps/storefront`,
+ * as in the monorepo (workspace#22).
+ */
+export function makeWorld(opts: { tasks?: Record<string, string>; rootTasks?: Record<string, string>; handlers?: Handler[] } = {}): World {
+  const workspace = mkdtempSync(join(tmpdir(), 'run-repo-'));
+  const repo = join(workspace, 'apps/storefront');
+  mkdirSync(repo, { recursive: true });
+  for (const [name, text] of Object.entries(opts.rootTasks ?? {})) {
+    const file = join(workspace, 'docs/supporting/plan/tasks/todo', name);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, text);
+  }
   const worktrees = repo;
   const tasks = opts.tasks ?? { '01-demo': TASK_SPEC('') };
   // A name ending in `.md` is a one-file Ticket (workspace ADR 0008); any other name is a legacy folder with spec.md.

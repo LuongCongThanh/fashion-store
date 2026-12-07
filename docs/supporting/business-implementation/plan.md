@@ -2,11 +2,11 @@
 
 > Sinh bởi `node scripts/audit.mjs` ngày 2026-12-07: không sửa tay. Sửa bảng Work breakdown trong `phases/` (cột Feature) hoặc `features.md`, rồi chạy lại. Trạng thái lấy từ file Ticket của từng repo tại lúc sinh. Thứ tự và các đợt: [Execution plan](roadmap.md#execution-plan).
 
-**Toàn MVP:** 75/196 việc xong (38%) · 2 đang làm · 34 bị chặn · 27 chưa có Ticket.
+**Toàn MVP:** 76/197 việc xong (39%) · 3 đang làm · 34 bị chặn · 27 chưa có Ticket.
 
 | Phase | Tiến độ | Xong | Đang làm | Todo | Bị chặn | Chưa có Ticket | Carry-over còn mở | Exit gate |
 |---|---|---|---|---|---|---|---|---|
-| [0](#phase-0) Foundation and decisions | `███████░░░` 73% | 69 | 0 | 15 | 3 | 7 | 2 | 0/4 |
+| [0](#phase-0) Foundation and decisions | `███████░░░` 74% | 70 | 1 | 14 | 3 | 7 | 2 | 0/4 |
 | [1](#phase-1) Catalog Features | `░░░░░░░░░░` 0% | 0 | 1 | 8 | 2 | 0 | 7 | 0/6 |
 | [2](#phase-2) Catalog to COD across repositories | `░░░░░░░░░░` 4% | 2 | 0 | 27 | 21 | 2 | 2 | 0/5 |
 | [3](#phase-3) Online payment and GHN | `█░░░░░░░░░` 7% | 1 | 1 | 3 | 3 | 6 | 4 | 0/7 |
@@ -17,13 +17,13 @@
 |---|---|---|---|---|---|---|---|
 | Backend | 15/21 | 0/3 | 0/26 | 0/6 | 0/4 | 0/2 | 15/62 (24%) |
 | CMS | 30/34 | 0/6 | 2/13 | 0/2 | 3/9 | 0/3 | 35/67 (52%) |
-| Storefront | 7/16 | 0/1 | 0/7 | 1/4 | 0/3 | 0/2 | 8/33 (24%) |
-| Workspace | 17/23 | 0/1 | 0/6 | 0/2 | 0/1 | 0/1 | 17/34 (50%) |
+| Storefront | 8/16 | 0/1 | 0/7 | 1/4 | 0/3 | 0/2 | 9/33 (27%) |
+| Workspace | 17/24 | 0/1 | 0/6 | 0/2 | 0/1 | 0/1 | 17/35 (49%) |
 
 
 ## Phase 0
 
-[Phase 0 — Foundation and decisions](phases/phase-0.md): 69/94 xong · 0 đang làm · 3 bị chặn · 7 chưa có Ticket · exit gate 0/4.
+[Phase 0 — Foundation and decisions](phases/phase-0.md): 70/95 xong · 1 đang làm · 3 bị chặn · 7 chưa có Ticket · exit gate 0/4.
 
 ### Contract
 
@@ -90,7 +90,7 @@
 | Storefront | Backend code placed by who uses it (ADR 0004): `src/shared/api/` for what several routes use, route `_lib` for one route, MSW in `src/testing/msw/`; no `src/integrations` or `src/layouts`; before 50–53 | [storefront#65](../../../apps/storefront/docs/supporting/plan/tasks/done/65-backend-code-shared-or-module/spec.md) | ✅ done |
 | Storefront | `agent-run` writes into the sections of the Ticket file instead of `plan.md`/`report.md`/`metric.md` (ADR 0008) | chưa có, viết trước Phase 0 | 🔴 chưa có Ticket |
 | Storefront | Migrate Tickets to one file each (ADR 0008) | chưa có, viết trước Phase 0 | 🔴 chưa có Ticket |
-| Storefront | ADRs in the shared format; root files and canonical docs no longer point at removed folders | [storefront#79](../../../apps/storefront/docs/supporting/plan/tasks/todo/79-docs-normalization/spec.md) | 🟠 blocked (chờ — (khuôn ADR ở workspace#07 (?), merge theo thứ tự nào cũng được) (?)) |
+| Storefront | ADRs in the shared format; root files and canonical docs no longer point at removed folders | [storefront#79](../../../apps/storefront/docs/supporting/plan/tasks/done/79-docs-normalization/spec.md) | ✅ done (chờ — (khuôn ADR ở workspace#07 (?), merge theo thứ tự nào cũng được) (?)) |
 | Storefront | Same as P0-FND-BE-CIGROUP for the Storefront CI (tooling group runs `lint:tooling`, `test:tooling`, scripts typecheck) | chưa có, viết trước Phase 0 | 🔴 chưa có Ticket |
 | Workspace | Tests for `scripts/audit.mjs`, on Linux and Windows | [workspace#02](../plan/tasks/done/02-audit-tests/spec.md) | ✅ done |
 | Workspace | Open sync PRs when `shared/` changes; one source for required checks; alert on red scheduled runs | [workspace#03](../plan/tasks/todo/03-shared-sync-automation/spec.md) | ⚪ todo (ready-for-agent) |
@@ -112,8 +112,9 @@
 | Workspace | Shared Git tooling (policy, PR checks, Dependabot) at the root; sync removed (ADR 0009 step 4) | [workspace#19](../plan/tasks/done/19-root-git-tooling.md) | ✅ done |
 | Workspace | Contract Version workflows and scripts removed; leftover app `.github` files merged into the root (ADR 0009 step 4) | [workspace#20](../plan/tasks/done/20-remove-contract-version.md) | ✅ done |
 | Workspace | Shared skills installed once at the root; app agent tooling works in the monorepo (ADR 0009 step 4) | [workspace#21](../plan/tasks/done/21-root-skills.md) | ✅ done |
-| Workspace | Open app Tickets moved to the root with new numbers and one status set (ADR 0009 step 4) | [workspace#22](../plan/tasks/todo/22-root-tickets.md) | ⚪ todo (ready-for-agent) |
-| Workspace | Agent flows, AGENTS.md, GLOSSARY and ADR notes rewritten for one repo; `shared/` removed (ADR 0009 step 4) | [workspace#23](../plan/tasks/todo/23-one-repo-flows.md) | 🟠 blocked (chờ 22-root-tickets) |
+| Workspace | Every tool reads workspace Tickets by their `apps`, with one status set (ADR 0009 step 4) | [workspace#22](../plan/tasks/todo/22-root-tickets.md) | 🔵 doing (in-progress) |
+| Workspace | Open app Tickets moved to the root with new numbers (ADR 0009 step 4) | [workspace#24](../plan/tasks/todo/24-move-app-tickets.md) | 🟠 blocked (chờ 22-root-tickets) |
+| Workspace | Agent flows, AGENTS.md, GLOSSARY and ADR notes rewritten for one repo; `shared/` removed (ADR 0009 step 4) | [workspace#23](../plan/tasks/todo/23-one-repo-flows.md) | 🟠 blocked (chờ 22-root-tickets, 24-move-app-tickets) |
 
 ### Checkout
 
@@ -501,14 +502,20 @@
 
 ## Cần xử lý
 
-### ❌ Ticket mở nằm ngoài kế hoạch (6)
+### ❌ Ticket mở nằm ngoài kế hoạch (5)
 
 Mọi Ticket mở phải thuộc một Phase. Thêm nó vào Work breakdown (Carry-over = yes nếu có từ trước), hoặc chuyển sang `wontfix` trong repo của nó kèm lý do.
 
 - **Backend** (0): không có
 - **CMS** (0): không có
-- **Storefront** (6): `docs/supporting/plan/tasks/todo/70-tailoring-consultation-form/spec.md`, `docs/supporting/plan/tasks/todo/71-home-3d-model-figure/spec.md`, `docs/supporting/plan/tasks/todo/75-pdp-3d-designer-fabric/spec.md`, `docs/supporting/plan/tasks/todo/77-listing-scroll-scene/spec.md`, `docs/supporting/plan/tasks/todo/78-ktx2-size-budget/spec.md`, `docs/supporting/plan/tasks/todo/80-agent-run-one-file-ticket/spec.md`
+- **Storefront** (5): `docs/supporting/plan/tasks/todo/70-tailoring-consultation-form/spec.md`, `docs/supporting/plan/tasks/todo/71-home-3d-model-figure/spec.md`, `docs/supporting/plan/tasks/todo/75-pdp-3d-designer-fabric/spec.md`, `docs/supporting/plan/tasks/todo/77-listing-scroll-scene/spec.md`, `docs/supporting/plan/tasks/todo/78-ktx2-size-budget/spec.md`
 - **Workspace** (0): không có
+
+### ❌ Ticket sai trạng thái hoặc app (0)
+
+Ticket ở `docs/supporting/plan/tasks/` dùng một bộ trạng thái (`todo`, `ready-for-agent`, `in-progress` trong `todo/`; `done`; `wontfix`) và `apps` chỉ gồm `backend`, `cms`, `storefront`.
+
+Không có.
 
 ### Làm vượt Phase (1)
 

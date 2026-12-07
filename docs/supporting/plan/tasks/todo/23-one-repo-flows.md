@@ -3,6 +3,7 @@ status: ready-for-agent
 pr:
 blocked-by:
   - 22-root-tickets
+  - 24-move-app-tickets
 ---
 
 # Rewrite the agent flows for one repository
