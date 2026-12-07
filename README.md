@@ -43,7 +43,6 @@ Cần có: [mise](https://mise.jdx.dev/getting-started.html), Docker, PostgreSQL
 | Chạy một target cho mọi project, lần sau lấy từ cache | `pnpm exec nx run-many -t build` |
 | Sinh lại type API Contract sau khi đổi `openapi.json` | `pnpm exec nx run api-contract:build` |
 | Kiểm tra lỗ hổng dependency | `pnpm audit` |
-| Đẩy file trong `shared/` xuống 3 repo (mở Sync PR) | `bash scripts/sync.sh --pr` |
 | Chạy E2E full-stack (dừng `mprocs` trước) | `cd e2e && pnpm exec playwright test` ([hướng dẫn](e2e/README.md)) |
 | Kiểm link trong tài liệu workspace | `node scripts/check-docs.mjs` |
 | Mở workspace trong VS Code (settings và extension gợi ý cho cả 3 app) | `code fashion-store.code-workspace` |

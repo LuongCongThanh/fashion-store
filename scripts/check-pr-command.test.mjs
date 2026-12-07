@@ -1,4 +1,3 @@
-// Synced from the fashion-store workspace (shared/git/). Edit it there, not here.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -8,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 import { checkPrCommand, mergesPullRequest, shellWords } from './check-pr-command.mjs';
 
-const template = readFileSync(fileURLToPath(new URL('./github/pull_request_template.md', import.meta.url)), 'utf8');
+const template = readFileSync(fileURLToPath(new URL('../.github/pull_request_template.md', import.meta.url)), 'utf8');
 const goodBody = template
   .replace('- [ ] chore', '- [x] chore')
   .replace(/- \[ \] Code review:[^\n]*/, '- [x] Code review: no findings');

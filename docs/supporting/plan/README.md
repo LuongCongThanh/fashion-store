@@ -26,6 +26,11 @@ Quy ước theo [ADR 0008](../../canonical/adr/0008-document-types-and-one-file-
 | 16 | [Một pnpm workspace và một lockfile cho cả ba app](tasks/done/16-monorepo-pnpm-workspace.md) | done |
 | 17 | [Nx, package `api-contract` dùng chung và CI chỉ chạy phần bị ảnh hưởng](tasks/done/17-monorepo-nx-api-contract.md) | done |
 | 18 | [Bỏ tooling polyrepo, viết lại quy trình cho một repo, archive repo cũ](tasks/todo/18-monorepo-cleanup.md) | ready-for-agent |
+| 19 | [Tooling Git chung về root, bỏ sync](tasks/done/19-root-git-tooling.md) | done |
+| 20 | [Bỏ tooling Contract Version và phần `.github` còn sót trong app](tasks/todo/20-remove-contract-version.md) | ready-for-agent |
+| 21 | [Cài skill một lần ở root](tasks/todo/21-root-skills.md) | ready-for-agent |
+| 22 | [Chuyển mọi Ticket mở của ba app về root](tasks/todo/22-root-tickets.md) | ready-for-agent |
+| 23 | [Viết lại quy trình agent cho một repo](tasks/todo/23-one-repo-flows.md) | ready-for-agent |
 
 ## Thứ tự thực hiện
 

@@ -33,7 +33,6 @@
 
 ## File dùng chung
 
-- `shared/skills.txt` liệt kê các skill mọi repo đều có. Mọi file trong `shared/agents/` (`workspace.md`, `docs-structure.md`, `git-flow.md`, `ticket-flow.md`) được chép sang `docs/agents/` ở từng repo.
+- Mọi file trong `shared/agents/` (`workspace.md`, `docs-structure.md`, `git-flow.md`, `ticket-flow.md`) còn có bản chép ở `docs/agents/` của từng app cho tới workspace#23. Sửa thì sửa cả bản ở `shared/agents/` lẫn ba bản chép.
 - `shared/agents/docs-structure.md` là bố cục thư mục mà `docs/` của mọi repo theo: tài liệu chính thống trong `docs/canonical/`, tài liệu bổ trợ trong `docs/supporting/` (ADR 0004, ADR 0007).
-- Muốn đổi các file này, sửa ở repo này và mở PR của nó. Sau khi merge, người dùng chạy `bash scripts/sync.sh --pr`, lệnh này mở hoặc cập nhật một Sync PR cho mỗi repo. Chỉ tự chạy khi người dùng yêu cầu (`git-flow.md`, mục workspace).
-- `shared/git/` giữ tooling của Git flow chung (hook, config commitlint, `git-policy.mjs`, PR template, workflow kiểm tiêu đề và nội dung PR, config Dependabot); `scripts/sync.sh` chép nó sang từng repo (ADR 0005). Bản thân flow ở `shared/agents/git-flow.md`. Không sửa bản chép trong ứng dụng: workflow `Workspace` chạy hằng ngày gọi `scripts/sync.sh --check` và báo lỗi khi bản chép lệch.
+- Tooling của Git flow chỉ có một bản, ở root: hook `.husky/`, `commitlint.config.mjs`, `scripts/git-policy.mjs`, `scripts/check-pr-body.sh`, `scripts/check-pr-command.mjs`, `.github/pull_request_template.md`, workflow kiểm tiêu đề và body PR, `.github/dependabot.yml` (workspace#19). Bản thân flow ở `shared/agents/git-flow.md`.
