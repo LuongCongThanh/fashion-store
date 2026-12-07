@@ -88,7 +88,7 @@ Mục lục ở [`docs/README.md`](docs/README.md). Thứ tự đọc: [`docs/ca
 
 - Branch tách từ `dev`: `feature/*`, `fix/*`, `chore/*`, `docs/*` (kebab-case). Không push thẳng lên `main`/`dev`.
 - Commit và tiêu đề PR theo Conventional Commits, không có AI attribution.
-- Hook local: `pre-commit` (lint-staged) → `commit-msg` (commitlint) → `pre-push` (kiểm tra branch, typecheck, test).
+- Hook local: `pre-commit` (lint-staged) → `commit-msg` (commitlint) → `pre-push` (kiểm tra branch, typecheck; test chạy trên CI).
 - PR vào `dev` dùng Squash and Merge; `dev` → `main` dùng Merge Commit.
 
 Chi tiết: [`CONTRIBUTING.md`](CONTRIBUTING.md).
