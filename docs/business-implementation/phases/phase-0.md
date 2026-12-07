@@ -91,6 +91,20 @@ What counts as a foundation, and the two exceptions to "foundation first" (be-de
 | P0-FND-WS-AGENTDOCS | Foundation | Workspace | Shared Ticket conventions, PR draft and stacked-PR rules, CI job table | [workspace#04][ws-04] |  | — |
 | P0-FND-WS-DOCS | Foundation | Workspace | Local `docs:check` for the workspace | [workspace#05][ws-05] |  | — |
 | P0-FND-WS-DOCTOR | Foundation | Workspace | `scripts/doctor` checks the developer machine | [workspace#06][ws-06] |  | — |
+| P0-DOC-WS | Foundation | Workspace | Shared ADR format (frontmatter `status`, `date`, `implementation`); workspace docs match the repo; private data out of public docs | [workspace#07][ws-07] |  | — |
+| P0-DOC-WS-MOVE | Foundation | Workspace | Move the workspace `docs/` to `canonical/` and `supporting/` (ADR 0007) | [workspace#08][ws-08] |  | — |
+| P0-DOC-WS-LANG | Foundation | Workspace | Translate `docs/business-implementation/` to Vietnamese (ADR 0007 language rule) | [workspace#10][ws-10] |  | — |
+| P0-DOC-BE | Foundation | Backend | ADRs in the shared format with implementation status; canonical docs that contradict the code fixed or marked not implemented | [be-demo#85][be-85] |  | — |
+| P0-CLK-BE | Foundation | Backend | `Clock` port for time-based rules (ADR 0016) | [be-demo#86][be-86] |  | — |
+| P0-CHK-BE-87 | Checkout | Backend | Checkout locks the cart and sets `CHECKED_OUT` after the order (ADR 0009; found by be-demo#85) | [be-demo#87][be-87] |  | F09 |
+| P0-CHK-BE-92 | Checkout | Backend | Drop the unused `PaymentModule` import from `CheckoutModule` (found by be-demo#85; `wontfix` if be-demo#29 part 02 starts first) | [be-demo#92][be-92] |  | F09 |
+| P0-DOC-CMS-01 | Foundation | CMS | ADRs in the shared format | [cms#11/01][cms-11-01] |  | — |
+| P0-DOC-CMS-02 | Foundation | CMS | Canonical docs match the code | [cms#11/02][cms-11-02] |  | — |
+| P0-DOC-CMS-03 | Foundation | CMS | Root files in Vietnamese; hooks described as they run | [cms#11/03][cms-11-03] |  | — |
+| P0-DOC-CMS-04 | Foundation | CMS | Ticket status and index headers | [cms#11/04][cms-11-04] |  | — |
+| P0-DOC-CMS-05 | Foundation | CMS | Tests for the 7 mappers without a spec (ADR 0005) | [cms#11/05][cms-11-05] |  | — |
+| P0-DOC-CMS-06 | Foundation | CMS | Decide the open umbrella issue of cms#10 | [cms#11/06][cms-11-06] |  | — |
+| P0-DOC-SF | Foundation | Storefront | ADRs in the shared format; root files and canonical docs no longer point at removed folders | [storefront#79][sf-79] |  | — |
 | P0-FND-BE-CIGROUP | Foundation | Backend | CI runs only the checks a PR's change group needs (`git-policy.mjs group`), via a changes job and per-job `if`, so required checks still report; scripts the build or tests call count as code | NEW |  | — |
 | P0-FND-CMS-CIGROUP | Foundation | CMS | Same as P0-FND-BE-CIGROUP for the CMS CI | NEW |  | — |
 | P0-FND-SF-CIGROUP | Foundation | Storefront | Same as P0-FND-BE-CIGROUP for the Storefront CI (tooling group runs `lint:tooling`, `test:tooling`, scripts typecheck) | NEW |  | — |
@@ -221,3 +235,17 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 [ws-04]: ../../plan/tasks/done/04-shared-agent-docs/spec.md
 [ws-05]: ../../plan/tasks/done/05-workspace-docs-check/spec.md
 [ws-06]: ../../plan/tasks/done/06-doctor/spec.md
+[ws-07]: ../../plan/tasks/done/07-docs-normalization/spec.md
+[ws-08]: ../../plan/tasks/todo/08-docs-canonical-supporting-move/spec.md
+[ws-10]: ../../plan/tasks/todo/10-business-implementation-vietnamese/spec.md
+[be-85]: ../../../be-demo/docs/supporting/plan/tasks/done/85-docs-normalization/spec.md
+[be-86]: ../../../be-demo/docs/supporting/plan/tasks/todo/86-clock-port/spec.md
+[be-87]: ../../../be-demo/docs/supporting/plan/tasks/todo/87-checkout-locks-and-closes-cart/spec.md
+[be-92]: ../../../be-demo/docs/supporting/plan/tasks/todo/92-checkout-drop-payment-import/spec.md
+[cms-11-01]: ../../../cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/01-adr-format.md
+[cms-11-02]: ../../../cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/02-canonical-matches-code.md
+[cms-11-03]: ../../../cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/03-root-files-vietnamese.md
+[cms-11-04]: ../../../cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/04-tracker-status-and-headers.md
+[cms-11-05]: ../../../cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/05-mapper-tests.md
+[cms-11-06]: ../../../cms/docs/supporting/plan/tasks/todo/11-docs-normalization/issues/06-close-docs-review-umbrella.md
+[sf-79]: ../../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/todo/79-docs-normalization/spec.md

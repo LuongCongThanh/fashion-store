@@ -28,6 +28,7 @@ Rolling plan: rows marked `NEW` get a Ticket in the owning repo before Phase 3 s
 | ID | Module | Repo | Work | Ticket | Carry-over | Feature |
 |---|---|---|---|---|---|---|
 | P3-PAY-BE | Payment | Backend | VNPay/MoMo attempts, retries, authenticated IPN, reconciliation | [be-demo#29][be-29] | yes | F13 |
+| P3-INV-BE-88 | Inventory | Backend | Reservation rows (`inventory_reservations`) per ADR 0003; drop the `reserved_quantity` counter (before be-demo#29 part 02) | [be-demo#88][be-88] |  | F13 |
 | P3-CNL-BE | Orders | Backend | Buyer cancellation by COD/online state, restore stock/Voucher | [be-demo#31][be-31] | yes | F15 |
 | P3-SHP-BE | Shipping | Backend | Idempotent GHN shipment, webhook/polling, fallback fee | [be-demo#32][be-32] | yes | F14 |
 | P3-ORD-BE | Orders | Backend | Staff handover, shipment flags, completion after 7 days | [be-demo#33][be-33] | yes | F14 |
@@ -79,4 +80,5 @@ Rolling plan: rows marked `NEW` get a Ticket in the owning repo before Phase 3 s
 [be-31]: ../../../be-demo/docs/supporting/plan/tasks/todo/31-buyer-cancellation/spec.md
 [be-32]: ../../../be-demo/docs/supporting/plan/tasks/todo/32-ghn-fulfillment/spec.md
 [be-33]: ../../../be-demo/docs/supporting/plan/tasks/todo/33-staff-order-operations/spec.md
-[sf-04]: ../../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/todo/04-order-status-badge-i18n/spec.md
+[be-88]: ../../../be-demo/docs/supporting/plan/tasks/todo/88-inventory-reservation-rows/spec.md
+[sf-04]: ../../../fe-ecommerce-nike-style/docs/supporting/plan/tasks/done/04-order-status-badge-i18n/spec.md

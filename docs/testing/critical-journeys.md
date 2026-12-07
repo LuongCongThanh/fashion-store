@@ -21,7 +21,7 @@ E2E giao diện trong từng app (Playwright với API mock) vẫn giữ cho ph�
 
 J0 chạy trong `e2e/journeys/j0-browse-catalog.spec.ts`: chỉ Sản phẩm `active` hiện, giá trên PDP bằng giá áp dụng của Backend. Phần nhãn hết hàng là `test.fixme` cho tới khi có quyết định "PDP availability UX" ([decisions](../business-implementation/decisions.md#open)). J7 chưa có spec trong `e2e/`.
 
-"Chờ Storefront nối API": giỏ, checkout và auth của Storefront hiện vẫn chạy qua MSW (theo `docs/storefront/overview.md` ngày 2026-11-27). Hành trình được bật khi Storefront chuyển phần đó sang API thật.
+"Chờ Storefront nối API": giỏ, checkout và auth của Storefront hiện vẫn chạy qua MSW (theo `fe-ecommerce-nike-style/docs/canonical/business/overview.md` ngày 2026-11-27). Hành trình được bật khi Storefront chuyển phần đó sang API thật.
 
 ## Thiết kế runner
 

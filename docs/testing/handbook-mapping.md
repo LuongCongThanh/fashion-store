@@ -1,6 +1,6 @@
 # Ánh xạ kịch bản handbook
 
-Mỗi kịch bản trong `ecommerce-testing-handbook/08-master-checklist.md` (be-demo `docs/plan/wayfinding/software-architect-ecommerce/`) được xếp vào một trong ba loại:
+Mỗi kịch bản trong `ecommerce-testing-handbook/08-master-checklist.md` (be-demo `docs/supporting/research/software-architect-ecommerce/`) được xếp vào một trong ba loại:
 
 - **Luật**: khớp một luật của project; kiểm ở các dòng traceability ghi trong cột Ánh xạ (`BR-*`, `T*`, `US-*`, `CMP-*` ở Backend; `CMS-*` ở CMS; `SF-*` ở Storefront).
 - **N/A**: không áp dụng cho project, kèm lý do.

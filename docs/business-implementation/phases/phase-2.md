@@ -28,6 +28,9 @@ flowchart LR
 | P2-INV-BE-73 | Inventory | Backend | Inventory `variantId`/`countId` that is not a UUID is 404 or 400, not 500 (found by be-demo#61) | [be-demo#73][be-73] |  | F10 |
 | P2-IDN-BE-74 | Identity | Backend | A `/me` `addressId` that is not a UUID is 404 or 400, not 500 (found by be-demo#62) | [be-demo#74][be-74] |  | F06 |
 | P2-ORD-BE-53 | Orders | Backend | Staff COD orders: list/detail, `allowedActions[]`, confirm to ĐANG ĐÓNG GÓI, cancel with reason, audit | [be-demo#53][be-53] |  | F12 |
+| P2-AUD-BE-89 | Audit | Backend | Audit log for every back-office write: Catalog, Voucher, Sale Price; Inventory movements already count as its audit (ADR 0005; found by be-demo#85) | [be-demo#89][be-89] |  | F01, F02, F03, F07 |
+| P2-CRT-BE-90 | Cart | Backend | Store a hash of the guest cart `sessionId`, not the raw value (found by be-demo#85) | [be-demo#90][be-90] |  | F08 |
+| P2-ORD-BE-91 | Orders | Backend | A duplicate order number is generated again instead of failing the order (found by be-demo#85) | [be-demo#91][be-91] |  | F09 |
 | P2-IDN-CMS | Identity | CMS | Verify login, session refresh and Staff/Admin permissions on the real API | [cms#07/02][cms-07-02] |  | F05 |
 | P2-ORD-CMS-11 | Orders | CMS | Restructure: Orders | [cms#06/11][cms-06-11] | yes | F12 |
 | P2-ORD-CMS | Orders | CMS | Orders list/detail/history on be-demo#53; render `allowedActions[]`; confirm and cancel COD with reason | [cms#07/03][cms-07-03] |  | F12 |
@@ -111,6 +114,9 @@ The journeys are defined in [critical journeys](../../testing/critical-journeys.
 [be-82]: ../../../be-demo/docs/supporting/plan/tasks/todo/82-size-charts/spec.md
 [be-83]: ../../../be-demo/docs/supporting/plan/tasks/todo/83-suits/spec.md
 [be-84]: ../../../be-demo/docs/supporting/plan/tasks/todo/84-storefront-offering-listing/spec.md
+[be-89]: ../../../be-demo/docs/supporting/plan/tasks/todo/89-back-office-audit-logs/spec.md
+[be-90]: ../../../be-demo/docs/supporting/plan/tasks/todo/90-hash-guest-cart-session/spec.md
+[be-91]: ../../../be-demo/docs/supporting/plan/tasks/todo/91-retry-order-number-conflict/spec.md
 [cms-06-09]: ../../../cms/docs/supporting/plan/tasks/done/06-cms-architecture-design/issues/09-accounts-roles.md
 [cms-06-10]: ../../../cms/docs/supporting/plan/tasks/done/06-cms-architecture-design/issues/10-vouchers.md
 [cms-06-11]: ../../../cms/docs/supporting/plan/tasks/done/06-cms-architecture-design/issues/11-orders.md

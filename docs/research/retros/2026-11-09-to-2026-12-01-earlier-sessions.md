@@ -1,6 +1,6 @@
 # Retro: các phiên trước (2026-11-09 → 2026-12-01)
 
-Nguồn: 17 session log trong `~/.claude/projects/` (`e--my-doc-project-fashion-store-cms`: 16 phiên, chủ yếu ở CMS; `E--my-doc-project-FT`: 1 phiên ở workspace). Không gồm phiên 2026-12-01 chiều, đã có retro riêng: [rà soát kế hoạch và Phase 0](2026-12-01-plan-review-and-phase-0.md).
+Nguồn: 17 session log của agent (16 phiên chủ yếu ở CMS, 1 phiên ở workspace). Không gồm phiên 2026-12-01 chiều, đã có retro riêng: [rà soát kế hoạch và Phase 0](2026-12-01-plan-review-and-phase-0.md).
 
 Nội dung các phiên: review và merge chuỗi PR UI CMS, siết ESLint/Prettier, prototype dashboard, `npm audit`, migrate cây thư mục CMS (cms#06), cài `mise`/`mani` cho workspace.
 
@@ -9,8 +9,8 @@ Xếp theo mức độ ảnh hưởng: số lần lặp lại, số lần agent 
 ## 1. Hook kiểm PR body của CMS chặn sai, và skill `pr` lệch template
 
 - **Bằng chứng:** khoảng 25 lần `PreToolUse:Bash hook error` trong 9 phiên.
-  - `PR body file không tồn tại: $S/pr-body.md`, `$F`, `$TMP/b2.md`, `/c/Users/SMD415~2/.../pr47.md`. File có thật; `.claude/hooks/pr-body-guard.py` đọc đường dẫn theo đúng chữ trong lệnh: không mở rộng biến shell, không đổi đường dẫn Git Bash `/c/...` sang Windows, không theo `cd ... &&` ở đầu lệnh.
-  - `Missing section: # 🏷️ Type`, `## 📌 Summary`…: skill `pr` cấp người dùng (`~/.claude/skills/pr/SKILL.md`) sinh body theo mẫu `## Summary / ## Evidence`, khác template của repo. Agent viết theo skill, hook chặn, agent sửa lại: lặp lại ở gần như mọi lần mở PR.
+  - `PR body file không tồn tại: $S/pr-body.md`, `$F`, `$TMP/b2.md`, một đường dẫn Git Bash dạng `/c/Users/<user>/.../pr47.md`. File có thật; `.claude/hooks/pr-body-guard.py` đọc đường dẫn theo đúng chữ trong lệnh: không mở rộng biến shell, không đổi đường dẫn Git Bash `/c/...` sang Windows, không theo `cd ... &&` ở đầu lệnh.
+  - `Missing section: # 🏷️ Type`, `## 📌 Summary`…: skill `pr` cấp người dùng (thư mục skill cấp người dùng) sinh body theo mẫu `## Summary / ## Evidence`, khác template của repo. Agent viết theo skill, hook chặn, agent sửa lại: lặp lại ở gần như mọi lần mở PR.
   - Nay repo đã có check bắt buộc trên CI (`pr-body / template-sections`) và `scripts/git-policy.mjs pr <file>` dùng chung cho 4 repo: hook là lớp kiểm thứ hai, lại là lớp hỏng.
 - **Nhóm:** Automated checks (guardrail chặn sai), Coding standards (hai nguồn template).
 - **Sửa:**
@@ -39,9 +39,9 @@ Xếp theo mức độ ảnh hưởng: số lần lặp lại, số lần agent 
 
 ## 4. Không có `CLAUDE.md` cấp người dùng: ngôn ngữ trả lời
 
-- **Bằng chứng:** 3 lần người dùng phải nhắn *"giải thích bằng tiếng việt"* sau khi skill thiết kế trả lời bằng tiếng Anh (`7af1a5ae`, `3e674fa5`). `~/.claude/CLAUDE.md` không tồn tại.
+- **Bằng chứng:** 3 lần người dùng phải nhắn *"giải thích bằng tiếng việt"* sau khi skill thiết kế trả lời bằng tiếng Anh (`7af1a5ae`, `3e674fa5`). Chưa có `CLAUDE.md` cấp người dùng.
 - **Nhóm:** Global AGENTS.md.
-- **Sửa:** tạo `~/.claude/CLAUDE.md` một dòng: trả lời người dùng bằng tiếng Việt; code, commit và tài liệu repo theo ngôn ngữ của từng repo.
+- **Sửa:** tạo `CLAUDE.md` cấp người dùng một dòng: trả lời người dùng bằng tiếng Việt; code, commit và tài liệu repo theo ngôn ngữ của từng repo.
 
 ## 5. Shell trên Windows: mã hoá và quoting
 
@@ -50,7 +50,7 @@ Xếp theo mức độ ảnh hưởng: số lần lặp lại, số lần agent 
   - Lỗi quoting lặp lại: `unexpected EOF while looking for matching ''`, backtick PowerShell chạy qua bash, `sed: unknown option to 's'` (đường dẫn có `/` trong biểu thức), `SyntaxWarning: "\." is an invalid escape sequence` (heredoc ăn mất escape).
 - **Nhóm:** Tool economy.
 - **Sửa:**
-  - Thêm `"env": { "PYTHONUTF8": "1" }` vào `~/.claude/settings.json`.
+  - Thêm `"env": { "PYTHONUTF8": "1" }` vào `settings.json` cấp người dùng.
   - Quy ước cho agent (trong `CLAUDE.md` cấp người dùng): script nhiều dòng thì ghi ra file bằng công cụ Write rồi chạy, không nhét vào heredoc hay `python -c`.
 
 ## 6. Test chậm, timeout không ổn định
@@ -96,6 +96,6 @@ Xếp theo mức độ ảnh hưởng: số lần lặp lại, số lần agent 
 ## Đã áp dụng (2026-12-01)
 
 - Mục 1: gỡ hook `pr-body-guard.py` ở CMS (fashion-store-cms #105); skill `pr` cấp người dùng viết theo template của repo, kiểm bằng `scripts/git-policy.mjs`, dùng đường dẫn tuyệt đối, PR không ở dạng draft.
-- Mục 4: `~/.claude/settings.json` đặt `"language": "vietnamese"`, thiết lập có sẵn thay cho một dòng trong `CLAUDE.md`.
-- Mục 5: `~/.claude/settings.json` đặt `env.PYTHONUTF8=1`; `~/.claude/CLAUDE.md` có một dòng: script nhiều dòng ghi ra file rồi chạy.
-- Phát hiện thêm khi sửa: `autoMode.environment` trong `~/.claude/settings.json` còn mô tả một dự án khác từng mở trên máy, nên 4 repo `LuongCongThanh/*` không nằm trong phạm vi tin cậy của auto mode. Đã viết lại riêng cho fashion-store (2026-12-01).
+- Mục 4: `settings.json` cấp người dùng đặt `"language": "vietnamese"`, thiết lập có sẵn thay cho một dòng trong `CLAUDE.md`.
+- Mục 5: `settings.json` cấp người dùng đặt `env.PYTHONUTF8=1`; `CLAUDE.md` cấp người dùng có một dòng: script nhiều dòng ghi ra file rồi chạy.
+- Phát hiện thêm khi sửa: `autoMode.environment` trong `settings.json` cấp người dùng chưa mô tả dự án này, nên 4 repo `LuongCongThanh/*` không nằm trong phạm vi tin cậy của auto mode. Đã viết lại riêng cho fashion-store (2026-12-01).

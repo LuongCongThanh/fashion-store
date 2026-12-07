@@ -1,93 +1,93 @@
 # Fashion Store
 
-A fashion e-commerce system made of three separately versioned applications that share one API contract.
+Hệ thống thương mại điện tử thời trang gồm ba ứng dụng có version riêng, dùng chung một API Contract. Mỗi thuật ngữ giữ một tên tiếng Anh; lời định nghĩa viết tiếng Việt.
 
 ## Applications
 
 **Backend**:
-The application that owns all business data and rules and exposes them through the API Contract.
-_Avoid_: be-demo, server, API (when meaning the application)
+Ứng dụng sở hữu mọi dữ liệu và luật nghiệp vụ, đưa chúng ra qua API Contract.
+_Avoid_: be-demo, server, API (khi muốn nói ứng dụng)
 
 **CMS**:
-The back-office application where staff manage products, orders and content.
+Ứng dụng back-office, nơi nhân viên quản lý sản phẩm, đơn hàng và nội dung.
 _Avoid_: admin, dashboard, backoffice
 
 **Storefront**:
-The customer-facing shop where shoppers browse and buy.
+Cửa hàng cho khách, nơi người mua xem và mua hàng.
 _Avoid_: fe, frontend, web, client, nike-style
 
 ## Integration
 
 **API Contract**:
-The versioned description of every endpoint the Backend offers, which the CMS and Storefront build against.
+Bản mô tả có version của mọi endpoint Backend cung cấp; CMS và Storefront code theo bản này.
 _Avoid_: schema, swagger, spec
 
 **Contract Version**:
-A published, numbered snapshot of the API Contract that the CMS and Storefront pin to.
+Một bản chụp được phát hành và đánh số của API Contract, để CMS và Storefront pin vào.
 _Avoid_: API version, openapi tag
 
 **Breaking Change**:
-A change to the API Contract that can make an existing CMS or Storefront build fail or misbehave.
+Một thay đổi của API Contract có thể làm một bản build CMS hoặc Storefront đang có bị lỗi hoặc chạy sai.
 _Avoid_: major change
 
 **Sync PR**:
-The one open pull request per application that brings the application's copies of the workspace's shared guidance and Git tooling up to date with the workspace.
+PR duy nhất đang mở ở mỗi ứng dụng, đưa các bản chép hướng dẫn chung và Git tooling của ứng dụng về khớp với workspace.
 _Avoid_: shared-sync PR, sync branch
 
 ## Planning
 
 **Ticket**:
-One numbered unit of work. Its status moves `todo` → `ready-for-agent` → `in-progress` → `done`, or ends in `wontfix`; only a person moves it to `ready-for-agent`, and it is `done` only once its PR is merged. Its spec is the source of truth for that status.
-_Avoid_: task (when meaning the whole folder), card
+Một đơn vị việc có số. Trạng thái đi `todo` → `ready-for-agent` → `in-progress` → `done`, hoặc dừng ở `wontfix`. Chỉ người mới được chuyển sang `ready-for-agent`, và Ticket chỉ `done` khi PR của nó đã merge. `spec.md` của Ticket là nguồn gốc của trạng thái đó.
+_Avoid_: task (khi muốn nói cả thư mục), card
 
 **Initiative**:
-A larger body of work that is broken into several Tickets or issues, led by one map of the whole.
+Một khối việc lớn được chia thành nhiều Ticket hoặc issue, dẫn dắt bằng một map của toàn khối.
 _Avoid_: wayfinding, plans, epic
 
 ## Documentation
 
 **Canonical docs**:
-The rules people and agents must follow when writing code and building features in a repository. Only source and config outrank them.
+Luật mà người và agent phải tuân theo khi viết code và xây tính năng trong một repo. Chỉ source và config đứng trên chúng.
 _Avoid_: final docs, main docs, official docs
 
 **Supporting docs**:
-Plans, research, reports and history that inform the work but are never a basis for code.
+Kế hoạch, nghiên cứu, report và lịch sử, dùng để tham khảo cho công việc nhưng không bao giờ là căn cứ để viết code.
 _Avoid_: extra docs, secondary docs, notes
 
 ## Release
 
 **Phase**:
-One stage of the plan to release the MVP to production, ending in a completion gate that needs evidence across the applications it touches.
+Một giai đoạn của kế hoạch đưa MVP lên production, kết thúc bằng một cổng hoàn tất cần bằng chứng ở mọi ứng dụng mà nó chạm tới.
 _Avoid_: milestone, sprint, stage
 
 **Work Item**:
-One row of a Phase's Work breakdown: one module in one repository, pointing at the Ticket that delivers it, a full-stack journey, or `NEW` while no Ticket exists yet.
-_Avoid_: task, subtask (when meaning the row)
+Một dòng trong Work breakdown của một Phase: một module trong một repo, trỏ tới Ticket thực hiện nó, tới một journey full-stack, hoặc ghi `NEW` khi chưa có Ticket.
+_Avoid_: task, subtask (khi muốn nói dòng này)
 
 **Feature**:
-One business capability a person can use from start to finish, such as "Staff confirms a COD order", delivered by the Backend together with every application that exposes it to that person. A Feature groups the Work Items of all repositories that deliver it.
-_Avoid_: module (when meaning the capability), ticket, story
+Một năng lực nghiệp vụ mà một người dùng được từ đầu tới cuối, ví dụ "Staff xác nhận một đơn COD". Feature do Backend làm cùng mọi ứng dụng đưa nó tới người đó. Một Feature gom các Work Item của mọi repo làm ra nó.
+_Avoid_: module (khi muốn nói năng lực), ticket, story
 
 **Feature Done**:
-The state of a Feature whose Backend API is in a published Contract Version, which every exposing application calls on the real Backend through the generated contract types (no mocks), and which has passing tests on the Backend, in each consuming application, and in its full-stack journey when one exists. A Ticket being done in one repository never makes a Feature done.
-_Avoid_: done (alone, for a Feature), integrated, finished
+Trạng thái của một Feature khi: API Backend của nó nằm trong một Contract Version đã phát hành; mọi ứng dụng đưa Feature ra đều gọi Backend thật qua type sinh từ contract (không mock); có test qua ở Backend, ở từng ứng dụng dùng nó, và ở journey full-stack nếu có. Một Ticket done ở một repo không bao giờ làm một Feature done.
+_Avoid_: done (đứng riêng, khi nói về Feature), integrated, finished
 
 **Foundation Work Item**:
-A Work Item that changes no behaviour a person can see: restructure, refactor, tooling, test infrastructure or environment. It exists only to let named Features reach Feature Done, and names those Features; a Foundation Work Item that enables no Feature is out of the plan.
-_Avoid_: tech task, chore (when meaning the Work Item), refactor ticket
+Work Item không đổi hành vi nào người dùng thấy được: tái cấu trúc, refactor, tooling, hạ tầng test hoặc môi trường. Nó chỉ tồn tại để giúp các Feature được nêu tên đạt Feature Done, và phải nêu tên các Feature đó. Foundation Work Item không mở đường cho Feature nào thì nằm ngoài kế hoạch.
+_Avoid_: tech task, chore (khi muốn nói Work Item), refactor ticket
 
 **Carry-over Ticket**:
-A Ticket that was already open, or a debt that was already recorded, before the release plan was agreed on 2026-11-30. It belongs to a Phase like any other Work Item and is finished before new plans start.
+Ticket đã mở, hoặc khoản nợ đã ghi nhận, trước khi kế hoạch phát hành được chốt ngày 2026-11-30. Nó thuộc một Phase như mọi Work Item khác và phải xong trước khi bắt đầu kế hoạch mới.
 _Avoid_: legacy task, old backlog
 
 **Cross-repo blocker**:
-A Ticket, issue or Contract Version in another repository (or another CMS feature) that must be done before a Ticket can start. It is written on the Ticket's `Cross-repo blocked by:` line, never in its own `blocked-by`.
+Một Ticket, issue hoặc Contract Version ở repo khác (hoặc ở một feature CMS khác) phải xong trước khi một Ticket được bắt đầu. Ghi ở dòng `Cross-repo blocked by:` của Ticket, không bao giờ ghi trong `blocked-by` của nó.
 _Avoid_: external dependency, upstream
 
 **Audit report**:
-The dated `status-YYYY-MM-DD.md` that `scripts/audit.mjs` generates from the Work breakdowns and the Tickets of the three repositories. Never edited by hand.
+File `status-YYYY-MM-DD.md` có ngày, do `scripts/audit.mjs` sinh từ Work breakdown và Ticket của ba repo. Không bao giờ sửa tay.
 _Avoid_: status report, progress update
 
 **Release Gate**:
-A condition that must have an owner and evidence before production go-live, whether technical, legal, accounting or operational.
-_Avoid_: blocker (when meaning a gate), checklist item
+Một điều kiện phải có người phụ trách và bằng chứng trước khi go-live production, dù là kỹ thuật, pháp lý, kế toán hay vận hành.
+_Avoid_: blocker (khi muốn nói một gate), checklist item
