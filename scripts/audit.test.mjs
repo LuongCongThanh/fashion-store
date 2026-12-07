@@ -356,7 +356,8 @@ describe('buildReport', () => {
   test('an open Ticket that no Phase lists is counted outside the plan', () => {
     const { report, unplacedCount } = run();
     assert.equal(unplacedCount, 3); // be-demo 28 (in progress) and 70-stray, CMS 06-typed
-    assert.match(report, /\*\*Backend\*\* \(2\): .*`docs[\\/]supporting[\\/]plan[\\/]tasks[\\/]todo[\\/]70-stray[\\/]spec\.md`/);
+    // Same text on Windows and Linux: the paths use `/`.
+    assert.match(report, /\*\*Backend\*\* \(2\): .*`docs\/supporting\/plan\/tasks\/todo\/70-stray\/spec\.md`/);
   });
 
   test('a later-Phase Ticket in progress while an earlier one is startable is flagged', () => {
