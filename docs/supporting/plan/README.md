@@ -119,6 +119,7 @@ Quy ước theo [ADR 0008](../../canonical/adr/0008-document-types-and-one-file-
 | 109 | [Đăng ký bằng Link kích hoạt và một trang đặt mật khẩu](tasks/todo/109-register-activation-link.md) (Storefront) | todo |
 | 110 | [Đổi mật khẩu trong trang tài khoản](tasks/todo/110-change-password.md) (Storefront) | todo |
 | 111 | [Chỉ chạy CI mà thay đổi cần](tasks/todo/111-lean-ci.md) | in-progress |
+| 112 | [Một công cụ kiểm link cho cả monorepo](tasks/todo/112-one-link-checker.md) | todo |
 
 ## Thứ tự thực hiện
 

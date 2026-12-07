@@ -25,8 +25,8 @@ Job không cần thì skip. `CI OK` gom kết quả mọi job, nên là check b�
 |---|---|---|---|
 | `ci.yml` | `Affected (lint, typecheck, test, build)` | `nx affected --files … -t lint lint:tooling lint:boundaries:check typecheck test:cov test:coverage build` | Code của một app hoặc `e2e/` đổi |
 | `ci.yml` | `Docs and format` | `check-docs.mjs` (doc ở root và của Backend); `nx affected -t docs:check format:check` (CMS, Storefront) | Mọi thay đổi |
-| `ci.yml` | `Workspace scripts` | `node --test scripts/*.test.mjs`, `skills.mjs check` | `scripts/`, `.husky/`, skill hoặc hook của agent đổi |
-| `ci.yml` | `Windows` | Phần của workspace ở trên cùng `doctor.mjs`; `nx affected -t test:windows` (Backend: oxlint boundaries, hook; Storefront: `test:tooling`); checkout không symlink | Workspace, Backend hoặc Storefront bị ảnh hưởng, chỉ chạy phần bị ảnh hưởng |
+| `ci.yml` | `Workspace scripts` | `node --test scripts/*.test.mjs`, `skills.mjs check` | Mọi lần chạy (vài giây) |
+| `ci.yml` | `Windows` | Phần của workspace ở trên cùng `doctor.mjs`; `nx affected -t test:windows` (Backend: oxlint boundaries, hook; Storefront: `test:tooling`); checkout không symlink | `scripts/` hoặc `.husky/` đổi, hoặc Backend hay Storefront bị ảnh hưởng; chỉ chạy phần bị ảnh hưởng |
 | `ci.yml` | `Backend (contract, migrations, e2e)` | `openapi:write` rồi `git diff --exit-code`, `prisma migrate deploy`, kiểm migration khớp schema, seed, `test:e2e` trên Postgres và Redis thật | Backend bị ảnh hưởng |
 | `ci.yml` | `Backend Docker image` | `docker build` | Backend bị ảnh hưởng |
 | `ci.yml` | `CMS browser tests` | Playwright với API mock | CMS bị ảnh hưởng |
@@ -38,7 +38,7 @@ Job không cần thì skip. `CI OK` gom kết quả mọi job, nên là check b�
 | `ci.yml` | `CI OK` | Fail khi một job ở trên fail hoặc bị huỷ | Luôn chạy |
 | `pr.yml` | `PR title and commits`, `PR body`, `PR triage` | commitlint trên tiêu đề và commit; `git-policy.mjs changes` và `pr`; gán người, label `type:*` | Mọi PR |
 
-Check bắt buộc cho `dev` và `main`: `CI OK`, `PR title and commits`, `PR body`. Không còn chạy trong CI: `knip` của CMS (chưa bao giờ chặn merge; chạy `pnpm run knip` ở máy) và lychee của Backend (`check-docs.mjs` thay).
+Check bắt buộc cho `dev` và `main`: `CI OK`, `PR title and commits`, `PR body`. Không còn chạy trong CI: `knip` của CMS (chưa bao giờ chặn merge; chạy `pnpm run knip` ở máy) và lychee của Backend (`check-docs.mjs` thay). CMS và Storefront vẫn kiểm link bằng `docs:check` riêng: `check-docs.mjs` mà đọc doc của CMS thì báo 42 link trỏ sang repo cũ (`be-demo`, `fe-ecommerce-nike-style`), việc sửa chúng là [workspace#112](../../supporting/plan/tasks/todo/112-one-link-checker.md).
 
 Cách chạy E2E full-stack ở máy: [`e2e/README.md`](../../../e2e/README.md).
 

@@ -18,9 +18,10 @@ on:
 permissions:
   contents: read
 
+# A new push to a PR cancels the run it replaces; every push to dev or main keeps its own result.
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.ref }}-${{ github.event_name == 'pull_request' && 'pr' || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   NX_DAEMON: 'false'
@@ -36,7 +37,7 @@ jobs:
       code_files: ${{ steps.plan.outputs.code_files }}
       all_files: ${{ steps.plan.outputs.all_files }}
       docs: ${{ steps.plan.outputs.docs }}
-      workspace: ${{ steps.plan.outputs.workspace }}
+      scripts: ${{ steps.plan.outputs.scripts }}
       deps: ${{ steps.plan.outputs.deps }}
       apps: ${{ steps.plan.outputs.apps }}
       backend: ${{ steps.plan.outputs.backend }}
@@ -121,11 +122,11 @@ jobs:
           if [ "$FULL" = true ]; then scope=(run-many); else scope=(affected "--files=$FILES"); fi
           pnpm exec nx "${scope[@]}" --outputStyle=static -t docs:check format:check
 
-  # Root scripts and the agent skills and hooks.
+  # Root scripts and the agent skills and hooks. Every run: it takes seconds, and its tests also read files
+  # that are not scripts (the PR template, package.json, mise.toml).
   workspace:
     name: Workspace scripts
     needs: changes
-    if: needs.changes.outputs.workspace == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -143,7 +144,7 @@ jobs:
   windows:
     name: Windows
     needs: changes
-    if: needs.changes.outputs.workspace == 'true' || needs.changes.outputs.backend == 'true' || needs.changes.outputs.storefront == 'true'
+    if: needs.changes.outputs.scripts == 'true' || needs.changes.outputs.backend == 'true' || needs.changes.outputs.storefront == 'true'
     runs-on: windows-latest
     timeout-minutes: 30
     defaults:
@@ -158,13 +159,13 @@ jobs:
           node-version: 24
           cache: pnpm
           cache-dependency-path: pnpm-lock.yaml
-      - if: needs.changes.outputs.workspace == 'true'
+      - if: needs.changes.outputs.scripts == 'true'
         run: node --test "scripts/*.test.mjs"
-      - if: needs.changes.outputs.workspace == 'true'
+      - if: needs.changes.outputs.scripts == 'true'
         run: node scripts/skills.mjs check
       # The runner lacks mprocs and PostgreSQL, so doctor reports FAIL lines; the step only proves it runs to the end.
       - name: Doctor runs on this platform
-        if: needs.changes.outputs.workspace == 'true'
+        if: needs.changes.outputs.scripts == 'true'
         run: |
           node scripts/doctor.mjs | tee "$RUNNER_TEMP/doctor.txt" || true
           grep -E '^[0-9]+ OK · [0-9]+ WARN · [0-9]+ FAIL$' "$RUNNER_TEMP/doctor.txt"

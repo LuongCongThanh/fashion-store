@@ -12,8 +12,7 @@ Hook nằm ở `.husky/` của root monorepo và chạy cho từng app có file 
 
 ## CI (`.github/workflows/`)
 
-- `ci.yml` — chạy trên mọi PR và push vào `dev`/`main`: kiểm tra agent config, commit-message policy, lint, typecheck, unit test + coverage, e2e trên Postgres và Redis, schema/migration drift, báo cáo operation chưa có e2e (`pnpm run e2e:contract-report`, ở step summary), OpenAPI contract, `contract-guard` (PR nâng dependency không được đổi contract, xem `docs/agents/dependency-contract-change.md`), Markdown link, build và Docker build.
-- `ci.yml`, `pr.yml` — ở `.github/workflows/` của root, xem [quality gates](../../docs/canonical/testing/quality-gates.md#job-ci) và [git flow](docs/agents/git-flow.md) mục 6.
+- `ci.yml`, `pr.yml` — ở `.github/workflows/` của root. Với Backend, `ci.yml` chạy khi code của nó bị ảnh hưởng: lint, typecheck, unit test + coverage, build (`Affected`); OpenAPI contract, schema/migration drift, seed, e2e trên Postgres và Redis, báo cáo operation chưa có e2e (`Backend (contract, migrations, e2e)`); Docker build; `API Contract` trên mọi PR (PR nâng dependency không được đổi contract, xem `docs/agents/dependency-contract-change.md`). Danh sách đầy đủ ở [quality gates](../../docs/canonical/testing/quality-gates.md#job-ci) và [git flow](docs/agents/git-flow.md) mục 6.
 - Dependabot (`.github/dependabot.yml`) — mở PR cập nhật `npm`, GitHub Actions, `Dockerfile`, Docker Compose vào `dev` hằng tuần. Job `PR body` của `pr.yml` bỏ qua PR do `dependabot[bot]` tạo. `commitlint` bỏ qua commit Dependabot (header `chore|ci(deps…): bump` kèm trailer `Signed-off-by: dependabot[bot]`, xem `isDependabotCommit` trong `scripts/git-policy.mjs`), kể cả sau khi squash-merge; khi sửa message squash, giữ nguyên header và trailer đó.
 
 Template: `.github/pull_request_template.md`. Task theo dõi ở `docs/supporting/plan/`.

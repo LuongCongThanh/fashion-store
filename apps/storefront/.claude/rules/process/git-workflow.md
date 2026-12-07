@@ -106,7 +106,7 @@ Do not treat a hook failure as something to bypass; fix the underlying lint/type
 - Use `.github/pull_request_template.md`; fill in every template section (`docs/agents/git-flow.md` section 6).
 - Name the task folder (`docs/supporting/plan/tasks/todo/<NN>-<name>`) in the PR body; set the task's `pr` frontmatter once the PR exists. There are no GitHub Issues to link or close.
 - The PR description states the behavior, key decisions/constraints, how it was tested, screenshots for UI changes, and risks/migration if any.
-- The PR title/body must never contain the name of an AI tool, model, agent or assistant, and must never carry AI attribution in any form; CI checks the title and body against the list in `../../scripts/git-policy.mjs` (workspace reusable workflows `pr-title.yml` and `pr-body.yml`).
+- The PR title/body must never contain the name of an AI tool, model, agent or assistant, and must never carry AI attribution in any form; CI checks the title and body against the list in `../../scripts/git-policy.mjs` (the `PR title and commits` and `PR body` jobs of the root `.github/workflows/pr.yml`).
 - PR comments, review comments, review summaries, release notes and GitHub discussions must also never mention an agent/assistant or describe content as AI-generated. Describe only the technical change, the decisions, the test evidence, and the actual person responsible.
 - A PR must be small, focused and reviewable. If a diff bundles several independent concerns, split it into separate branches/PRs before opening.
 - Squash-merge a task PR into `dev` once CI is green, the target is correct and the user has asked for the merge after reviewing it; until then, report the PR link and wait. Never merge into `main` outside a release PR.

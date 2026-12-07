@@ -1,6 +1,6 @@
-# Khi `contract-guard` đỏ: PR nâng dependency làm đổi API Contract
+# Khi `API Contract` đỏ: PR nâng dependency làm đổi API Contract
 
-Job CI `contract-guard` chạy trên mọi PR. Với PR nâng dependency (tác giả hoặc branch Dependabot, hoặc tiêu đề `chore(deps)`, `chore(deps-dev)`, `build(deps)`), nó sinh lại `docs/openapi/openapi.json` từ code của PR và so với bản trên nhánh đích. Khác nhau thì job đỏ, và step summary có tóm tắt `oasdiff` (breaking, rồi mọi thay đổi).
+Job CI `API Contract` (`.github/workflows/ci.yml` ở root) chạy trên mọi PR. Với PR nâng dependency (tác giả hoặc branch Dependabot, hoặc tiêu đề `chore(deps)`, `chore(deps-dev)`, `build(deps)`), nó sinh lại `docs/openapi/openapi.json` từ code của PR và so với bản trên nhánh đích. Khác nhau thì job đỏ, và step summary có tóm tắt `oasdiff` (breaking, rồi mọi thay đổi).
 
 Lý do: Contract Version chỉ đổi khi có người quyết định (ADR 0002 của workspace). PR #174 nâng nhóm npm minor/patch đã làm Swagger sinh output khác, và CI phát hành `openapi-v0.8.0` dù không operation nào đổi.
 

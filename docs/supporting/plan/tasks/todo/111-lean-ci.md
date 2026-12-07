@@ -19,8 +19,9 @@ Phạm vi:
 - Ba job Windows thành một. Job này chỉ chạy phần của workspace và `test:windows` của app bị ảnh hưởng.
 - Bỏ sync cấu hình agent của Backend (`sync-agent-configs.mjs`, `agents:*`). `scripts/skills.mjs` ở root kiểm và copy skill mirror và hook Codex của mọi app.
 - Gộp contract-guard và contract-diff thành một job `API Contract`, chỉ cài oasdiff một lần.
-- Bỏ lychee của Backend: `check-docs.mjs` ở root kiểm cả Markdown của Backend. Bỏ `knip` khỏi CI vì job này chưa bao giờ chặn merge.
-- Chuyển `dependency-review` lên root. Nâng action của Storefront từ v4 lên v7.
+- Bỏ lychee của Backend: `check-docs.mjs` ở root kiểm cả Markdown của Backend. Khi grill, người dùng chốt một công cụ kiểm link cho cả ba app. Nhưng `check-docs.mjs` đọc doc của CMS thì báo 42 link trỏ sang repo cũ, nên CMS và Storefront tạm giữ `docs:check`; việc gộp nốt là [workspace#112](112-one-link-checker.md).
+- Bỏ `knip` khỏi CI vì job này chưa bao giờ chặn merge.
+- Chuyển `dependency-review` lên root. Nâng `checkout` và `setup-node` của Storefront từ v4 lên v7, như các job khác (`upload-artifact` vẫn ở v4 trong mọi job).
 - Journeys chạy trên PR có đổi code của một app hoặc `e2e/`, và chạy hằng đêm.
 - Check bắt buộc cho `dev` và `main`: `CI OK`, `PR title and commits`, `PR body`. Ruleset do người tạo sau khi workflow mới chạy xanh.
 

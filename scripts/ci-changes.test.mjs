@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 
-import { isDocs, plan } from './ci-changes.mjs';
+import { MAX_FILES_LENGTH, isDocs, plan } from './ci-changes.mjs';
 
 // Stands in for `nx show projects --affected`: each app reaches itself and the e2e journeys.
 const affected = (files) => {
@@ -28,7 +28,7 @@ describe('ci-changes', () => {
   test('a docs-only change runs only the docs checks', () => {
     const out = run(['apps/backend/README.md', 'docs/supporting/plan/README.md']);
     assert.equal(out.docs, true);
-    assert.deepEqual([out.backend, out.cms, out.storefront, out.e2e, out.apps, out.workspace], [false, false, false, false, false, false]);
+    assert.deepEqual([out.backend, out.cms, out.storefront, out.e2e, out.apps, out.scripts], [false, false, false, false, false, false]);
     assert.equal(out.code_files, '');
   });
 
@@ -38,15 +38,14 @@ describe('ci-changes', () => {
     assert.equal(out.code_files, 'apps/cms/src/main.ts');
   });
 
-  test('a root script change runs the workspace job only', () => {
+  test('a root script change runs the scripts on Windows, and no app job', () => {
     const out = run(['scripts/audit.mjs']);
-    assert.equal(out.workspace, true);
+    assert.equal(out.scripts, true);
     assert.equal(out.apps, false);
   });
 
-  test('an app hook change is workspace tooling and app code', () => {
+  test('an app hook change is app code', () => {
     const out = run(['apps/backend/.claude/hooks/protect-files.sh']);
-    assert.equal(out.workspace, true);
     assert.equal(out.backend, true);
   });
 
@@ -59,7 +58,12 @@ describe('ci-changes', () => {
   test('a workflow change, or full, runs everything', () => {
     for (const out of [run(['.github/workflows/ci.yml']), run([], true)]) {
       assert.equal(out.full, true);
-      assert.deepEqual([out.backend, out.cms, out.storefront, out.e2e, out.workspace, out.docs], [true, true, true, true, true, true]);
+      assert.deepEqual([out.backend, out.cms, out.storefront, out.e2e, out.scripts, out.docs], [true, true, true, true, true, true]);
     }
+  });
+
+  test('a file list too long for a command line runs everything', () => {
+    const files = Array.from({ length: Math.ceil(MAX_FILES_LENGTH / 20) + 1 }, (_, i) => `apps/cms/src/f${String(i).padStart(9, '0')}.ts`);
+    assert.equal(run(files).full, true);
   });
 });
