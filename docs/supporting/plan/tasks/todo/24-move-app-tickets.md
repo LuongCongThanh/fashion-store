@@ -7,7 +7,7 @@ blocked-by:
 
 # Move every open app Ticket to the root
 
-Một phần của [workspace#18](18-monorepo-cleanup.md) (bước 4 của [ADR 0009](../../../../canonical/adr/0009-monorepo-pnpm-nx.md)). Tách từ [workspace#22](22-root-tickets.md) ngày 2026-12-07: #22 làm công cụ đọc Ticket ở root, Ticket này chuyển Ticket (người dùng chọn tách hai PR, đánh số tiếp từ 25, issue mở thành Ticket riêng).
+Một phần của [workspace#18](18-monorepo-cleanup.md) (bước 4 của [ADR 0009](../../../../canonical/adr/0009-monorepo-pnpm-nx.md)). Tách từ [workspace#22](../done/22-root-tickets.md) ngày 2026-12-07: #22 làm công cụ đọc Ticket ở root, Ticket này chuyển Ticket (người dùng chọn tách hai PR, đánh số tiếp từ 25, issue mở thành Ticket riêng).
 
 ## Yêu cầu
 
