@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Agent PreToolUse hook for Bash: before `gh pr create` or `gh pr edit` sends a PR body,
-// check it with the same rules as the pr-body CI job (git-policy.mjs), so a bad body is
+// check it with the same rules as the `PR body` CI job (git-policy.mjs), so a bad body is
 // fixed locally instead of after a red check. Before a PR merge (`gh pr merge`, or the merge
 // endpoint through `gh api`), ask the user, even when local settings or the permission mode
 // would allow it (docs/agents/git-flow.md section 7).
@@ -160,7 +160,7 @@ if (isMain()) {
     const problems = checkPrCommand(command, payload.cwd ?? process.cwd());
     if (problems.length === 0) process.exit(0);
     process.stderr.write(
-      `PR body does not pass the pr-body check (docs/agents/git-flow.md section 6):\n${problems.map((p) => `- ${p}`).join('\n')}\n`,
+      `PR body does not pass the PR body check (docs/agents/git-flow.md section 6):\n${problems.map((p) => `- ${p}`).join('\n')}\n`,
     );
     process.exit(2);
   });

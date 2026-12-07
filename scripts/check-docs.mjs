@@ -3,7 +3,8 @@
 //
 //   node scripts/check-docs.mjs     exit 1 and list each broken link
 //
-// Files: README.md, GLOSSARY.md, AGENTS.md and docs/**/*.md. Links inside code fences and inline code are skipped.
+// Files: README.md, GLOSSARY.md, AGENTS.md, docs/**/*.md and the Backend's Markdown (workspace#111; the CMS and the
+// Storefront check their own with `docs:check`). Links inside code fences and inline code are skipped.
 // A link into apps/ is checked only when that folder is on this machine (a sparse checkout may leave it out).
 // Anchors follow GitHub's rules: lower case, punctuation dropped, Vietnamese letters kept, duplicates numbered.
 
@@ -13,6 +14,11 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const APP_FOLDERS = ['apps'];
 const ROOT_FILES = ['README.md', 'GLOSSARY.md', 'AGENTS.md'];
+// Apps whose Markdown this script checks. The others run their own `docs:check`, which also checks more than links.
+const CHECKED_APPS = ['backend'];
+// Folders the walk never enters: installs, build and test output, and installed skills (checked by scripts/skills.mjs).
+const SKIPPED_DIRS = new Set(['node_modules', 'dist', 'coverage', '.next', '.nx', '.run', 'playwright-report', 'test-results']);
+const SKILL_DIRS = ['.agents/skills', '.claude/skills', '.github/skills'];
 
 // Replaces code fences and inline code with spaces, keeping line numbers.
 // `inline: false` keeps inline code: a heading anchor is built from its text.
@@ -129,11 +135,13 @@ export function markdownFiles(root) {
   const walk = (dir) => {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
       const path = join(dir, entry.name);
-      if (entry.isDirectory()) walk(path);
-      else if (entry.name.endsWith('.md')) files.push(path);
+      if (entry.isDirectory()) {
+        const rel = relative(root, path).split(sep).join('/');
+        if (!SKIPPED_DIRS.has(entry.name) && !SKILL_DIRS.some((d) => rel.endsWith(d))) walk(path);
+      } else if (entry.name.endsWith('.md')) files.push(path);
     }
   };
-  if (existsSync(join(root, 'docs'))) walk(join(root, 'docs'));
+  for (const dir of ['docs', ...CHECKED_APPS.map((app) => `apps/${app}`)]) if (existsSync(join(root, dir))) walk(join(root, dir));
   return files;
 }
 

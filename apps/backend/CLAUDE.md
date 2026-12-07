@@ -8,4 +8,4 @@ Use `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, and `won
 
 ## Agent configuration
 
-Follow the [shared agent configuration synchronization policy](AGENTS.md#agent-configuration-synchronization). Run `pnpm run agents:watch` while editing mirrored skills or hooks; keep Claude settings in their native format. `/feature` and `/ship` are the shared project skills in `.claude/skills/`, not Claude-only commands.
+Follow the [shared agent configuration synchronization policy](AGENTS.md#agent-configuration-synchronization). After editing a skill in `.agents/skills/` or a hook in `.claude/hooks/`, run `node scripts/skills.mjs sync` from the workspace root; keep Claude settings in their native format. `/feature` and `/ship` are the shared project skills in `.claude/skills/`, not Claude-only commands.

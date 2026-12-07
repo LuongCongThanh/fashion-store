@@ -1,27 +1,76 @@
-# Checks every Nx project a change affects (ADR 0009, workspace#17). Each job always runs and
-# reports, so it can be a required check; Nx skips the projects the change does not reach.
-# Checks that are not Nx targets (Windows, Postgres, Docker, production browser) stay in ci-<app>.yml.
+# Every code check of the monorepo in one workflow (workspace#111). The `changes` job decides from the changed
+# files which jobs run (scripts/ci-changes.mjs): Markdown and skills build nothing, and Nx maps code to the apps
+# it reaches. A job that is not needed is skipped, and `CI OK` reports the result of them all, so it is the one
+# required check of this workflow. PR title, body and commits are checked in pr.yml.
+#
+# Run everything: a change to the CI itself, the nightly schedule, a manual run, or a push to a PR that carries
+# the label `ci:full`. Only then do the browser suites run (CMS, Storefront production, full-stack journeys):
+# they are the slowest jobs, so a PR leaves them to the nightly run.
 name: CI
 
 on:
   pull_request:
   push:
     branches: [dev, main]
+  schedule:
+    - cron: '0 20 * * *' # 03:00 Vietnam time
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+# A new push to a PR cancels the run it replaces; every push to dev or main keeps its own result.
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.ref }}-${{ github.event_name == 'pull_request' && 'pr' || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   NX_DAEMON: 'false'
   NX_NO_CLOUD: 'true'
 
 jobs:
+  changes:
+    name: Changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      full: ${{ steps.plan.outputs.full }}
+      code_files: ${{ steps.plan.outputs.code_files }}
+      all_files: ${{ steps.plan.outputs.all_files }}
+      docs: ${{ steps.plan.outputs.docs }}
+      docker: ${{ steps.plan.outputs.docker }}
+      deps: ${{ steps.plan.outputs.deps }}
+      apps: ${{ steps.plan.outputs.apps }}
+      backend: ${{ steps.plan.outputs.backend }}
+      cms: ${{ steps.plan.outputs.cms }}
+      storefront: ${{ steps.plan.outputs.storefront }}
+      e2e: ${{ steps.plan.outputs.e2e }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the merge base
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile --filter fashion-store
+      - name: Which jobs this change needs
+        id: plan
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE: ${{ github.event.before }}
+          FULL: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'ci:full') }}
+        run: |
+          export "$(scripts/nx-base.sh)"
+          node scripts/ci-changes.mjs >> "$GITHUB_OUTPUT"
+
+  # Lint, typecheck, unit tests and the build of every Nx project the code change reaches.
   affected:
     name: Affected (lint, typecheck, test, build)
+    needs: changes
+    if: needs.changes.outputs.apps == 'true' || needs.changes.outputs.e2e == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
@@ -32,8 +81,6 @@ jobs:
       API_ORIGIN: http://127.0.0.1:8080
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0 # nx affected compares with the merge base
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v7
         with:
@@ -41,61 +88,267 @@ jobs:
           cache: pnpm
           cache-dependency-path: pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
-      - name: Base of the change
-        env:
-          BASE_REF: ${{ github.base_ref }}
-          BEFORE: ${{ github.event.before }}
-        run: scripts/nx-base.sh >> "$GITHUB_ENV"
-      # Every app's own checks of the same kind run here too; a project without a target skips it.
       # test:coverage also runs the Storefront tooling tests (test:tooling), so CI does not run those twice.
-      - run: >-
-          pnpm exec nx affected --base="$NX_BASE" --head=HEAD --outputStyle=static
-          -t lint lint:tooling lint:boundaries:check format:check docs:check typecheck test:cov test:coverage build
+      - env:
+          FULL: ${{ needs.changes.outputs.full }}
+          FILES: ${{ needs.changes.outputs.code_files }}
+        run: |
+          if [ "$FULL" = true ]; then scope=(run-many); else scope=(affected "--files=$FILES"); fi
+          pnpm exec nx "${scope[@]}" --outputStyle=static \
+            -t lint lint:tooling lint:boundaries:check typecheck test:cov test:coverage build
 
-  # Commitlint (Conventional Commits, scopes, no AI attribution) on the commits this PR adds.
-  # The squash commit takes the PR title, which pr-title.yml checks.
-  commit-message-policy:
-    if: github.event_name == 'pull_request'
+  # Links in the root docs and the Backend's Markdown; the CMS and the Storefront run their own docs:check.
+  # Formatting runs here too, since it covers Markdown.
+  docs:
+    name: Docs and format
+    needs: changes
+    if: needs.changes.outputs.docs == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: pnpm
           cache-dependency-path: pnpm-lock.yaml
-      - run: pnpm install --frozen-lockfile --filter fashion-store
+      - name: Relative links and anchors resolve
+        run: node scripts/check-docs.mjs
+      - run: pnpm install --frozen-lockfile
       - env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: pnpm exec commitlint --from "$BASE_SHA" --to "$HEAD_SHA" --verbose
+          FULL: ${{ needs.changes.outputs.full }}
+          FILES: ${{ needs.changes.outputs.all_files }}
+        run: |
+          if [ "$FULL" = true ]; then scope=(run-many); else scope=(affected "--files=$FILES"); fi
+          pnpm exec nx "${scope[@]}" --outputStyle=static -t docs:check format:check
 
-  # A Breaking Change to the API Contract only warns: the consumers' typecheck in the affected job
-  # is what fails when a consumer still uses a removed or changed field.
-  contract-diff:
-    if: github.event_name == 'pull_request'
+  # Root scripts and the agent skills and hooks. Every run: it takes seconds, its tests also read files that are
+  # not scripts (the PR template, package.json, mise.toml), and they cover ci-changes.mjs, which picks the jobs.
+  workspace:
+    name: Workspace scripts
+    needs: changes
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node --test "scripts/*.test.mjs"
+      - name: 'Skills: one copy per agent, app mirrors and Codex hooks match'
+        run: node scripts/skills.mjs check
+
+  # Backend against PostgreSQL and Redis: the committed contract, migrations, seed and the API e2e suite.
+  backend:
+    name: Backend (contract, migrations, e2e)
+    needs: changes
+    if: needs.changes.outputs.backend == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: apps/backend
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: nestjs_demo
+          POSTGRES_PASSWORD: nestjs_demo
+          POSTGRES_DB: nestjs_demo
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U nestjs_demo"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+      redis:
+        image: redis:8-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://nestjs_demo:nestjs_demo@localhost:5432/nestjs_demo
+      JWT_ACCESS_SECRET: ci-test-secret-at-least-32-characters-long
+      ADMIN_BOOTSTRAP_EMAIL: admin@example.com
+      ADMIN_BOOTSTRAP_PASSWORD: CI-Test-Only-Password-123!
+      REDIS_URL: redis://localhost:6379
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: apps/backend/.nvmrc
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run prisma:generate
+      - name: docs/openapi/openapi.json matches the code
+        run: |
+          pnpm run openapi:write
+          git diff --exit-code -- docs/openapi/openapi.json
+      - run: pnpm exec prisma migrate deploy --config prisma7.config.ts
+      - name: Every schema change has a migration
+        run: pnpm exec prisma migrate diff --config prisma7.config.ts --from-config-datasource --to-schema prisma/schema --exit-code
+      - run: pnpm run db:seed
+      - run: pnpm run test:e2e
+      # Operations of the contract that no e2e calls, or calls only with status >= 400. Report only.
+      - name: Contract operations without e2e
+        if: always()
+        run: pnpm run e2e:contract-report -- --summary "$GITHUB_STEP_SUMMARY"
+
+  # The Dockerfile installs, generates Prisma and builds by itself. Only when an input of the image changes
+  # (ci-changes.mjs, isDockerInput): no workflow deploys the image, and `affected` builds every Backend change.
+  docker:
+    name: Backend Docker image
+    needs: changes
+    if: needs.changes.outputs.docker == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -f apps/backend/Dockerfile -t nestjs-demo:ci .
+
+  # The browser suites below run only when everything runs (nightly, manual, `ci:full`, a CI change).
+  cms-e2e:
+    name: CMS browser tests
+    needs: changes
+    if: needs.changes.outputs.full == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: apps/cms
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: apps/cms/.nvmrc
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm run test:e2e
+
+  storefront-production:
+    name: Storefront production browser (Chromium)
+    needs: changes
+    if: needs.changes.outputs.full == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: apps/storefront
+    env:
+      API_ORIGIN: http://127.0.0.1:4011
+      NEXT_PUBLIC_API_MOCKING: 'false'
+      NEXT_PUBLIC_SITE_URL: http://127.0.0.1:3101
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: apps/storefront/.nvmrc
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm run build
+      - run: pnpm run check:no-msw
+      - run: pnpm run test:e2e:production
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: production-playwright-results
+          path: |
+            apps/storefront/playwright-report/
+            apps/storefront/test-results/
+          if-no-files-found: ignore
+
+  # Full-stack journeys (e2e/, ADR 0003) against the three applications.
+  journeys:
+    name: Full-stack journeys
+    needs: changes
+    if: needs.changes.outputs.full == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: nestjs_demo
+          POSTGRES_PASSWORD: nestjs_demo
+          POSTGRES_DB: fashion_store_e2e
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      CI: 'true'
+      E2E_DATABASE_URL: postgresql://nestjs_demo:nestjs_demo@localhost:5432/fashion_store_e2e
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - name: Install the applications and the suite
+        run: |
+          pnpm install --frozen-lockfile
+          (cd e2e && pnpm exec playwright install --with-deps chromium)
+      - run: pnpm exec nx run e2e:e2e --outputStyle=static
+      - name: Keep the report, traces, videos and application logs
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-${{ github.run_id }}
+          path: |
+            e2e/playwright-report/
+            e2e/test-results/
+            e2e/.run/
+          retention-days: 14
+          if-no-files-found: ignore
+
+  # The API Contract on a PR. A dependency update must leave it as it is on the base branch (it changes only on
+  # purpose); any other change may break it, which only warns: the consumers' typecheck in `affected` fails when
+  # one still uses a removed or changed field.
+  contract:
+    name: API Contract
+    needs: changes
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - name: Did the contract change?
-        id: changed
+      - name: Is this a dependency update? Did the contract change?
+        id: kind
         env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          PR_HEAD_REF: ${{ github.head_ref }}
           BASE_REF: ${{ github.base_ref }}
         run: |
+          node apps/backend/scripts/dependency-update.mjs | tee -a "$GITHUB_OUTPUT"
           if git diff --quiet "origin/$BASE_REF...HEAD" -- apps/backend/docs/openapi/openapi.json; then
-            echo "contract=false" >> "$GITHUB_OUTPUT"
+            echo "contract=false" | tee -a "$GITHUB_OUTPUT"
           else
-            echo "contract=true" >> "$GITHUB_OUTPUT"
+            echo "contract=true" | tee -a "$GITHUB_OUTPUT"
           fi
       - name: Install oasdiff
-        if: steps.changed.outputs.contract == 'true'
+        if: steps.kind.outputs.dependency == 'true' || steps.kind.outputs.contract == 'true'
         env:
           OASDIFF_VERSION: 1.39.0
           OASDIFF_SHA256: 71a85930728f367a2086077b7ae1411319421549d18473a3e8258b6451520433
@@ -107,8 +360,24 @@ jobs:
           echo "$OASDIFF_SHA256  $archive" | sha256sum --check -
           tar xzf "$archive" oasdiff
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - if: steps.kind.outputs.dependency == 'true'
+        uses: pnpm/action-setup@v4
+      - if: steps.kind.outputs.dependency == 'true'
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: apps/backend/.nvmrc
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - name: A dependency update leaves the contract as on the base branch
+        if: steps.kind.outputs.dependency == 'true'
+        working-directory: apps/backend
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          pnpm install --frozen-lockfile && pnpm run prisma:generate && pnpm run openapi:write
+          scripts/check-dependency-contract.sh "origin/$BASE_REF" "$GITHUB_STEP_SUMMARY"
       - name: Breaking Changes (warning only)
-        if: steps.changed.outputs.contract == 'true'
+        if: steps.kind.outputs.contract == 'true'
         env:
           BASE_REF: ${{ github.base_ref }}
         run: |
@@ -123,3 +392,51 @@ jobs:
           if [ -n "$breaking" ]; then
             echo "::warning title=Breaking Change in the API Contract::See the job summary. Fix every consumer in this PR; their typecheck runs in the affected job."
           fi
+
+  # Blocks a PR that adds a dependency with a known vulnerability from moderate up; Dependabot alerts report the
+  # ones already there. Pinned by SHA: an action's tag can be force-pushed.
+  dependency-review:
+    name: Dependency review
+    needs: changes
+    if: github.event_name == 'pull_request' && needs.changes.outputs.deps == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: moderate
+          comment-summary-in-pr: on-failure
+
+  # Every open Ticket belongs to a Phase. Nightly and manual only, and not part of CI OK: Tickets that predate
+  # the monorepo still sit outside the plan (workspace#18).
+  audit:
+    name: Ticket audit
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node scripts/audit.mjs --stdout --strict > "$RUNNER_TEMP/audit.md"
+
+  # The one required check of this workflow: green when every job above passed or was not needed.
+  ci-ok:
+    name: CI OK
+    if: always()
+    needs: [changes, affected, docs, workspace, backend, docker, cms-e2e, storefront-production, journeys, contract, dependency-review]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Results: $RESULTS"
+          for result in $RESULTS; do
+            case "$result" in success|skipped) ;; *) echo "::error::A CI job ended with: $result"; exit 1 ;; esac
+          done

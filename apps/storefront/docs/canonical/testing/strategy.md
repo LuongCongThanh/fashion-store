@@ -47,16 +47,16 @@ Cách viết test (đặt file, đặt tên, AAA, mock, chống flaky) theo [tes
 | Hiệu năng      | Lighthouse trên build production: LCP, INP, CLS cho trang chủ, danh mục, PDP                         | Nightly, theo dõi xu hướng           |
 | Browser matrix | Chromium ở PR; Firefox và WebKit nightly                                                             | Nightly                              |
 | Bảo mật        | Không render HTML thô từ dữ liệu Backend; token không vào `localStorage` hay URL                     | PR (unit)                            |
-| 3D, PWA        | WebGL lỗi vẫn mua được; offline không cho đặt đơn                                                    | PR (E2E production)                  |
+| 3D, PWA        | WebGL lỗi vẫn mua được; offline không cho đặt đơn                                                    | Nightly (E2E production)             |
 
 Ngưỡng Lighthouse và axe đặt sau lần đo đầu tiên; trước đó chỉ báo cáo, không chặn.
 
 ## CI
 
-| Giai đoạn             | Chạy                                                                                                                                                                                                                                |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| PR, push `dev`/`main` | commitlint, `docs:check`, `lint` (gồm boundaries), `lint:tooling`, `format:check`, contract diff, `typecheck`, `test`, `test:tooling` (Linux và Windows), `test:coverage` (sàn 50%), `build`, `check:no-msw`, `test:e2e:production` |
-| Nightly (dự kiến)     | E2E full-stack ở repo workspace; Firefox, WebKit; axe; Lighthouse                                                                                                                                                                   |
+| Giai đoạn                | Chạy                                                                                                                                                                      |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PR, push `dev`/`main`    | commitlint, `docs:check`, `lint` (gồm boundaries), `lint:tooling`, `format:check`, contract diff, `typecheck`, `test`, `test:tooling`, `test:coverage` (sàn 50%), `build` |
+| Nightly, PR có `ci:full` | `check:no-msw`, `test:e2e:production`, E2E full-stack (workspace#111). Dự kiến: Firefox, WebKit; axe; Lighthouse                                                          |
 
 ## Thứ tự làm
 

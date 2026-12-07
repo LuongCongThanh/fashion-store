@@ -25,7 +25,7 @@
 - [ ] Chấp nhận thứ tự feature xuyên repo: Backend → release Contract Version → bump PR ở CMS/Storefront → rebase feature PR consumer → merge. [API Contract workflow](../../../../../shared/agents/workspace.md)
 - [ ] Backend dùng NestJS, Prisma và PostgreSQL; CMS dùng Vue 3/Vite/Nuxt UI; Storefront dùng Next.js App Router. [Backend package.json](../../../../../apps/backend/package.json), [CMS package.json](../../../../../apps/cms/package.json), [Storefront package.json](../../../../../apps/storefront/package.json)
 - [ ] Redis đã xuất hiện trong workspace compose; không tự kết luận Redis đang làm cache, distributed lock hoặc source of truth cho Backend nếu source code chưa dùng nó. [docker-compose.yml](../../../../../docker-compose.yml)
-- [ ] PostgreSQL chạy native trên machine theo hướng dẫn workspace; CI Backend dùng PostgreSQL 17 và migration/e2e riêng. [AGENTS workspace](../../../../../AGENTS.md), [Backend CI](../../../../../.github/workflows/ci-backend.yml)
+- [ ] PostgreSQL chạy native trên machine theo hướng dẫn workspace; CI Backend dùng PostgreSQL 17 và migration/e2e riêng. [AGENTS workspace](../../../../../AGENTS.md), [Backend CI](../../../../../.github/workflows/ci.yml)
 
 ### Artifact bắt buộc ở vòng đầu
 
@@ -145,7 +145,7 @@ Dùng inventory reservation hoặc decrement stock:
 - [ ] Chứng minh migration có rollback/recovery step hoặc lý do không rollback.
 - [ ] Tách migration dài khỏi request-critical deploy nếu có.
 
-CI Backend hiện chạy drift check, migration, seed và E2E; giữ đúng gate thay vì suy ra “migration passed” từ unit test. [Backend CI](../../../../../.github/workflows/ci-backend.yml)
+CI Backend hiện chạy drift check, migration, seed và E2E; giữ đúng gate thay vì suy ra “migration passed” từ unit test. [Backend CI](../../../../../.github/workflows/ci.yml)
 
 **Artifact:** invariant matrix, concurrency test, migration replay log, `EXPLAIN` snapshot, rollback/runbook.
 
@@ -308,7 +308,7 @@ Backend release flow dùng push `dev`, compare contract bằng `oasdiff`, releas
 | Build                     | production build nếu thay runtime | build                           | Next build                      |
 | Browser smoke             | API smoke                         | critical staff action           | critical shopper action         |
 
-Backend CI hiện dựng PostgreSQL 17, chạy migration/seed/e2e và contract drift; CMS/Storefront CI có contract check riêng. [Backend CI](../../../../../.github/workflows/ci-backend.yml), [CMS CI](../../../../../.github/workflows/ci-cms.yml), [Storefront CI](../../../../../.github/workflows/ci-storefront.yml)
+Backend CI hiện dựng PostgreSQL 17, chạy migration/seed/e2e và contract drift; CMS/Storefront CI có contract check riêng. [Backend CI](../../../../../.github/workflows/ci.yml), [CMS CI](../../../../../.github/workflows/ci.yml), [Storefront CI](../../../../../.github/workflows/ci.yml)
 
 ### CI design checklist
 
@@ -544,13 +544,13 @@ Không tự cấp Level 3: yêu cầu ít nhất ba artifact có review và ba f
 - [ADR 0002](../../../../canonical/adr/0002-automatic-contract-versioning.md)
 - [Shared API Contract workflow](../../../../../shared/agents/workspace.md)
 - [Backend package.json](../../../../../apps/backend/package.json)
-- [Backend CI](../../../../../.github/workflows/ci-backend.yml)
+- [Backend CI](../../../../../.github/workflows/ci.yml)
 - [CMS package.json](../../../../../apps/cms/package.json)
 - [CMS vite.config.ts](../../../../../apps/cms/vite.config.ts)
-- [CMS CI](../../../../../.github/workflows/ci-cms.yml)
+- [CMS CI](../../../../../.github/workflows/ci.yml)
 - [Storefront package.json](../../../../../apps/storefront/package.json)
 - [Storefront agent rules](../../../../../apps/storefront/AGENTS.md)
-- [Storefront CI](../../../../../.github/workflows/ci-storefront.yml)
+- [Storefront CI](../../../../../.github/workflows/ci.yml)
 - [Workspace compose](../../../../../docker-compose.yml)
 
 ## 18. Lưu ý validation

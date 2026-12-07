@@ -97,13 +97,13 @@ Commit, tiêu đề PR và PR body không được nhắc tên công cụ AI, mo
 ## 6. Pull Request
 
 - Feature, fix, chore, docs nhắm vào `dev`; release và hotfix nhắm vào `main`.
-- Tiêu đề PR theo Conventional Commits và không chứa tên công cụ AI (`pr-title.yml`), vì squash dùng nó làm commit message.
-- Body theo `.github/pull_request_template.md` (`pr-body.yml`). PR `chore`, `docs`, `ci`, `test`, `style`, `build`, `revert` chỉ cần `# Pull Request`, `## 1. Type`, `## 2. Summary` và `## 5. Verification`; các type khác phải đủ các mục `# Pull Request`, `## 1. Type` (tick đúng một ô, trùng type trong tiêu đề), `## 2. Summary`, `## 3. Input / Output` (`### Input`, `### Output`), `## 4. Changes`, `## 5. Verification` (có dòng `- [x] Code review: <kết quả>`). Kiểm ở máy: `BODY="$(cat body.md)" TITLE="<tiêu đề PR>" bash scripts/check-pr-body.sh`. Với agent, hook PreToolUse `../../scripts/check-pr-command.mjs` ở root tự chạy kiểm tra này trước `gh pr create` / `gh pr edit` và chặn lệnh khi body sai, nên body phải nằm trong file và truyền bằng `--body-file`.
+- Tiêu đề PR theo Conventional Commits và không chứa tên công cụ AI (job `PR title and commits` của `pr.yml`, chạy commitlint trên tiêu đề), vì squash dùng nó làm commit message.
+- Body theo `.github/pull_request_template.md` (job `PR body` của `pr.yml`). PR `chore`, `docs`, `ci`, `test`, `style`, `build`, `revert` chỉ cần `# Pull Request`, `## 1. Type`, `## 2. Summary` và `## 5. Verification`; các type khác phải đủ các mục `# Pull Request`, `## 1. Type` (tick đúng một ô, trùng type trong tiêu đề), `## 2. Summary`, `## 3. Input / Output` (`### Input`, `### Output`), `## 4. Changes`, `## 5. Verification` (có dòng `- [x] Code review: <kết quả>`). Kiểm ở máy: `BODY="$(cat body.md)" TITLE="<tiêu đề PR>" bash scripts/check-pr-body.sh`. Với agent, hook PreToolUse `../../scripts/check-pr-command.mjs` ở root tự chạy kiểm tra này trước `gh pr create` / `gh pr edit` và chặn lệnh khi body sai, nên body phải nằm trong file và truyền bằng `--body-file`.
 - Mở PR ở trạng thái ready for review. Chỉ để draft khi người dùng yêu cầu.
-- Workflow `PR metadata` áp dụng cho PR do người dùng mở từ nhánh cùng repo, kể cả draft. Khi PR được mở, mở lại, chỉnh sửa hoặc cập nhật nhánh, workflow gán tác giả nếu chưa có assignee và thêm label GitHub `type:<type>` theo tiêu đề. Workflow giữ các label đã gắn, kể cả khi loại trong tiêu đề thay đổi. Tạo các label `type:*` trong từng repository trước khi bật workflow.
+- Job `PR triage` của `pr.yml` áp dụng cho PR do người dùng mở từ nhánh cùng repo, kể cả draft. Khi PR được mở, mở lại, chỉnh sửa hoặc cập nhật nhánh, workflow gán tác giả nếu chưa có assignee và thêm label GitHub `type:<type>` theo tiêu đề. Workflow giữ các label đã gắn, kể cả khi loại trong tiêu đề thay đổi. Tạo các label `type:*` trong từng repository trước khi bật workflow.
 - Merge khi không còn conflict, review không còn yêu cầu sửa và mọi check bắt buộc xanh.
 - PR chồng nhau (base là branch của một PR khác): merge lần lượt từ PR có base là `dev`. Sau mỗi lần merge, đổi base của PR kế tiếp sang `dev`, rebase phần riêng của nó lên `dev` (`git rebase --onto origin/dev <branch cũ làm base>`), push bằng `--force-with-lease`, chờ check xanh rồi mới merge. Không merge một PR khi PR làm base của nó chưa vào `dev`.
-- `pr-title.yml` và `pr-body.yml` trong mỗi repo chỉ gọi reusable workflow cùng tên ở repo workspace (`LuongCongThanh/fashion-store`), nên luật kiểm PR chỉ có một bản.
+- Luật kiểm PR chỉ có một bản: `.github/workflows/pr.yml` ở root monorepo, đọc `../../scripts/git-policy.mjs` và `../../commitlint.config.mjs`.
 
 ## 7. Merge
 
@@ -131,7 +131,7 @@ Production chỉ deploy từ `main`. Tag `openapi-vX.Y.Z` của Backend là Cont
 
 | Hook | Chạy | Chặn khi |
 |---|---|---|
-| `pre-commit` | `agents:check` (nếu app có), `lint-staged` | Cấu hình agent lệch, file staged không qua lint/format |
+| `pre-commit` | `node scripts/skills.mjs check` (khi commit đổi skill hoặc hook của agent), `lint-staged` | Bản copy skill hoặc hook lệch nguồn, file staged không qua lint/format |
 | `commit-msg` | `commitlint` (gọi thẳng `node node_modules/@commitlint/cli/cli.js`, vì `npx` trên Windows có thể chạy shim `.CMD` sai thư mục) | Sai Conventional Commits, tiêu đề > 100 ký tự, có AI attribution |
 | `pre-push` | Kiểm tra đích và tên branch, `typecheck` (bỏ qua khi nhóm thay đổi là `docs` hoặc `ci`; test chạy trên CI) | Push branch thẳng vào `main`/`dev`/`master`; tên branch sai mục 2; typecheck lỗi |
 
@@ -149,17 +149,17 @@ Kiểm tra nào cần chạy được quyết định theo **file thay đổi**,
 | `tooling` | `scripts/`, `.claude/`, `.husky/`, `.agents/`, `.codex/` | Lint, typecheck và test của tooling; không build hay test `src` |
 | `code` | Mọi file khác, kể cả config ở root (`package.json`, lockfile, `tsconfig*`, config ESLint/Vitest/Vite/Next) | Đầy đủ |
 
-Script mà build hoặc test của app gọi tới tính là `code`; mỗi repo tự liệt kê các script đó khi lọc CI theo nhóm. Type phải khớp với file: PR `docs` chỉ được sửa file nhóm `docs`, PR `test` chỉ được sửa file test (ở bất kỳ đâu, kể cả test của tooling) và file `docs` (`git-policy.mjs changes`, chạy trong `pr-title.yml`).
+Script mà build hoặc test của app gọi tới tính là `code`; mỗi repo tự liệt kê các script đó khi lọc CI theo nhóm. Type phải khớp với file: PR `docs` chỉ được sửa file nhóm `docs`, PR `test` chỉ được sửa file test (ở bất kỳ đâu, kể cả test của tooling) và file `docs` (`git-policy.mjs changes`, chạy trong `pr.yml`).
 
 ## 10. Bảo vệ branch trên GitHub
 
 Cả ba repo, cho `main` và `dev`:
 
 - Bắt buộc Pull Request; chặn force push và xoá branch.
-- Check bắt buộc: các job CI của repo, `pr-title / conventional-title` và `pr-body / template-sections`.
+- Check bắt buộc: `CI OK` (gom mọi job của `ci.yml`; job không cần thì skip và tính là đạt), `PR title and commits` và `PR body` (workspace#111).
 - Không bắt buộc review (một người phát triển); không bật linear history, vì release dùng merge commit.
 - Repo cho phép squash và merge commit, tắt rebase merge, bật tự xoá branch sau merge.
 - Default branch là `dev` cho tới lần release đầu tiên; sau release đó đổi sang `main`.
 
-Repo workspace `fashion-store` theo mục 2, 4, 5 và tiêu đề PR ở mục 6, nhưng chỉ có `main`: không có `dev`, không release, không có hook npm. Workflow `Workspace` chạy test script ở root trên mọi PR, và mỗi ngày chạy `audit.mjs --strict` (mọi Ticket mở thuộc một Phase) cùng kiểm link.
+Repo workspace `fashion-store` có `dev` và `main` như các app (workspace ADR 0009, workspace#14): PR vào `dev` bằng squash, release `dev` vào `main` theo mục 8, bảo vệ branch theo mục 10. Nó theo mục 2, 4, 5 và tiêu đề PR ở mục 6. Hook husky nằm ở root (workspace#16): `pre-commit` chạy `node scripts/skills.mjs check` khi commit đổi skill hoặc hook của agent, rồi `lint-staged` một lần ở root; `commit-msg` chạy commitlint; `pre-push` làm như mục 9 cho từng app. CI là hai workflow ở root (workspace#111): `ci.yml` chọn job theo file thay đổi (`../../scripts/ci-changes.mjs`) và chạy hằng đêm toàn bộ cùng `audit.mjs --strict`; `pr.yml` kiểm tiêu đề, commit và body của PR.
 

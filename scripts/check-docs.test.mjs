@@ -76,6 +76,20 @@ describe('checkDocs on a fake workspace', () => {
     assert.deepEqual(files.sort(), ['GLOSSARY.md', 'README.md', 'docs/adr/0001 x.md', 'docs/plan.md']);
   });
 
+  test("covers the Backend's Markdown, not its skills, build output or the other apps", () => {
+    write('apps/backend/README.md', '# Backend\n');
+    write('apps/backend/.claude/skills/x/SKILL.md', '[gone](nowhere.md)\n');
+    write('apps/backend/node_modules/p/README.md', '[gone](nowhere.md)\n');
+    write('apps/cms/README.md', '[gone](nowhere.md)\n');
+    try {
+      const files = markdownFiles(root).map((f) => f.slice(root.length + 1).replaceAll('\\', '/'));
+      assert.ok(files.includes('apps/backend/README.md'));
+      assert.deepEqual(files.filter((f) => f.startsWith('apps/') && f !== 'apps/backend/README.md'), []);
+    } finally {
+      rmSync(join(root, 'apps'), { recursive: true });
+    }
+  });
+
   test('a clean tree reports nothing; app folders not on the machine are skipped', () => {
     assert.deepEqual(checkDocs(root), []);
   });
