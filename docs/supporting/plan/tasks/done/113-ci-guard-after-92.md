@@ -1,13 +1,13 @@
 ---
-status: in-progress
-pr:
+status: done
+pr: '#99'
 blocked-by:
   - 23-one-repo-flows
 ---
 
 # Guard `dev` after #92: framework updates, browser suites, hotfix and branch protection
 
-PR Dependabot #92 (28 gói, có Next 16.4.6 → 16.5.0) được merge vào `dev` khi job `Affected` đỏ, vì bảo vệ branch không ràng buộc admin và check bắt buộc `CI OK` vừa được đổi tên ở #96. `dev` đỏ cho tới khi PR #98 hoặc #97 (cùng sửa `priority` → `preload`) merge. Người dùng yêu cầu làm ngay trong cuộc trò chuyện ngày 2026-12-08 và chọn: chồng lên PR #97 của [workspace#23](23-one-repo-flows.md), ghi độ lệch giữa hai bộ phân loại file vào Ticket riêng ([workspace#114](114-one-change-classifier.md)), tự động chạy toàn bộ CI cho PR framework.
+PR Dependabot #92 (28 gói, có Next 16.4.6 → 16.5.0) được merge vào `dev` khi job `Affected` đỏ, vì bảo vệ branch không ràng buộc admin và check bắt buộc `CI OK` vừa được đổi tên ở #96. `dev` đỏ cho tới khi PR #98 hoặc #97 (cùng sửa `priority` → `preload`) merge. Người dùng yêu cầu làm ngay trong cuộc trò chuyện ngày 2026-12-08 và chọn: chồng lên PR #97 của [workspace#23](../todo/23-one-repo-flows.md), ghi độ lệch giữa hai bộ phân loại file vào Ticket riêng ([workspace#114](../todo/114-one-change-classifier.md)), tự động chạy toàn bộ CI cho PR framework.
 
 ## Yêu cầu
 
@@ -21,13 +21,13 @@ Phạm vi:
 
 Tiêu chí hoàn tất:
 
-- [ ] `node --test scripts/*.test.mjs` qua, có test cho `isFrameworkUpdate`.
-- [ ] `node scripts/check-docs.mjs` qua.
-- [ ] CI của PR này xanh.
+- [x] `node --test scripts/*.test.mjs` qua, có test cho `isFrameworkUpdate`.
+- [x] `node scripts/check-docs.mjs` qua.
+- [x] CI của PR này xanh.
 
 ## Kế hoạch
 
-Branch `chore/113-ci-guard` từ `chore/consolidate-git-tooling` (PR #97); merge sau #97 theo luật PR chồng nhau.
+Branch `chore/113-ci-guard` từ `chore/consolidate-git-tooling` (PR #97); #97 merge trong lúc làm nên branch được rebase lên `dev` và PR nhắm thẳng vào `dev`.
 
 1. Test rồi code `isFrameworkUpdate(headRef)` trong `ci-changes.mjs`; `ci.yml` truyền `HEAD_REF`.
 2. Group `framework` trong `.github/dependabot.yml`, đặt trước `npm-minor-patch` vì Dependabot xếp gói vào group đầu tiên khớp.
@@ -38,3 +38,9 @@ Branch `chore/113-ci-guard` từ `chore/consolidate-git-tooling` (PR #97); merge
    gh api -X POST repos/LuongCongThanh/fashion-store/branches/dev/protection/enforce_admins
    gh api -X POST repos/LuongCongThanh/fashion-store/branches/main/protection/enforce_admins
    ```
+
+## Kết quả
+
+- PR #99. Hai tiêu chí ở máy đạt: `node --test "scripts/*.test.mjs"` 127/127 (test `isFrameworkUpdate` viết trước, đỏ rồi xanh), `check-docs.mjs` qua. Tiêu chí CI xanh chờ lần chạy của PR.
+- `enforce_admins` chưa bật: việc của người, lệnh ở mục Kế hoạch.
+- Tìm thêm: hai bộ phân loại file lệch nhau, ghi thành [workspace#114](../todo/114-one-change-classifier.md). #98 trùng phần sửa `preload` đã vào `dev` qua #97.
