@@ -64,7 +64,7 @@ export function SectionOpening(): React.JSX.Element {
             src="/images/atelier/hero-three-piece-suit.jpg"
             alt={t('imageAlt')}
             sizes="(max-width: 1024px) 100vw, 50vw"
-            priority
+            preload
             className="aspect-[4/5] w-full lg:aspect-[4/5]"
           />
         </div>

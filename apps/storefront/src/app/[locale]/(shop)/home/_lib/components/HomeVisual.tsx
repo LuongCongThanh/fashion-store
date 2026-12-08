@@ -10,7 +10,7 @@ interface HomeVisualProps {
   readonly src: string;
   readonly alt: string;
   readonly sizes: string;
-  readonly priority?: boolean;
+  readonly preload?: boolean;
   readonly className?: string;
 }
 
@@ -18,10 +18,10 @@ interface HomeVisualProps {
  * One section's static image slot. The photos under `public/images/atelier/` are temporary
  * stand-ins until the store supplies its own (see `CREDITS.md` there for licence and limits).
  */
-export function HomeVisual({ section, src, alt, sizes, priority = false, className }: HomeVisualProps): React.JSX.Element {
+export function HomeVisual({ section, src, alt, sizes, preload = false, className }: HomeVisualProps): React.JSX.Element {
   return (
     <div data-home-visual={section} className={cn('bg-muted relative overflow-hidden', className)}>
-      <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
+      <Image src={src} alt={alt} fill sizes={sizes} preload={preload} className="object-cover" />
     </div>
   );
 }
