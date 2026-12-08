@@ -20,12 +20,12 @@ cd e2e && pnpm exec playwright test
 
 Playwright khởi động từng ứng dụng qua `scripts/start.ts`: Redis và Mailpit bằng `docker compose`, rồi Backend (reset `fashion_store_e2e`, seed một lần, build, `node dist/main`), Storefront (`next build` với MSW tắt, `next start`) và CMS (`vite build`, `vite preview`). Mỗi test tự tạo dữ liệu qua Admin API với một tag riêng, nên các test chạy song song được.
 
-| Biến | Dùng để |
-|---|---|
+| Biến               | Dùng để                                                                                              |
+| ------------------ | ---------------------------------------------------------------------------------------------------- |
 | `E2E_DATABASE_URL` | Dùng database khác; mặc định `postgresql://nestjs_demo:nestjs_demo@localhost:5432/fashion_store_e2e` |
-| `E2E_SKIP_BUILD=1` | Dùng lại bản build gần nhất của từng ứng dụng |
-| `E2E_SKIP_INFRA=1` | Không chạy `docker compose up` |
-| `E2E_DB_FRESH=1` | Database vừa tạo, còn trống: chạy `migrate deploy` thay cho `migrate reset` |
+| `E2E_SKIP_BUILD=1` | Dùng lại bản build gần nhất của từng ứng dụng                                                        |
+| `E2E_SKIP_INFRA=1` | Không chạy `docker compose up`                                                                       |
+| `E2E_DB_FRESH=1`   | Database vừa tạo, còn trống: chạy `migrate deploy` thay cho `migrate reset`                          |
 
 Khi test lỗi: `test-results/` giữ trace, video và ảnh chụp màn hình; mỗi test lỗi còn đính kèm log trong `.run/<app>.log`. `pnpm exec playwright show-report` mở report HTML.
 
@@ -36,4 +36,4 @@ Khi test lỗi: `test-results/` giữ trace, video và ảnh chụp màn hình; 
 - `support/env.ts`: cổng, URL, Admin đã seed và biến môi trường của Backend.
 - `support/test.ts`: hàm `test` của bộ test, đính kèm log ứng dụng vào test bị lỗi.
 
-CI: `.github/workflows/e2e.yml` chạy hằng đêm trên nhánh `dev` của ba ứng dụng, và trên PR có đổi `e2e/`.
+CI: job `Full-stack journeys` của `.github/workflows/ci.yml` chạy hằng đêm, khi chạy tay, và trên PR đổi chính CI hoặc có label `ci:full`; PR thường không chạy nó (workspace#111).

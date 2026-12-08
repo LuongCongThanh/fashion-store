@@ -213,7 +213,7 @@ Một người có thể đảm nhận nhiều phạm vi, nhất là trong nhóm
 
 ### 4.1 Quy trình bắt buộc
 
-1. **Xác nhận nguồn authority:** business docs ưu tiên hơn architecture/ADR/convention; Google/Github hoặc nguồn thứ ba không thay tài liệu dự án. Với quyết định khó đảo ngược, ghi ADR trước hoặc cùng lúc khi thay đổi. [Nguồn: [Thứ tự đọc tài liệu](../../README.md), [Quy trình thực thi](../../agents/execution-workflow.md)]
+1. **Xác nhận nguồn authority:** business docs ưu tiên hơn architecture/ADR/convention; Google/Github hoặc nguồn thứ ba không thay tài liệu dự án. Với quyết định khó đảo ngược, ghi ADR trước hoặc cùng lúc khi thay đổi. [Nguồn: [Thứ tự đọc tài liệu](../../README.md), [Quy trình thực thi](../../../../../docs/agents/execution-workflow.md)]
 2. **Đặt acceptance criteria theo user story/BR trước:** phân ranh giới module, trạng thái đơn, tồn kho, thanh toán và dữ liệu cá nhân phải có bằng chứng test.
 3. **Chốt kiến trúc hiện tại vs mục tiêu:** không tạo module/tầng placeholder; chỉ tạo khi có implementation thực tế. Nên công nhận source hiện có trong `AppModule`, không biến toàn bộ danh sách mục tiêu thành backlog đã chạy.
 4. **Thực thi theo vertical slice nhỏ:** một slice hoàn chỉnh từ HTTP controller/DTO → use case/service → Port/adapter → Prisma/schema/test; không đồng thời viết toàn bộ module mục tiêu.
@@ -235,7 +235,7 @@ Một thay đổi kiến trúc được coi là hoàn tất khi:
 - trạng thái tài liệu và implement không trái nhau;
 - những rủi ro chưa xác minh được ghi rõ thay vì biến thành giả định thành kiến.
 
-[Nguồn: [Quy trình thực thi §2–5](../../agents/execution-workflow.md), [ADR 0015](../../canonical/adr/0015-one-layered-architecture-for-every-module.md), [Triển khai §7](../../canonical/architecture/09-deployment.md)]
+[Nguồn: [Quy trình thực thi §2–5](../../../../../docs/agents/execution-workflow.md), [ADR 0015](../../canonical/adr/0015-one-layered-architecture-for-every-module.md), [Triển khai §7](../../canonical/architecture/09-deployment.md)]
 
 ### 4.4 Những việc nên làm tiếp theo trên Fashion Store
 
@@ -298,7 +298,7 @@ Tài liệu tham khảo để học từ nguồn sở hữu:
 - [ADR 0015 — một kiến trúc nhiều tầng cho mọi module](../../canonical/adr/0015-one-layered-architecture-for-every-module.md)
 - [ADR 0003 — giữ hàng và transactional outbox](../../canonical/adr/0003-inventory-reservations-and-transactional-outbox.md)
 - [ADR 0007 — outbox chỉ xong khi downstream xác nhận](../../canonical/adr/0007-outbox-done-means-downstream-ack.md)
-- [Execution workflow](../../agents/execution-workflow.md)
+- [Execution workflow](../../../../../docs/agents/execution-workflow.md)
 - [Plan và danh sách nhiệm vụ](../plan/README.md)
 - [Composition root `AppModule`](../../../src/app.module.ts)
 - [CheckoutModule](../../../src/modules/checkout/checkout.module.ts) và `PaymentModule` (`src/modules/payment/payment.module.ts`, hiện có trên nhánh của PR #129)

@@ -1,4 +1,4 @@
-// Tells a dependency-update PR from any other PR, for the `contract-guard` CI job.
+// Tells a dependency-update PR from any other PR, for the `API Contract` CI job.
 //
 //   node scripts/dependency-update.mjs     prints `dependency=true|false` (append to $GITHUB_OUTPUT)
 //

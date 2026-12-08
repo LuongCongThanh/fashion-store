@@ -30,7 +30,7 @@ How the plan is kept, and what "done" means. Terms are defined in the [glossary]
 
 Run `node scripts/audit.mjs` from the workspace root. It rewrites [plan.md](plan.md): MVP and post-MVP totals, then Phase → work (Module or Feature) → what each application/workspace does, with Ticket links and status. `--stdout` prints it instead. Older dated snapshots are in git history.
 
-Its tests are `scripts/audit.test.mjs`: `node --test "scripts/*.test.mjs"` builds a fake workspace in a temporary folder and stubs git. The `Workspace` workflow runs them on Linux and Windows. Change the script only with a test for the branch you change.
+Its tests are `scripts/audit.test.mjs`: `node --test "scripts/*.test.mjs"` builds a fake workspace in a temporary folder and stubs git. The `Workspace scripts` job of `ci.yml` runs them on every CI run. Change the script only with a test for the branch you change.
 
 - **Inputs:** the Work breakdowns, Ticket status in each application/workspace plan (YAML `status:` or a `Status:` line), and journey status from [critical journeys](../../canonical/testing/critical-journeys.md).
 - **Output:** progress by Phase and application/workspace; every Work Item grouped by Module or Feature with its Ticket, status and blockers; open Tickets outside the plan; MVP work out of Phase order; stale links.

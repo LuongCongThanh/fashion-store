@@ -2,14 +2,14 @@
 
 > Quy ước cấu trúc source hiện hành: [kiến trúc](docs/canonical/architecture/README.md) và [conventions](docs/canonical/conventions/README.md); ADR ghi quyết định kiến trúc và lịch sử thay thế.
 
-Repo này theo **một Git flow chung** cho Backend, CMS và Storefront: [docs/agents/git-flow.md](docs/agents/git-flow.md) (workspace ADR 0005). Branch, commit, AI attribution, PR template, merge, release, hook và bảo vệ branch đều ở đó. Hook, `commitlint.config.mjs`, `scripts/git-policy.mjs`, `scripts/check-pr-body.sh`, PR template, `pr-title.yml` và `pr-body.yml` chỉ có một bản, ở root của monorepo (workspace#19).
+Repo này theo **một Git flow chung** cho Backend, CMS và Storefront: [docs/agents/git-flow.md](docs/agents/git-flow.md) (workspace ADR 0005). Branch, commit, AI attribution, PR template, merge, release, hook và bảo vệ branch đều ở đó. Hook, `commitlint.config.mjs`, `scripts/git-policy.mjs`, `scripts/check-pr-body.sh`, PR template, `pr.yml` chỉ có một bản, ở root của monorepo (workspace#19).
 
 ## Khác biệt của CMS
 
 - Lệnh của hook:
   - `pre-commit` (ở root monorepo) chạy `pnpm exec lint-staged` (ESLint `--fix` và Prettier cho file `*.{ts,vue}` đã stage; xem [`lint-staged.config.ts`](lint-staged.config.ts)).
   - `pre-push` chặn push thẳng vào `main`, `dev`, `master`, kiểm tên branch, rồi chạy `node scripts/pre-push-typecheck.mjs` từ root, gồm cả project phụ thuộc. Bỏ qua typecheck khi thay đổi so với `origin/dev` chỉ gồm file nhóm `docs` hoặc `ci`. Hook không chạy test; test chạy trên CI.
-- Check bắt buộc trên `main` và `dev`: `lint`, `typecheck`, `test`, `build`, `e2e`, `openapi-contract`, `commit-message-policy` (job của [`ci.yml`](../../.github/workflows/ci-cms.yml)), `pr-title / conventional-title` và `pr-body / template-sections`. Trên `main`, hai check cuối còn mang tên cũ `conventional-title` và `template-sections`.
+- Check bắt buộc trên `main` và `dev`: `CI OK` (gom mọi job của [`ci.yml`](../../.github/workflows/ci.yml)), `PR title and commits` và `PR body` (của [`pr.yml`](../../.github/workflows/pr.yml)); xem [quality gates](../../docs/canonical/testing/quality-gates.md#job-ci).
 
 ## GitHub
 

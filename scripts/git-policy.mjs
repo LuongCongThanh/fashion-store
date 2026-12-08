@@ -25,7 +25,7 @@ const REQUIRED_PR_SECTIONS = [
 ];
 
 // The Conventional Commits types of docs/agents/git-flow.md section 4. commitlint reads this list;
-// .github/workflows/pr-title.yml and pr-metadata.yml in the workspace keep their own copy.
+// .github/workflows/pr.yml reads it too, for the PR title (through commitlint) and the type label.
 export const COMMIT_TYPES = [
   'feat',
   'fix',
@@ -163,7 +163,9 @@ export function validateTypeMatchesChanges(title, files) {
       (file) => !allowed.includes(changeGroupOf(file)) && !(allowed.includes('test') && isTestFile(file)),
     );
     if (outside.length > 0) {
-      errors.push(`A "${type}" PR may change only ${allowed.join(' and ')} files; pick another type for: ${outside.slice(0, 5).join(', ')}`);
+      errors.push(
+        `A "${type}" PR may change only ${allowed.join(' and ')} files; pick another type for: ${outside.slice(0, 5).join(', ')}`,
+      );
     }
   }
   return { valid: errors.length === 0, errors };

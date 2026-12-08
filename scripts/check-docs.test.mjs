@@ -63,7 +63,10 @@ describe('checkDocs on a fake workspace', () => {
 
   before(() => {
     root = mkdtempSync(join(tmpdir(), 'check-docs-'));
-    write('README.md', '# Workspace\n\n## Hằng ngày\n\n[plan](docs/plan.md#thứ-tự-thực-hiện)\n[self](#hằng-ngày)\n[web](https://example.com/x)\n');
+    write(
+      'README.md',
+      '# Workspace\n\n## Hằng ngày\n\n[plan](docs/plan.md#thứ-tự-thực-hiện)\n[self](#hằng-ngày)\n[web](https://example.com/x)\n',
+    );
     write('GLOSSARY.md', '# Glossary\n\n[Backend docs](apps/backend/docs/README.md)\n');
     write('docs/plan.md', '# Plan\n\n## Thứ tự thực hiện\n\n[folder](adr/)\n[encoded](adr/0001%20x.md)\n');
     write('docs/adr/0001 x.md', '# ADR\n');
@@ -74,6 +77,23 @@ describe('checkDocs on a fake workspace', () => {
   test('covers README, GLOSSARY, AGENTS and docs/**, nothing else', () => {
     const files = markdownFiles(root).map((f) => f.slice(root.length + 1).replaceAll('\\', '/'));
     assert.deepEqual(files.sort(), ['GLOSSARY.md', 'README.md', 'docs/adr/0001 x.md', 'docs/plan.md']);
+  });
+
+  test("covers the Backend's Markdown, not its skills, build output or the other apps", () => {
+    write('apps/backend/README.md', '# Backend\n');
+    write('apps/backend/.claude/skills/x/SKILL.md', '[gone](nowhere.md)\n');
+    write('apps/backend/node_modules/p/README.md', '[gone](nowhere.md)\n');
+    write('apps/cms/README.md', '[gone](nowhere.md)\n');
+    try {
+      const files = markdownFiles(root).map((f) => f.slice(root.length + 1).replaceAll('\\', '/'));
+      assert.ok(files.includes('apps/backend/README.md'));
+      assert.deepEqual(
+        files.filter((f) => f.startsWith('apps/') && f !== 'apps/backend/README.md'),
+        [],
+      );
+    } finally {
+      rmSync(join(root, 'apps'), { recursive: true });
+    }
   });
 
   test('a clean tree reports nothing; app folders not on the machine are skipped', () => {

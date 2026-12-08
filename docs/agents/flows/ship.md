@@ -36,7 +36,7 @@ First push: `git push -u origin <branch>`. Rewritten branch: `git push --force-w
 
 ## Step 6 — Create the PR
 
-Read `.github/pull_request_template.md` and the root PR validation workflows. Copy the template to a scratch file, keep the required sections, remove inapplicable optional ones, select exactly one type, and record the Step 3 outcome under `## 5. Verification`. Then create the PR against `dev` with a body file; never use `--fill`.
+Read `.github/pull_request_template.md` and `.github/workflows/pr.yml`. Copy the template to a scratch file, keep the required sections, remove inapplicable optional ones, select exactly one type, and record the Step 3 outcome under `## 5. Verification`. Then `gh pr create --base dev --title <conventional title> --body-file <file>`; never use `--fill`.
 
 ## Step 7 — Watch the checks
 

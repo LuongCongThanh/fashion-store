@@ -39,4 +39,8 @@ Workspace-level rules live in `docs/canonical/`, `docs/agents/`, and root `AGENT
 
 ## Verification
 
-Read each affected app's `AGENTS.md` and use its package scripts or Nx targets. For workspace documentation and tooling, use the relevant scripts under `scripts/` and the root GitHub CI workflow. Run focused checks first and report only checks actually completed.
+Read each affected app's `AGENTS.md` and use its package scripts or Nx targets. For workspace documentation and tooling, use the relevant scripts under `scripts/`. Run focused checks first and report only checks actually completed.
+
+## CI
+
+`.github/workflows/ci.yml` runs only the jobs the changed files need (`scripts/ci-changes.mjs`, workspace#111) and reports them all in the one required check `CI OK`; see [quality gates](docs/canonical/testing/quality-gates.md#job-ci). `.github/workflows/pr.yml` checks the PR title, commits and body. Every job sets up Node and pnpm through `.github/actions/setup-workspace`, which reads the Node version from the root `.nvmrc`.

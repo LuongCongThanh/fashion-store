@@ -60,7 +60,6 @@ Bảng trên chỉ gồm biến hay dùng. Đủ mọi biến (Swagger, Google, 
 be-demo/
 ├── .claude/               # cấu hình Claude Code: rules, hooks, commands, skills
 ├── .github/
-│   ├── workflows/         # ci.yml (lint, typecheck, test, e2e, docs-links, build), pr-title.yml
 │   ├── pull_request_template.md
 │   └── CODEOWNERS
 ├── .husky/                # pre-commit, commit-msg, pre-push

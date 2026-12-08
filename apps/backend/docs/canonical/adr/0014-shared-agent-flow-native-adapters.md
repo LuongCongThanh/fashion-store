@@ -18,6 +18,8 @@ Claude Code, Codex và GitHub Copilot phải chạy **cùng một quy trình**: 
 
 Các file cấu hình riêng của từng agent (`.claude/settings.json`, `.codex/hooks.json`, `.mcp.json`, `.codex/config.toml`, `.vscode/mcp.json`, `.claude/rules/`, `.github/instructions/`, các `AGENTS.md` lồng nhau) không copy nội dung của nhau. Thay vào đó, `agents:check` và `agents:test` kiểm tra rằng chúng cho cùng kết quả: cùng bộ hook đăng ký, cùng tên MCP server, và cùng quyết định của hook khi chạy trên payload mẫu viết theo định dạng của cả ba agent.
 
+> Ghi chú (workspace#111, 2026-12-08): `agents:check` và `agents:test` đã bị bỏ. Việc copy skill và hook giờ do `node scripts/skills.mjs` ở root workspace làm và kiểm. `scripts/hooks/hook-parity.spec.ts` vẫn kiểm cùng quyết định của hook, chạy cùng unit test. Việc kiểm tên MCP server và rule theo file không còn được tự động hoá.
+
 ## Các phương án đã cân nhắc
 
 - **Copy nguyên cấu hình giữa các agent.** Định dạng của mỗi agent khác nhau: tên event, tên tool như `Edit|Write` so với `apply_patch`, payload của hook. Copy nguyên thì trông đồng bộ nhưng hook có thể âm thầm không chạy.

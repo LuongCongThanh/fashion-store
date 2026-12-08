@@ -74,4 +74,4 @@ Guard gọi `ensureUser()` trước khi kiểm quyền; guestOnly thử restore 
 
 ## Trạng thái tích hợp
 
-Backend và Generated API đã có; mức độ tích hợp từng feature theo [restructure plan](../../supporting/archive/initiatives/api-restructure/map.md). [API contracts của prototype](../../supporting/archive/cms-initial-build/api-contracts.md) chỉ là lịch sử, không phải contract hiện hành. Development/production dùng Backend; HTTP adapter giả chỉ là test seam. CI hiện có Playwright E2E theo [workflow](../../../../../.github/workflows/ci-cms.yml); báo cáo “hoãn E2E” cũ không mô tả CI hiện tại.
+Backend và Generated API đã có; mức độ tích hợp từng feature theo [restructure plan](../../supporting/archive/initiatives/api-restructure/map.md). [API contracts của prototype](../../supporting/archive/cms-initial-build/api-contracts.md) chỉ là lịch sử, không phải contract hiện hành. Development/production dùng Backend; HTTP adapter giả chỉ là test seam. CI hiện có Playwright E2E theo [workflow](../../../../../.github/workflows/ci.yml); báo cáo “hoãn E2E” cũ không mô tả CI hiện tại.

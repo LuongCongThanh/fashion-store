@@ -72,4 +72,25 @@ describe('root skills', () => {
     sync(root);
     assert.deepEqual(check(root), []);
   });
+
+  it("rejects an app's Claude copy that differs from its source, and a Codex hook that differs or has no source", () => {
+    const root = workspace();
+    write(root, 'apps/cms/.claude/skills/vue/SKILL.md', '# vue, edited\n');
+    write(root, 'apps/cms/.claude/hooks/guard.sh', 'echo guard\n');
+    write(root, 'apps/cms/.codex/hooks/guard.sh', 'echo old\n');
+    write(root, 'apps/cms/.codex/hooks/orphan.sh', 'echo orphan\n');
+    const errors = check(root).join('\n');
+    assert.match(errors, /apps\/cms\/\.claude\/skills\/vue differs from apps\/cms\/\.agents\/skills\/vue/);
+    assert.match(errors, /apps\/cms\/\.codex\/hooks\/guard\.sh differs/);
+    assert.match(errors, /apps\/cms\/\.codex\/hooks\/orphan\.sh has no source/);
+  });
+
+  it("sync brings an app's Claude copies and Codex hooks back in line with their sources", () => {
+    const root = workspace();
+    write(root, 'apps/cms/.claude/skills/vue/SKILL.md', '# vue, edited\n');
+    write(root, 'apps/cms/.claude/hooks/guard.sh', 'echo guard\n');
+    write(root, 'apps/cms/.codex/hooks/guard.sh', 'echo old\n');
+    sync(root);
+    assert.deepEqual(check(root), []);
+  });
 });

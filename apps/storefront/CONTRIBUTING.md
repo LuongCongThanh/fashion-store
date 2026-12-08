@@ -4,7 +4,7 @@ Repo do một developer duy trì, hiện chưa nhận đóng góp từ bên ngo�
 
 ## Git flow
 
-Repo theo **một Git flow chung với Backend và CMS**: [docs/agents/git-flow.md](docs/agents/git-flow.md) (workspace ADR 0005). Branch, commit, AI attribution, PR template, merge, release, hook và branch protection đều ở đó. Hook, `commitlint.config.mjs`, `../../scripts/git-policy.mjs`, `../../scripts/check-pr-body.sh`, PR template, `pr-title.yml` và `pr-body.yml` chỉ có một bản, ở root của monorepo (workspace#19).
+Repo theo **một Git flow chung với Backend và CMS**: [docs/agents/git-flow.md](docs/agents/git-flow.md) (workspace ADR 0005). Branch, commit, AI attribution, PR template, merge, release, hook và branch protection đều ở đó. Hook, `commitlint.config.mjs`, `../../scripts/git-policy.mjs`, `../../scripts/check-pr-body.sh`, PR template và `pr.yml` chỉ có một bản, ở root của monorepo (workspace#19).
 
 Riêng Storefront:
 
@@ -13,7 +13,7 @@ Riêng Storefront:
 
 ## CI
 
-`.github/workflows/ci.yml` chạy trên mọi PR và khi push vào `main`/`dev`, gồm các job: Commit message policy, Documentation, Lint & format, OpenAPI contract, Typecheck, Unit tests, Tooling tests (Windows), Unit coverage, Production build, Production browser (Chromium). Build dùng URL placeholder công khai khai báo trong workflow; không cần credential production. Job OpenAPI contract cần truy cập nguồn contract đã pin. `pr-title.yml` kiểm tiêu đề PR; `pr-body.yml` kiểm các mục của template và AI attribution.
+CI là `ci.yml` và `pr.yml` ở `.github/workflows/` của root monorepo. `ci.yml` chỉ chạy job của Storefront khi code của nó bị ảnh hưởng: lint, typecheck, unit và tooling test, coverage, build (job `Affected`), `docs:check` và format (`Docs and format`). Build production rồi browser test (`Storefront production browser (Chromium)`) chỉ chạy hằng đêm hoặc trên PR có label `ci:full`. Build dùng URL placeholder công khai khai báo trong workflow; không cần credential production. `pr.yml` kiểm tiêu đề, commit và body PR. Danh sách job: [quality gates](../../docs/canonical/testing/quality-gates.md#job-ci).
 
 ## Quy trình làm việc
 

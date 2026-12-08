@@ -92,16 +92,17 @@ describe('repositories', () => {
 });
 
 describe('Windows', () => {
-  test('core.symlinks=false names the Backend hook that fails and the fix', () => {
+  test('core.symlinks=false names what breaks and the fix', () => {
     const r = checkSymlinks('apps/backend', 'false\n');
     assert.equal(r.level, 'FAIL');
-    assert.match(r.message, /false: hook pre-commit `agents:check` của Backend sẽ fail/);
+    assert.match(r.message, /false: link skill trong repo sẽ thành file thường/);
     assert.match(r.fix, /git -C apps\/backend config core.symlinks true/);
     assert.equal(checkSymlinks('cms', null).level, 'FAIL');
     assert.equal(checkSymlinks('cms', 'true\n').level, 'OK');
   });
   test('Developer Mode from reg query output', () => {
-    const on = '\r\nHKEY_LOCAL_MACHINE\\...\\AppModelUnlock\r\n    AllowDevelopmentWithoutDevLicense    REG_DWORD    0x1\r\n';
+    const on =
+      '\r\nHKEY_LOCAL_MACHINE\\...\\AppModelUnlock\r\n    AllowDevelopmentWithoutDevLicense    REG_DWORD    0x1\r\n';
     const off = on.replace('0x1', '0x0');
     assert.equal(checkDeveloperMode(on).level, 'OK');
     assert.equal(checkDeveloperMode(off).level, 'FAIL');
