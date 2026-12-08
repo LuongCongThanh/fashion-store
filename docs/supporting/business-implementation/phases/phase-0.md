@@ -113,6 +113,8 @@ What counts as a foundation, and the two exceptions to "foundation first" (be-de
 | P0-MONO-TICKETS     | Foundation | Workspace  | Every tool reads workspace Tickets by their `apps`, with one status set (ADR 0009 step 4)                                                                                                                 | [workspace#22][ws-22]     |            | —        |
 | P0-MONO-TICKET-MOVE | Foundation | Workspace  | Open app Tickets moved to the root with new numbers (ADR 0009 step 4)                                                                                                                                     | [workspace#24][ws-24]     |            | —        |
 | P0-MONO-FLOWS       | Foundation | Workspace  | Agent flows, AGENTS.md, GLOSSARY and ADR notes rewritten for one repo; `shared/` removed (ADR 0009 step 4)                                                                                                | [workspace#23][ws-23]     |            | —        |
+| P0-CI-GUARD         | Foundation | Workspace  | Framework updates get their own Dependabot PR and the browser suites; hotfix and branch-protection rules written after #92                                                                                | [workspace#113][ws-113]   |            | —        |
+| P0-CI-CLASSIFY      | Foundation | Workspace  | One classifier for changed files, shared by the hooks, the PR checks and CI                                                                                                                               | [workspace#114][ws-114]   |            | —        |
 | P0-DOC-BE           | Foundation | Backend    | ADRs in the shared format with implementation status; canonical docs that contradict the code fixed or marked not implemented                                                                             | [be-demo#85][be-85]       |            | —        |
 | P0-CLK-BE           | Foundation | Backend    | `Clock` port for time-based rules (ADR 0016)                                                                                                                                                              | [workspace#54][be-86]     |            | —        |
 | P0-CHK-BE-87        | Checkout   | Backend    | Checkout locks the cart and sets `CHECKED_OUT` after the order (ADR 0009; found by be-demo#85)                                                                                                            | [workspace#55][be-87]     |            | F09      |
@@ -273,6 +275,8 @@ Phase 0 closes when the [Phase 0 decisions map](../../plan/initiatives/phase-0-d
 [ws-22]: ../../plan/tasks/done/22-root-tickets.md
 [ws-23]: ../../plan/tasks/todo/23-one-repo-flows.md
 [ws-24]: ../../plan/tasks/done/24-move-app-tickets.md
+[ws-113]: ../../plan/tasks/todo/113-ci-guard-after-92.md
+[ws-114]: ../../plan/tasks/todo/114-one-change-classifier.md
 [be-85]: ../../../../apps/backend/docs/supporting/plan/tasks/done/85-docs-normalization/spec.md
 [be-86]: ../../plan/tasks/todo/54-clock-port.md
 [be-87]: ../../plan/tasks/todo/55-checkout-locks-and-closes-cart.md

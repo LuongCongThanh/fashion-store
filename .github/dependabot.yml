@@ -15,7 +15,13 @@ updates:
       prefix-development: chore
       include: scope
     labels: [dependencies]
+    # A package goes to the first group that matches it. Framework bumps get their own PR, so a red Next or React
+    # update does not hold back the other updates (#92). scripts/ci-changes.mjs runs every CI job, browser suites
+    # included, on the `framework-*` branch; keep the group name in step with isFrameworkUpdate there.
     groups:
+      framework:
+        patterns: [next, '@next/*', eslint-config-next, react, react-dom, '@types/react', '@types/react-dom']
+        update-types: [minor, patch]
       npm-minor-patch:
         patterns: ['*']
         update-types: [minor, patch]

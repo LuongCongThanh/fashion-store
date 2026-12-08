@@ -14,6 +14,8 @@
 //   workflow deploys it, and `nest build` in the affected job already compiles every Backend change.
 // - A change to the CI itself (.github/workflows, .github/actions, this script, nx-base.sh) or to the pinned Node
 //   version (.nvmrc) runs everything, so it proves itself.
+// - A Dependabot PR of the `framework` group (HEAD_REF, isFrameworkUpdate) runs everything: a Next or React bump
+//   breaks pages, which only the browser suites see.
 // - A very large change (a mass rename, a lockfile refresh across many files) also runs everything: the file
 //   list travels on a command line, which has a length limit.
 import { execFileSync } from 'node:child_process';
@@ -54,13 +56,24 @@ export function isDependency(file) {
 }
 
 /**
+ * A Dependabot PR of the `framework` group in .github/dependabot.yml (Next, React and their lint config). Such a
+ * bump can break rendering that only the browser suites see (#92 broke the Storefront lint), so it runs every job
+ * without waiting for `ci:full`.
+ * Dependabot names a group's branch `dependabot/<ecosystem>/[<target branch>/]<group>-<hash>`.
+ */
+export function isFrameworkUpdate(headRef) {
+  return /^dependabot\/npm_and_yarn\/(?:[^/]+\/)*framework-[0-9a-f]+$/.test(headRef ?? '');
+}
+
+/**
  * @param {object} input
  * @param {string[]} input.files                 every file the change touches
  * @param {boolean} input.full                   run every job
+ * @param {string} [input.headRef]               the PR's branch, if any
  * @param {(files: string[]) => string[]} input.affected   the Nx projects these code files reach
  */
-export function plan({ files, full, affected }) {
-  const all = full || files.some(isCi) || files.join(',').length > MAX_FILES_LENGTH;
+export function plan({ files, full, headRef, affected }) {
+  const all = full || isFrameworkUpdate(headRef) || files.some(isCi) || files.join(',').length > MAX_FILES_LENGTH;
   const code = files.filter((file) => !isDocs(file));
   const projects = all ? APPS : code.length ? affected(code) : [];
   const out = {
@@ -104,7 +117,12 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   // No rename detection: a file moved from one app to another touches both. Paths unquoted, so a Vietnamese
   // file name stays as it is.
   const files = git('-c', 'core.quotePath=false', 'diff', '--name-only', '--no-renames', `${base}...HEAD`);
-  const result = plan({ files, full: process.env.FULL === 'true', affected: nxAffected });
+  const result = plan({
+    files,
+    full: process.env.FULL === 'true',
+    headRef: process.env.HEAD_REF,
+    affected: nxAffected,
+  });
   for (const [key, value] of Object.entries(result)) console.log(`${key}=${value}`);
   console.error(
     `${files.length} file(s) changed; jobs: ${
