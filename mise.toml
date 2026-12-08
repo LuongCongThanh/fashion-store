@@ -1,5 +1,5 @@
 # Tool versions for the whole workspace. Run `mise install` once per machine.
-# Inside each repository, mise reads its .nvmrc, so the CMS still gets Node 22.
+# Node is pinned once in the workspace-root .nvmrc and used by every app.
 
 [tools]
 node = "24"

@@ -35,7 +35,7 @@ Nghiệm thu đăng nhập, session và Quyền trên Backend thật sau khi Tic
 - [ ] Admin mời Quản lý shop, người được mời đặt mật khẩu từ thư ở Mailpit và đăng nhập được; đổi email, vô hiệu hoá, bật lại chạy đúng trên API thật.
 - [ ] Tài khoản Khách hàng đăng nhập CMS nhận lỗi chung như sai mật khẩu (Backend từ chối nhờ `X-Client-Surface`).
 - [ ] Quên mật khẩu → link đặt lại → đăng nhập bằng mật khẩu mới; mọi phiên cũ bị đăng xuất.
-- [ ] Report ghi Contract Version, lệnh và kết quả.
+- [ ] Report ghi Backend revision, lệnh và kết quả.
 
 ### Comments
 

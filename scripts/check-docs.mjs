@@ -17,7 +17,16 @@ const ROOT_FILES = ['README.md', 'GLOSSARY.md', 'AGENTS.md'];
 // Apps whose Markdown this script checks. The others run their own `docs:check`, which also checks more than links.
 const CHECKED_APPS = ['backend'];
 // Folders the walk never enters: installs, build and test output, and installed skills (checked by scripts/skills.mjs).
-const SKIPPED_DIRS = new Set(['node_modules', 'dist', 'coverage', '.next', '.nx', '.run', 'playwright-report', 'test-results']);
+const SKIPPED_DIRS = new Set([
+  'node_modules',
+  'dist',
+  'coverage',
+  '.next',
+  '.nx',
+  '.run',
+  'playwright-report',
+  'test-results',
+]);
 const SKILL_DIRS = ['.agents/skills', '.claude/skills', '.github/skills'];
 
 // Replaces code fences and inline code with spaces, keeping line numbers.
@@ -29,7 +38,13 @@ export function stripCode(text, { inline = true } = {}) {
     .map((line) => {
       const open = line.match(/^\s{0,3}(`{3,}|~{3,})/);
       if (fence) {
-        if (open && open[1][0] === fence[0] && open[1].length >= fence.length && !line.trim().slice(open[1].length).trim()) fence = null;
+        if (
+          open &&
+          open[1][0] === fence[0] &&
+          open[1].length >= fence.length &&
+          !line.trim().slice(open[1].length).trim()
+        )
+          fence = null;
         return '';
       }
       if (open) {
@@ -83,7 +98,8 @@ export function links(text) {
         result.push({ target: def[1], line: i + 1 });
         return;
       }
-      for (const m of line.matchAll(/\]\(\s*<?([^)\s>]+)>?(?:\s+["'][^"']*["'])?\s*\)/g)) result.push({ target: m[1], line: i + 1 });
+      for (const m of line.matchAll(/\]\(\s*<?([^)\s>]+)>?(?:\s+["'][^"']*["'])?\s*\)/g))
+        result.push({ target: m[1], line: i + 1 });
     });
   return result;
 }
@@ -98,7 +114,10 @@ const decode = (s) => {
 };
 
 // Checks one file's links. `read` and `exists` let tests use an in-memory tree.
-export function checkFile(file, { root, read = (f) => readFileSync(f, 'utf8'), exists = existsSync, isDir = defaultIsDir }) {
+export function checkFile(
+  file,
+  { root, read = (f) => readFileSync(f, 'utf8'), exists = existsSync, isDir = defaultIsDir },
+) {
   const text = read(file);
   const problems = [];
   const anchorCache = new Map();
@@ -118,7 +137,13 @@ export function checkFile(file, { root, read = (f) => readFileSync(f, 'utf8'), e
       problems.push({ file, line, target, reason: 'không có file' });
       continue;
     }
-    if (anchor && dest.endsWith('.md') && !isDir(dest) && !anchorsOf(dest).has(anchor.toLowerCase()) && !anchorsOf(dest).has(anchor)) {
+    if (
+      anchor &&
+      dest.endsWith('.md') &&
+      !isDir(dest) &&
+      !anchorsOf(dest).has(anchor.toLowerCase()) &&
+      !anchorsOf(dest).has(anchor)
+    ) {
       problems.push({ file, line, target, reason: `không có anchor #${anchor}` });
     }
   }
@@ -141,7 +166,8 @@ export function markdownFiles(root) {
       } else if (entry.name.endsWith('.md')) files.push(path);
     }
   };
-  for (const dir of ['docs', ...CHECKED_APPS.map((app) => `apps/${app}`)]) if (existsSync(join(root, dir))) walk(join(root, dir));
+  for (const dir of ['docs', ...CHECKED_APPS.map((app) => `apps/${app}`)])
+    if (existsSync(join(root, dir))) walk(join(root, dir));
   return files;
 }
 
@@ -152,7 +178,8 @@ export function checkDocs(root) {
 function main() {
   const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
   const problems = checkDocs(root);
-  for (const p of problems) console.error(`${relative(root, p.file).replaceAll('\\', '/')}:${p.line}: ${p.target} (${p.reason})`);
+  for (const p of problems)
+    console.error(`${relative(root, p.file).replaceAll('\\', '/')}:${p.line}: ${p.target} (${p.reason})`);
   if (problems.length) {
     console.error(`${problems.length} link gãy.`);
     process.exit(1);

@@ -27,7 +27,7 @@ Ticket 45–48 đã nối Home, Category, listing/search và PDP với public ca
 
 ### Solution
 
-Chạy Storefront ở build production với Backend thật (`openapi-v0.7.0` trở lên), dữ liệu tạo qua API Admin, rồi ghi bằng chứng từng mục Storefront của catalog workflow vào `report.md`. Không thêm tính năng; lỗi tìm thấy được ghi thành Ticket sửa ở repo sở hữu.
+Chạy Storefront ở build production với Backend thật và dữ liệu tạo qua API Admin, rồi ghi bằng chứng từng mục Storefront của catalog workflow vào `report.md`. Không thêm tính năng; lỗi tìm thấy được ghi thành Ticket sửa ở ứng dụng sở hữu.
 
 ### Acceptance criteria
 
@@ -38,7 +38,7 @@ Chạy Storefront ở build production với Backend thật (`openapi-v0.7.0` tr
 - [ ] Locale vi/en: tên Category dùng bản dịch Anh, thiếu thì fallback Việt (BR-CAT-10).
 - [ ] Ghi thời gian một thay đổi từ CMS (đổi giá, ẩn Category, `archived`) hiện ra trên từng route; nếu vượt kỳ vọng thì mở Ticket về cache.
 - [ ] Add to Cart vẫn tắt (thuộc [95](95-server-cart.md)).
-- [ ] `report.md` có lệnh, môi trường, Contract Version và kết quả từng mục; mục chưa kiểm được ghi rõ, không ghi pass.
+- [ ] `report.md` có lệnh, môi trường, Backend revision và kết quả từng mục; mục chưa kiểm được ghi rõ, không ghi pass.
 
 ### Kiểm tra
 

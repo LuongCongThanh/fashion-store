@@ -12,7 +12,8 @@
 //   the slowest jobs, and the nightly run catches what they would have caught on the PR.
 // - The Backend Docker image is built only when an input of the image itself changes (DOCKER_FILES): no
 //   workflow deploys it, and `nest build` in the affected job already compiles every Backend change.
-// - A change to the CI itself (.github/workflows, this script, nx-base.sh) runs everything, so it proves itself.
+// - A change to the CI itself (.github/workflows, .github/actions, this script, nx-base.sh) or to the pinned Node
+//   version (.nvmrc) runs everything, so it proves itself.
 // - A very large change (a mass rename, a lockfile refresh across many files) also runs everything: the file
 //   list travels on a command line, which has a length limit.
 import { execFileSync } from 'node:child_process';
@@ -23,8 +24,14 @@ import { fileURLToPath } from 'node:url';
 export const APPS = ['backend', 'cms', 'storefront', 'e2e'];
 
 const SKILLS = /(^|\/)(\.agents|\.claude|\.github)\/skills\//;
-const CI_FILES = ['scripts/ci-changes.mjs', 'scripts/nx-base.sh'];
-const DOCKER_FILES = ['apps/backend/Dockerfile', 'apps/backend/package.json', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml'];
+const CI_FILES = ['scripts/ci-changes.mjs', 'scripts/nx-base.sh', '.nvmrc'];
+const DOCKER_FILES = [
+  'apps/backend/Dockerfile',
+  'apps/backend/package.json',
+  'package.json',
+  'pnpm-lock.yaml',
+  'pnpm-workspace.yaml',
+];
 // Above this many characters of file names, run everything instead of passing the list to Nx.
 export const MAX_FILES_LENGTH = 20000;
 
@@ -34,7 +41,7 @@ export function isDocs(file) {
 }
 
 export function isCi(file) {
-  return file.startsWith('.github/workflows/') || CI_FILES.includes(file);
+  return file.startsWith('.github/workflows/') || file.startsWith('.github/actions/') || CI_FILES.includes(file);
 }
 
 /** What the Backend Dockerfile copies before it installs and builds, and the Prisma schema it generates from. */
@@ -77,10 +84,14 @@ function nxAffected(files) {
   // Nx itself, not `pnpm exec`: pnpm may print a `Scope:` line on stdout before the JSON.
   const require = createRequire(import.meta.url);
   const nx = join(dirname(require.resolve('nx/package.json')), require('nx/package.json').bin.nx);
-  const json = execFileSync(process.execPath, [nx, 'show', 'projects', '--affected', `--files=${files.join(',')}`, '--json'], {
-    encoding: 'utf8',
-    env: { ...process.env, NX_DAEMON: 'false' },
-  });
+  const json = execFileSync(
+    process.execPath,
+    [nx, 'show', 'projects', '--affected', `--files=${files.join(',')}`, '--json'],
+    {
+      encoding: 'utf8',
+      env: { ...process.env, NX_DAEMON: 'false' },
+    },
+  );
   return JSON.parse(json.trim().split('\n').at(-1));
 }
 
@@ -95,5 +106,12 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const files = git('-c', 'core.quotePath=false', 'diff', '--name-only', '--no-renames', `${base}...HEAD`);
   const result = plan({ files, full: process.env.FULL === 'true', affected: nxAffected });
   for (const [key, value] of Object.entries(result)) console.log(`${key}=${value}`);
-  console.error(`${files.length} file(s) changed; jobs: ${Object.entries(result).filter(([, v]) => v === true).map(([k]) => k).join(', ') || 'none'}`);
+  console.error(
+    `${files.length} file(s) changed; jobs: ${
+      Object.entries(result)
+        .filter(([, v]) => v === true)
+        .map(([k]) => k)
+        .join(', ') || 'none'
+    }`,
+  );
 }

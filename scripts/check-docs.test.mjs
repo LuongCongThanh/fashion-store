@@ -63,7 +63,10 @@ describe('checkDocs on a fake workspace', () => {
 
   before(() => {
     root = mkdtempSync(join(tmpdir(), 'check-docs-'));
-    write('README.md', '# Workspace\n\n## Hằng ngày\n\n[plan](docs/plan.md#thứ-tự-thực-hiện)\n[self](#hằng-ngày)\n[web](https://example.com/x)\n');
+    write(
+      'README.md',
+      '# Workspace\n\n## Hằng ngày\n\n[plan](docs/plan.md#thứ-tự-thực-hiện)\n[self](#hằng-ngày)\n[web](https://example.com/x)\n',
+    );
     write('GLOSSARY.md', '# Glossary\n\n[Backend docs](apps/backend/docs/README.md)\n');
     write('docs/plan.md', '# Plan\n\n## Thứ tự thực hiện\n\n[folder](adr/)\n[encoded](adr/0001%20x.md)\n');
     write('docs/adr/0001 x.md', '# ADR\n');
@@ -84,7 +87,10 @@ describe('checkDocs on a fake workspace', () => {
     try {
       const files = markdownFiles(root).map((f) => f.slice(root.length + 1).replaceAll('\\', '/'));
       assert.ok(files.includes('apps/backend/README.md'));
-      assert.deepEqual(files.filter((f) => f.startsWith('apps/') && f !== 'apps/backend/README.md'), []);
+      assert.deepEqual(
+        files.filter((f) => f.startsWith('apps/') && f !== 'apps/backend/README.md'),
+        [],
+      );
     } finally {
       rmSync(join(root, 'apps'), { recursive: true });
     }

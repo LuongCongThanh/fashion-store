@@ -5,7 +5,7 @@ description: Use only when the user explicitly asks to ship, publish, or open a 
 
 # Ship
 
-Run the shared [ship flow](../../../docs/agents/flows/ship.md) (`docs/agents/flows/ship.md`) exactly as written: same steps, same order, same authorization rule, same stop points for every agent.
+Run the shared [ship flow](../../../../../docs/agents/flows/ship.md) exactly as written: same steps, same order, same authorization rule, same stop points for every agent.
 
 This entry skill only adapts invocation to the active agent:
 

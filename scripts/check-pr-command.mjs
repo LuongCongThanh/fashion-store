@@ -120,7 +120,8 @@ export function checkPrCommand(command, cwd, readFile = (path) => readFileSync(p
       }
       continue;
     }
-    if (bodyFile === '-') return ['Pass the PR body as a file (--body-file <file>), not on stdin, so it can be checked.'];
+    if (bodyFile === '-')
+      return ['Pass the PR body as a file (--body-file <file>), not on stdin, so it can be checked.'];
     const path = isAbsolute(bodyFile) || /^[A-Za-z]:[\\/]/.test(bodyFile) ? bodyFile : resolve(dir, bodyFile);
     let body;
     try {

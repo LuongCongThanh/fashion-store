@@ -8,7 +8,7 @@ Repo này theo **một Git flow chung** cho Backend, CMS và Storefront: [docs/a
 
 - Lệnh của hook:
   - `pre-commit` (ở root monorepo) chạy `pnpm exec lint-staged` (ESLint `--fix` và Prettier cho file `*.{ts,vue}` đã stage; xem [`lint-staged.config.ts`](lint-staged.config.ts)).
-  - `pre-push` chặn push thẳng vào `main`, `dev`, `master`, kiểm tên branch, rồi chạy `pnpm run typecheck`. Bỏ qua typecheck khi thay đổi so với `origin/dev` chỉ gồm file nhóm `docs` hoặc `ci`. Hook không chạy test; test chạy trên CI.
+  - `pre-push` chặn push thẳng vào `main`, `dev`, `master`, kiểm tên branch, rồi chạy `node scripts/pre-push-typecheck.mjs` từ root, gồm cả project phụ thuộc. Bỏ qua typecheck khi thay đổi so với `origin/dev` chỉ gồm file nhóm `docs` hoặc `ci`. Hook không chạy test; test chạy trên CI.
 - Check bắt buộc trên `main` và `dev`: `CI OK` (gom mọi job của [`ci.yml`](../../.github/workflows/ci.yml)), `PR title and commits` và `PR body` (của [`pr.yml`](../../.github/workflows/pr.yml)); xem [quality gates](../../docs/canonical/testing/quality-gates.md#job-ci).
 
 ## GitHub

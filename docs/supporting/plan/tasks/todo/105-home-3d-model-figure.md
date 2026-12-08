@@ -2,7 +2,8 @@
 status: todo
 pr:
 apps: [storefront]
-blocked-by: []
+blocked-by:
+  - 106-pdp-3d-designer-fabric
 kind: ui
 approved:
   files: []
@@ -15,15 +16,13 @@ allow-test-changes: false
 
 Trước đây: storefront#71.
 
-Cross-repo blocked by: storefront#69, storefront#73, storefront#74
-
 ## Yêu cầu
 
-Branch: `feature/71-home-3d-model-figure`
+Branch: `feature/105-home-3d-model-figure`
 
 Part of: [Kế hoạch trang chủ 3D atelier](../../../../../apps/storefront/docs/supporting/plan/initiatives/atelier-home-3d/map.md), giai đoạn 2.
 
-Chờ ngoài ticket: (1) có model Người mẫu 3D nam mặc Bộ vest đúng mẫu, có quyền sử dụng (chốt 2026-12-05 ưu tiên thuê người dựng theo mẫu thật, người dùng tập trung phát triển web; người dựng và ngân sách chưa chốt); (2) prototype Trình xem 3D trang chi tiết đã đạt ([ticket 73](../../../../../apps/storefront/docs/supporting/plan/tasks/done/73-pdp-3d-viewer-prototype/spec.md)). Prototype bằng model mẫu chỉ kiểm chứng kỹ thuật; cần kiểm chứng lại với model Bộ vest đúng sản phẩm. Ticket này còn là chỗ giữ chỗ: viết lại Solution và Acceptance criteria trước khi chuyển `ready-for-agent`.
+Chờ ngoài ticket: có model Người mẫu 3D nam mặc Bộ vest đúng mẫu và có quyền sử dụng (chốt 2026-12-05 ưu tiên thuê người dựng theo mẫu thật; người dựng và ngân sách chưa chốt). Prototype bằng model mẫu chỉ kiểm chứng kỹ thuật; cần kiểm chứng lại với model Bộ vest đúng sản phẩm. Ticket này còn là chỗ giữ chỗ: viết lại Solution và Acceptance criteria trước khi chuyển `ready-for-agent`.
 
 ### Problem Statement
 

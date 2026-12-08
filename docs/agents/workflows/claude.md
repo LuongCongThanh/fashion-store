@@ -1,10 +1,10 @@
-# Claude Code Workflow
+# Quy trình Claude Code
 
 This is the Claude-specific entrypoint. Follow [`../execution-workflow.md`](../execution-workflow.md) for shared repository behavior.
 
 ## Load the right context
 
-1. Follow root `CLAUDE.md` and `AGENTS.md`.
+1. Follow root `AGENTS.md` and the affected app's `AGENTS.md` / `CLAUDE.md`.
 2. Read the applicable files in `.claude/rules/` and their full source documents under `docs/canonical/conventions/`.
 3. Read the relevant task, acceptance criteria, business rules, architecture docs, and ADRs before changing behavior.
 
@@ -17,11 +17,11 @@ This is the Claude-specific entrypoint. Follow [`../execution-workflow.md`](../e
 
 ## Use Claude controls accurately
 
-- `.claude/skills/` mirrors every project skill from `.agents/skills/`, including `feature` and `ship`; `.claude/rules/` applies file-scoped conventions.
+- Root `.claude/skills/` mirrors workspace skills from root `.agents/skills/`; app-specific skills and rules remain under the owning app when configured.
 - `.claude/skill-guide/` is an inventory of this user's global Claude skills and MCP setup, not a guarantee that another machine or harness has those tools installed.
 - `.claude/settings.json` registers hooks for specific tool events. Follow a blocking hook and report the blocker; do not bypass it to force completion.
 - Hooks are not proof that unrelated checks passed and do not protect every file or every command path. Inspect the final diff yourself.
-- Use the repository's npm scripts from `package.json`; report only checks that actually ran.
+- Use the root pnpm workspace/Nx targets and the affected app's scripts; report only checks that actually ran.
 
 ## Finish
 

@@ -1,4 +1,6 @@
-# Tracker: task Markdown cục bộ
+# Ghi chú tracker Storefront cũ
+
+Ticket đang hoạt động hiện nằm ở workspace root và theo [`docs/agents/ticket-flow.md`](../../../../docs/agents/ticket-flow.md). Tài liệu này chỉ giữ ngữ cảnh cho Ticket/Wayfinder cũ của Storefront; không dùng đường dẫn hoặc vòng đời app-local bên dưới cho Ticket hiện hành.
 
 Owner: maintainer. File này là nguồn chuẩn cho schema và vòng đời task. GitHub chỉ dùng cho PR và review, không dùng Issues. `spec.md` giữ trạng thái; [chỉ mục plan](../supporting/plan/README.md) chỉ điều hướng.
 

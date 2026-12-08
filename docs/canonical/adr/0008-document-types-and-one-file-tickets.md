@@ -1,7 +1,7 @@
 ---
 status: accepted
 date: 2026-12-07
-implementation: not-started
+implementation: partial
 supersedes: [0004]
 superseded-by: [0009]
 ---
@@ -23,14 +23,14 @@ Người dùng thấy rối vì phải lội qua lịch sử mới tới đượ
 
 1. **Sáu loại tài liệu.** Mọi file Markdown trong `docs/` thuộc đúng một loại:
 
-   | Loại | Ở đâu | Tạo file mới khi |
-   |---|---|---|
-   | Luật | `canonical/architecture/`, `canonical/conventions/`, `canonical/business/`, `canonical/testing/` | Có một chủ đề luật mới. Luật mới của chủ đề đã có thì viết vào file của chủ đề đó. |
-   | ADR | `canonical/adr/` | Có một quyết định khó đảo ngược. |
-   | Hướng dẫn | `supporting/guides/` | Có một quy trình thao tác tay mới. |
-   | Ticket | `supporting/plan/tasks/<trạng thái>/` | Có một đơn vị việc mới. |
-   | Nghiên cứu | `supporting/research/` | Có một câu hỏi nghiên cứu mới. Mở đầu bằng ngày và dòng "chỉ tham khảo". |
-   | Báo cáo | `supporting/reports/` | Có một retro, review hay audit có ngày. Không sửa sau khi viết. |
+   | Loại       | Ở đâu                                                                                            | Tạo file mới khi                                                                   |
+   | ---------- | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
+   | Luật       | `canonical/architecture/`, `canonical/conventions/`, `canonical/business/`, `canonical/testing/` | Có một chủ đề luật mới. Luật mới của chủ đề đã có thì viết vào file của chủ đề đó. |
+   | ADR        | `canonical/adr/`                                                                                 | Có một quyết định khó đảo ngược.                                                   |
+   | Hướng dẫn  | `supporting/guides/`                                                                             | Có một quy trình thao tác tay mới.                                                 |
+   | Ticket     | `supporting/plan/tasks/<trạng thái>/`                                                            | Có một đơn vị việc mới.                                                            |
+   | Nghiên cứu | `supporting/research/`                                                                           | Có một câu hỏi nghiên cứu mới. Mở đầu bằng ngày và dòng "chỉ tham khảo".           |
+   | Báo cáo    | `supporting/reports/`                                                                            | Có một retro, review hay audit có ngày. Không sửa sau khi viết.                    |
 
    Ngoài sáu loại chỉ có các file `README.md` chỉ mục, `docs/agents/`, và map Initiative trong `supporting/plan/initiatives/`.
 
@@ -51,6 +51,7 @@ Người dùng thấy rối vì phải lội qua lịch sử mới tới đượ
 ## Hệ quả
 
 - Thay phần "cùng một bộ file Ticket" và "`spec.md` là nguồn trạng thái" của ADR 0004; ADR 0007 giữ nguyên.
+- [ADR 0009](0009-monorepo-pnpm-nx.md) supersedes this ADR's per-repository Ticket placement and synchronization steps. The one-file format and document categories remain; the workspace migration is still partial while Ticket #13 and older app-owned records remain.
 - `shared/agents/docs-structure.md`, `shared/agents/ticket-flow.md` và định nghĩa Ticket trong `GLOSSARY.md` phải viết lại theo quyết định này.
 - `scripts/audit.mjs` đọc được Ticket một file. Trong lúc chuyển, nó đọc cả hai kiểu; bỏ kiểu thư mục khi repo cuối đã chuyển.
 - Pipeline `agent-run` của Storefront (script, agent planner, implementer, reviewer, guard, test) đang ghi `plan.md`, `report.md`, `metric.md` riêng. Pipeline phải đổi sang ghi vào các mục của file Ticket trước khi Ticket của Storefront được chuyển.

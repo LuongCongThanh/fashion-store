@@ -67,7 +67,8 @@ export function check(root) {
   const lockPath = join(root, 'skills-lock.json');
   const locked = existsSync(lockPath) ? Object.keys(JSON.parse(readFileSync(lockPath, 'utf8')).skills ?? {}) : [];
   for (const name of names) if (!locked.includes(name)) errors.push(`skills-lock.json does not list ${name}`);
-  for (const name of locked) if (!names.includes(name)) errors.push(`skills-lock.json lists ${name}, which is not in ${SOURCE}`);
+  for (const name of locked)
+    if (!names.includes(name)) errors.push(`skills-lock.json lists ${name}, which is not in ${SOURCE}`);
 
   for (const app of skillNames(join(root, APPS))) {
     for (const dir of AGENT_DIRS) {
@@ -115,13 +116,21 @@ export function checkApps(root) {
     const at = `${APPS}/${app}`;
     for (const { name, source, mirror } of appSkillPairs(root, app)) {
       if (!sameTree(source, mirror))
-        errors.push(`${at}/${APP_MIRROR}/${name} differs from ${at}/${APP_SOURCE}/${name}; run node scripts/skills.mjs sync`);
+        errors.push(
+          `${at}/${APP_MIRROR}/${name} differs from ${at}/${APP_SOURCE}/${name}; run node scripts/skills.mjs sync`,
+        );
     }
     const hooks = hookFiles(join(root, APPS, app, HOOK_SOURCE));
     for (const name of hookFiles(join(root, APPS, app, HOOK_MIRROR))) {
       if (!hooks.includes(name)) errors.push(`${at}/${HOOK_MIRROR}/${name} has no source in ${at}/${HOOK_SOURCE}`);
-      else if (!readFileSync(join(root, APPS, app, HOOK_SOURCE, name)).equals(readFileSync(join(root, APPS, app, HOOK_MIRROR, name))))
-        errors.push(`${at}/${HOOK_MIRROR}/${name} differs from ${at}/${HOOK_SOURCE}/${name}; run node scripts/skills.mjs sync`);
+      else if (
+        !readFileSync(join(root, APPS, app, HOOK_SOURCE, name)).equals(
+          readFileSync(join(root, APPS, app, HOOK_MIRROR, name)),
+        )
+      )
+        errors.push(
+          `${at}/${HOOK_MIRROR}/${name} differs from ${at}/${HOOK_SOURCE}/${name}; run node scripts/skills.mjs sync`,
+        );
     }
   }
   return errors;
@@ -136,7 +145,8 @@ function syncApps(root) {
     }
     const hooks = hookFiles(join(root, APPS, app, HOOK_SOURCE));
     for (const name of hookFiles(join(root, APPS, app, HOOK_MIRROR))) {
-      if (hooks.includes(name)) copyFileSync(join(root, APPS, app, HOOK_SOURCE, name), join(root, APPS, app, HOOK_MIRROR, name));
+      if (hooks.includes(name))
+        copyFileSync(join(root, APPS, app, HOOK_SOURCE, name), join(root, APPS, app, HOOK_MIRROR, name));
     }
   }
 }
@@ -144,8 +154,10 @@ function syncApps(root) {
 export function sync(root) {
   const names = skillNames(join(root, SOURCE));
   for (const mirror of MIRRORS) {
-    for (const name of skillNames(join(root, mirror))) rmSync(join(root, mirror, name), { recursive: true, force: true });
-    for (const name of names) cpSync(join(root, SOURCE, name), join(root, mirror, name), { recursive: true, dereference: true });
+    for (const name of skillNames(join(root, mirror)))
+      rmSync(join(root, mirror, name), { recursive: true, force: true });
+    for (const name of names)
+      cpSync(join(root, SOURCE, name), join(root, mirror, name), { recursive: true, dereference: true });
   }
   syncApps(root);
   return names;
@@ -155,12 +167,16 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const root = fileURLToPath(new URL('..', import.meta.url));
   const command = process.argv[2];
   if (command === 'sync') {
-    console.log(`Copied ${sync(root).length} skills from ${SOURCE} to ${MIRRORS.join(' and ')}, and every app's mirrored skills and Codex hooks.`);
+    console.log(
+      `Copied ${sync(root).length} skills from ${SOURCE} to ${MIRRORS.join(' and ')}, and every app's mirrored skills and Codex hooks.`,
+    );
   } else if (command === 'check') {
     const errors = check(root);
     for (const error of errors) console.error(error);
     if (errors.length > 0) process.exit(1);
-    console.log('Skills: one copy per agent at the root, no app holds a root skill, app mirrors and Codex hooks match.');
+    console.log(
+      'Skills: one copy per agent at the root, no app holds a root skill, app mirrors and Codex hooks match.',
+    );
   } else {
     console.error('Usage: node scripts/skills.mjs check|sync');
     process.exit(64);

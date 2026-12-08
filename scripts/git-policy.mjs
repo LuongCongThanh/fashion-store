@@ -163,7 +163,9 @@ export function validateTypeMatchesChanges(title, files) {
       (file) => !allowed.includes(changeGroupOf(file)) && !(allowed.includes('test') && isTestFile(file)),
     );
     if (outside.length > 0) {
-      errors.push(`A "${type}" PR may change only ${allowed.join(' and ')} files; pick another type for: ${outside.slice(0, 5).join(', ')}`);
+      errors.push(
+        `A "${type}" PR may change only ${allowed.join(' and ')} files; pick another type for: ${outside.slice(0, 5).join(', ')}`,
+      );
     }
   }
   return { valid: errors.length === 0, errors };

@@ -6,23 +6,20 @@ skills:
     domain-modeling,
     to-spec,
     to-tickets,
-    implement,
     tdd,
     codebase-design,
     diagnosing-bugs,
     systematic-debugging,
-    subagent-driven-development,
-    verification-before-completion,
   ]
 ---
 
-# Feature flow
+# Quy trình Feature
 
-The single definition of the `feature` workflow for every agent (Claude Code, Codex, GitHub Copilot). Agent entrypoints (`.agents/skills/feature/SKILL.md` and its mirrors) only point here; they must not add, drop, or reorder steps. See [ADR 0014](../../canonical/adr/0014-shared-agent-flow-native-adapters.md).
+The single definition of the `feature` workflow for every agent (Claude Code, Codex, GitHub Copilot). Agent entrypoints (`.agents/skills/feature/SKILL.md` and its mirrors) only point here; they must not add, drop, or reorder steps. See [ADR 0014](../../../apps/backend/docs/canonical/adr/0014-shared-agent-flow-native-adapters.md).
 
 Follow [`docs/agents/execution-workflow.md`](../execution-workflow.md) for scope, preserving existing work, verification, and the completion report. This flow ends at "implemented + verified"; publishing is the separate [ship flow](ship.md).
 
-Every skill named below is vendored in this app's `.agents/skills/` or, for skills every app uses, in the workspace root's `.agents/skills/`, each with its agent copies, so every agent reaches it by the same name (Copilot reads a Backend-only skill by its path; see [the Copilot workflow](../workflows/copilot.md)). Do not substitute a user-global skill for a step.
+Use skills from the workspace root `.agents/skills/` when present; app-specific skills remain under `apps/<app>/.agents/skills/`. Copilot reads common skills from root `.github/skills/` and app-specific instructions from its configured paths. Do not assume a user-global skill is available to every agent.
 
 Some vendored skills mention skills that are not vendored (for example `superpowers:*`, `using-git-worktrees`, `writing-plans`). Ignore those references and stay on this flow's step; never create, switch to, or remove a Git worktree unless the user asks (`AGENTS.md#git-worktree-policy`).
 
@@ -39,11 +36,11 @@ Some vendored skills mention skills that are not vendored (for example `superpow
 
 A one-line change to `JWT_EXPIRES_IN`, CORS, rate limits, pool sizes, or a feature flag is still Medium: it changes behavior or security.
 
-- **Quick** — requirements are fully clear, the change is local, and it does not touch public behavior, API contracts, schema/data, auth/security/permissions, or several modules. Skip to Step 4: minimal test if needed → change → `pnpm run lint` and the affected tests → report.
+- **Quick** — requirements are fully clear, the change is local, and it does not touch public behavior, API contracts, schema/data, auth/security/permissions, or several modules. Skip to Step 4: minimal test if needed → change → the affected app's lint and tests → report.
 - **Medium** — one behavior in one session: Steps 1 → 2 → 4 → 5.
 - **Large** — several behaviors or sessions: Steps 1 → 2 → 3 → 4 (per ticket) → 5.
 
-**Refactors with no new behavior** (a mechanical refactor, a repository-wide migration) do not need the full pipeline: take the Quick path when clear and local; otherwise run Step 1 only if the goal or scope is unclear, then Step 2 or 3 as the size warrants, and Step 4 with focused tests (`tdd` when regression risk warrants it).
+**Refactors with no new behavior** (a mechanical refactor, a repository-wide migration) do not need the full product pipeline: take the Quick path when clear and local; otherwise clarify scope, then use the smallest plan and focused checks warranted by the migration.
 
 When the size is unclear, take the branch with the stronger verification. When implementation was requested, move through the steps without asking for approval at each one; stop only for a consequential business/API/schema decision with several valid options, a planning-only request, or an unsafe blocker.
 
@@ -68,11 +65,11 @@ Exit when you know the current behavior, relevant code paths, conventions, const
 
 A ticket is one vertical slice (DB → service → API → tests), never a layer. One ticket = one session = one commit. Work tickets sequentially on the same branch; do not create a Git worktree unless the user asks (see `AGENTS.md#git-worktree-policy`).
 
-## Step 4 — Implement: `implement` + `tdd`
+## Step 4 — Implement
 
-- RED → GREEN → REFACTOR with focused tests; run typecheck and lint for the changed scope as you go. Consult `codebase-design` when the seam or interface itself is in question.
+- Follow the owning app's `AGENTS.md` and established implementation patterns. Use `tdd` for behavior changes; run typecheck and lint for the changed scope as you go.
 - Test observable behavior (`it('rejects creating a category when slug already exists')`), not implementation details.
-- Independent work → `subagent-driven-development`, split by responsibility or whole vertical slice, never by file type.
+- Consult `codebase-design` when a module boundary or interface is in question.
 - Unexpected tooling/test/implementation failure → `systematic-debugging`. Unclear business/domain root cause → `diagnosing-bugs`.
 - Comments explain why, in English; no abstractions or error handling beyond the task.
 - Large only — at the end of each ticket: focused verification plus a quick self-check against the spec, then commit when commits were requested. The full code review belongs to the ship flow.
@@ -80,9 +77,9 @@ A ticket is one vertical slice (DB → service → API → tests), never a layer
 ## Step 5 — Verify (gate for the whole feature)
 
 - Unit tests for business logic; integration/API tests when touching DB/HTTP; E2E only for multi-step business flows.
-- Run `pnpm run lint && pnpm run typecheck && pnpm run test`, plus `pnpm run build` or `pnpm run test:e2e` when the change requires them.
+- Run the relevant Nx targets from the workspace root, plus app-specific checks or the E2E target when the change requires them.
 - Inspect the final diff for scope, accidental changes or deletions, and missing tests.
-- Apply `verification-before-completion`: report only checks that actually ran, with their real results.
+- Report only checks that actually ran, with their real results.
 
 Report what changed, the checks run, and remaining gaps, then offer the ship flow. The ship flow re-verifies from scratch; it never reuses these results.
 

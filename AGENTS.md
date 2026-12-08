@@ -1,39 +1,59 @@
-# Workspace Fashion Store: hướng dẫn cho agent
+# Fashion Store workspace instructions
 
-Đây là monorepo của ba ứng dụng (ADR 0009). Chuyển đổi đang làm dở: workspace#17–18 thêm Nx, rồi bỏ tooling của polyrepo; tới lúc đó, phần dưới còn nói tới `shared/` và sync là của polyrepo cũ. Đọc [GLOSSARY.md](GLOSSARY.md) để biết các tên dùng ở đây, và [docs/canonical/adr/](docs/canonical/adr/) để biết vì sao workspace có hình dạng này.
+This repository is the pnpm/Nx monorepo for Backend, CMS, and Storefront (ADR 0009). Read [GLOSSARY.md](GLOSSARY.md), the relevant [canonical docs](docs/canonical/), and the instructions for every app you change. An app's `AGENTS.md` takes precedence within that app.
 
-## Bố cục
+## Applications
 
-| Ứng dụng | Thư mục | Stack | Package manager | Cổng local |
-|---|---|---|---|---|
-| Backend | `apps/backend/` | NestJS, Prisma, PostgreSQL, Redis | pnpm | 8080 |
-| CMS | `apps/cms/` | Vue, Vite, Nuxt UI | pnpm | 3001 |
-| Storefront | `apps/storefront/` | Next.js | pnpm | 3000 |
+| App        | Path               | Stack                             | Local port |
+| ---------- | ------------------ | --------------------------------- | ---------- |
+| Backend    | `apps/backend/`    | NestJS, Prisma, PostgreSQL, Redis | 8080       |
+| CMS        | `apps/cms/`        | Vue, Vite, Nuxt UI                | 3001       |
+| Storefront | `apps/storefront/` | Next.js                           | 3000       |
 
-- Code của ba ứng dụng nằm trong `apps/`, kèm lịch sử từ repo cũ (đã đóng băng, sẽ archive ở workspace#18). Bộ E2E full-stack ở `e2e/` (ADR 0003). Một pnpm workspace với một lockfile ở root cho cả ba ứng dụng và `e2e/` (workspace#16): chạy `pnpm install` ở root.
-- Từ kế hoạch tới một Ticket done (trạng thái theo từng repo, ai được làm gì, 12 bước): [shared/agents/ticket-flow.md](shared/agents/ticket-flow.md).
-- Mỗi repo ứng dụng có `AGENTS.md` / `CLAUDE.md` riêng. Git flow, luật commit và PR template giống nhau ở mọi repo (ADR 0005). **Khi làm việc trong thư mục của một ứng dụng, luật của ứng dụng đó thắng file này.**
-- Mọi PR của ứng dụng nhắm vào `dev` và merge bằng squash; phát hành đi `dev → main` bằng merge commit. Toàn bộ flow ở [shared/agents/git-flow.md](shared/agents/git-flow.md).
-- Backend từ chối commit message có tên công cụ AI hoặc dòng AI attribution. Viết "every agent" thay cho tên công cụ.
+Use the root pnpm workspace and lockfile. Nx is package-based and uses local cache; run affected targets from the root. The full-stack suite is in `e2e/`. PostgreSQL runs on the host; `mprocs` starts Redis, Mailpit, and the apps.
 
-## Chạy ở máy local
+## Boundaries
 
-- `mise install`: các công cụ đã pin (Node, pnpm, mprocs). Mỗi ứng dụng vẫn dùng `.nvmrc` riêng.
-- `mprocs`: khởi động Redis và Mailpit (`docker compose`) cùng cả ba ứng dụng.
-- PostgreSQL chạy trực tiếp trên máy, không chạy trong Docker. Không bật `apps/backend/docker-compose.yml` cùng lúc với compose file của workspace: cả hai đều chiếm Redis ở cổng 6379.
-- Mailpit hiện mọi email Backend gửi: http://localhost:8025.
+- Backend owns business rules, data, and the API Contract at `apps/backend/docs/openapi/openapi.json`.
+- `packages/api-contract` generates the shared TypeScript types. CMS and Storefront consume it through `workspace:*`.
+- Change Backend and affected consumers together in one PR. Do not add independent contract pins, app-local generated API copies, or a release/bump workflow.
+- Do not move business logic, UI, database models, or app-specific helpers just to make folder trees look alike.
 
-## Làm việc trên nhiều repo
+## Tickets and delivery
 
-- Flow API Contract (Contract Version, Breaking Change, thứ tự merge cho một tính năng trải qua Backend và một consumer) ở [shared/agents/workspace.md](shared/agents/workspace.md). Làm đúng theo đó.
+Workspace Tickets live in `docs/supporting/plan/tasks/`; see the [plan index](docs/supporting/plan/README.md) and [shared Ticket flow](docs/agents/ticket-flow.md). A Ticket may touch multiple apps and records them in `apps`. The shared process and repository layout are in [`docs/agents/`](docs/agents/).
 
-## Kiểm thử
+Feature/fix/docs PRs target `dev`; `main` receives releases from `dev`. Follow [Git flow](docs/agents/git-flow.md). Do not commit, push, create a PR, rebase, merge, or archive an old repository unless the user explicitly requests that operation. Never include AI attribution in commits, PRs, reviews, or comments.
 
-- Chiến lược kiểm thử cho cả ba ứng dụng (mức rủi ro, trách nhiệm FE/BE, journey full-stack, gate, audit) ở [docs/canonical/testing/](docs/canonical/testing/README.md). Mỗi ứng dụng giữ strategy và traceability riêng trong repo của nó.
+## Documentation
 
-## File dùng chung
+Workspace-level rules live in `docs/canonical/`, `docs/agents/`, and root `AGENTS.md`. App-specific rules and domain docs stay in `apps/<app>/`. `docs/supporting/` is reference material; do not treat it as canonical requirements except for an active Ticket's own acceptance criteria.
 
-- Mọi file trong `shared/agents/` (`workspace.md`, `docs-structure.md`, `git-flow.md`, `ticket-flow.md`) còn có bản chép ở `docs/agents/` của từng app cho tới workspace#23. Sửa thì sửa cả bản ở `shared/agents/` lẫn ba bản chép.
-- Skill mọi app dùng chỉ có một bản ở root, mỗi agent một thư mục: `.agents/skills/` (nguồn, Codex), `.claude/skills/`, `.github/skills/` (Copilot chỉ đọc `.github` ở root), ghim trong `skills-lock.json`. Sửa ở `.agents/skills/`, chạy `node scripts/skills.mjs sync`; `node scripts/skills.mjs check` chạy trong CI. Skill chỉ một app dùng ở lại app đó (workspace#21).
-- `shared/agents/docs-structure.md` là bố cục thư mục mà `docs/` của mọi repo theo: tài liệu chính thống trong `docs/canonical/`, tài liệu bổ trợ trong `docs/supporting/` (ADR 0004, ADR 0007).
-- Tooling của Git flow chỉ có một bản, ở root: hook `.husky/`, `commitlint.config.mjs`, `scripts/git-policy.mjs`, `scripts/check-pr-body.sh`, `scripts/check-pr-command.mjs`, `.github/pull_request_template.md`, `.github/workflows/pr.yml` (kiểm tiêu đề, commit và body PR), `.github/dependabot.yml` (workspace#19). CI của cả ba app là `.github/workflows/ci.yml`, chỉ chạy job mà file thay đổi cần ([quality gates](docs/canonical/testing/quality-gates.md#job-ci), workspace#111). Bản thân flow ở `shared/agents/git-flow.md`.
+## Agent configuration
+
+- Skills used by every app have one source in root `.agents/skills/` and mirrors in root `.claude/skills/` and `.github/skills/`. Check/sync with `node scripts/skills.mjs check` and `node scripts/skills.mjs sync`.
+- Skills used by one app stay under that app's `.agents/skills/`; retain only the platform mirrors the app actually needs.
+- GitHub workflows, Copilot instructions, and shared GitHub metadata live in root `.github/`. Do not recreate `apps/*/.github/`.
+- Claude and Codex keep native configuration in their supported locations. Preserve app-specific hooks, rules, permissions, and settings; do not copy `settings.local.json` or machine-specific paths.
+- Shared workflows live once in `docs/agents/flows/`. Platform-specific entrypoints must point to them without duplicating their process.
+
+## Verification
+
+Read each affected app's `AGENTS.md` and use its package scripts or Nx targets. For workspace documentation and tooling, use the relevant scripts under `scripts/`. Run focused checks first and report only checks actually completed.
+
+## Shared AI Code Review
+
+Whenever any agent is asked to review code, including by a slash skill such as `/code-review`, or by phrases such as "review code", "review this PR", "review this branch", "review since X", or "review the current diff":
+
+1. Perform a read-only review.
+2. Follow this section as the repository review policy; use the invoked review skill's report format unless it conflicts with this policy.
+3. If a code-review skill or sub-agent is used, apply this section alongside its Standards/Spec workflow. Repository policy overrides the skill where they conflict.
+4. Read the relevant Task/User Story and acceptance criteria under `docs/supporting/plan/`, applicable business rules, architecture docs, ADRs and conventions.
+5. Prioritize correctness, security, data integrity, module boundaries, regressions and compatibility.
+6. Report only actionable findings backed by exact code and diff evidence.
+7. Separate confirmed defects from verification gaps.
+8. Do not edit, create, delete, commit, push, merge or rebase during review.
+
+## CI
+
+`.github/workflows/ci.yml` runs only the jobs the changed files need (`scripts/ci-changes.mjs`, workspace#111) and reports them all in the one required check `CI OK`; see [quality gates](docs/canonical/testing/quality-gates.md#job-ci). `.github/workflows/pr.yml` checks the PR title, commits and body. Every job sets up Node and pnpm through `.github/actions/setup-workspace`, which reads the Node version from the root `.nvmrc`.

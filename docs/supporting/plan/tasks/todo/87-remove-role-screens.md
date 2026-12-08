@@ -10,7 +10,7 @@ blocked-by:
 
 Trước đây: cms#12.
 
-Làm trên nhánh của PR bump minor chứa be-demo#94 (`chore/contract-openapi-v*`, workspace `docs/agents/workspace.md` bước 3): path Vai trò biến mất khỏi client sinh ra nên build đỏ tới khi màn hình Vai trò được gỡ.
+Phối hợp thay đổi Backend ở [workspace#61](61-two-fixed-roles.md) trong cùng workspace PR: khi API Contract bỏ các path Vai trò, typecheck sẽ chỉ ra các call-site và màn hình CMS cần gỡ hoặc cập nhật.
 
 ## Yêu cầu
 
@@ -29,6 +29,6 @@ Làm trên nhánh của PR bump minor chứa be-demo#94 (`chore/contract-openapi
 
 **Tiêu chí hoàn tất.**
 
-- [ ] Client sinh từ Contract Version chứa be-demo#94 không còn path Vai trò.
+- [ ] Consumer CMS typecheck xanh sau khi API Contract bỏ các path Vai trò; Backend và CMS thay đổi được merge cùng nhau.
 - [ ] `pnpm run lint`, `typecheck`, `test`, `docs:check` đạt.
 - [ ] Kiểm trên trình duyệt: vi + en, sáng + tối, đăng nhập bằng Admin và Quản lý shop.

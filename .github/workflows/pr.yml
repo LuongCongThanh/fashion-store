@@ -26,13 +26,9 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v7
+      - uses: ./.github/actions/setup-workspace
         with:
-          node-version: 24
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
-      - run: pnpm install --frozen-lockfile --filter fashion-store
+          filter: fashion-store
       # Conventional Commits, a known type and scope, no AI tool names or attribution. Dependabot's titles use the
       # `deps` scope, so they are checked for AI attribution only.
       - name: Title
@@ -74,7 +70,7 @@ jobs:
           sparse-checkout: scripts
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version-file: .nvmrc
       - name: Body follows .github/pull_request_template.md and its Type matches the title
         env:
           BODY: ${{ github.event.pull_request.body }}

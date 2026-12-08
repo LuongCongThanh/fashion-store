@@ -1,6 +1,6 @@
 # Claude Code Instructions
 
-Follow root [`AGENTS.md`](AGENTS.md) for repository conventions, task execution, code review, Git, and GitHub operations. For Claude-specific tool, command, and hook behavior, follow [`docs/agents/workflows/claude.md`](docs/agents/workflows/claude.md).
+Follow this app's [`AGENTS.md`](AGENTS.md) and workspace root [`AGENTS.md`](../../AGENTS.md) for repository conventions, task execution, code review, Git, and GitHub operations. For Claude-specific behavior, follow the [workspace Claude workflow](../../docs/agents/workflows/claude.md).
 
 ## Triage labels
 

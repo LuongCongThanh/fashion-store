@@ -21,8 +21,8 @@
 - [ ] Hiểu rằng workspace coordination không chứa application code; Backend, CMS và Storefront là ba git repository riêng. [ADR 0001](../../../../canonical/adr/0001-polyrepo-with-coordination-repo.md)
 - [ ] Xác nhận Backend là owner của business data và API, CMS phục vụ quản trị, Storefront phục vụ người mua. [GLOSSARY.md](../../../../../GLOSSARY.md)
 - [ ] Ghi nhớ điểm tích hợp duy nhất của workspace là API Contract, không dùng git submodule hay monorepo. [ADR 0001](../../../../canonical/adr/0001-polyrepo-with-coordination-repo.md)
-- [ ] Ghi nhớ Contract Version là tag `openapi-vX.Y.Z` trên Backend, khác URI `/api/v1` và khác `OpenAPI 3.0.0` trong document hiện tại. [ADR 0002](../../../../canonical/adr/0002-automatic-contract-versioning.md), [API Contract workflow](../../../../../shared/agents/workspace.md)
-- [ ] Chấp nhận thứ tự feature xuyên repo: Backend → release Contract Version → bump PR ở CMS/Storefront → rebase feature PR consumer → merge. [API Contract workflow](../../../../../shared/agents/workspace.md)
+- [ ] Ghi nhớ Contract Version là tag `openapi-vX.Y.Z` trên Backend, khác URI `/api/v1` và khác `OpenAPI 3.0.0` trong document hiện tại. [ADR 0002](../../../../canonical/adr/0002-automatic-contract-versioning.md), [API Contract workflow](../../../../../docs/agents/workspace.md)
+- [ ] Chấp nhận thứ tự feature xuyên repo: Backend → release Contract Version → bump PR ở CMS/Storefront → rebase feature PR consumer → merge. [API Contract workflow](../../../../../docs/agents/workspace.md)
 - [ ] Backend dùng NestJS, Prisma và PostgreSQL; CMS dùng Vue 3/Vite/Nuxt UI; Storefront dùng Next.js App Router. [Backend package.json](../../../../../apps/backend/package.json), [CMS package.json](../../../../../apps/cms/package.json), [Storefront package.json](../../../../../apps/storefront/package.json)
 - [ ] Redis đã xuất hiện trong workspace compose; không tự kết luận Redis đang làm cache, distributed lock hoặc source of truth cho Backend nếu source code chưa dùng nó. [docker-compose.yml](../../../../../docker-compose.yml)
 - [ ] PostgreSQL chạy native trên machine theo hướng dẫn workspace; CI Backend dùng PostgreSQL 17 và migration/e2e riêng. [AGENTS workspace](../../../../../AGENTS.md), [Backend CI](../../../../../.github/workflows/ci.yml)
@@ -253,7 +253,7 @@ Chọn một luồng product detail hoặc cart:
 - [ ] Contract là description published của Backend API; Contract Version là snapshot pinned mà consumer dùng. [GLOSSARY.md](../../../../../GLOSSARY.md)
 - [ ] URI `/api/v1` không phải semver Contract Version. [ADR 0002](../../../../canonical/adr/0002-automatic-contract-versioning.md)
 - [ ] Không hand-edit generated API types ở CMS/Storefront.
-- [ ] Local change dùng `OPENAPI_URL=../apps/backend/docs/openapi/openapi.json` trước `gen:api`. [Shared workspace workflow](../../../../../shared/agents/workspace.md)
+- [ ] Local change dùng `OPENAPI_URL=../apps/backend/docs/openapi/openapi.json` trước `gen:api`. [Shared workspace workflow](../../../../../docs/agents/workspace.md)
 - [ ] Backend PR merge vào `dev` trước, đợi contract-bump PR ở consumer, rebase feature PR consumer trên bump PR rồi merge.
 
 ### Mẫu request/response cần review
@@ -542,7 +542,7 @@ Không tự cấp Level 3: yêu cầu ít nhất ba artifact có review và ba f
 - [GLOSSARY](../../../../../GLOSSARY.md)
 - [ADR 0001](../../../../canonical/adr/0001-polyrepo-with-coordination-repo.md)
 - [ADR 0002](../../../../canonical/adr/0002-automatic-contract-versioning.md)
-- [Shared API Contract workflow](../../../../../shared/agents/workspace.md)
+- [Shared API Contract workflow](../../../../../docs/agents/workspace.md)
 - [Backend package.json](../../../../../apps/backend/package.json)
 - [Backend CI](../../../../../.github/workflows/ci.yml)
 - [CMS package.json](../../../../../apps/cms/package.json)

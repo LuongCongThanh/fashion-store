@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// Builds the release audit report from the Phase Work breakdowns and the three application repositories.
+// Builds the release audit report from the Phase Work breakdowns and workspace Tickets.
 //
 //   node scripts/audit.mjs            rewrite docs/supporting/business-implementation/plan.md
 //   node scripts/audit.mjs --stdout   print it instead of writing it
 //   node scripts/audit.mjs --stdout --strict   exit 1 when an open Ticket sits outside the plan (CI)
 //
-// plan.md: totals, then Phase → việc (Module in Phase 0 and 5, Feature in Phase 1–4) → what each repository does.
+// plan.md: MVP totals (Phases 0–5), then every Phase → work → what each repository does.
 //
 // The Phase files own which Work Item belongs to which Phase. Each Ticket's own file owns its status.
 // This script only reads; it never edits a Ticket.
@@ -20,12 +20,16 @@ const REPOS = {
   Storefront: 'apps/storefront',
   Workspace: '.',
 };
-// How a `Cross-repo blocked by:` line names a Ticket in each repository.
+// Resolves legacy blocker references to app-local Tickets that have not moved into the workspace plan.
 const PREFIX = { 'be-demo': 'apps/backend', storefront: 'apps/storefront', cms: 'apps/cms', workspace: '.' };
 const REPO_ORDER = ['Backend', 'CMS', 'Storefront', 'Workspace'];
 // The `apps` a workspace Ticket names (workspace#22), and the one status set every Ticket uses.
 const APP_REPO = { backend: 'Backend', cms: 'CMS', storefront: 'Storefront' };
-export const TICKET_STATUSES = { todo: ['todo', 'ready-for-agent', 'in-progress'], done: ['done'], wontfix: ['wontfix'] };
+export const TICKET_STATUSES = {
+  todo: ['todo', 'ready-for-agent', 'in-progress'],
+  done: ['done'],
+  wontfix: ['wontfix'],
+};
 
 /** Problems of one workspace one-file Ticket: a status outside the set or its folder, an unknown app. */
 export function ticketProblems(file, text) {
@@ -33,9 +37,13 @@ export function ticketProblems(file, text) {
   const folder = folderStatus(file);
   const status = typeof fm.status === 'string' ? fm.status : '';
   const problems = [];
-  if (!TICKET_STATUSES[folder].includes(status)) problems.push(`status \`${status || '(none)'}\` does not belong in tasks/${folder}/ (${TICKET_STATUSES[folder].join(', ')})`);
+  if (!TICKET_STATUSES[folder].includes(status))
+    problems.push(
+      `status \`${status || '(none)'}\` does not belong in tasks/${folder}/ (${TICKET_STATUSES[folder].join(', ')})`,
+    );
   const apps = Array.isArray(fm.apps) ? fm.apps : splitList(String(fm.apps ?? '').replace(/^\[|\]$/g, ''));
-  for (const app of apps) if (!APP_REPO[app]) problems.push(`unknown app \`${app}\` in apps (${Object.keys(APP_REPO).join(', ')})`);
+  for (const app of apps)
+    if (!APP_REPO[app]) problems.push(`unknown app \`${app}\` in apps (${Object.keys(APP_REPO).join(', ')})`);
   return problems;
 }
 
@@ -53,7 +61,10 @@ const DOING = new Set(['in-progress', 'in-review', 'doing']);
 const DROPPED = new Set(['wontfix']);
 
 export function normaliseStatus(raw) {
-  const s = (raw ?? '').trim().toLowerCase().split(/[\s—(]/)[0];
+  const s = (raw ?? '')
+    .trim()
+    .toLowerCase()
+    .split(/[\s—(]/)[0];
   if (DONE.has(s)) return 'done';
   if (DOING.has(s)) return 'doing';
   if (DROPPED.has(s)) return 'dropped';
@@ -115,7 +126,7 @@ export function readTicket(file, root = dirname(file)) {
     const line = text.match(/^\**Blocked by:?\**:?[ \t]*(.*)$/im)?.[1];
     if (line) blockers = splitList(line);
   }
-  // Blockers the repository's own field cannot name: another repository, another CMS feature, a Contract Version.
+  // Legacy blocker references retained while app-local Tickets are reconciled into the workspace plan.
   const cross = splitList(text.match(/^\**Cross-repo blocked by:?\**:?[ \t]*(.*)$/im)?.[1] ?? '');
   return { file, title, rawStatus: String(status).trim(), status: normaliseStatus(status), blockers, cross };
 }
@@ -189,10 +200,9 @@ export function buildReport({ root, date }) {
   const PHASE_DIR = join(PLAN_DIR, 'phases');
   const JOURNEYS = join(ROOT, 'docs/canonical/testing/critical-journeys.md');
 
-  // Resolves one cross-repository blocker: be-demo#30, storefront#51, cms#06/08, workspace#01 or openapi-v0.7.1.
-  // Returns true when it is done, false when it is open, null when it cannot be found.
-  // A Contract Version (openapi-vX.Y.Z) is always done: in the monorepo every app builds against the
-  // contract on dev, which contains every version ever published (ADR 0009, workspace#20).
+  // Resolves legacy blocker references such as be-demo#30 or cms#06/08.
+  // Returns true when resolved, false when open, and null when its state cannot be found.
+  // Old Contract Version references no longer represent a release dependency in the workspace.
   function crossDone(name) {
     if (/^openapi-v\d+\.\d+\.\d+$/.test(name)) return true;
     const m = name.match(/^([\w-]+)#(\d+)(?:\/(\d+))?$/);
@@ -255,8 +265,21 @@ export function buildReport({ root, date }) {
       const cells = line.split('|').map((c) => c.trim());
       if (cells.length < 7 || !/^P\d+-/.test(cells[1])) continue;
       const [, id, module, repo, work, ticket, carry, feature = ''] = cells;
-      const features = feature.split(',').map((f) => f.trim()).filter((f) => /^F\d+$/.test(f));
-      items.push({ id, module, repo, work, ticketCell: ticket, carryOver: carry === 'yes', features, phaseFile: file, refs });
+      const features = feature
+        .split(',')
+        .map((f) => f.trim())
+        .filter((f) => /^F\d+$/.test(f));
+      items.push({
+        id,
+        module,
+        repo,
+        work,
+        ticketCell: ticket,
+        carryOver: carry === 'yes',
+        features,
+        phaseFile: file,
+        refs,
+      });
     }
 
     const exit = section('Phase exit checklist') || section('Production go-live checklist');
@@ -302,12 +325,20 @@ export function buildReport({ root, date }) {
         item.ref = 'NEW';
         continue;
       }
-      // The contract on dev is the one every app uses (ADR 0009): nothing is left to publish.
-      if (cell === 'CONTRACT') {
+      // The workspace package is the shared interface for the Backend-owned API Contract.
+      if (cell === 'API CONTRACT') {
         item.kind = 'contract';
-        item.ref = 'contract trên dev';
-        item.status = 'done';
-        item.rawStatus = 'mọi app dùng contract trên dev';
+        item.ref = 'API Contract workspace package';
+        const openApi = join(ROOT, 'apps/backend/docs/openapi/openapi.json');
+        const packageManifest = join(ROOT, 'packages/api-contract/package.json');
+        if (existsSync(openApi) && existsSync(packageManifest)) {
+          item.status = 'done';
+          item.rawStatus = 'Backend OpenAPI → @fashion-store/api-contract';
+        } else {
+          item.status = 'todo';
+          item.rawStatus = 'Backend OpenAPI or API Contract package missing';
+          warnings.push(`${item.id}: Backend OpenAPI or packages/api-contract/package.json is missing.`);
+        }
         continue;
       }
       if (/^J\d+$/.test(cell)) {
@@ -341,7 +372,8 @@ export function buildReport({ root, date }) {
         warnings.push(`${item.id}: link ${link[2]} không trỏ tới file nào.`);
         continue;
       }
-      if (found.stale) warnings.push(`${item.id}: link tới ${item.ref} đã cũ, Ticket nằm ở ${relative(ROOT, found.file)}.`);
+      if (found.stale)
+        warnings.push(`${item.id}: link tới ${item.ref} đã cũ, Ticket nằm ở ${relative(ROOT, found.file)}.`);
       referenced.add(found.file);
       const t = ticketOf(found.file);
       item.kind = 'ticket';
@@ -418,14 +450,21 @@ export function buildReport({ root, date }) {
     if (!existsSync(dir)) continue;
     for (const name of readdirSync(dir).filter((n) => /^\d+-.*\.md$/.test(n))) {
       const file = join(dir, name);
-      for (const problem of ticketProblems(file, readFileSync(file, 'utf8'))) badTickets.push(`\`${relative(ROOT, file).replaceAll('\\', '/')}\`: ${problem}`);
+      for (const problem of ticketProblems(file, readFileSync(file, 'utf8')))
+        badTickets.push(`\`${relative(ROOT, file).replaceAll('\\', '/')}\`: ${problem}`);
     }
   }
 
-
   // ---------- rendering ----------
 
-  const ICON = { done: '✅ done', doing: '🔵 doing', todo: '⚪ todo', blocked: '🟠 blocked', missing: '🔴 chưa có Ticket', dropped: '⚫ wontfix' };
+  const ICON = {
+    done: '✅ done',
+    doing: '🔵 doing',
+    todo: '⚪ todo',
+    blocked: '🟠 blocked',
+    missing: '🔴 chưa có Ticket',
+    dropped: '⚫ wontfix',
+  };
   const COUNTED = ['done', 'doing', 'todo', 'blocked', 'missing'];
   const tally = (items) => {
     const t = Object.fromEntries(COUNTED.map((k) => [k, 0]));
@@ -449,7 +488,8 @@ export function buildReport({ root, date }) {
   const features = [];
   for (const line of readFileSync(join(PLAN_DIR, 'features.md'), 'utf8').split('\n')) {
     const c = line.split('|').map((x) => x.trim());
-    if (/^F\d+$/.test(c[1] ?? '')) features.push({ id: c[1], name: c[2], phase: Number(c[3]), items: all.filter((i) => i.features.includes(c[1])) });
+    if (/^F\d+$/.test(c[1] ?? ''))
+      features.push({ id: c[1], name: c[2], phase: Number(c[3]), items: all.filter((i) => i.features.includes(c[1])) });
   }
 
   const out = [];
@@ -461,8 +501,16 @@ export function buildReport({ root, date }) {
     `> Sinh bởi \`node scripts/audit.mjs\` ngày ${date}: không sửa tay. Sửa bảng Work breakdown trong \`phases/\` (cột Feature) hoặc \`features.md\`, rồi chạy lại. Trạng thái lấy từ file Ticket của từng repo tại lúc sinh. Thứ tự và các đợt: [Execution plan](roadmap.md#execution-plan).`,
   );
   w();
-  const total = tally(all);
-  w(`**Toàn MVP:** ${total.done}/${total.total} việc xong (${total.pct}%) · ${total.doing} đang làm · ${total.blocked} bị chặn · ${total.missing} chưa có Ticket.`);
+  const mvpItems = all.filter((item) => phaseOf(item) <= 5);
+  const postMvpItems = all.filter((item) => phaseOf(item) > 5);
+  const total = tally(mvpItems);
+  const postMvp = tally(postMvpItems);
+  w(
+    `**MVP (Phase 0–5):** ${total.done}/${total.total} việc xong (${total.pct}%) · ${total.doing} đang làm · ${total.blocked} bị chặn · ${total.missing} chưa có Ticket.`,
+  );
+  w(
+    `**Sau MVP (Phase 6+):** ${postMvp.done}/${postMvp.total} việc xong (${postMvp.pct}%) · ${postMvp.doing} đang làm · ${postMvp.blocked} bị chặn · ${postMvp.missing} chưa có Ticket.`,
+  );
   w();
   w('| Phase | Tiến độ | Xong | Đang làm | Todo | Bị chặn | Chưa có Ticket | Carry-over còn mở | Exit gate |');
   w('|---|---|---|---|---|---|---|---|---|');
@@ -473,7 +521,7 @@ export function buildReport({ root, date }) {
     );
   }
   w();
-  w(`| Repo | ${phases.map((p) => `P${p.number}`).join(' | ')} | Tổng |`);
+  w(`| Repo | ${phases.map((p) => `P${p.number}`).join(' | ')} | MVP total |`);
   w(`|---|${phases.map(() => '---').join('|')}|---|`);
   for (const repo of REPO_ORDER) {
     const mine = all.filter((i) => i.repo === repo);
@@ -482,7 +530,7 @@ export function buildReport({ root, date }) {
       const t = tally(p.items.filter((i) => i.repo === repo));
       return t.total ? `${t.done}/${t.total}` : '—';
     });
-    const t = tally(mine);
+    const t = tally(mine.filter((i) => phaseOf(i) <= 5));
     w(`| ${repo} | ${cells.join(' | ')} | ${t.done}/${t.total} (${t.pct}%) |`);
   }
   w();
@@ -490,8 +538,13 @@ export function buildReport({ root, date }) {
   const sortItems = (items) =>
     [...items].sort((a, b) => phaseOf(a) - phaseOf(b) || REPO_ORDER.indexOf(a.repo) - REPO_ORDER.indexOf(b.repo));
   const planRow = (i, withPhase, serves = []) => {
-    const ticket = i.file ? `[${i.ref}](${rel(i.file)})` : i.status === 'missing' ? `chưa có, viết trước Phase ${phaseOf(i)}` : i.ref;
-    const raw = i.rawStatus && !['done', 'todo'].includes(i.rawStatus) && i.status !== 'blocked' ? ` (${i.rawStatus})` : '';
+    const ticket = i.file
+      ? `[${i.ref}](${rel(i.file)})`
+      : i.status === 'missing'
+        ? `chưa có, viết trước Phase ${phaseOf(i)}`
+        : i.ref;
+    const raw =
+      i.rawStatus && !['done', 'todo'].includes(i.rawStatus) && i.status !== 'blocked' ? ` (${i.rawStatus})` : '';
     const wait = i.openBlockers?.length ? ` (chờ ${i.openBlockers.join(', ')})` : '';
     const work = serves.length ? `${i.work} (cho ${serves.join(', ')})` : i.work;
     return `| ${i.repo} |${withPhase ? ` ${phaseOf(i)} |` : ''} ${work} | ${ticket} | ${ICON[i.status]}${raw}${wait} |`;
@@ -502,7 +555,9 @@ export function buildReport({ root, date }) {
     const t = tally(p.items);
     w(`## Phase ${p.number}`);
     w();
-    w(`[${p.name}](phases/phase-${p.number}.md): ${t.done}/${t.total} xong · ${t.doing} đang làm · ${t.blocked} bị chặn · ${t.missing} chưa có Ticket · exit gate ${p.gate.checked}/${p.gate.total}.`);
+    w(
+      `[${p.name}](phases/phase-${p.number}.md): ${t.done}/${t.total} xong · ${t.doing} đang làm · ${t.blocked} bị chặn · ${t.missing} chưa có Ticket · exit gate ${p.gate.checked}/${p.gate.total}.`,
+    );
     const shown = new Set();
     if (p.number >= 1 && p.number <= 4) {
       for (const f of features.filter((x) => x.phase === p.number && x.items.length)) {
@@ -534,7 +589,9 @@ export function buildReport({ root, date }) {
   const unplacedCount = Object.values(unplaced).reduce((n, f) => n + f.length, 0);
   w(`### ❌ Ticket mở nằm ngoài kế hoạch (${unplacedCount})`);
   w();
-  w('Mọi Ticket mở phải thuộc một Phase. Thêm nó vào Work breakdown (Carry-over = yes nếu có từ trước), hoặc chuyển sang `wontfix` trong repo của nó kèm lý do.');
+  w(
+    'Mọi Ticket mở phải thuộc một Phase. Thêm nó vào Work breakdown (Carry-over = yes nếu có từ trước), hoặc chuyển sang `wontfix` trong repo của nó kèm lý do.',
+  );
   w();
   const shown = (repo, f) => {
     const inRepo = relative(join(ROOT, REPOS[repo]), f);
@@ -542,26 +599,37 @@ export function buildReport({ root, date }) {
   };
   for (const repo of REPO_ORDER.filter((r) => unplaced[r])) {
     const files = unplaced[repo];
-    w(`- **${repo}** (${files.length}): ${files.length ? files.map((f) => `\`${shown(repo, f)}\``).join(', ') : 'không có'}`);
+    w(
+      `- **${repo}** (${files.length}): ${files.length ? files.map((f) => `\`${shown(repo, f)}\``).join(', ') : 'không có'}`,
+    );
   }
   w();
   w(`### ❌ Ticket sai trạng thái hoặc app (${badTickets.length})`);
   w();
-  w('Ticket ở `docs/supporting/plan/tasks/` dùng một bộ trạng thái (`todo`, `ready-for-agent`, `in-progress` trong `todo/`; `done`; `wontfix`) và `apps` chỉ gồm `backend`, `cms`, `storefront`.');
+  w(
+    'Ticket ở `docs/supporting/plan/tasks/` dùng một bộ trạng thái (`todo`, `ready-for-agent`, `in-progress` trong `todo/`; `done`; `wontfix`) và `apps` chỉ gồm `backend`, `cms`, `storefront`.',
+  );
   w();
   for (const line of badTickets) w(`- ${line}`);
   if (!badTickets.length) w('Không có.');
   w();
   // Finish what is open first: a repository starts a later Phase only when nothing startable is left in earlier ones.
   const ahead = [];
-  for (const i of all.filter((x) => x.status === 'doing' && x.kind === 'ticket')) {
+  for (const i of all.filter((x) => x.status === 'doing' && x.kind === 'ticket' && phaseOf(x) <= 5)) {
     const phase = phaseOf(i);
-    const startable = all.filter((x) => x.repo === i.repo && x.kind === 'ticket' && x.status === 'todo' && phaseOf(x) < phase);
-    if (startable.length) ahead.push(`- ${i.id} ${i.ref} (Phase ${phase}) đang làm trong khi ${i.repo} còn ${startable.length} việc làm được ở Phase trước: ${startable.map((x) => x.id).join(', ')}`);
+    const startable = all.filter(
+      (x) => x.repo === i.repo && x.kind === 'ticket' && x.status === 'todo' && phaseOf(x) < phase && phaseOf(x) <= 5,
+    );
+    if (startable.length)
+      ahead.push(
+        `- ${i.id} ${i.ref} (Phase ${phase}) đang làm trong khi ${i.repo} còn ${startable.length} việc làm được ở Phase trước: ${startable.map((x) => x.id).join(', ')}`,
+      );
   }
   w(`### Làm vượt Phase (${ahead.length})`);
   w();
-  w('Chỉ việc đã bắt đầu trước quy tắc 2026-12-01 (be-demo#29) được giữ; việc mới phải đợi các Phase trước của cùng repo hết việc làm được.');
+  w(
+    'Chỉ việc đã bắt đầu trước quy tắc 2026-12-01 (be-demo#29) được giữ; việc mới phải đợi các Phase trước của cùng repo hết việc làm được.',
+  );
   w();
   for (const line of ahead) w(line);
   if (!ahead.length) w('Không có.');
@@ -571,7 +639,7 @@ export function buildReport({ root, date }) {
   for (const m of warnings) w(`- ${m}`);
   if (!warnings.length) w('Không có.');
 
-  return { report: `${out.join('\n')}\n`, unplacedCount, badTicketCount: badTickets.length, total };
+  return { report: `${out.join('\n')}\n`, unplacedCount, badTicketCount: badTickets.length, total, postMvp };
 }
 
 // ---------- command line ----------
@@ -597,7 +665,9 @@ function main(args) {
     console.log(`Đã ghi ${relative(root, planFile)}: ${total.done}/${total.total} việc xong (${total.pct}%).`);
   }
   if (flag('--strict') && badTicketCount > 0) {
-    console.error(`${badTicketCount} Ticket(s) have a status or app outside the set; see "Ticket sai trạng thái hoặc app".`);
+    console.error(
+      `${badTicketCount} Ticket(s) have a status or app outside the set; see "Ticket sai trạng thái hoặc app".`,
+    );
     process.exit(1);
   }
   if (flag('--strict') && unplacedCount > 0) {

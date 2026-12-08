@@ -101,7 +101,8 @@ describe('Windows', () => {
     assert.equal(checkSymlinks('cms', 'true\n').level, 'OK');
   });
   test('Developer Mode from reg query output', () => {
-    const on = '\r\nHKEY_LOCAL_MACHINE\\...\\AppModelUnlock\r\n    AllowDevelopmentWithoutDevLicense    REG_DWORD    0x1\r\n';
+    const on =
+      '\r\nHKEY_LOCAL_MACHINE\\...\\AppModelUnlock\r\n    AllowDevelopmentWithoutDevLicense    REG_DWORD    0x1\r\n';
     const off = on.replace('0x1', '0x0');
     assert.equal(checkDeveloperMode(on).level, 'OK');
     assert.equal(checkDeveloperMode(off).level, 'FAIL');

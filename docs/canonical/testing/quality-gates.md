@@ -2,12 +2,12 @@
 
 ## Lịch chạy
 
-| Giai đoạn | Chạy gì                                                                                                                                                          | Ở đâu                 |
-| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| Local     | Lint, typecheck, unit và component liên quan đến file đổi (`vitest related` hoặc theo thư mục)                                                                   | Máy dev, pre-commit   |
-| PR        | Lint, typecheck, toàn bộ unit/component, coverage của project bị ảnh hưởng (`nx affected`); Backend: API và integration trên Postgres thật; contract diff | CI của monorepo       |
-| Nightly   | E2E giao diện của CMS (API mock) và Storefront (bản production); E2E full-stack J0–J9 (các hành trình đã chạy được); mutation testing, browser matrix (Chromium, Firefox, WebKit) cho Storefront                                  | CI của repo workspace |
-| Release   | Smoke thủ công với sandbox thật của VNPay, MoMo, GHN; xem kết quả nightly gần nhất                                                                               | Thủ công              |
+| Giai đoạn | Chạy gì                                                                                                                                                                                          | Ở đâu                 |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------- |
+| Local     | Lint, typecheck, unit và component liên quan đến file đổi (`vitest related` hoặc theo thư mục)                                                                                                   | Máy dev, pre-commit   |
+| PR        | Lint, typecheck, toàn bộ unit/component, coverage của project bị ảnh hưởng (`nx affected`); Backend: API và integration trên Postgres thật; contract diff                                        | CI của monorepo       |
+| Nightly   | E2E giao diện của CMS (API mock) và Storefront (bản production); E2E full-stack J0–J9 (các hành trình đã chạy được); mutation testing, browser matrix (Chromium, Firefox, WebKit) cho Storefront | CI của repo workspace |
+| Release   | Smoke thủ công với sandbox thật của VNPay, MoMo, GHN; xem kết quả nightly gần nhất                                                                                                               | Thủ công              |
 
 Ba bộ test trình duyệt (CMS, Storefront production, E2E full-stack) không chạy trên PR, vì chúng là job chậm nhất: chúng chạy hằng đêm, khi chạy tay, khi PR đổi chính CI hoặc có label `ci:full` (workspace#111). Lỗi chúng bắt được lộ ra trên `dev` trong vòng một đêm. Muốn chắc trước khi merge, gắn `ci:full` vào PR.
 
@@ -22,21 +22,21 @@ Ba bộ test trình duyệt (CMS, Storefront production, E2E full-stack) không 
 
 Job không cần thì skip. `CI OK` gom kết quả mọi job, nên là check bắt buộc duy nhất của `ci.yml`.
 
-| Workflow | Job | Lệnh chính | Khi nào |
-|---|---|---|---|
-| `ci.yml` | `Affected (lint, typecheck, test, build)` | `nx affected --files … -t lint lint:tooling lint:boundaries:check typecheck test:cov test:coverage build` | Code của một app hoặc `e2e/` đổi |
-| `ci.yml` | `Docs and format` | `check-docs.mjs` (doc ở root và của Backend); `nx affected -t docs:check format:check` (CMS, Storefront) | Mọi thay đổi |
-| `ci.yml` | `Workspace scripts` | `node --test scripts/*.test.mjs`, `skills.mjs check` | Mọi lần chạy (vài giây) |
-| `ci.yml` | `Backend (contract, migrations, e2e)` | `openapi:write` rồi `git diff --exit-code`, `prisma migrate deploy`, kiểm migration khớp schema, seed, `test:e2e` trên Postgres và Redis thật | Backend bị ảnh hưởng |
-| `ci.yml` | `Backend Docker image` | `docker build` | Đầu vào của image đổi (danh sách ở trên); chạy toàn bộ |
-| `ci.yml` | `CMS browser tests` | Playwright với API mock | Chạy toàn bộ |
-| `ci.yml` | `Storefront production browser (Chromium)` | Build production, `check:no-msw`, rồi `test:e2e:production` | Chạy toàn bộ |
-| `ci.yml` | `Full-stack journeys` | `nx run e2e:e2e` | Chạy toàn bộ |
-| `ci.yml` | `API Contract` | PR cập nhật dependency không được đổi contract; `oasdiff breaking` khi `openapi.json` đổi, chỉ cảnh báo | Mọi PR (chỉ cài oasdiff khi cần) |
-| `ci.yml` | `Dependency review` | Chặn dependency mới có lỗ hổng từ mức moderate | PR đổi `package.json` hoặc lockfile |
-| `ci.yml` | `Ticket audit` | `audit.mjs --strict`; không nằm trong `CI OK` | Hằng đêm, chạy tay |
-| `ci.yml` | `CI OK` | Fail khi một job ở trên fail hoặc bị huỷ | Luôn chạy |
-| `pr.yml` | `PR title and commits`, `PR body`, `PR triage` | commitlint trên tiêu đề và commit; `git-policy.mjs changes` và `pr`; gán người, label `type:*` | Mọi PR |
+| Workflow | Job                                            | Lệnh chính                                                                                                                                    | Khi nào                                                |
+| -------- | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| `ci.yml` | `Affected (lint, typecheck, test, build)`      | `nx affected --files … -t lint lint:tooling lint:boundaries:check typecheck test:cov test:coverage build`                                     | Code của một app hoặc `e2e/` đổi                       |
+| `ci.yml` | `Docs and format`                              | `check-docs.mjs` (doc ở root và của Backend); `nx affected -t docs:check format:check` (CMS, Storefront)                                      | Mọi thay đổi                                           |
+| `ci.yml` | `Workspace scripts`                            | `node --test scripts/*.test.mjs`, `skills.mjs check`                                                                                          | Mọi lần chạy (vài giây)                                |
+| `ci.yml` | `Backend (contract, migrations, e2e)`          | `openapi:write` rồi `git diff --exit-code`, `prisma migrate deploy`, kiểm migration khớp schema, seed, `test:e2e` trên Postgres và Redis thật | Backend bị ảnh hưởng                                   |
+| `ci.yml` | `Backend Docker image`                         | `docker build`                                                                                                                                | Đầu vào của image đổi (danh sách ở trên); chạy toàn bộ |
+| `ci.yml` | `CMS browser tests`                            | Playwright với API mock                                                                                                                       | Chạy toàn bộ                                           |
+| `ci.yml` | `Storefront production browser (Chromium)`     | Build production, `check:no-msw`, rồi `test:e2e:production`                                                                                   | Chạy toàn bộ                                           |
+| `ci.yml` | `Full-stack journeys`                          | `nx run e2e:e2e`                                                                                                                              | Chạy toàn bộ                                           |
+| `ci.yml` | `API Contract`                                 | PR cập nhật dependency không được đổi contract; `oasdiff breaking` khi `openapi.json` đổi, chỉ cảnh báo                                       | Mọi PR (chỉ cài oasdiff khi cần)                       |
+| `ci.yml` | `Dependency review`                            | Chặn dependency mới có lỗ hổng từ mức moderate                                                                                                | PR đổi `package.json` hoặc lockfile                    |
+| `ci.yml` | `Ticket audit`                                 | `audit.mjs --strict`; không nằm trong `CI OK`                                                                                                 | Hằng đêm, chạy tay                                     |
+| `ci.yml` | `CI OK`                                        | Fail khi một job ở trên fail hoặc bị huỷ                                                                                                      | Luôn chạy                                              |
+| `pr.yml` | `PR title and commits`, `PR body`, `PR triage` | commitlint trên tiêu đề và commit; `git-policy.mjs changes` và `pr`; gán người, label `type:*`                                                | Mọi PR                                                 |
 
 Check bắt buộc cho `dev` và `main`: `CI OK`, `PR title and commits`, `PR body`. Không còn chạy trong CI: `knip` của CMS (chưa bao giờ chặn merge; chạy `pnpm run knip` ở máy) và lychee của Backend (`check-docs.mjs` thay), và job `Windows` (chưa ai phát triển trên Windows; `test:windows` của Backend và Storefront vẫn chạy được ở máy). CMS và Storefront vẫn kiểm link bằng `docs:check` riêng: `check-docs.mjs` mà đọc doc của CMS thì báo 42 link trỏ sang repo cũ (`be-demo`, `fe-ecommerce-nike-style`), việc sửa chúng là [workspace#112](../../supporting/plan/tasks/todo/112-one-link-checker.md).
 

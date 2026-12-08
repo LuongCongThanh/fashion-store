@@ -17,7 +17,7 @@ Trước đây: storefront#77.
 
 ## Yêu cầu
 
-Branch: `feature/77-listing-scroll-scene`
+Branch: `feature/107-listing-scroll-scene`
 
 Part of: [Kế hoạch 3D atelier](../../../../../apps/storefront/docs/supporting/plan/initiatives/atelier-home-3d/map.md).
 

@@ -43,6 +43,9 @@ importers:
       nx:
         specifier: 24.1.1
         version: 24.1.1(@swc/core@1.16.22(@swc/helpers@0.5.24))(typescript@6.0.3)
+      prettier:
+        specifier: 3.10.2
+        version: 3.10.2
 
   apps/backend:
     dependencies:
@@ -173,9 +176,6 @@ importers:
       dotenv:
         specifier: 17.4.2
         version: 17.4.2
-      lint-staged:
-        specifier: ^17.6.3
-        version: 17.6.3
       oxlint:
         specifier: ^1.96.0
         version: 1.96.0(oxlint-tsgolint@7.0.2009)
@@ -324,9 +324,6 @@ importers:
       knip:
         specifier: ^6.51.1
         version: 6.51.1(@clack/prompts@1.7.0)
-      lint-staged:
-        specifier: ^17.6.3
-        version: 17.6.3
       prettier:
         specifier: ^3.10.2
         version: 3.10.2
@@ -604,9 +601,6 @@ importers:
       jsdom:
         specifier: 29.1.1
         version: 29.1.1(@noble/hashes@2.4.0)
-      lint-staged:
-        specifier: 17.6.3
-        version: 17.6.3
       msw:
         specifier: 2.15.0
         version: 2.15.0(@types/node@24.19.4)(typescript@5.9.3)

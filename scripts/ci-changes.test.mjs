@@ -28,7 +28,10 @@ describe('ci-changes', () => {
   test('a docs-only change runs only the docs checks', () => {
     const out = run(['apps/backend/README.md', 'docs/supporting/plan/README.md']);
     assert.equal(out.docs, true);
-    assert.deepEqual([out.backend, out.cms, out.storefront, out.e2e, out.apps, out.docker], [false, false, false, false, false, false]);
+    assert.deepEqual(
+      [out.backend, out.cms, out.storefront, out.e2e, out.apps, out.docker],
+      [false, false, false, false, false, false],
+    );
     assert.equal(out.code_files, '');
   });
 
@@ -45,7 +48,14 @@ describe('ci-changes', () => {
 
   test('a Backend source change does not build the Docker image; its inputs and the Prisma schema do', () => {
     assert.equal(run(['apps/backend/src/main.ts']).docker, false);
-    for (const file of ['apps/backend/Dockerfile', 'apps/backend/package.json', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'apps/backend/prisma/schema/product.prisma']) {
+    for (const file of [
+      'apps/backend/Dockerfile',
+      'apps/backend/package.json',
+      'package.json',
+      'pnpm-lock.yaml',
+      'pnpm-workspace.yaml',
+      'apps/backend/prisma/schema/product.prisma',
+    ]) {
       assert.ok(isDockerInput(file), file);
       assert.equal(run([file]).docker, true, file);
     }
@@ -67,15 +77,26 @@ describe('ci-changes', () => {
     assert.deepEqual([out.backend, out.cms, out.storefront, out.e2e], [true, true, true, true]);
   });
 
-  test('a workflow change, or full, runs everything', () => {
-    for (const out of [run(['.github/workflows/ci.yml']), run([], true)]) {
+  test('a workflow, setup action or Node version change, or full, runs everything', () => {
+    for (const out of [
+      run(['.github/workflows/ci.yml']),
+      run(['.github/actions/setup-workspace/action.yml']),
+      run(['.nvmrc']),
+      run([], true),
+    ]) {
       assert.equal(out.full, true);
-      assert.deepEqual([out.backend, out.cms, out.storefront, out.e2e, out.docker, out.docs], [true, true, true, true, true, true]);
+      assert.deepEqual(
+        [out.backend, out.cms, out.storefront, out.e2e, out.docker, out.docs],
+        [true, true, true, true, true, true],
+      );
     }
   });
 
   test('a file list too long for a command line runs everything', () => {
-    const files = Array.from({ length: Math.ceil(MAX_FILES_LENGTH / 20) + 1 }, (_, i) => `apps/cms/src/f${String(i).padStart(9, '0')}.ts`);
+    const files = Array.from(
+      { length: Math.ceil(MAX_FILES_LENGTH / 20) + 1 },
+      (_, i) => `apps/cms/src/f${String(i).padStart(9, '0')}.ts`,
+    );
     assert.equal(run(files).full, true);
   });
 });

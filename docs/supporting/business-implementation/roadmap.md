@@ -13,30 +13,32 @@ flowchart TB
     P5["Phase 5 · Production readiness"]
     G5{"P1/P2 + Release Gates pass?"}
     LIVE(["Production release"])
+    P6["Phase 6 · Post-MVP atelier"]
 
     P0 --> P1 --> P2 --> G2
-    G2 -- "No: fix owning repo" --> P2
+    G2 -- "No: fix owning app" --> P2
     G2 -- "Yes" --> P3 --> P4 --> P5 --> G5
     G5 -- "No: resolve blocker" --> P5
-    G5 -- "Yes" --> LIVE
+    G5 -- "Yes" --> LIVE --> P6
 ```
 
 ## Phases
 
-| Phase | Goal | Features | Exit gate |
-|---|---|---|---|
-| [0](phases/phase-0.md) | Foundation of every repository; open decisions | — | Four foundation checklists and decisions done; `e2e/` runs nightly |
-| [1](phases/phase-1.md) | Catalog from CMS to Storefront | F01–F04 | [Catalog workflow](phases/phase-1.md#catalog-workflow) passes except Add to Cart; J0 |
-| [2](phases/phase-2.md) | Real-API Catalog → COD | F05–F12 | J1–J5, J7; a COD order confirmed by Staff into ĐANG ĐÓNG GÓI |
-| [3](phases/phase-3.md) | Online payment and shipping; AWS staging | F13–F15 | J6, J8; retry, webhook, IPN and exception cases |
-| [4](phases/phase-4.md) | After-sales, notifications, compliance | F16–F22 | J9; P1 complete; P2 complete or excepted |
-| [5](phases/phase-5.md) | Production readiness | — | J0–J9 on staging; every Release Gate evidenced; go-live approved |
+| Phase                  | Goal                                                              | Features | Exit gate                                                                            |
+| ---------------------- | ----------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------ |
+| [0](phases/phase-0.md) | Foundation of every application and the workspace; open decisions | —        | Foundation checklists and decisions done; `e2e/` runs nightly                        |
+| [1](phases/phase-1.md) | Catalog from CMS to Storefront                                    | F01–F04  | [Catalog workflow](phases/phase-1.md#catalog-workflow) passes except Add to Cart; J0 |
+| [2](phases/phase-2.md) | Real-API Catalog → COD                                            | F05–F12  | J1–J5, J7; a COD order confirmed by Staff into ĐANG ĐÓNG GÓI                         |
+| [3](phases/phase-3.md) | Online payment and shipping; AWS staging                          | F13–F15  | J6, J8; retry, webhook, IPN and exception cases                                      |
+| [4](phases/phase-4.md) | After-sales, notifications, compliance                            | F16–F22  | J9; P1 complete; P2 complete or excepted                                             |
+| [5](phases/phase-5.md) | Production readiness                                              | —        | J0–J9 on staging; every Release Gate evidenced; go-live approved                     |
+| [6](phases/phase-6.md) | Post-MVP consultation and 3D atelier                              | —        | Deferred work only; does not gate the MVP release                                    |
 
 Feature F23 (wishlist) has no Phase yet ([decisions](decisions.md#open)).
 
 ## Execution plan
 
-Updated 2026-12-02. The order in which work runs across the four repositories. Each repository keeps its own order, with links to every Ticket, in its `docs/supporting/plan/README.md` ("Thứ tự thực hiện"); this section shows the waves and the points where one repository waits for another. Status lives only in each Ticket and in the [audit](rules.md#audit).
+Updated 2026-12-08. The order in which work runs across the applications and workspace. Each application keeps its own order, with links to every Ticket, in its `docs/supporting/plan/README.md` ("Thứ tự thực hiện"); this section shows the waves and application dependencies. Status lives only in each Ticket and in the [audit](rules.md#audit).
 
 Rules behind the order: [order of work](rules.md#order-of-work). Decisions Phase 0 still needs: the [Phase 0 decisions map](../plan/initiatives/phase-0-decisions/map.md).
 
@@ -73,18 +75,18 @@ flowchart LR
     CMS3 -- "07" --> D3
 ```
 
-| Wave | Backend | CMS | Storefront | Workspace and decisions |
-|---|---|---|---|---|
-| 1 · now | be-demo#58 e2e as a required check; #66 `X-Cart-Session` in the contract; #52 after-delivery design; #67 `agents:check` on Windows; #68 contract guard | cms#08/01 pin the latest Contract Version; 06/04d; 06/05a; 08/02 no-contract call-sites; 08/03 Node 24; 08/04 test timeouts; 08/05 local UI check; 01/01, 01/02 UI hardening | storefront#54 `/api/v1` client; #33 remove `/admin` guard; #56 Windows tooling tests | workspace#01 e2e suite; #02 audit tests first (every number depends on it); #03–#06 tooling. Decisions: Tier 1 gaps, `users` owner, Release Gate owners |
-| 2 | #59–#64 e2e gaps, after #58, in parallel; #57 after the `users` owner decision | 05b → 05c → 05d, one after another | #55 MSW boundary and Playwright on a real Backend, after #54 | workspace#01 keeps going until J0 runs nightly |
-| 3 | — | 06 typed endpoints (needs 05d and 08/01) → 07 Products pilot → 08, 09, 10 in parallel | #59 shop route structure, #62 search JSON-LD, #63 git test isolation and #64 `(auth)` shared `_lib` in parallel; then #60 catalog listing results, #61 mutation toasts and #65 Backend code placed by who uses it in parallel. #59, #64 and #65 merge before #50–#53 start | Product list reference approved on the restructured code (cms#01/07) |
+| Wave    | Backend                                                                                                                                                    | CMS                                                                                                                                                                    | Storefront                                                                                                                                                                                                                                                                 | Workspace and decisions                                                                                                                                 |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 · now | be-demo#58 e2e as a required check; #66 `X-Cart-Session` in the API Contract; #52 after-delivery design; #67 `agents:check` on Windows; #68 contract guard | cms#08/01 shared API Contract types; 06/04d; 06/05a; 08/02 no-contract call-sites; 08/03 Node 24; 08/04 test timeouts; 08/05 local UI check; 01/01, 01/02 UI hardening | storefront#54 `/api/v1` client; #33 remove `/admin` guard; #56 Windows tooling tests                                                                                                                                                                                       | workspace#01 e2e suite; #02 audit tests first (every number depends on it); #03–#06 tooling. Decisions: Tier 1 gaps, `users` owner, Release Gate owners |
+| 2       | #59–#64 e2e gaps, after #58, in parallel; #57 after the `users` owner decision                                                                             | 05b → 05c → 05d, one after another                                                                                                                                     | #55 MSW boundary and Playwright on a real Backend, after #54                                                                                                                                                                                                               | workspace#01 keeps going until J0 runs nightly                                                                                                          |
+| 3       | —                                                                                                                                                          | 06 typed endpoints (needs 05d and 08/01) → 07 Products pilot → 08, 09, 10 in parallel                                                                                  | #59 shop route structure, #62 search JSON-LD, #63 git test isolation and #64 `(auth)` shared `_lib` in parallel; then #60 catalog listing results, #61 mutation toasts and #65 Backend code placed by who uses it in parallel. #59, #64 and #65 merge before #50–#53 start | Product list reference approved on the restructured code (cms#01/07)                                                                                    |
 
-Cross-repository waits in Phase 0:
+Cross-application waits in Phase 0:
 
-- be-demo#66 merged → CI publishes the next patch Contract Version → storefront#51 (Phase 2) can start. A consumer that already pinned pins again when its next Ticket starts.
+- be-demo#66 merged → the shared API Contract types include `X-Cart-Session` → affected consumers can use them in the same workspace change.
 - Tier 1 gaps decision → may add Backend Tickets for Phase 2–3 before Phase 0 closes.
-- Phase 0 closes when every repository's Work Items, the four foundation checklists and the decisions are done ([exit checklist](phases/phase-0.md#phase-exit-checklist)).
+- Phase 0 closes when every application's and workspace's Work Items, the foundation checklists and the decisions are done ([exit checklist](phases/phase-0.md#phase-exit-checklist)).
 
 ### Phase 1 to 5
 
-Every Work Item of these Phases, per repository, with its Ticket: [plan](plan.md). Waves are drawn when Phase 0 of a repository closes. Phase 3–5 `NEW` rows get Tickets before their Phase starts, as the exit item of the Phase before it.
+Every Work Item of these Phases, per application/workspace, with its Ticket: [plan](plan.md). Waves are drawn when an application's Phase 0 closes. Phase 3–5 `NEW` rows get Tickets before their Phase starts, as the exit item of the Phase before it.

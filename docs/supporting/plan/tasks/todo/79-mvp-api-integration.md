@@ -25,19 +25,19 @@ Các module CMS đã hoàn tất chuyển cấu trúc ở [06-cms-architecture-d
 ### Cách làm
 
 - Migration CMS 06/09 đã hoàn tất; mỗi issue nối caller trong `lib/api/` của module sở hữu ([ADR 0005](../../../../../apps/cms/docs/canonical/adr/0005-backend-code-in-owning-module.md)) mà không chờ các slice đó.
-- Chỉ pin Contract Version khi operation cần thiết đã được phát hành; chạy `gen:api`, nối caller có kiểu theo contract và kiểm thử lỗi/quyền thật. Giữ blocker Backend khi operation chưa có; không đoán API.
+- Dùng type hiện tại từ `@fashion-store/api-contract`; khi operation chưa có, phối hợp thay đổi Backend và consumer trong cùng workspace PR. Nối caller có kiểu và kiểm thử lỗi/quyền thật; không đoán API.
 - Backend là nguồn sự thật cho trạng thái và hành động; CMS hiển thị `allowedActions[]`, không tự dựng state machine.
-- Phụ thuộc ngoài thư mục này (Ticket Backend hoặc operation/Contract Version chưa phát hành) ghi ở dòng `Cross-repo blocked by:` của từng issue; workspace audit đọc dòng đó.
+- Ghi phụ thuộc Ticket hiện có trong `blocked-by` của Ticket tương ứng. Không chờ Contract Version riêng: thay đổi Backend OpenAPI và consumer cùng lúc.
 
 ### Issues
 
-| # | Issue | Work Item | Phase |
-|---|---|---|---|
-| 01 | [Nghiệm thu catalog trên API thật](80-catalog-acceptance.md) | P1-CAT-CMS-ACC | 1 |
-| 02 | [Đăng nhập, session và quyền trên API thật](81-identity-session.md) | P2-IDN-CMS | 2 |
-| 03 | [Xử lý đơn COD](82-cod-orders.md) | P2-ORD-CMS | 2 |
-| 04 | [Tồn kho trên API thật](83-inventory.md) | P2-INV-CMS | 2 |
-| 05 | [Nghiệm thu quản lý Voucher trên API thật](84-voucher-acceptance.md) | P2-VCH-CMS | 2 |
+| #   | Issue                                                                | Work Item      | Phase |
+| --- | -------------------------------------------------------------------- | -------------- | ----- |
+| 01  | [Nghiệm thu catalog trên API thật](80-catalog-acceptance.md)         | P1-CAT-CMS-ACC | 1     |
+| 02  | [Đăng nhập, session và quyền trên API thật](81-identity-session.md)  | P2-IDN-CMS     | 2     |
+| 03  | [Xử lý đơn COD](82-cod-orders.md)                                    | P2-ORD-CMS     | 2     |
+| 04  | [Tồn kho trên API thật](83-inventory.md)                             | P2-INV-CMS     | 2     |
+| 05  | [Nghiệm thu quản lý Voucher trên API thật](84-voucher-acceptance.md) | P2-VCH-CMS     | 2     |
 
 Phase sau thêm issue mới vào thư mục này khi workspace tách Work Item thành Ticket.
 

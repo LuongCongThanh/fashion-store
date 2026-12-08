@@ -17,7 +17,7 @@ Work Item `P2-ORD-CMS`. Hành trình J5 ở workspace `docs/canonical/testing/cr
 
 ### Công việc
 
-Sau khi be-demo task 53 merge và có Contract Version chứa nó, pin version đó và nối màn hình Orders: danh sách, chi tiết, lịch sử và thao tác COD. Phạm vi dừng ở Đang đóng gói; Bàn giao GHN thuộc Phase 3.
+Phối hợp với Backend Ticket [37](37-staff-cod-order-operations.md): dùng type từ `@fashion-store/api-contract` và cập nhật consumer cùng Backend trong workspace. Nối màn hình Orders: danh sách, chi tiết, lịch sử và thao tác COD. Phạm vi dừng ở Đang đóng gói; Bàn giao GHN thuộc Phase 3.
 
 ### Tiêu chí hoàn tất
 
@@ -27,6 +27,6 @@ Sau khi be-demo task 53 merge và có Contract Version chứa nó, pin version �
 - [ ] Staff huỷ đơn bắt buộc nhập lý do; sau huỷ Hàng chờ xuất trả về Tồn kho và lượt Voucher được trả (J5, BR-INV-07, BR-VCH-08).
 - [ ] Chi tiết đơn COD hiện số đơn Hoàn hàng trước đây của cùng số điện thoại (BR-ORD-11) nếu contract có.
 - [ ] Lỗi xung đột trạng thái (hai Staff thao tác cùng lúc) hiện thông báo và tải lại đơn.
-- [ ] Report ghi Contract Version, lệnh và kết quả.
+- [ ] Report ghi Backend revision, lệnh và kết quả.
 
 ### Comments

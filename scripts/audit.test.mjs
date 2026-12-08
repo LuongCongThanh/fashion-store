@@ -54,15 +54,27 @@ const BI = 'docs/supporting/business-implementation';
 function buildWorkspace() {
   root = mkdtempSync(join(tmpdir(), 'audit-test-'));
 
+  write('apps/backend/docs/openapi/openapi.json', '{}');
+  write('packages/api-contract/package.json', '{"name":"@fashion-store/api-contract"}');
+
   // Backend: YAML `status:` Tickets.
-  write('apps/backend/docs/supporting/plan/tasks/todo/28-cod-checkout/spec.md', spec({ status: 'in-progress', title: 'COD checkout' }));
-  write('apps/backend/docs/supporting/plan/tasks/done/30-buyer-order-access/spec.md', spec({ status: 'done', title: 'Buyer order access' }));
+  write(
+    'apps/backend/docs/supporting/plan/tasks/todo/28-cod-checkout/spec.md',
+    spec({ status: 'in-progress', title: 'COD checkout' }),
+  );
+  write(
+    'apps/backend/docs/supporting/plan/tasks/done/30-buyer-order-access/spec.md',
+    spec({ status: 'done', title: 'Buyer order access' }),
+  );
   write(
     'apps/backend/docs/supporting/plan/tasks/todo/51-order-stock-movements/spec.md',
     spec({ status: 'ready-for-agent', blockedBy: ['28-cod-checkout'], title: 'Stock movements' }),
   );
   // Linked from the Phase as todo/, but already moved to done/.
-  write('apps/backend/docs/supporting/plan/tasks/done/54-google-login-lock-check/spec.md', spec({ status: 'done', title: 'Google lock' }));
+  write(
+    'apps/backend/docs/supporting/plan/tasks/done/54-google-login-lock-check/spec.md',
+    spec({ status: 'done', title: 'Google lock' }),
+  );
   // An open Ticket no Phase lists.
   write('apps/backend/docs/supporting/plan/tasks/todo/70-stray/spec.md', spec({ status: 'todo', title: 'Stray' }));
 
@@ -89,12 +101,24 @@ function buildWorkspace() {
   );
 
   // Workspace.
-  write('docs/supporting/plan/tasks/todo/01-e2e-suite/spec.md', spec({ status: 'ready-for-agent', title: 'E2E suite' }));
+  write(
+    'docs/supporting/plan/tasks/todo/01-e2e-suite/spec.md',
+    spec({ status: 'ready-for-agent', title: 'E2E suite' }),
+  );
   write(
     'docs/canonical/testing/critical-journeys.md',
-    ['| ID | Journey | Status |', '|---|---|---|', '| J0 | Browse catalog | Chạy được |', '| J1 | COD | Chưa build |', ''].join('\n'),
+    [
+      '| ID | Journey | Status |',
+      '|---|---|---|',
+      '| J0 | Browse catalog | Chạy được |',
+      '| J1 | COD | Chưa build |',
+      '',
+    ].join('\n'),
   );
-  write(`${BI}/features.md`, ['| ID | Feature | Phase |', '|---|---|---|', '| F01 | Category tree | 1 |', ''].join('\n'));
+  write(
+    `${BI}/features.md`,
+    ['| ID | Feature | Phase |', '|---|---|---|', '| F01 | Category tree | 1 |', ''].join('\n'),
+  );
 
   const be = '../../../../apps/backend/docs/supporting/plan/tasks';
   const sf = '../../../../apps/storefront/docs/supporting/plan/tasks/todo';
@@ -107,7 +131,7 @@ function buildWorkspace() {
       '',
       '| ID | Module | Repo | Work | Ticket | Carry-over | Feature |',
       '|---|---|---|---|---|---|---|',
-      '| P0-CON-BE | Contract | Backend | Publish the contract | CONTRACT |  |  |',
+      '| P0-CON-BE | Contract | Backend | Share generated Backend API Contract types | API CONTRACT |  |  |',
       `| P0-ORD-BE | Orders | Backend | Stock movements | [be-demo#51](${be}/todo/51-order-stock-movements/spec.md) | yes |  |`,
       `| P0-IDN-BE | Identity | Backend | Google lock | [be-demo#54][be-54] | yes |  |`,
       `| P0-CAT-CMS | Catalog | CMS | Products pilot | [cms#06/07](../../../../apps/cms/docs/supporting/plan/tasks/todo/06-cms-architecture-design/issues/07-products.md) |  |  |`,
@@ -145,6 +169,24 @@ function buildWorkspace() {
       '',
     ].join('\n'),
   );
+  write('docs/supporting/plan/tasks/todo/111-phase6-work.md', spec({ status: 'in-progress', title: 'Post-MVP work' }));
+  write(
+    `${BI}/phases/phase-6.md`,
+    [
+      '# Phase 6 — Post-MVP',
+      '',
+      '## Work breakdown',
+      '',
+      '| ID | Module | Repo | Work | Ticket | Carry-over | Feature |',
+      '|---|---|---|---|---|---|---|',
+      '| P6-WS-POST | Workspace | Workspace | Post-MVP work | [workspace#111](../../plan/tasks/todo/111-phase6-work.md) |  |  |',
+      '',
+      '## Phase exit checklist',
+      '',
+      '- [ ] Post-MVP work complete',
+      '',
+    ].join('\n'),
+  );
 }
 
 const run = () => buildReport({ root, date: '2026-12-02' });
@@ -177,7 +219,11 @@ describe('frontmatter and splitList', () => {
     assert.equal(frontmatter('# T\n\nStatus: done'), null);
   });
   test('splitList drops placeholders and bold markers', () => {
-    assert.deepEqual(splitList('**be-demo#30**, cms#06/08; openapi-v0.7.1'), ['be-demo#30', 'cms#06/08', 'openapi-v0.7.1']);
+    assert.deepEqual(splitList('**be-demo#30**, cms#06/08; openapi-v0.7.1'), [
+      'be-demo#30',
+      'cms#06/08',
+      'openapi-v0.7.1',
+    ]);
     assert.deepEqual(splitList('—'), []);
     assert.deepEqual(splitList('none'), []);
   });
@@ -192,13 +238,19 @@ describe('readTicket', () => {
     assert.deepEqual(t.cross, ['be-demo#30', 'cms#06/08', 'openapi-v0.7.1']);
   });
   test('`Status:` line and `Blocked by:` line (CMS issue)', () => {
-    const t = readTicket(join(root, 'apps/cms/docs/supporting/plan/tasks/todo/06-cms-architecture-design/issues/07-products.md'), root);
+    const t = readTicket(
+      join(root, 'apps/cms/docs/supporting/plan/tasks/todo/06-cms-architecture-design/issues/07-products.md'),
+      root,
+    );
     assert.equal(t.rawStatus, 'needs-triage');
     assert.equal(t.status, 'todo');
     assert.deepEqual(t.blockers, ['04c', '06']);
   });
   test('CRLF line endings (Windows checkout) read the same as LF', () => {
-    const file = write('apps/backend/docs/supporting/plan/tasks/todo/13-crlf/spec.md', spec({ status: 'done', blockedBy: ['06'], title: 'CRLF' }).replaceAll('\n', '\r\n'));
+    const file = write(
+      'apps/backend/docs/supporting/plan/tasks/todo/13-crlf/spec.md',
+      spec({ status: 'done', blockedBy: ['06'], title: 'CRLF' }).replaceAll('\n', '\r\n'),
+    );
     const t = readTicket(file, root);
     assert.equal(t.status, 'done');
     assert.equal(t.title, 'CRLF');
@@ -224,8 +276,14 @@ describe('folderStatus', () => {
 describe('resolveBlocker', () => {
   test('same-repository Ticket folder', () => {
     const from = join(root, 'apps/backend/docs/supporting/plan/tasks/todo/51-order-stock-movements/spec.md');
-    assert.equal(resolveBlocker(from, '28-cod-checkout'), join(root, 'apps/backend/docs/supporting/plan/tasks/todo/28-cod-checkout/spec.md'));
-    assert.equal(resolveBlocker(from, '30-buyer-order-access'), join(root, 'apps/backend/docs/supporting/plan/tasks/done/30-buyer-order-access/spec.md'));
+    assert.equal(
+      resolveBlocker(from, '28-cod-checkout'),
+      join(root, 'apps/backend/docs/supporting/plan/tasks/todo/28-cod-checkout/spec.md'),
+    );
+    assert.equal(
+      resolveBlocker(from, '30-buyer-order-access'),
+      join(root, 'apps/backend/docs/supporting/plan/tasks/done/30-buyer-order-access/spec.md'),
+    );
     assert.equal(resolveBlocker(from, '99-nothing'), null);
   });
   test('sibling issue by number, with or without a letter', () => {
@@ -240,8 +298,14 @@ describe('resolveBlocker', () => {
 
 describe('Windows paths', () => {
   test('tasksRoot finds the tasks folder with `\\` separators', () => {
-    assert.equal(tasksRoot('C:\\ws\\be-demo\\docs\\supporting\\plan\\tasks\\todo\\51-x\\spec.md'), 'C:\\ws\\be-demo\\docs\\supporting\\plan\\tasks');
-    assert.equal(tasksRoot('/ws/be-demo/docs/supporting/plan/tasks/todo/51-x/spec.md'), '/ws/be-demo/docs/supporting/plan/tasks');
+    assert.equal(
+      tasksRoot('C:\\ws\\be-demo\\docs\\supporting\\plan\\tasks\\todo\\51-x\\spec.md'),
+      'C:\\ws\\be-demo\\docs\\supporting\\plan\\tasks',
+    );
+    assert.equal(
+      tasksRoot('/ws/be-demo/docs/supporting/plan/tasks/todo/51-x/spec.md'),
+      '/ws/be-demo/docs/supporting/plan/tasks',
+    );
     assert.equal(tasksRoot('/ws/README.md'), null);
   });
   test('movedCandidates swaps the status folder with `\\` separators', () => {
@@ -265,7 +329,10 @@ describe('locate', () => {
   });
   test('a Ticket moved from todo/ to done/ is found and marked stale', () => {
     const found = locate(join(root, 'apps/backend/docs/supporting/plan/tasks/todo/30-buyer-order-access/spec.md'));
-    assert.deepEqual(found, { file: join(root, 'apps/backend/docs/supporting/plan/tasks/done/30-buyer-order-access/spec.md'), stale: true });
+    assert.deepEqual(found, {
+      file: join(root, 'apps/backend/docs/supporting/plan/tasks/done/30-buyer-order-access/spec.md'),
+      stale: true,
+    });
   });
   test('a file that is nowhere returns null', () => {
     assert.equal(locate(join(root, 'apps/backend/docs/supporting/plan/tasks/todo/98-gone/spec.md')), null);
@@ -298,7 +365,10 @@ describe('buildReport', () => {
   test('a link to a Ticket moved to done/ counts it done and warns the link is stale, not missing', () => {
     const { report } = run();
     assert.match(row(report, 'Google lock'), /✅ done/);
-    assert.match(report, /P0-IDN-BE: link tới be-demo#54 đã cũ, Ticket nằm ở apps[\\/]backend[\\/]docs[\\/]supporting[\\/]plan[\\/]tasks[\\/]done/);
+    assert.match(
+      report,
+      /P0-IDN-BE: link tới be-demo#54 đã cũ, Ticket nằm ở apps[\\/]backend[\\/]docs[\\/]supporting[\\/]plan[\\/]tasks[\\/]done/,
+    );
     assert.doesNotMatch(report, /P0-IDN-BE: link .* không trỏ tới file nào/);
   });
 
@@ -308,8 +378,26 @@ describe('buildReport', () => {
     assert.match(report, /P0-GONE-WS: link \.\.\/\.\.\/plan\/tasks\/todo\/09-gone\/spec\.md không trỏ tới file nào/);
   });
 
-  test('CONTRACT is done: every app uses the contract on dev', () => {
-    assert.match(row(run().report, 'Publish the contract'), /contract trên dev \| ✅ done \(mọi app dùng contract trên dev\)/);
+  test('API CONTRACT is done when Backend OpenAPI and the workspace package exist', () => {
+    assert.match(
+      row(run().report, 'Share generated Backend API Contract types'),
+      /API Contract workspace package \| ✅ done \(Backend OpenAPI → @fashion-store\/api-contract\)/,
+    );
+  });
+
+  test('API CONTRACT is missing when a required workspace artifact is absent', () => {
+    const packageFile = join(root, 'packages/api-contract/package.json');
+    rmSync(packageFile);
+    try {
+      const { report } = run();
+      assert.match(
+        row(report, 'Share generated Backend API Contract types'),
+        /API Contract workspace package \| ⚪ todo \(Backend OpenAPI or API Contract package missing\)/,
+      );
+      assert.match(report, /P0-CON-BE: Backend OpenAPI or packages\/api-contract\/package\.json is missing/);
+    } finally {
+      write('packages/api-contract/package.json', '{"name":"@fashion-store/api-contract"}');
+    }
   });
 
   test('a Journey counts only when e2e/ exists', () => {
@@ -361,7 +449,10 @@ describe('buildReport', () => {
         'apps/backend/docs/supporting/plan/tasks/todo/51-order-stock-movements/spec.md',
         spec({ status: 'ready-for-agent', title: 'Stock movements' }),
       );
-      assert.match(run().report, /- P2-ORD-BE be-demo#28 \(Phase 2\) đang làm trong khi Backend còn 1 việc làm được ở Phase trước: P0-ORD-BE/);
+      assert.match(
+        run().report,
+        /- P2-ORD-BE be-demo#28 \(Phase 2\) đang làm trong khi Backend còn 1 việc làm được ở Phase trước: P0-ORD-BE/,
+      );
     } finally {
       rmSync(file);
       write(
@@ -371,11 +462,17 @@ describe('buildReport', () => {
     }
   });
 
-  test('totals and exit gate, without Contract Version pins', () => {
-    const { report, total } = run();
+  test('MVP totals exclude post-MVP phases and post-MVP work skips MVP ordering', () => {
+    const { report, total, postMvp } = run();
     assert.equal(total.total, 12);
+    assert.equal(postMvp.total, 1);
+    assert.match(report, /\*\*MVP \(Phase 0–5\):\*\*/);
+    assert.match(report, /\*\*Sau MVP \(Phase 6\+\):\*\*/);
     assert.match(report, /\| \[0\]\(#phase-0\) Foundation \|.* \| 1\/2 \|$/m);
-    assert.doesNotMatch(report, /Contract Version/);
+    assert.match(report, /\| Repo \| P0 \| P1 \| P6 \| MVP total \|/);
+    assert.match(report, /^\| Workspace \| 0\/2 \| 0\/2 \| 0\/1 \| 0\/4 \(0%\) \|$/m);
+    assert.match(report, /\[workspace#111\].*🔵 doing/);
+    assert.match(report, /### Làm vượt Phase \(0\)\n\n[^\n]+\n\nKhông có\./);
   });
 
   test('links in the report use `/` on every platform', () => {
@@ -385,8 +482,14 @@ describe('buildReport', () => {
 
 describe('ADR 0007 plan layout', () => {
   test('tasksRoot finds docs/supporting/plan/tasks', () => {
-    assert.equal(tasksRoot('/ws/cms/docs/supporting/plan/tasks/todo/07-x/spec.md'), '/ws/cms/docs/supporting/plan/tasks');
-    assert.equal(tasksRoot('C:\\ws\\cms\\docs\\supporting\\plan\\tasks\\done\\07-x\\spec.md'), 'C:\\ws\\cms\\docs\\supporting\\plan\\tasks');
+    assert.equal(
+      tasksRoot('/ws/cms/docs/supporting/plan/tasks/todo/07-x/spec.md'),
+      '/ws/cms/docs/supporting/plan/tasks',
+    );
+    assert.equal(
+      tasksRoot('C:\\ws\\cms\\docs\\supporting\\plan\\tasks\\done\\07-x\\spec.md'),
+      'C:\\ws\\cms\\docs\\supporting\\plan\\tasks',
+    );
   });
   test('planDir is docs/supporting/plan', () => {
     assert.equal(planDir('/ws/cms'), join('/ws/cms', 'docs/supporting/plan'));
@@ -407,9 +510,18 @@ describe('one-file Tickets', () => {
   };
   before(() => {
     ws = mkdtempSync(join(tmpdir(), 'audit-one-file-'));
-    put('apps/backend/docs/supporting/plan/tasks/todo/88-rows.md', '---\nstatus: todo\npr:\nblocked-by: []\n---\n\n# Rows\n');
-    put('apps/backend/docs/supporting/plan/tasks/done/87-lock.md', '---\nstatus: done\npr: #1\nblocked-by: []\n---\n\n# Lock\n');
-    put('apps/backend/docs/supporting/plan/tasks/todo/29-pay/spec.md', '---\nstatus: todo\nblocked-by:\n  - 88-rows\n---\n\n# Pay\n');
+    put(
+      'apps/backend/docs/supporting/plan/tasks/todo/88-rows.md',
+      '---\nstatus: todo\npr:\nblocked-by: []\n---\n\n# Rows\n',
+    );
+    put(
+      'apps/backend/docs/supporting/plan/tasks/done/87-lock.md',
+      '---\nstatus: done\npr: #1\nblocked-by: []\n---\n\n# Lock\n',
+    );
+    put(
+      'apps/backend/docs/supporting/plan/tasks/todo/29-pay/spec.md',
+      '---\nstatus: todo\nblocked-by:\n  - 88-rows\n---\n\n# Pay\n',
+    );
   });
   after(() => rmSync(ws, { recursive: true, force: true }));
 
@@ -447,10 +559,22 @@ describe('workspace Tickets name their apps and use one status set', () => {
   });
 
   test('ticketProblems rejects an old status, a status outside its folder and an unknown app', () => {
-    assert.deepEqual(ticketProblems('x/tasks/todo/30-a.md', '---\nstatus: ready-for-agent\napps: [backend]\n---\n'), []);
-    assert.match(ticketProblems('x/tasks/todo/30-a.md', '---\nstatus: review\n---\n').join(), /status `review` does not belong in tasks\/todo\//);
-    assert.match(ticketProblems('x/tasks/done/30-a.md', '---\nstatus: in-progress\n---\n').join(), /does not belong in tasks\/done\//);
-    assert.match(ticketProblems('x/tasks/todo/30-a.md', '---\nstatus: todo\napps: [admin]\n---\n').join(), /unknown app `admin`/);
+    assert.deepEqual(
+      ticketProblems('x/tasks/todo/30-a.md', '---\nstatus: ready-for-agent\napps: [backend]\n---\n'),
+      [],
+    );
+    assert.match(
+      ticketProblems('x/tasks/todo/30-a.md', '---\nstatus: review\n---\n').join(),
+      /status `review` does not belong in tasks\/todo\//,
+    );
+    assert.match(
+      ticketProblems('x/tasks/done/30-a.md', '---\nstatus: in-progress\n---\n').join(),
+      /does not belong in tasks\/done\//,
+    );
+    assert.match(
+      ticketProblems('x/tasks/todo/30-a.md', '---\nstatus: todo\napps: [admin]\n---\n').join(),
+      /unknown app `admin`/,
+    );
   });
 
   test('the report lists an unplaced workspace Ticket under its app and counts bad Tickets', () => {

@@ -8,7 +8,7 @@ Phần dưới chỉ ghi những gì riêng của Backend.
 
 ## Hook
 
-Hook nằm ở `.husky/` của root monorepo và chạy cho từng app có file thay đổi. `pre-commit` chạy `node scripts/skills.mjs check` khi commit có đổi skill hoặc hook của agent (workspace#111), rồi `lint-staged`. `pre-push` chạy `pnpm run typecheck`, bỏ qua khi thay đổi chỉ gồm file nhóm `docs` hoặc `ci`; test chạy trên CI. Node theo `.nvmrc` (`nvm use`).
+Hook nằm ở `.husky/` của root monorepo và chạy cho từng app có file thay đổi. `pre-commit` chạy `node scripts/skills.mjs check` khi commit có đổi skill hoặc hook của agent (workspace#111), rồi `lint-staged`. `pre-push` chạy `node scripts/pre-push-typecheck.mjs` từ root, bỏ qua khi thay đổi chỉ gồm file nhóm `docs` hoặc `ci`; test chạy trên CI. Node 24 được ghim ở `.nvmrc` của workspace root.
 
 ## CI (`.github/workflows/`)
 

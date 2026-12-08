@@ -8,7 +8,7 @@ Repo theo **một Git flow chung với Backend và CMS**: [docs/agents/git-flow.
 
 Riêng Storefront:
 
-- Hook (ở root monorepo): `pre-commit` chạy `pnpm exec lint-staged` (Prettier trên file đã stage); `pre-push` chạy `pnpm run typecheck`, bỏ qua khi branch chỉ đổi docs hoặc CI; test chạy trong CI.
+- Hook (ở root monorepo): `pre-commit` chạy `pnpm exec lint-staged` (Prettier trên file đã stage); `pre-push` chạy `node scripts/pre-push-typecheck.mjs` từ root, bỏ qua khi branch chỉ đổi docs hoặc CI; test chạy trong CI.
 - Task runner (`pnpm agent-run`) đặt tên branch theo `kind` của task: `ui` và `logic` → `feature/<NN>-<slug>`, `refactor` → `chore/<NN>-<slug>`, `docs` → `docs/<NN>-<slug>`.
 
 ## CI
@@ -25,6 +25,6 @@ CI là `ci.yml` và `pr.yml` ở `.github/workflows/` của root monorepo. `ci.y
 
 Xóa hướng dẫn lỗi thời khi chỗ thay thế đã có link từ chỉ mục tài liệu. Giữ quyết định đã chấp nhận và bằng chứng task còn dùng được; ghi rõ phần nào là bối cảnh lịch sử. Không xóa fixture, contract sinh tự động hay public asset chỉ vì quét import không thấy chỗ dùng.
 
-## Task
+## Ticket
 
-Task là file Markdown cục bộ (`docs/supporting/plan/tasks/todo/<NN>-<name>/spec.md`), không dùng GitHub Issues. Trạng thái nằm ở trường `status` trong frontmatter; xem `docs/supporting/plan/README.md` và `docs/agents/issue-tracker.md`.
+Ticket đang hoạt động của mọi app là file Markdown một-Ticket-một-file trong workspace root `../../docs/supporting/plan/tasks/`; xem [Ticket flow](../../docs/agents/ticket-flow.md) và [chỉ mục](../../docs/supporting/plan/README.md). Cây Ticket app-local chỉ còn làm hồ sơ lịch sử.

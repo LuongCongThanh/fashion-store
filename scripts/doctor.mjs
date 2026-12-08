@@ -58,7 +58,8 @@ export function checkTool(name, output, pin) {
   const check = `${name} trong PATH`;
   if (output === null) return fail(check, `không thấy \`${name}\``, ACTIVATE);
   const version = parseVersion(output);
-  if (!satisfies(version, pin)) return fail(check, `${name} ${version ?? '?'}, cần ${pin}`, `mise install ${name}@${pin}`);
+  if (!satisfies(version, pin))
+    return fail(check, `${name} ${version ?? '?'}, cần ${pin}`, `mise install ${name}@${pin}`);
   return ok(check, `${name} ${version}`);
 }
 
@@ -69,13 +70,16 @@ export function checkNode(repo, nvmrc, output) {
   const want = nvmrc.trim().replace(/^v/, '');
   if (output === null) return fail(check, 'không chạy được `node`', ACTIVATE);
   const version = parseVersion(output);
-  if (!satisfies(version, want)) return fail(check, `Node ${version}, .nvmrc cần ${want}`, `cd ${repo} && mise install (mise đọc .nvmrc)`);
+  if (!satisfies(version, want))
+    return fail(check, `Node ${version}, .nvmrc cần ${want}`, `cd ${repo} && mise install (mise đọc .nvmrc)`);
   return ok(check, `Node ${version}`);
 }
 
 // `gh auth status` exits 0 when logged in.
 export function checkGhAuth(loggedIn) {
-  return loggedIn ? ok('gh đã đăng nhập', 'đã đăng nhập') : fail('gh đã đăng nhập', 'chưa đăng nhập GitHub CLI', 'gh auth login');
+  return loggedIn
+    ? ok('gh đã đăng nhập', 'đã đăng nhập')
+    : fail('gh đã đăng nhập', 'chưa đăng nhập GitHub CLI', 'gh auth login');
 }
 
 // An app folder must be in the checkout; the branch and the app's uncommitted changes are reported.
@@ -91,7 +95,11 @@ export function checkRepo(repo, { present, branch, porcelain }) {
 export function checkSymlinks(repo, value) {
   const check = `core.symlinks của ${repo}`;
   if (value?.trim() === 'true') return ok(check, 'true');
-  return fail(check, `${value?.trim() || 'chưa đặt'}: link skill trong repo sẽ thành file thường`, `git -C ${repo} config core.symlinks true && git -C ${repo} checkout -- .`);
+  return fail(
+    check,
+    `${value?.trim() || 'chưa đặt'}: link skill trong repo sẽ thành file thường`,
+    `git -C ${repo} config core.symlinks true && git -C ${repo} checkout -- .`,
+  );
 }
 
 // Windows: Developer Mode lets git create symlinks without admin rights. `output` is from `reg query`.
@@ -136,7 +144,13 @@ export function render(results) {
 
 function run(cmd, args, cwd) {
   try {
-    return execFileSync(cmd, args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 10_000, shell: process.platform === 'win32' });
+    return execFileSync(cmd, args, {
+      cwd,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+      timeout: 10_000,
+      shell: process.platform === 'win32',
+    });
   } catch {
     return null;
   }
@@ -184,7 +198,12 @@ async function main() {
   if (windows) {
     results.push(
       checkDeveloperMode(
-        run('reg', ['query', 'HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AppModelUnlock', '/v', 'AllowDevelopmentWithoutDevLicense']),
+        run('reg', [
+          'query',
+          'HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AppModelUnlock',
+          '/v',
+          'AllowDevelopmentWithoutDevLicense',
+        ]),
       ),
     );
   }

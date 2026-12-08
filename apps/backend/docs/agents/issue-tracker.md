@@ -1,4 +1,6 @@
-# Issue tracker: local Markdown (`docs/supporting/plan/`)
+# Legacy issue-tracker notes
+
+Active Tickets now live in the workspace root and follow [`docs/agents/ticket-flow.md`](../../../../docs/agents/ticket-flow.md). This file is retained only for reading legacy Backend task and Wayfinder records; do not use its app-local paths or lifecycle for new or active Tickets.
 
 Công việc của repo được theo dõi bằng file Markdown trong [`docs/supporting/plan/`](../supporting/plan/README.md). **Không** dùng GitHub Issues.
 

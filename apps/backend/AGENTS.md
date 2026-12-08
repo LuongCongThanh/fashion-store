@@ -11,9 +11,9 @@ Before `git commit`, `git push`, `git worktree`, or `gh pr create`, read:
 
 For Matt Pocock planning/spec/report/retro/handoff skills, follow the output format defined by the invoked skill. This repository does not maintain a shared Matt Pocock artifact template.
 
-For repository analysis, planning, implementation, documentation, Git, or GitHub tasks, follow [`docs/agents/execution-workflow.md`](docs/agents/execution-workflow.md). It is the source of truth for scope, preserving existing work, verification, and completion reports.
+For repository analysis, planning, implementation, documentation, Git, or GitHub tasks, follow the [workspace execution workflow](../../docs/agents/execution-workflow.md). It is the source of truth for scope, preserving existing work, verification, and completion reports.
 
-When using Codex, also follow [`docs/agents/workflows/codex.md`](docs/agents/workflows/codex.md). Other agents should follow their platform-specific workflow when one is configured.
+When using Codex, also follow the [Codex workflow](../../docs/agents/workflows/codex.md). Other agents should follow their platform-specific workflow when one is configured.
 
 ### Natural-language skill routing and continuation
 
@@ -26,8 +26,8 @@ Apply this routing to ordinary prompts; the user does not need to type a slash c
 - A refactor is requested → first preserve the existing behavior and classify its scope. For a clear, local refactor, use the quick execution path; use `implement` and focused tests for larger changes, adding `tdd` when behavior or regression risk warrants it. Use `grill-with-docs`/`to-spec` only when the goal or scope is genuinely unclear or consequential.
 - A bug has an unclear technical root cause → `diagnosing-bugs`.
 - A code review is requested → `code-review`, subject to the read-only policy below.
-- Implementing a feature, behavior change, or fix → the `feature` skill, which runs [`docs/agents/flows/feature.md`](docs/agents/flows/feature.md).
-- An explicitly requested PR → the `ship` skill, which runs [`docs/agents/flows/ship.md`](docs/agents/flows/ship.md). “Continue” alone never authorizes GitHub writes.
+- Implementing a feature, behavior change, or fix → the `feature` skill, which follows the [shared Feature flow](../../docs/agents/flows/feature.md).
+- An explicitly requested PR → the `ship` skill, which follows the [shared ship flow](../../docs/agents/flows/ship.md). “Continue” alone never authorizes GitHub writes.
 - NestJS modules, controllers, providers, dependency injection, guards, security, or performance → `nestjs-best-practices`.
 - Prisma CLI, schema validation/formatting, client generation, migration commands, or migration status → `prisma-cli`. Treat `prisma-database-setup` as a legacy compatibility pointer; use current CLI guidance for actual commands.
 - Prisma Client CRUD, filters, relations, transactions, or raw SQL → `prisma-client-api`.
@@ -44,7 +44,7 @@ Continue the current skill if its phase is still unresolved; otherwise select th
 
 ### Issue tracker
 
-Work is tracked as local Markdown tasks in `docs/supporting/plan/` (not GitHub Issues). See `docs/agents/issue-tracker.md`.
+Active Tickets for every app are Markdown files in the workspace root at `../../docs/supporting/plan/tasks/` (not GitHub Issues). Follow the shared [Ticket flow](../../docs/agents/ticket-flow.md) and [index](../../docs/supporting/plan/README.md).
 
 ### Domain docs
 
@@ -92,16 +92,7 @@ Shared repository policy lives in this file and `docs/agents/` / `docs/canonical
 
 ## Shared AI Code Review
 
-Whenever any agent is asked to review code, including by a slash skill such as `/code-review`, or by phrases such as "review code", "review this PR", "review this branch", "review since X", or "review the current diff":
-
-1. Perform a read-only review.
-2. Follow this section as the repository review policy; use the invoked review skill's report format unless it conflicts with this policy.
-3. If a code-review skill or sub-agent is used, apply this section alongside its Standards/Spec workflow. Repository policy overrides the skill where they conflict.
-4. Read the relevant Task/User Story and acceptance criteria under `docs/supporting/plan/`, applicable business rules, architecture docs, ADRs and conventions.
-5. Prioritize correctness, security, data integrity, module boundaries, regressions and compatibility.
-6. Report only actionable findings backed by exact code and diff evidence.
-7. Separate confirmed defects from verification gaps.
-8. Do not edit, create, delete, commit, push, merge or rebase during review.
+Follow the workspace [review policy](../../AGENTS.md#shared-ai-code-review).
 
 ## Git Worktree Policy
 

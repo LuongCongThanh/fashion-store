@@ -1,4 +1,6 @@
-# Issue tracker: Local Markdown
+# Legacy CMS issue-tracker notes
+
+Active Tickets now live in the workspace root and follow [`docs/agents/ticket-flow.md`](../../../../docs/agents/ticket-flow.md). This file is retained only to interpret historical CMS tracker records; do not use its app-local paths or lifecycle for new or active Tickets.
 
 Issues and specs for this repo live as markdown files in `docs/supporting/plan/tasks/`, grouped by state: `todo/` (any issue still open), `done/` (every issue closed) and `wontfix/` (dropped, with the reason in its spec). Wayfinder maps live in `docs/supporting/plan/initiatives/`. The index is [`docs/supporting/plan/README.md`](../supporting/plan/README.md); the `Status:` line in each file stays the source of truth.
 

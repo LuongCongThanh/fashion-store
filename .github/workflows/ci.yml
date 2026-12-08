@@ -49,13 +49,9 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0 # the merge base
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v7
+      - uses: ./.github/actions/setup-workspace
         with:
-          node-version: 24
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
-      - run: pnpm install --frozen-lockfile --filter fashion-store
+          filter: fashion-store
       - name: Which jobs this change needs
         id: plan
         env:
@@ -81,13 +77,7 @@ jobs:
       API_ORIGIN: http://127.0.0.1:8080
     steps:
       - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
-      - run: pnpm install --frozen-lockfile
+      - uses: ./.github/actions/setup-workspace
       # test:coverage also runs the Storefront tooling tests (test:tooling), so CI does not run those twice.
       - env:
           FULL: ${{ needs.changes.outputs.full }}
@@ -107,15 +97,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
+      - uses: ./.github/actions/setup-workspace
       - name: Relative links and anchors resolve
         run: node scripts/check-docs.mjs
-      - run: pnpm install --frozen-lockfile
       - env:
           FULL: ${{ needs.changes.outputs.full }}
           FILES: ${{ needs.changes.outputs.all_files }}
@@ -134,7 +118,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version-file: .nvmrc
       - run: node --test "scripts/*.test.mjs"
       - name: 'Skills: one copy per agent, app mirrors and Codex hooks match'
         run: node scripts/skills.mjs check
@@ -180,13 +164,7 @@ jobs:
       REDIS_URL: redis://localhost:6379
     steps:
       - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: apps/backend/.nvmrc
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
-      - run: pnpm install --frozen-lockfile
+      - uses: ./.github/actions/setup-workspace
       - run: pnpm run prisma:generate
       - name: docs/openapi/openapi.json matches the code
         run: |
@@ -226,13 +204,7 @@ jobs:
         working-directory: apps/cms
     steps:
       - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: apps/cms/.nvmrc
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
-      - run: pnpm install --frozen-lockfile
+      - uses: ./.github/actions/setup-workspace
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm run test:e2e
 
@@ -251,13 +223,7 @@ jobs:
       NEXT_PUBLIC_SITE_URL: http://127.0.0.1:3101
     steps:
       - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: apps/storefront/.nvmrc
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
-      - run: pnpm install --frozen-lockfile
+      - uses: ./.github/actions/setup-workspace
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm run build
       - run: pnpm run check:no-msw
@@ -297,16 +263,10 @@ jobs:
       E2E_DATABASE_URL: postgresql://nestjs_demo:nestjs_demo@localhost:5432/fashion_store_e2e
     steps:
       - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
-      - name: Install the applications and the suite
-        run: |
-          pnpm install --frozen-lockfile
-          (cd e2e && pnpm exec playwright install --with-deps chromium)
+      - uses: ./.github/actions/setup-workspace
+      - name: Install the browser
+        working-directory: e2e
+        run: pnpm exec playwright install --with-deps chromium
       - run: pnpm exec nx run e2e:e2e --outputStyle=static
       - name: Keep the report, traces, videos and application logs
         if: ${{ !cancelled() }}
@@ -361,20 +321,14 @@ jobs:
           tar xzf "$archive" oasdiff
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
       - if: steps.kind.outputs.dependency == 'true'
-        uses: pnpm/action-setup@v4
-      - if: steps.kind.outputs.dependency == 'true'
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: apps/backend/.nvmrc
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
+        uses: ./.github/actions/setup-workspace
       - name: A dependency update leaves the contract as on the base branch
         if: steps.kind.outputs.dependency == 'true'
         working-directory: apps/backend
         env:
           BASE_REF: ${{ github.base_ref }}
         run: |
-          pnpm install --frozen-lockfile && pnpm run prisma:generate && pnpm run openapi:write
+          pnpm run prisma:generate && pnpm run openapi:write
           scripts/check-dependency-contract.sh "origin/$BASE_REF" "$GITHUB_STEP_SUMMARY"
       - name: Breaking Changes (warning only)
         if: steps.kind.outputs.contract == 'true'
@@ -422,14 +376,27 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version-file: .nvmrc
       - run: node scripts/audit.mjs --stdout --strict > "$RUNNER_TEMP/audit.md"
 
   # The one required check of this workflow: green when every job above passed or was not needed.
   ci-ok:
     name: CI OK
     if: always()
-    needs: [changes, affected, docs, workspace, backend, docker, cms-e2e, storefront-production, journeys, contract, dependency-review]
+    needs:
+      [
+        changes,
+        affected,
+        docs,
+        workspace,
+        backend,
+        docker,
+        cms-e2e,
+        storefront-production,
+        journeys,
+        contract,
+        dependency-review,
+      ]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
