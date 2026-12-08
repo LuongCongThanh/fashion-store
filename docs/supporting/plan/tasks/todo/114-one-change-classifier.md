@@ -7,7 +7,7 @@ blocked-by:
 
 # One classifier for changed files, shared by the hooks, the PR checks and CI
 
-Tìm thấy khi đánh giá CI ngày 2026-12-08 ([workspace#113](../done/113-ci-guard-after-92.md)); người dùng chọn ghi thành Ticket riêng thay vì sửa trong #113.
+Tìm thấy khi đánh giá CI ngày 2026-12-08 ([workspace#113](113-ci-guard-after-92.md)); người dùng chọn ghi thành Ticket riêng thay vì sửa trong #113.
 
 Repo có hai bộ quy tắc xếp loại file thay đổi, và chúng không khớp nhau:
 
@@ -20,7 +20,9 @@ Ví dụ lệch:
 
 - `.claude/skills/<skill>/scripts/run.sh`: `git-policy.mjs` xếp `tooling` (nên PR `docs` đổi nó bị chặn), `ci-changes.mjs` xếp docs (CI không build hay test gì).
 - `.github/actions/setup-workspace/action.yml` và `.nvmrc`: `ci-changes.mjs` chạy toàn bộ CI, `git-policy.mjs` xếp `ci` và `code`.
-- `.github/dependabot.yml`, `.github/pull_request_template.md`: `git-policy.mjs` xếp `ci`, `ci-changes.mjs` xếp code (đưa qua `nx affected`).
+- `.github/dependabot.yml`: `git-policy.mjs` xếp `ci`, `ci-changes.mjs` xếp code (đưa qua `nx affected`). File `.md` trong `.github/` (như `pull_request_template.md`) thì khớp: cả hai xếp docs, vì `.md` được xét trước `.github/`.
+- File không phải `.md` trong `.github/skills/`: `git-policy.mjs` xếp `ci`, `ci-changes.mjs` xếp docs (regex `SKILLS`).
+- File `.mdx`: `git-policy.mjs` xếp `docs` (`\.mdx?$`), `ci-changes.mjs` xếp code (`isDocs` chỉ nhận `.md`).
 
 ## Yêu cầu
 

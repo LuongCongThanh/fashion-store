@@ -27,7 +27,9 @@ PR thường không chạy ba bộ test trình duyệt (CMS, Storefront producti
 - nâng dependency có thể đổi cách trang render hoặc build: framework, router, bundler, thư viện UI;
 - sửa `e2e/` hoặc cấu hình Playwright.
 
-PR Dependabot của group `framework` (Next, React, `eslint-config-next`) tự chạy toàn bộ, không cần label. Kết quả lần chạy đêm trên `dev` phải có người đọc mỗi sáng; đỏ thì sửa trước khi merge PR khác.
+PR Dependabot của group `framework` (danh sách gói ở `.github/dependabot.yml`) tự chạy toàn bộ, không cần label. Group chỉ nhận version update: security update của Dependabot cho một gói trong group đó nằm ngoài group, nên người duyệt gắn `ci:full` cho nó.
+
+Người đọc kết quả lần chạy đêm trên `dev` (job `CI`, sự kiện `schedule`) là chủ repo, `LuongCongThanh`, mỗi sáng trước khi merge PR đầu tiên trong ngày. Đỏ thì sửa trước khi merge PR khác.
 
 ## Hotfix
 
