@@ -14,7 +14,7 @@ This is the Copilot-specific entrypoint. Follow [`../execution-workflow.md`](../
 - Shared project skills are in root `.github/skills/`; app-only instructions and skills are reached through root `.github/copilot-instructions.md`.
 - Copilot configuration lives in root `.github/`. Keep workflow files and instruction `applyTo` patterns rooted there; do not create app-level `.github/` trees.
 - Project MCP configuration remains native in `.vscode/mcp.json`; keep it aligned with `.mcp.json` and each app's `.codex/config.toml` when changing shared servers.
-- Follow the [repository review policy](../../../apps/backend/AGENTS.md#shared-ai-code-review) for code review and keep it read-only.
+- Follow the [repository review policy](../../../AGENTS.md#shared-ai-code-review) for code review and keep it read-only.
 - When implementation is requested, complete it and verify it rather than stopping at a plan. Ask only for a consequential unresolved decision, blocker, or separately authorized operation.
 - Before GitHub writes or Git operations that publish or rewrite history, verify the intended account and follow the [shared Git flow](../git-flow.md).
 - The PR title/body workflows run in GitHub Actions; report their results only after CI returns them.

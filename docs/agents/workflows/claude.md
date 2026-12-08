@@ -12,7 +12,7 @@ This is the Claude-specific entrypoint. Follow [`../execution-workflow.md`](../e
 
 - Use the `feature` skill (`/feature`) for a feature, behavior change, or fix; it runs [`../flows/feature.md`](../flows/feature.md).
 - Use the `ship` skill (`/ship`) only when the user asks to ship or open a PR; it runs [`../flows/ship.md`](../flows/ship.md), including its authorization rule.
-- For code review, follow the [repository review policy](../../../apps/backend/AGENTS.md#shared-ai-code-review) and keep the review read-only.
+- For code review, follow the [repository review policy](../../../AGENTS.md#shared-ai-code-review) and keep the review read-only.
 - Call project skills by their plain names (`tdd`, `to-spec`, …). Prefer them over user-global plugin copies such as `mattpocock-skills:tdd`, so Claude runs the same pinned version as Codex and Copilot.
 
 ## Use Claude controls accurately

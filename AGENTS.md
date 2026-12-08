@@ -41,6 +41,19 @@ Workspace-level rules live in `docs/canonical/`, `docs/agents/`, and root `AGENT
 
 Read each affected app's `AGENTS.md` and use its package scripts or Nx targets. For workspace documentation and tooling, use the relevant scripts under `scripts/`. Run focused checks first and report only checks actually completed.
 
+## Shared AI Code Review
+
+Whenever any agent is asked to review code, including by a slash skill such as `/code-review`, or by phrases such as "review code", "review this PR", "review this branch", "review since X", or "review the current diff":
+
+1. Perform a read-only review.
+2. Follow this section as the repository review policy; use the invoked review skill's report format unless it conflicts with this policy.
+3. If a code-review skill or sub-agent is used, apply this section alongside its Standards/Spec workflow. Repository policy overrides the skill where they conflict.
+4. Read the relevant Task/User Story and acceptance criteria under `docs/supporting/plan/`, applicable business rules, architecture docs, ADRs and conventions.
+5. Prioritize correctness, security, data integrity, module boundaries, regressions and compatibility.
+6. Report only actionable findings backed by exact code and diff evidence.
+7. Separate confirmed defects from verification gaps.
+8. Do not edit, create, delete, commit, push, merge or rebase during review.
+
 ## CI
 
 `.github/workflows/ci.yml` runs only the jobs the changed files need (`scripts/ci-changes.mjs`, workspace#111) and reports them all in the one required check `CI OK`; see [quality gates](docs/canonical/testing/quality-gates.md#job-ci). `.github/workflows/pr.yml` checks the PR title, commits and body. Every job sets up Node and pnpm through `.github/actions/setup-workspace`, which reads the Node version from the root `.nvmrc`.
