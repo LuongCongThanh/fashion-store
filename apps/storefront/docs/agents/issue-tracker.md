@@ -57,7 +57,7 @@ Chỉ người chuyển `todo` sang `ready-for-agent`. Agent nhận task tự đ
 
 ### Đóng ticket sau khi merge
 
-Storefront đặt `done` sau khi PR đã merge, không đóng ticket trong chính PR như bước 9 của [ticket-flow](ticket-flow.md) (người dùng chốt ngày 2026-12-06). Trong lúc PR mở, ticket ở `in-progress`.
+Storefront đặt `done` sau khi PR đã merge, không đóng ticket trong chính PR như bước 6 của [ticket-flow](../../../../docs/agents/ticket-flow.md) (người dùng chốt ngày 2026-12-06). Trong lúc PR mở, ticket ở `in-progress`.
 
 Sau khi PR merge, mở một PR docs nhỏ vào `dev` (branch `docs/close-<NN>-<slug>`, có thể gộp nhiều ticket):
 

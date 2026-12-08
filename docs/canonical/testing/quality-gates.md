@@ -9,7 +9,7 @@
 | Nightly   | E2E giao diện của CMS (API mock) và Storefront (bản production); E2E full-stack J0–J9 (các hành trình đã chạy được); mutation testing, browser matrix (Chromium, Firefox, WebKit) cho Storefront | CI của repo workspace |
 | Release   | Smoke thủ công với sandbox thật của VNPay, MoMo, GHN; xem kết quả nightly gần nhất                                                                                                               | Thủ công              |
 
-Ba bộ test trình duyệt (CMS, Storefront production, E2E full-stack) không chạy trên PR, vì chúng là job chậm nhất: chúng chạy hằng đêm, khi chạy tay, khi PR đổi chính CI hoặc có label `ci:full` (workspace#111). Lỗi chúng bắt được lộ ra trên `dev` trong vòng một đêm. Muốn chắc trước khi merge, gắn `ci:full` vào PR.
+Ba bộ test trình duyệt (CMS, Storefront production, E2E full-stack) không chạy trên PR, vì chúng là job chậm nhất: chúng chạy hằng đêm, khi chạy tay, khi PR đổi chính CI, khi PR có label `ci:full`, và trên PR Dependabot của group `framework` (workspace#111, workspace#113). Lỗi chúng bắt được lộ ra trên `dev` trong vòng một đêm. PR nào cần gắn `ci:full` trước khi merge: [git flow](../../agents/git-flow.md#khi-nào-chạy-toàn-bộ-ci).
 
 ## Job CI
 
@@ -17,7 +17,7 @@ Ba bộ test trình duyệt (CMS, Storefront production, E2E full-stack) không 
 
 - File `.md` và skill đã cài không phải code. PR chỉ sửa doc chạy `Docs and format`, không build hay test.
 - Với file code, `nx show projects --affected --files` cho biết app nào bị ảnh hưởng. Đổi CMS thì chạy job của CMS, không chạy job của Backend.
-- Chạy toàn bộ khi PR đổi chính CI (`.github/workflows/`, `ci-changes.mjs`, `nx-base.sh`), khi chạy hằng đêm, khi chạy tay, hoặc khi push lên PR có label `ci:full`. Chỉ khi đó ba bộ test trình duyệt mới chạy.
+- Chạy toàn bộ khi PR đổi chính CI (`.github/workflows/`, `ci-changes.mjs`, `nx-base.sh`), khi chạy hằng đêm, khi chạy tay, khi push lên PR có label `ci:full`, hoặc khi PR là Dependabot của group `framework` (`isFrameworkUpdate`). Chỉ khi đó ba bộ test trình duyệt mới chạy.
 - `Backend Docker image` chỉ chạy khi đầu vào của image đổi: `apps/backend/Dockerfile`, `apps/backend/package.json`, `apps/backend/prisma/`, `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`. Chưa workflow nào deploy image, và `Affected` đã build mọi thay đổi của Backend.
 
 Job không cần thì skip. `CI OK` gom kết quả mọi job, nên là check bắt buộc duy nhất của `ci.yml`.

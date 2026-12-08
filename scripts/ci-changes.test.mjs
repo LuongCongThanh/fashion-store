@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 
-import { MAX_FILES_LENGTH, isDocs, isDockerInput, plan } from './ci-changes.mjs';
+import { MAX_FILES_LENGTH, isDocs, isDockerInput, isFrameworkUpdate, plan } from './ci-changes.mjs';
 
 // Stands in for `nx show projects --affected`: each app reaches itself and the e2e journeys.
 const affected = (files) => {
@@ -90,6 +90,33 @@ describe('ci-changes', () => {
         [true, true, true, true, true, true],
       );
     }
+  });
+
+  test('a Dependabot PR of the framework group runs everything, so the browser suites see a Next or React bump', () => {
+    for (const ref of [
+      'dependabot/npm_and_yarn/dev/framework-0e07126c88',
+      'dependabot/npm_and_yarn/framework-1a2b3c',
+    ]) {
+      assert.ok(isFrameworkUpdate(ref), ref);
+      assert.equal(plan({ files: ['pnpm-lock.yaml'], full: false, headRef: ref, affected }).full, true, ref);
+    }
+    for (const ref of [
+      'dependabot/npm_and_yarn/dev/npm-minor-patch-0e07126c88',
+      'feature/framework-upgrade',
+      '',
+      undefined,
+    ]) {
+      assert.ok(!isFrameworkUpdate(ref), String(ref));
+    }
+    assert.equal(
+      plan({
+        files: ['pnpm-lock.yaml'],
+        full: false,
+        headRef: 'dependabot/npm_and_yarn/dev/npm-minor-patch-0e07126c88',
+        affected,
+      }).full,
+      false,
+    );
   });
 
   test('a file list too long for a command line runs everything', () => {

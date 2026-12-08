@@ -3,9 +3,9 @@
 # it reaches. A job that is not needed is skipped, and `CI OK` reports the result of them all, so it is the one
 # required check of this workflow. PR title, body and commits are checked in pr.yml.
 #
-# Run everything: a change to the CI itself, the nightly schedule, a manual run, or a push to a PR that carries
-# the label `ci:full`. Only then do the browser suites run (CMS, Storefront production, full-stack journeys):
-# they are the slowest jobs, so a PR leaves them to the nightly run.
+# Run everything: a change to the CI itself, the nightly schedule, a manual run, a push to a PR that carries
+# the label `ci:full`, or a Dependabot PR of the `framework` group. Only then do the browser suites run (CMS,
+# Storefront production, full-stack journeys): they are the slowest jobs, so a PR leaves them to the nightly run.
 name: CI
 
 on:
@@ -58,6 +58,7 @@ jobs:
           BASE_REF: ${{ github.base_ref }}
           BEFORE: ${{ github.event.before }}
           FULL: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'ci:full') }}
+          HEAD_REF: ${{ github.head_ref }} # a Dependabot framework PR runs everything (isFrameworkUpdate)
         run: |
           export "$(scripts/nx-base.sh)"
           node scripts/ci-changes.mjs >> "$GITHUB_OUTPUT"
