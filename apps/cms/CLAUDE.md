@@ -29,7 +29,7 @@ Một context, một `GLOSSARY.md` ở gốc repo. ADR ở `docs/canonical/adr/`
 - Dùng `feature` cho việc triển khai, `vitest` cho việc liên quan tới test, và `api-security-review` chỉ để review tĩnh, chỉ đọc, API Contract hoặc phần xử lý bảo mật phía client.
 - `api-security-review` không cho gửi request tới service đang chạy, quét chủ động, hay dùng credentials. Chỉ review code phía client và contract; authorization của Backend phải kiểm ở repo Backend.
 - Chỉ dùng `.agents/skills/ship-pr/` khi người dùng yêu cầu ship một thay đổi. Ngoài ra, không commit, không push, không mở PR.
-- Không bao giờ ghi tên công cụ AI, model hay agent, hoặc AI attribution (`Co-Authored-By`, "Generated with …") vào commit, tiêu đề hay nội dung PR, review, comment; giống Backend và Storefront. Khi nhắc tới agent, viết "every agent". Hook và CI thực thi luật này ([git flow](docs/agents/git-flow.md#5-không-ghi-ai-attribution)).
+- Không bao giờ ghi tên công cụ AI, model hay agent, hoặc AI attribution (`Co-Authored-By`, "Generated with …") vào commit, tiêu đề hay nội dung PR, review, comment; giống Backend và Storefront. Khi nhắc tới agent, viết "every agent". Hook và CI thực thi luật này ([git flow](../../docs/agents/git-flow.md#commit-và-an-toàn)).
 - Dùng package scripts của CMS qua pnpm workspace và mẫu test/config sẵn có. Không suy lệnh hay quy ước framework từ repo bên cạnh.
 - Ngôn ngữ: tên, code, commit và tiêu đề PR viết tiếng Anh; lời văn tài liệu, comment và nội dung PR viết tiếng Việt; mỗi thuật ngữ giữ một tên tiếng Anh theo `GLOSSARY.md` ([quy chuẩn tài liệu](docs/canonical/conventions/documentation.md)).
 

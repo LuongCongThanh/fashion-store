@@ -21,7 +21,7 @@ interface HomeVisualProps {
 export function HomeVisual({ section, src, alt, sizes, priority = false, className }: HomeVisualProps): React.JSX.Element {
   return (
     <div data-home-visual={section} className={cn('bg-muted relative overflow-hidden', className)}>
-      <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
+      <Image src={src} alt={alt} fill sizes={sizes} preload={priority} className="object-cover" />
     </div>
   );
 }

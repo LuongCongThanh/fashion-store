@@ -133,7 +133,7 @@ export function ProductGallery({ images, name }: ProductGalleryProps) {
               src={currentImage}
               alt={`${name} – ảnh ${(selected + 1).toString()}`}
               fill
-              priority={selected === 0}
+              preload={selected === 0}
               draggable={false}
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="pointer-events-none object-cover"
