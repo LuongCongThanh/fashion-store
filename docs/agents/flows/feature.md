@@ -15,7 +15,7 @@ skills:
 
 # Quy trình Feature
 
-The single definition of the `feature` workflow for every agent (Claude Code, Codex, GitHub Copilot). Agent entrypoints (`.agents/skills/feature/SKILL.md` and its mirrors) only point here; they must not add, drop, or reorder steps. See [ADR 0014](../../canonical/adr/0014-shared-agent-flow-native-adapters.md).
+The single definition of the `feature` workflow for every agent (Claude Code, Codex, GitHub Copilot). Agent entrypoints (`.agents/skills/feature/SKILL.md` and its mirrors) only point here; they must not add, drop, or reorder steps. See [ADR 0014](../../../apps/backend/docs/canonical/adr/0014-shared-agent-flow-native-adapters.md).
 
 Follow [`docs/agents/execution-workflow.md`](../execution-workflow.md) for scope, preserving existing work, verification, and the completion report. This flow ends at "implemented + verified"; publishing is the separate [ship flow](ship.md).
 

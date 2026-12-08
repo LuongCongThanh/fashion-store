@@ -172,25 +172,24 @@ Nguồn skill và công cụ:
 
 ## Bảng tổng hợp các Skill Design & UI
 
-| STT | Tên Skill | Kho lưu trữ (Repo) | Liên kết trực tiếp | Mô tả chức năng |
-| :-: | :--- | :--- | :--- | :--- |
-| 1 | **frontend-design** | `anthropics/skills` | [https://www.skills.sh/anthropics/skills/frontend-design](https://www.skills.sh/anthropics/skills/frontend-design) | Các mẫu thiết kế frontend toàn diện và hướng dẫn trau chuốt hình ảnh. |
-| 2 | **web-design-guidelines** | `vercel-labs/agent-skills` | [https://www.skills.sh/vercel-labs/agent-skills/web-design-guidelines](https://www.skills.sh/vercel-labs/agent-skills/web-design-guidelines) | Bộ quy chuẩn giao diện web của Vercel, bao gồm khoảng cách, kiểu chữ, tương tác và khả năng tiếp cận (accessibility). |
-| 3 | **vercel-composition-patterns** | `vercel-labs/agent-skills` | [https://www.skills.sh/vercel-labs/agent-skills/vercel-composition-patterns](https://www.skills.sh/vercel-labs/agent-skills/vercel-composition-patterns) | Các mẫu kết hợp (composition) trong React giúp kiến trúc component UI linh hoạt và dễ mở rộng. |
-| 4 | **ui-ux-pro-max** | `nextlevelbuilder/ui-ux-pro-max-skill` | [https://www.skills.sh/nextlevelbuilder/ui-ux-pro-max-skill/ui-ux-pro-max](https://www.skills.sh/nextlevelbuilder/ui-ux-pro-max-skill/ui-ux-pro-max) | Các mẫu UI/UX nâng cao dành cho giao diện phức tạp và thiết kế tương tác. |
-| 5 | **sleek-design-mobile-apps** | `sleekdotdesign/agent-skills` | [https://www.skills.sh/sleekdotdesign/agent-skills/sleek-design-mobile-apps](https://www.skills.sh/sleekdotdesign/agent-skills/sleek-design-mobile-apps) | Nguyên tắc thiết kế ưu tiên di động (mobile-first) cho giao diện ứng dụng iOS và Android. |
-| 6 | **canvas-design** | `anthropics/skills` | [https://www.skills.sh/anthropics/skills/canvas-design](https://www.skills.sh/anthropics/skills/canvas-design) | Tạo và lặp lại thiết kế trong môi trường làm việc dựa trên canvas. |
-| 7 | **polish** | `pbakaus/impeccable` | [https://www.skills.sh/pbakaus/impeccable/polish](https://www.skills.sh/pbakaus/impeccable/polish) | Tinh chỉnh hình ảnh ở bước cuối: thu gọn khoảng cách, làm sắc nét chữ, làm sạch các đường viền/cạnh. |
-| 8 | **critique** | `pbakaus/impeccable` | [https://www.skills.sh/pbakaus/impeccable/critique](https://www.skills.sh/pbakaus/impeccable/critique) | Phản biện thiết kế có cấu trúc với các góp ý cụ thể, áp dụng được ngay. |
-| 9 | **bolder** | `pbakaus/impeccable` | [https://www.skills.sh/pbakaus/impeccable/bolder](https://www.skills.sh/pbakaus/impeccable/bolder) | Đẩy thiết kế theo hướng tăng sức nặng thị giác và sự nổi bật. |
-| 10 | **delight** | `pbakaus/impeccable` | [https://www.skills.sh/pbakaus/impeccable/delight](https://www.skills.sh/pbakaus/impeccable/delight) | Thêm các vi tương tác (micro-interactions) và chuyển động giúp giao diện sống động hơn. |
-| 11 | **distill** | `pbakaus/impeccable` | [https://www.skills.sh/pbakaus/impeccable/distill](https://www.skills.sh/pbakaus/impeccable/distill) | Lược bỏ thiết kế về các thành phần cốt lõi, loại bỏ sự rườm rà và tăng độ rõ ràng. |
-| 12 | **quieter** | `pbakaus/impeccable` | [https://www.skills.sh/pbakaus/impeccable/quieter](https://www.skills.sh/pbakaus/impeccable/quieter) | Giảm nhiễu thị giác và tạo ra giao diện điềm tĩnh, tập trung. |
-| 13 | **extract-design-system** | `arvindrk/extract-design-system` | [https://www.skills.sh/arvindrk/extract-design-system/extract-design-system](https://www.skills.sh/arvindrk/extract-design-system/extract-design-system) | Trích xuất các token, component và mẫu thiết kế từ một mã nguồn có sẵn. |
-| 14 | **design-taste-frontend** | `leonxlnx/taste-skill` | [https://www.skills.sh/leonxlnx/taste-skill/design-taste-frontend](https://www.skills.sh/leonxlnx/taste-skill/design-taste-frontend) | Gu thiết kế frontend mang tính chính kiến rõ ràng kèm lý giải cụ thể cho từng quyết định hình ảnh. |
-| 15 | **high-end-visual-design** | `leonxlnx/taste-skill` | [https://www.skills.sh/leonxlnx/taste-skill/high-end-visual-design](https://www.skills.sh/leonxlnx/taste-skill/high-end-visual-design) | Cảm quan thẩm mỹ cao cấp dành cho giao diện mang phong cách xa xỉ hoặc tạp chí biên tập (editorial). |
-| 16 | **emil-design-eng** | `emilkowalski/skill` | [https://www.skills.sh/emilkowalski/skill/emil-design-eng](https://www.skills.sh/emilkowalski/skill/emil-design-eng) | Các nguyên tắc kỹ thuật thiết kế của Emil Kowalski về chuyển động, chi tiết và sự chỉn chu thủ công. |
-
+| STT | Tên Skill                       | Kho lưu trữ (Repo)                     | Liên kết trực tiếp                                                                                                                                       | Mô tả chức năng                                                                                                       |
+| :-: | :------------------------------ | :------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------- |
+|  1  | **frontend-design**             | `anthropics/skills`                    | [https://www.skills.sh/anthropics/skills/frontend-design](https://www.skills.sh/anthropics/skills/frontend-design)                                       | Các mẫu thiết kế frontend toàn diện và hướng dẫn trau chuốt hình ảnh.                                                 |
+|  2  | **web-design-guidelines**       | `vercel-labs/agent-skills`             | [https://www.skills.sh/vercel-labs/agent-skills/web-design-guidelines](https://www.skills.sh/vercel-labs/agent-skills/web-design-guidelines)             | Bộ quy chuẩn giao diện web của Vercel, bao gồm khoảng cách, kiểu chữ, tương tác và khả năng tiếp cận (accessibility). |
+|  3  | **vercel-composition-patterns** | `vercel-labs/agent-skills`             | [https://www.skills.sh/vercel-labs/agent-skills/vercel-composition-patterns](https://www.skills.sh/vercel-labs/agent-skills/vercel-composition-patterns) | Các mẫu kết hợp (composition) trong React giúp kiến trúc component UI linh hoạt và dễ mở rộng.                        |
+|  4  | **ui-ux-pro-max**               | `nextlevelbuilder/ui-ux-pro-max-skill` | [https://www.skills.sh/nextlevelbuilder/ui-ux-pro-max-skill/ui-ux-pro-max](https://www.skills.sh/nextlevelbuilder/ui-ux-pro-max-skill/ui-ux-pro-max)     | Các mẫu UI/UX nâng cao dành cho giao diện phức tạp và thiết kế tương tác.                                             |
+|  5  | **sleek-design-mobile-apps**    | `sleekdotdesign/agent-skills`          | [https://www.skills.sh/sleekdotdesign/agent-skills/sleek-design-mobile-apps](https://www.skills.sh/sleekdotdesign/agent-skills/sleek-design-mobile-apps) | Nguyên tắc thiết kế ưu tiên di động (mobile-first) cho giao diện ứng dụng iOS và Android.                             |
+|  6  | **canvas-design**               | `anthropics/skills`                    | [https://www.skills.sh/anthropics/skills/canvas-design](https://www.skills.sh/anthropics/skills/canvas-design)                                           | Tạo và lặp lại thiết kế trong môi trường làm việc dựa trên canvas.                                                    |
+|  7  | **polish**                      | `pbakaus/impeccable`                   | [https://www.skills.sh/pbakaus/impeccable/polish](https://www.skills.sh/pbakaus/impeccable/polish)                                                       | Tinh chỉnh hình ảnh ở bước cuối: thu gọn khoảng cách, làm sắc nét chữ, làm sạch các đường viền/cạnh.                  |
+|  8  | **critique**                    | `pbakaus/impeccable`                   | [https://www.skills.sh/pbakaus/impeccable/critique](https://www.skills.sh/pbakaus/impeccable/critique)                                                   | Phản biện thiết kế có cấu trúc với các góp ý cụ thể, áp dụng được ngay.                                               |
+|  9  | **bolder**                      | `pbakaus/impeccable`                   | [https://www.skills.sh/pbakaus/impeccable/bolder](https://www.skills.sh/pbakaus/impeccable/bolder)                                                       | Đẩy thiết kế theo hướng tăng sức nặng thị giác và sự nổi bật.                                                         |
+| 10  | **delight**                     | `pbakaus/impeccable`                   | [https://www.skills.sh/pbakaus/impeccable/delight](https://www.skills.sh/pbakaus/impeccable/delight)                                                     | Thêm các vi tương tác (micro-interactions) và chuyển động giúp giao diện sống động hơn.                               |
+| 11  | **distill**                     | `pbakaus/impeccable`                   | [https://www.skills.sh/pbakaus/impeccable/distill](https://www.skills.sh/pbakaus/impeccable/distill)                                                     | Lược bỏ thiết kế về các thành phần cốt lõi, loại bỏ sự rườm rà và tăng độ rõ ràng.                                    |
+| 12  | **quieter**                     | `pbakaus/impeccable`                   | [https://www.skills.sh/pbakaus/impeccable/quieter](https://www.skills.sh/pbakaus/impeccable/quieter)                                                     | Giảm nhiễu thị giác và tạo ra giao diện điềm tĩnh, tập trung.                                                         |
+| 13  | **extract-design-system**       | `arvindrk/extract-design-system`       | [https://www.skills.sh/arvindrk/extract-design-system/extract-design-system](https://www.skills.sh/arvindrk/extract-design-system/extract-design-system) | Trích xuất các token, component và mẫu thiết kế từ một mã nguồn có sẵn.                                               |
+| 14  | **design-taste-frontend**       | `leonxlnx/taste-skill`                 | [https://www.skills.sh/leonxlnx/taste-skill/design-taste-frontend](https://www.skills.sh/leonxlnx/taste-skill/design-taste-frontend)                     | Gu thiết kế frontend mang tính chính kiến rõ ràng kèm lý giải cụ thể cho từng quyết định hình ảnh.                    |
+| 15  | **high-end-visual-design**      | `leonxlnx/taste-skill`                 | [https://www.skills.sh/leonxlnx/taste-skill/high-end-visual-design](https://www.skills.sh/leonxlnx/taste-skill/high-end-visual-design)                   | Cảm quan thẩm mỹ cao cấp dành cho giao diện mang phong cách xa xỉ hoặc tạp chí biên tập (editorial).                  |
+| 16  | **emil-design-eng**             | `emilkowalski/skill`                   | [https://www.skills.sh/emilkowalski/skill/emil-design-eng](https://www.skills.sh/emilkowalski/skill/emil-design-eng)                                     | Các nguyên tắc kỹ thuật thiết kế của Emil Kowalski về chuyển động, chi tiết và sự chỉn chu thủ công.                  |
 
 ### Cài đặt nhanh qua Skills CLI
 
@@ -208,14 +207,12 @@ npx skills add vercel-labs/agent-skills --skill web-design-guidelines
 npx skills add pbakaus/impeccable --skill polish
 ```
 
-
 ### Phân nhóm gợi ý theo mục đích sử dụng
 
-* **Quy chuẩn & Kiến trúc UI:** `web-design-guidelines`, `vercel-composition-patterns`, `ui-ux-pro-max`, `sleek-design-mobile-apps`
-* **Thẩm mỹ & Gu thiết kế:** `frontend-design`, `design-taste-frontend`, `high-end-visual-design`, `emil-design-eng`, `canvas-design`
-* **Rà soát & Tinh chỉnh (`pbakaus/impeccable`):** `critique`, `polish`, `bolder`, `delight`, `distill`, `quieter`
-* **Tái sử dụng Design System:** `extract-design-system`
-
+- **Quy chuẩn & Kiến trúc UI:** `web-design-guidelines`, `vercel-composition-patterns`, `ui-ux-pro-max`, `sleek-design-mobile-apps`
+- **Thẩm mỹ & Gu thiết kế:** `frontend-design`, `design-taste-frontend`, `high-end-visual-design`, `emil-design-eng`, `canvas-design`
+- **Rà soát & Tinh chỉnh (`pbakaus/impeccable`):** `critique`, `polish`, `bolder`, `delight`, `distill`, `quieter`
+- **Tái sử dụng Design System:** `extract-design-system`
 
 ## Skill rà soát và tối ưu tài liệu
 
@@ -223,17 +220,17 @@ Tra cứu ngày 2026-12-07 trên [skills.sh](https://www.skills.sh) (qua `npx sk
 
 **Kết luận:** chưa có skill nào vừa uy tín vừa làm trọn việc tổng hợp và tối ưu cả hệ thống tài liệu. Mỗi skill dưới đây chỉ làm một phần.
 
-| STT | Tên Skill | Kho lưu trữ (Repo) | Lượt cài | Sao repo | Mô tả chức năng |
-| :-: | :--- | :--- | --: | --: | :--- |
-| 1 | [**developer-docs-structure-audit**](https://skills.sh/samber/developer-relations-skills/developer-docs-structure-audit) | `samber/developer-relations-skills` | 13.8K | 21 | Rà cấu trúc bộ tài liệu có sẵn theo 4 loại Diátaxis (tutorial, how-to, reference, explanation). Tìm trang đặt sai chỗ, trang trộn nhiều loại, phần còn thiếu, menu lệch so với cây thư mục. Chấm điểm theo CNCF TechDocs và đưa ra danh sách việc cần sửa. Không viết trang, không đối chiếu với code. |
-| 2 | [**docs-sync-audit**](https://skills.sh/github/awesome-copilot/docs-sync-audit) | `github/awesome-copilot` | 119 | 41.9K | Chỉ đọc: kiểm tra tài liệu còn khớp với code, config, CLI, API không, báo tài liệu cũ hoặc thiếu kèm bằng chứng. Không gộp hay sắp xếp lại. |
-| 3 | [**ln-610-docs-auditor**](https://skills.sh/levnikolaevich/claude-code-skills/ln-610-docs-auditor) | `levnikolaevich/claude-code-skills` | 315 | 599 | Điều phối các skill con ln-611 đến ln-614 để rà cấu trúc, mức liên quan và độ chính xác. Snyk báo "Warn". |
-| 4 | [**consolidate-docs**](https://skills.sh/bobalazek/skills/consolidate-docs) | `bobalazek/skills` | 5 | — | Sát nhu cầu nhất: liệt kê tài liệu, đối chiếu với code, gán mỗi loại thông tin một chỗ duy nhất, gộp phần trùng, sửa link sau khi di chuyển. Chưa được kiểm chứng, cần đọc mã nguồn trước khi dùng. |
+| STT | Tên Skill                                                                                                                | Kho lưu trữ (Repo)                  | Lượt cài | Sao repo | Mô tả chức năng                                                                                                                                                                                                                                                                                        |
+| :-: | :----------------------------------------------------------------------------------------------------------------------- | :---------------------------------- | -------: | -------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|  1  | [**developer-docs-structure-audit**](https://skills.sh/samber/developer-relations-skills/developer-docs-structure-audit) | `samber/developer-relations-skills` |    13.8K |       21 | Rà cấu trúc bộ tài liệu có sẵn theo 4 loại Diátaxis (tutorial, how-to, reference, explanation). Tìm trang đặt sai chỗ, trang trộn nhiều loại, phần còn thiếu, menu lệch so với cây thư mục. Chấm điểm theo CNCF TechDocs và đưa ra danh sách việc cần sửa. Không viết trang, không đối chiếu với code. |
+|  2  | [**docs-sync-audit**](https://skills.sh/github/awesome-copilot/docs-sync-audit)                                          | `github/awesome-copilot`            |      119 |    41.9K | Chỉ đọc: kiểm tra tài liệu còn khớp với code, config, CLI, API không, báo tài liệu cũ hoặc thiếu kèm bằng chứng. Không gộp hay sắp xếp lại.                                                                                                                                                            |
+|  3  | [**ln-610-docs-auditor**](https://skills.sh/levnikolaevich/claude-code-skills/ln-610-docs-auditor)                       | `levnikolaevich/claude-code-skills` |      315 |      599 | Điều phối các skill con ln-611 đến ln-614 để rà cấu trúc, mức liên quan và độ chính xác. Snyk báo "Warn".                                                                                                                                                                                              |
+|  4  | [**consolidate-docs**](https://skills.sh/bobalazek/skills/consolidate-docs)                                              | `bobalazek/skills`                  |        5 |        — | Sát nhu cầu nhất: liệt kê tài liệu, đối chiếu với code, gán mỗi loại thông tin một chỗ duy nhất, gộp phần trùng, sửa link sau khi di chuyển. Chưa được kiểm chứng, cần đọc mã nguồn trước khi dùng.                                                                                                    |
 
 **Lưu ý khi đọc số liệu:**
 
-* Sao GitHub là của cả repo, không phải của riêng skill. Ví dụ `awesome-copilot` có 41.9K sao vì là repo tổng hợp hàng trăm skill, còn bản thân `docs-sync-audit` chỉ có 119 lượt cài.
-* skills.sh không có điểm đánh giá hay review cho từng skill, chỉ có lượt cài, nguồn và kết quả quét bảo mật.
+- Sao GitHub là của cả repo, không phải của riêng skill. Ví dụ `awesome-copilot` có 41.9K sao vì là repo tổng hợp hàng trăm skill, còn bản thân `docs-sync-audit` chỉ có 119 lượt cài.
+- skills.sh không có điểm đánh giá hay review cho từng skill, chỉ có lượt cài, nguồn và kết quả quét bảo mật.
 
 **Đã loại:** `anthropics/knowledge-work-plugins@documentation`, `github/awesome-copilot@documentation-writer` và các skill `technical-writing`. Các skill này hướng dẫn viết tài liệu mới, không rà soát bộ tài liệu có sẵn.
 
@@ -245,11 +242,11 @@ Tra cứu ngày 2026-12-07 trên [skills.sh](https://www.skills.sh) (qua `npx sk
 npx skills add samber/developer-relations-skills@developer-docs-structure-audit -g -y
 ```
 
-* **Lý do chọn:** được dùng nhiều nhất trong nhóm, và bổ sung phần tổ chức lại cấu trúc mà `addyosmani/agent-skills@documentation-and-adrs` (đang dùng thử, lo việc phát hiện tài liệu lệch so với code) còn thiếu. `docs-sync-audit` bị bỏ vì trùng với phần đó.
-* **Quét bảo mật khi cài:** Gen: Safe · Socket: 0 alerts · Snyk: Low Risk.
-* **Cách dùng:** yêu cầu "audit cấu trúc docs" và chỉ rõ thư mục, ví dụ `docs/` của workspace hoặc của một ứng dụng.
-* **Ràng buộc:** khi đề xuất của skill khác quy ước trong [`shared/agents/docs-structure.md`](../../../shared/agents/docs-structure.md) (`docs/canonical/` và `docs/supporting/`), quy ước của repo được ưu tiên.
-* **Việc gộp phần trùng và dọn tài liệu cũ:** chưa có skill đủ tin cậy. Có thể làm thủ công, hoặc dựa trên `consolidate-docs` để viết một skill riêng cho workspace.
+- **Lý do chọn:** được dùng nhiều nhất trong nhóm, và bổ sung phần tổ chức lại cấu trúc mà `addyosmani/agent-skills@documentation-and-adrs` (đang dùng thử, lo việc phát hiện tài liệu lệch so với code) còn thiếu. `docs-sync-audit` bị bỏ vì trùng với phần đó.
+- **Quét bảo mật khi cài:** Gen: Safe · Socket: 0 alerts · Snyk: Low Risk.
+- **Cách dùng:** yêu cầu "audit cấu trúc docs" và chỉ rõ thư mục, ví dụ `docs/` của workspace hoặc của một ứng dụng.
+- **Ràng buộc:** khi đề xuất của skill khác quy ước trong [`shared/agents/docs-structure.md`](../../../docs/agents/docs-structure.md) (`docs/canonical/` và `docs/supporting/`), quy ước của repo được ưu tiên.
+- **Việc gộp phần trùng và dọn tài liệu cũ:** chưa có skill đủ tin cậy. Có thể làm thủ công, hoặc dựa trên `consolidate-docs` để viết một skill riêng cho workspace.
 
 ### Tra cứu bổ sung: review, lọc trùng, chuẩn hóa, hệ thống lại tài liệu
 
@@ -257,31 +254,30 @@ Tra cứu thêm ngày 2026-12-07 trên skills.sh với các từ khóa: docs rev
 
 **Kết luận:** không có skill nào làm đủ cả 5 việc. Skill phù hợp nhất cho từng việc:
 
-| Việc cần làm | Skill | Lượt cài | Sao repo | Quét bảo mật | Ghi chú |
-| :--- | :--- | --: | --: | :--- | :--- |
-| Review tài liệu | [`metabase/metabase@docs-review`](https://skills.sh/metabase/metabase/docs-review) | 2K | 50.8K | Snyk: Warn | Review theo PR hoặc local, nhưng áp style guide riêng của Metabase. Hợp làm mẫu để tự viết skill. |
-| Tìm điểm trùng lặp | [`affaan-m/ecc@knowledge-ops`](https://skills.sh/affaan-m/ecc/knowledge-ops) | 7.1K | 317K | Snyk: Warn | Có lọc trùng và sắp xếp lại, nhưng thiết kế cho knowledge base (MCP memory, Supabase…), không phải thư mục `docs/` trong repo. |
-| Chuẩn hóa văn phong | [`vercel-labs/agent-skills@writing-guidelines`](https://skills.sh/vercel-labs/agent-skills/writing-guidelines) | 150K | 35.5K | Snyk: Warn | Báo lỗi dạng file:dòng, bộ quy tắc tải từ GitHub mỗi lần chạy. Trùng với `lean-writing`. |
-| Hệ thống lại cấu trúc | [`mcollina/skills@documentation`](https://skills.sh/mcollina/skills/documentation) | 2.1K | 2K | Cả 3 đều Pass | Dùng Diátaxis, hỗ trợ tái cấu trúc tài liệu có sẵn, hỏi lại trước khi viết. |
-| Hệ thống lại cấu trúc | `developer-docs-structure-audit` | 13.8K | 21 | Safe / 0 alerts / Low | **Đã cài** (xem mục trên). |
-| Tổng hợp, gộp lại | không có skill đủ tin cậy | | | | `bobalazek/skills@consolidate-docs` sát nhất nhưng chỉ 5 lượt cài. |
+| Việc cần làm          | Skill                                                                                                          | Lượt cài | Sao repo | Quét bảo mật          | Ghi chú                                                                                                                        |
+| :-------------------- | :------------------------------------------------------------------------------------------------------------- | -------: | -------: | :-------------------- | :----------------------------------------------------------------------------------------------------------------------------- |
+| Review tài liệu       | [`metabase/metabase@docs-review`](https://skills.sh/metabase/metabase/docs-review)                             |       2K |    50.8K | Snyk: Warn            | Review theo PR hoặc local, nhưng áp style guide riêng của Metabase. Hợp làm mẫu để tự viết skill.                              |
+| Tìm điểm trùng lặp    | [`affaan-m/ecc@knowledge-ops`](https://skills.sh/affaan-m/ecc/knowledge-ops)                                   |     7.1K |     317K | Snyk: Warn            | Có lọc trùng và sắp xếp lại, nhưng thiết kế cho knowledge base (MCP memory, Supabase…), không phải thư mục `docs/` trong repo. |
+| Chuẩn hóa văn phong   | [`vercel-labs/agent-skills@writing-guidelines`](https://skills.sh/vercel-labs/agent-skills/writing-guidelines) |     150K |    35.5K | Snyk: Warn            | Báo lỗi dạng file:dòng, bộ quy tắc tải từ GitHub mỗi lần chạy. Trùng với `lean-writing`.                                       |
+| Hệ thống lại cấu trúc | [`mcollina/skills@documentation`](https://skills.sh/mcollina/skills/documentation)                             |     2.1K |       2K | Cả 3 đều Pass         | Dùng Diátaxis, hỗ trợ tái cấu trúc tài liệu có sẵn, hỏi lại trước khi viết.                                                    |
+| Hệ thống lại cấu trúc | `developer-docs-structure-audit`                                                                               |    13.8K |       21 | Safe / 0 alerts / Low | **Đã cài** (xem mục trên).                                                                                                     |
+| Tổng hợp, gộp lại     | không có skill đủ tin cậy                                                                                      |          |          |                       | `bobalazek/skills@consolidate-docs` sát nhất nhưng chỉ 5 lượt cài.                                                             |
 
 **Đã loại:**
 
-* `zernie/vigiles@linter-docs`: tra cứu luật ESLint/Ruff, không liên quan đến tài liệu.
-* `anthropics/knowledge-work-plugins@knowledge-synthesis`: tổng hợp kết quả tìm kiếm từ chat và email.
-* `trogonstack/agentskills@diataxis-organize-docs` (63 lượt cài) và `levnikolaevich/claude-code-skills@ln-611-docs-structure-auditor` (256 lượt cài): quá ít người dùng.
+- `zernie/vigiles@linter-docs`: tra cứu luật ESLint/Ruff, không liên quan đến tài liệu.
+- `anthropics/knowledge-work-plugins@knowledge-synthesis`: tổng hợp kết quả tìm kiếm từ chat và email.
+- `trogonstack/agentskills@diataxis-organize-docs` (63 lượt cài) và `levnikolaevich/claude-code-skills@ln-611-docs-structure-auditor` (256 lượt cài): quá ít người dùng.
 
 **Skill đã có sẵn cho từng việc:**
 
-| Việc | Skill |
-| :--- | :--- |
-| Hệ thống lại cấu trúc | `developer-docs-structure-audit` |
-| Phát hiện tài liệu lệch so với code | `documentation-and-adrs` |
-| Chuẩn hóa văn phong | `lean-writing` |
-| Chuẩn hóa thuật ngữ (GLOSSARY.md) | `domain-modeling` |
-| **Tìm trùng lặp, gộp tài liệu** | **Còn thiếu.** Đề xuất tự viết một skill riêng cho workspace, lấy ý tưởng từ `consolidate-docs` và `knowledge-ops`, bám theo quy ước `docs/canonical/` và `docs/supporting/`. |
-
+| Việc                                | Skill                                                                                                                                                                         |
+| :---------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hệ thống lại cấu trúc               | `developer-docs-structure-audit`                                                                                                                                              |
+| Phát hiện tài liệu lệch so với code | `documentation-and-adrs`                                                                                                                                                      |
+| Chuẩn hóa văn phong                 | `lean-writing`                                                                                                                                                                |
+| Chuẩn hóa thuật ngữ (GLOSSARY.md)   | `domain-modeling`                                                                                                                                                             |
+| **Tìm trùng lặp, gộp tài liệu**     | **Còn thiếu.** Đề xuất tự viết một skill riêng cho workspace, lấy ý tưởng từ `consolidate-docs` và `knowledge-ops`, bám theo quy ước `docs/canonical/` và `docs/supporting/`. |
 
 ## Bộ skill `obra/superpowers`
 
@@ -299,33 +295,33 @@ npx skills add obra/superpowers -g -y -a claude-code codex github-copilot \
      subagent-driven-development dispatching-parallel-agents
 ```
 
-| Skill | Tác dụng |
-| :--- | :--- |
+| Skill                            | Tác dụng                                                      |
+| :------------------------------- | :------------------------------------------------------------ |
 | `verification-before-completion` | Agent phải chạy kiểm tra và có bằng chứng trước khi báo xong. |
-| `receiving-code-review` | Agent xử lý góp ý review có phản biện, không sửa máy móc. |
-| `using-git-worktrees` | Tách việc vào một git worktree riêng. |
-| `subagent-driven-development` | Chia kế hoạch cho nhiều subagent làm, có bước review. |
-| `dispatching-parallel-agents` | Chạy song song các việc độc lập. |
+| `receiving-code-review`          | Agent xử lý góp ý review có phản biện, không sửa máy móc.     |
+| `using-git-worktrees`            | Tách việc vào một git worktree riêng.                         |
+| `subagent-driven-development`    | Chia kế hoạch cho nhiều subagent làm, có bước review.         |
+| `dispatching-parallel-agents`    | Chạy song song các việc độc lập.                              |
 
 ### Cố ý không cài
 
-| Skill superpowers | Lý do |
-| :--- | :--- |
-| `test-driven-development` | Trùng `tdd`. |
-| `systematic-debugging` | Trùng `diagnosing-bugs`. |
-| `requesting-code-review` | Trùng `code-review`. |
-| `brainstorming`, `writing-plans` | Trùng `grilling`, `to-spec`, `to-tickets`. |
-| `writing-skills` | Trùng `writing-for-agents`. |
-| `executing-plans` | Bắt buộc gọi các skill trùng ở trên. |
+| Skill superpowers                | Lý do                                                                                                        |
+| :------------------------------- | :----------------------------------------------------------------------------------------------------------- |
+| `test-driven-development`        | Trùng `tdd`.                                                                                                 |
+| `systematic-debugging`           | Trùng `diagnosing-bugs`.                                                                                     |
+| `requesting-code-review`         | Trùng `code-review`.                                                                                         |
+| `brainstorming`, `writing-plans` | Trùng `grilling`, `to-spec`, `to-tickets`.                                                                   |
+| `writing-skills`                 | Trùng `writing-for-agents`.                                                                                  |
+| `executing-plans`                | Bắt buộc gọi các skill trùng ở trên.                                                                         |
 | `finishing-a-development-branch` | Có lựa chọn merge thẳng trên máy, trái với git flow (PR vào `dev`, merge squash). Workspace đã có `ship-pr`. |
-| `using-superpowers` | Bắt agent kiểm tra skill trước mọi phản hồi và ưu tiên skill superpowers, dễ gây tranh nhau kích hoạt. |
-| `diagnosing-superpowers` | Chỉ dùng khi bật cả bộ. |
+| `using-superpowers`              | Bắt agent kiểm tra skill trước mọi phản hồi và ưu tiên skill superpowers, dễ gây tranh nhau kích hoạt.       |
+| `diagnosing-superpowers`         | Chỉ dùng khi bật cả bộ.                                                                                      |
 
 ### Lưu ý
 
-* `receiving-code-review` bị Snyk cảnh báo mức MEDIUM ([chi tiết](https://skills.sh/obra/superpowers/receiving-code-review/security/snyk)). Đọc qua không thấy lệnh tải nội dung lạ; có thể do skill đọc bình luận review trên GitHub qua `gh api`.
-* `using-git-worktrees` tự thêm thư mục worktree vào `.gitignore` và commit nếu chưa có. Quy tắc git của từng repo được ưu tiên.
-* `be-demo/` có bản riêng của `verification-before-completion` và `subagent-driven-development`. Khi làm việc trong `be-demo/`, bản của repo được dùng.
+- `receiving-code-review` bị Snyk cảnh báo mức MEDIUM ([chi tiết](https://skills.sh/obra/superpowers/receiving-code-review/security/snyk)). Đọc qua không thấy lệnh tải nội dung lạ; có thể do skill đọc bình luận review trên GitHub qua `gh api`.
+- `using-git-worktrees` tự thêm thư mục worktree vào `.gitignore` và commit nếu chưa có. Quy tắc git của từng repo được ưu tiên.
+- `be-demo/` có bản riêng của `verification-before-completion` và `subagent-driven-development`. Khi làm việc trong `be-demo/`, bản của repo được dùng.
 
 ## Phụ lục: Skill theo repo, agent và phiên bản nguồn
 

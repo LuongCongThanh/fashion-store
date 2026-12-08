@@ -4,7 +4,7 @@ skills: [code-review]
 
 # Quy trình ship
 
-The single definition of the `ship` workflow for every agent (Claude Code, Codex, GitHub Copilot). Agent entrypoints (`.agents/skills/ship/SKILL.md` and its mirrors) only point here; they must not add, drop, or reorder steps. See [ADR 0014](../../canonical/adr/0014-shared-agent-flow-native-adapters.md).
+The single definition of the `ship` workflow for every agent (Claude Code, Codex, GitHub Copilot). Agent entrypoints (`.agents/skills/ship/SKILL.md` and its mirrors) only point here; they must not add, drop, or reorder steps. See [ADR 0014](../../../apps/backend/docs/canonical/adr/0014-shared-agent-flow-native-adapters.md).
 
 Follow [`docs/agents/execution-workflow.md`](../execution-workflow.md) and the [Git flow](../git-flow.md).
 
@@ -24,7 +24,7 @@ Run the relevant Nx targets from the workspace root and any app-specific checks 
 
 ## Step 3 — Review: `code-review`
 
-Review the diff against `dev` read-only, following the [repository review policy](../../../AGENTS.md#shared-ai-code-review). Stop on a serious unresolved finding and let the user decide whether to fix or accept it. Review happens before the rebase so review fixes do not force a second rebase.
+Review the diff against `dev` read-only, following the [repository review policy](../../../apps/backend/AGENTS.md#shared-ai-code-review). Stop on a serious unresolved finding and let the user decide whether to fix or accept it. Review happens before the rebase so review fixes do not force a second rebase.
 
 ## Step 4 — Rebase onto `dev`
 

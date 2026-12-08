@@ -472,7 +472,7 @@ describe('buildReport', () => {
     assert.match(report, /\| Repo \| P0 \| P1 \| P6 \| MVP total \|/);
     assert.match(report, /^\| Workspace \| 0\/2 \| 0\/2 \| 0\/1 \| 0\/4 \(0%\) \|$/m);
     assert.match(report, /\[workspace#111\].*🔵 doing/);
-    assert.match(report, /### Làm vượt Phase \(0\)\n\nKhông có\./);
+    assert.match(report, /### Làm vượt Phase \(0\)\n\n[^\n]+\n\nKhông có\./);
   });
 
   test('links in the report use `/` on every platform', () => {
