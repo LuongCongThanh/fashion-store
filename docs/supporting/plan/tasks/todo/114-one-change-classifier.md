@@ -7,7 +7,7 @@ blocked-by:
 
 # One classifier for changed files, shared by the hooks, the PR checks and CI
 
-Tìm thấy khi đánh giá CI ngày 2026-12-08 ([workspace#113](113-ci-guard-after-92.md)); người dùng chọn ghi thành Ticket riêng thay vì sửa trong #113.
+Tìm thấy khi đánh giá CI ngày 2026-12-08 ([workspace#113](../done/113-ci-guard-after-92.md)); người dùng chọn ghi thành Ticket riêng thay vì sửa trong #113.
 
 Repo có hai bộ quy tắc xếp loại file thay đổi, và chúng không khớp nhau:
 

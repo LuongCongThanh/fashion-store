@@ -120,7 +120,7 @@ Quy ước theo [ADR 0008](../../canonical/adr/0008-document-types-and-one-file-
 | 110 | [Đổi mật khẩu trong trang tài khoản](tasks/todo/110-change-password.md) (Storefront)                                                            | todo            |
 | 111 | [Chỉ chạy CI mà thay đổi cần](tasks/todo/111-lean-ci.md)                                                                                        | in-progress     |
 | 112 | [Một công cụ kiểm link cho cả monorepo](tasks/todo/112-one-link-checker.md)                                                                     | todo            |
-| 113 | [Chặn `dev` đỏ sau #92: Dependabot framework, test trình duyệt, hotfix, bảo vệ branch](tasks/todo/113-ci-guard-after-92.md)                     | in-progress     |
+| 113 | [Chặn `dev` đỏ sau #92: Dependabot framework, test trình duyệt, hotfix, bảo vệ branch](tasks/done/113-ci-guard-after-92.md)                     | done            |
 | 114 | [Một bộ phân loại file thay đổi cho hook, PR và CI](tasks/todo/114-one-change-classifier.md)                                                    | todo            |
 
 ## Thứ tự thực hiện
